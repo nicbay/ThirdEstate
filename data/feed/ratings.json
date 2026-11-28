@@ -1,165 +1,5 @@
 {
   "ratings": {
-    "bsky:at://did:plc:hlx5zxbo4kkp7mvtotlaaljg/app.bsky.feed.post/3n2cedjmvg22c": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-14T20:55:47.934Z",
-      "storyItems": [
-        "2800547ed9c3",
-        "30f0302e1b6e",
-        "ba349626b649",
-        "155795d9004f",
-        "c10accd283f8"
-      ],
-      "storyTitle": "Tout comprendre au smic, le salaire minimum que le gouvernement va revaloriser",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Critique de la position du RN contre la hausse du SMIC et des « coupes budgétaires », associée à l'accusation de racisme ; ton de gauche sociale.",
-        "rationale_en": "Criticises the RN's opposition to the minimum wage rise and budget cuts, adding a racism accusation; socially left-leaning tone."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Présente le programme adverse comme raciste, sans arguments détaillés.",
-        "rationale_en": "Presents the opposing programme as racist without detailed argument."
-      },
-      "check": null,
-      "postTime": "2026-11-14T20:41:50.193Z"
-    },
-    "bsky:at://did:plc:hlx5zxbo4kkp7mvtotlaaljg/app.bsky.feed.post/3n2ce3lno4s2c": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-14T20:55:47.934Z",
-      "storyItems": [
-        "2800547ed9c3",
-        "30f0302e1b6e",
-        "ba349626b649",
-        "155795d9004f",
-        "c10accd283f8"
-      ],
-      "storyTitle": "Tout comprendre au smic, le salaire minimum que le gouvernement va revaloriser",
-      "political": true,
-      "lean": {
-        "score": -0.7,
-        "rationale_fr": "Propose un SMIC net à 1700 euros et dénonce la revalorisation ; programme de gauche redistributive.",
-        "rationale_en": "Proposes a 1,700 euro net minimum wage and denounces the increase; redistributive left-wing programme."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Formule indignée (« foutage de gueule ») mise en avant plutôt qu'un argument chiffré.",
-        "rationale_en": "Indignant wording ('foutage de gueule') used in place of a quantified argument."
-      },
-      "check": {
-        "claim": "Le gouvernement a augmenté le SMIC de 9 euros.",
-        "why_fr": "Un article fourni évoque une hausse d'environ 24 euros (revalorisation de 1,6 %) ; l'écart peut tenir au brut ou au net, la base de comparaison n'étant pas précisée dans le message.",
-        "why_en": "A provided article cites an increase of about 24 euros (1.6%); the gap may reflect gross versus net, and the comparison base is not specified in the message.",
-        "sources": [
-          {
-            "title": "TEMOIGNAGES : salariés au smic, ils racontent un quotidien de privations",
-            "url": "https://www.franceinfo.fr/economie/pouvoir-achat/temoignages-j-ai-l-impression-de-travailler-a-perte-salaries-au-smic-ils-racontent-un-quotidien-de-privations-de-galeres-et-de-declassement_8276399.html"
-          }
-        ]
-      },
-      "postTime": "2026-11-14T20:37:23.876Z"
-    },
-    "bsky:at://did:plc:hlx5zxbo4kkp7mvtotlaaljg/app.bsky.feed.post/3n2cczzaxj22w": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-14T20:55:47.934Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.4,
-        "rationale_fr": "Promet d'abroger Parcoursup et de lutter contre le « tri social » ; orientation sociale de gauche.",
-        "rationale_en": "Promises to repeal Parcoursup and fight 'social sorting'; socially left-leaning orientation."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Mise en scène d'une « génération sacrifiée » pour mobiliser l'émotion.",
-        "rationale_en": "Frames a 'sacrificed generation' to mobilise emotion."
-      },
-      "check": null,
-      "postTime": "2026-11-14T20:18:37.291Z"
-    },
-    "yt:CQ_VHJjtxlA": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-14T20:55:47.934Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.4,
-        "rationale_fr": "Présentation d'une vidéo sur Parcoursup, le mérite et l'accès au logement ; orientation conservatrice modérée selon la description.",
-        "rationale_en": "Video description on Parcoursup, merit and housing access; moderately conservative orientation based on the description."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Pas de rhétorique populiste marquée dans la description.",
-        "rationale_en": "No marked populist rhetoric in the description."
-      },
-      "check": null,
-      "postTime": "2026-11-14T19:16:16.000Z"
-    },
-    "yt:C9wOWsfFRAo": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-14T20:55:47.934Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.9,
-        "rationale_fr": "Reprend l'idée de « remigration » et d'obligation de quitter le pays pour ceux qui rejettent la culture française ; droite identitaire.",
-        "rationale_en": "Repeats the idea of 'remigration' and of compelling those who reject French culture to leave; identitarian right."
-      },
-      "populism": {
-        "score": 0.6,
-        "markers": [
-          "nativisme",
-          "peuple_homogene"
-        ],
-        "rationale_fr": "Oppose « nous » et « notre culture » aux étrangers présentés comme ne respectant pas les lois.",
-        "rationale_en": "Opposes 'us' and 'our culture' to foreigners presented as not respecting the laws."
-      },
-      "check": null,
-      "postTime": "2026-11-14T18:00:25.000Z"
-    },
-    "x:2121664116314022293": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-14T20:55:47.934Z",
-      "storyItems": [
-        "003c740f08a6",
-        "ff639f3b27fd"
-      ],
-      "storyTitle": "Michel Destot, ancien maire PS de Grenoble et député de l’Isère, est mort",
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Hommage funèbre sans position politique.",
-        "rationale_en": "Funeral tribute with no political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-14T17:58:38.599Z"
-    },
     "bsky:at://did:plc:skhpi6tvodwwkygydxmka5tm/app.bsky.feed.post/3n2cpj6kiza2l": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -185,27 +25,6 @@
       },
       "check": null,
       "postTime": "2026-11-15T00:01:51.048Z"
-    },
-    "bsky:at://did:plc:wu3up6kgql5q3v4wtdh2h624/app.bsky.feed.post/3n2ckcxrs3c2w": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-15T02:06:50.720Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message d'hommage aux sapeurs-pompiers ; il évoque le recul des services publics sans position idéologique clairement exprimée.",
-        "rationale_en": "Tribute to firefighters; mentions the retreat of public services without a clearly stated ideological position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Hommage sobre, aucune rhétorique populiste repérable.",
-        "rationale_en": "Measured tribute with no identifiable populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-14T22:28:53.921Z"
     },
     "yt:_6zHQVez75U": {
       "model": "claude-haiku-5-5",
@@ -307,29 +126,6 @@
       },
       "check": null,
       "postTime": "2026-11-15T07:00:09.000Z"
-    },
-    "yt:JFNb-O8yFDE": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-15T09:54:10.138Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Réplique moqueuse sur des militants et des adversaires, sans contenu idéologique explicite.",
-        "rationale_en": "Mocking reply about activists and opponents, with no explicit ideological content."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Présente les adversaires comme dangereux et leurs critiques comme dénuées de légitimité.",
-        "rationale_en": "Presents opponents as dangerous and their criticism as lacking legitimacy."
-      },
-      "check": null,
-      "postTime": "2026-11-14T21:30:16.000Z"
     },
     "bsky:at://did:plc:bnulcjvue27qpnwzup3y7hv3/app.bsky.feed.post/3n2ejc7ttgc2z": {
       "model": "claude-haiku-5-5",
@@ -559,62 +355,6 @@
       },
       "check": null,
       "postTime": "2026-11-15T08:45:41.000Z"
-    },
-    "bsky:at://did:plc:wu3up6kgql5q3v4wtdh2h624/app.bsky.feed.post/3n2cjspb5f22e": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-15T17:24:43.675Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message de visite d'un club sportif, sans position politique.",
-        "rationale_en": "Visit report on a sports club, with no political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-14T22:19:48.118Z"
-    },
-    "bsky:at://did:plc:hlx5zxbo4kkp7mvtotlaaljg/app.bsky.feed.post/3n2ccpye2222w": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-15T17:24:43.676Z",
-      "storyItems": [
-        "c979b761d2f2",
-        "1b814898cc32",
-        "cc9c34413246"
-      ],
-      "storyTitle": "Présidentielle 2027 : le livre programme de Jean-Luc Mélenchon, « L’Avenir en commun », en tête des ventes de livres, devant le prix Goncourt",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Le message fait la promotion du programme sans exposer d'idées précises, donc pas de position idéologique identifiable.",
-        "rationale_en": "The message promotes the program without stating specific ideas, so no identifiable ideological position."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Mise en avant d'une dynamique militante, sans opposition au peuple ni aux élites.",
-        "rationale_en": "Highlights militant momentum, without opposition to the people or elites."
-      },
-      "check": {
-        "claim": "Le programme « L'Avenir en commun » est en tête des ventes et des rassemblements de 20 000 personnes au Bourget et 3 000 à Nice.",
-        "why_fr": "Le chiffre de 20 000 personnes semble provenir des organisateurs, et la comparaison des ventes porte sur une période de deux jours seulement.",
-        "why_en": "The 20,000 attendance figure appears to come from the organizers, and the sales comparison covers only two days.",
-        "sources": [
-          {
-            "title": "Présidentielle 2027 : le livre programme de Jean-Luc Mélenchon, « L'Avenir en commun », en tête des ventes de livres, devant le prix Goncourt",
-            "url": "https://www.lemonde.fr/politique/article/2026/11/12/presidentielle-2027-le-livre-programme-de-jean-luc-melenchon-l-avenir-en-commun-en-tete-des-ventes-de-livres-devant-le-prix-goncourt_6809100_823448.html"
-          }
-        ]
-      },
-      "postTime": "2026-11-14T20:13:00.798Z"
     },
     "yt:FD4s6ioIKTY": {
       "model": "claude-haiku-5-5",
@@ -2515,43 +2255,6 @@
       },
       "check": null,
       "postTime": "2026-11-15T14:00:08.000Z"
-    },
-    "bsky:at://did:plc:hlx5zxbo4kkp7mvtotlaaljg/app.bsky.feed.post/3n2cegozhlk2c": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-17T13:51:46.028Z",
-      "storyItems": [
-        "9983853274b0",
-        "09a484905f04",
-        "8f130dbc0c35"
-      ],
-      "storyTitle": "Salaires des fonctionnaires : les mesures d’urgence du gouvernement jugées « insuffisantes » par les syndicats",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Demande d'un « état d'urgence sociale » et de lutte contre la pauvreté, orientation de gauche sociale.",
-        "rationale_en": "Calls for a 'social emergency state' and against poverty, a social-left orientation."
-      },
-      "populism": {
-        "score": 0.15,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Insistance sur l'urgence et l'inacceptable, sans opposition peuple contre élites.",
-        "rationale_en": "Stresses urgency and unacceptability, without people-versus-elites opposition."
-      },
-      "check": {
-        "claim": "10 millions de pauvres en France",
-        "why_fr": "Le chiffre de pauvres avancé mérite d'être vérifié selon la définition retenue (seuil de pauvreté monétaire ou autre mesure), non précisée dans le message.",
-        "why_en": "The poverty figure of 10 million merits checking against the definition used (monetary poverty threshold or other measure), which the message does not specify.",
-        "sources": [
-          {
-            "title": "Insee, pauvreté et niveau de vie",
-            "url": "https://www.insee.fr"
-          }
-        ]
-      },
-      "postTime": "2026-11-14T20:43:36.511Z"
     },
     "bsky:at://did:plc:d57dxlliqj3ctzpgmentyyn3/app.bsky.feed.post/3n2jz7tlrek2d": {
       "model": "claude-haiku-5-5",
@@ -18719,6 +18422,188 @@
       },
       "check": null,
       "postTime": "2026-11-26T01:16:53.000Z"
+    },
+    "yt:oI7yFKYvZSQ": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-28T23:59:56.328Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": 0.7,
+        "rationale_fr": "Refus de nouveaux engagements financiers pour l'Ukraine au nom des moyens de la France, position souverainiste et nationale.",
+        "rationale_en": "Refuses further financial commitments to Ukraine citing France's means; nationalist, sovereigntist position."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Argument budgétaire direct, sans opposition au peuple ni aux élites.",
+        "rationale_en": "Direct budgetary argument, with no opposition to the people or elites."
+      },
+      "check": null,
+      "postTime": "2026-11-28T22:30:27.000Z"
+    },
+    "yt:N6HAlCVA1Fc": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-28T23:59:56.328Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message sans contenu propre : présentation d'une interview et liens vers les réseaux sociaux.",
+        "rationale_en": "No substantive content: announces an interview and lists social media links."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste.",
+        "rationale_en": "No populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-11-28T21:09:27.000Z"
+    },
+    "yt:MZuzYaIXeFA": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-28T23:59:56.328Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": 0.2,
+        "rationale_fr": "Demande à Renault d'un véhicule bon marché pour la ruralité, orientation économique sans clivage idéologique marqué.",
+        "rationale_en": "Demands an affordable car from Renault for rural areas; economic position without strong ideological marking."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Présentation d'un besoin concret des jeunes ruraux, sans attaque contre des adversaires.",
+        "rationale_en": "Presents a concrete need of rural youth, without attacking opponents."
+      },
+      "check": null,
+      "postTime": "2026-11-28T20:30:34.000Z"
+    },
+    "yt:WPMFHOW4dQo": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-28T23:59:56.328Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": 0,
+        "rationale_fr": "Présentation d'un consensus transpartisan sur dix mesures de santé publique, sans marqueur idéologique fort.",
+        "rationale_en": "Presents a cross-party consensus on ten public health measures, with no strong ideological marker."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Ton institutionnel, sans rhétorique populiste.",
+        "rationale_en": "Institutional tone, no populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-11-28T18:25:40.000Z"
+    },
+    "yt:MpLRAmAQnnM": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-28T23:59:56.328Z",
+      "storyItems": [
+        "fa5517c19857",
+        "2ac232c9f5ef",
+        "f8dfd891374a",
+        "a0e090c1d609",
+        "5d1da78660c5",
+        "e9ecbc971d0d"
+      ],
+      "storyTitle": "Manifestations : nouvelle journée de mobilisation samedi, notamment contre les violences faites aux femmes",
+      "political": true,
+      "lean": {
+        "score": -0.7,
+        "rationale_fr": "Engagement féministe et « antifasciste », réclamation de moyens publics contre les violences sexistes : positions de gauche radicale.",
+        "rationale_en": "Feminist and 'antifascist' stance, calls for public funding against sexist violence: radical left positions."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [
+          "delegitimation",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Le terme « antifasciste » et l'appel mobilisateur qualifient implicitement des adversaires, sans attaque d'élites.",
+        "rationale_en": "The term 'antifascist' and the rallying call implicitly label opponents, without attacking elites."
+      },
+      "check": null,
+      "postTime": "2026-11-28T17:57:04.000Z"
+    },
+    "yt:oKcQiiMWZPk": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-28T23:59:56.328Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Anecdote personnelle sur les parcours professionnels de ses enfants, sans position politique.",
+        "rationale_en": "Personal anecdote about her children's vocational paths, with no political position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste.",
+        "rationale_en": "No populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-11-27T20:30:16.000Z"
+    },
+    "bsky:at://did:plc:rkdcycltxbrmys34i5rk6cks/app.bsky.feed.post/3n3bvcmzc6k23": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-28T23:59:56.328Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.4,
+        "rationale_fr": "Critique d'une nomination liée à un lobby agroalimentaire, orientation de gauche sur le contrôle des intérêts industriels.",
+        "rationale_en": "Criticises an appointment linked to a food industry lobby; left-leaning stance on scrutiny of industrial interests."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [
+          "anti_elites"
+        ],
+        "rationale_fr": "Dénonciation d'un lobby et de l'influence d'anciens dirigeants industriels sur la politique publique.",
+        "rationale_en": "Denounces a lobby and the influence of former industry leaders on public policy."
+      },
+      "check": null,
+      "postTime": "2026-11-27T09:38:05.689Z"
+    },
+    "yt:Xb9P7KHEWCg": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-28T23:59:56.328Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Annonce d'une émission et liens vers les réseaux sociaux, sans contenu politique.",
+        "rationale_en": "Announces a broadcast and links to social media, with no political content."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste.",
+        "rationale_en": "No populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-11-26T14:32:47.000Z"
     }
   },
   "failures": {
