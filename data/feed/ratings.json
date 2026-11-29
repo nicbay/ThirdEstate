@@ -1,31 +1,5 @@
 {
   "ratings": {
-    "bsky:at://did:plc:skhpi6tvodwwkygydxmka5tm/app.bsky.feed.post/3n2cpj6kiza2l": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-15T02:06:50.720Z",
-      "storyItems": [
-        "ef112e1b9e71"
-      ],
-      "storyTitle": "\"Plus d'énergie, en pleurs, à bout de forces\" : un éleveur qui a \"craqué\" raconte comment il s'est relevé grâce aux accompagnements mis en place",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Critique des coupes budgétaires dans l'emploi et l'accompagnement, défense implicite de l'action publique sociale ; positionnement de gauche.",
-        "rationale_en": "Criticises budget cuts to employment and support programs and defends public social action; left-leaning position."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "delegitimation",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Ton alarmiste (« morts au travail s'accumulent », « 🚨 ») et attaque du gouvernement, sans rhétorique anti-élite explicite.",
-        "rationale_en": "Alarmist tone (\"deaths at work pile up\", siren emoji) and attack on the government, without explicit anti-elite rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-15T00:01:51.048Z"
-    },
     "yt:_6zHQVez75U": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -82,50 +56,6 @@
         ]
       },
       "postTime": "2026-11-15T08:00:37.000Z"
-    },
-    "yt:Q3g3FGQBmwc": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-15T09:54:10.138Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Simple annonce d'un débat, sans position politique exprimée.",
-        "rationale_en": "Simple announcement of a debate, with no political position expressed."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste dans ce message.",
-        "rationale_en": "No populist rhetoric in this message."
-      },
-      "check": null,
-      "postTime": "2026-11-15T07:30:18.000Z"
-    },
-    "yt:mItJ0LhiwIQ": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-15T09:54:10.138Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.8,
-        "rationale_fr": "Présentation du programme « L'Avenir en commun » de La France insoumise, de gauche radicale.",
-        "rationale_en": "Presents the 'L'Avenir en commun' programme of La France insoumise, a radical left programme."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Mise en avant d'une dynamique et d'un enthousiasme militant plutôt que d'arguments détaillés.",
-        "rationale_en": "Emphasises momentum and militant enthusiasm rather than detailed arguments."
-      },
-      "check": null,
-      "postTime": "2026-11-15T07:00:09.000Z"
     },
     "bsky:at://did:plc:bnulcjvue27qpnwzup3y7hv3/app.bsky.feed.post/3n2ejc7ttgc2z": {
       "model": "claude-haiku-5-5",
@@ -18604,6 +18534,151 @@
       },
       "check": null,
       "postTime": "2026-11-26T14:32:47.000Z"
+    },
+    "yt:vCVgAg3EwjI": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-29T07:56:50.606Z",
+      "storyItems": [
+        "7d9295c7fcdf",
+        "4ed40303410a",
+        "cc6d68c0ce96",
+        "81287ee16cf4",
+        "20f9df85ccf2",
+        "3261ef6070a1"
+      ],
+      "storyTitle": "Banquet du Canon français à Biarritz : l’extrême gauche saccage (encore) la fête",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Appel à l'union de la gauche la plus large face à l'extrême droite, position de gauche sociale-démocrate.",
+        "rationale_en": "Calls for the broadest left-wing union against the far right, a center-left social-democratic position."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Pas de rhétorique populiste notable, simple appel politique à l'union.",
+        "rationale_en": "No notable populist rhetoric; a simple political call for unity."
+      },
+      "check": null,
+      "postTime": "2026-11-29T07:33:13.000Z"
+    },
+    "yt:71zQq2JtAfc": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-29T07:56:50.607Z",
+      "storyItems": [
+        "14272634769b",
+        "131f2e5b759c"
+      ],
+      "storyTitle": "Smic : les mises en garde des experts sur le coup de pouce du gouvernement",
+      "political": true,
+      "lean": {
+        "score": 0.5,
+        "rationale_fr": "Proposition de gel des charges pour les salaires modestes, orientation libérale-conservatrice sur le coût du travail.",
+        "rationale_en": "Proposal to freeze charges on wages up to 3 SMIC, a liberal-conservative stance on labour costs."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [
+          "simplisme"
+        ],
+        "rationale_fr": "Présente une mesure chiffrée comme solution simple à un problème de coût du travail.",
+        "rationale_en": "Presents a costed measure as a simple fix to a complex labour-cost problem."
+      },
+      "check": {
+        "claim": "Hausse des salaires de 10 % jusqu'à trois SMIC et gel des charges pendant cinq ans, avec 150 euros supplémentaires pour un salarié au SMIC.",
+        "why_fr": "Le chiffrage des effets sur les salaires nets et le coût pour les finances publiques n'est pas détaillé ; les experts sur le SMIC mettent en garde contre les aides ciblées et les allègements.",
+        "why_en": "The effects on net pay and the cost to public finances are not detailed; SMIC experts warn about targeted aid and reliefs.",
+        "sources": [
+          {
+            "title": "Le groupe d'experts sur le smic s'inquiète de la « smicardisation » de la France",
+            "url": "https://www.lemonde.fr/politique/article/2026/11/27/le-groupe-d-experts-sur-le-smic-s-inquiete-de-la-smicardisation-du-pays_6815906_823448.html"
+          }
+        ]
+      },
+      "postTime": "2026-11-29T01:30:03.000Z"
+    },
+    "bsky:at://did:plc:yphqj24zexmev436eeyx6gof/app.bsky.feed.post/3n3bwnzanzs2y": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-29T07:56:50.607Z",
+      "storyItems": [
+        "2922de09e3d1"
+      ],
+      "storyTitle": "Au Parlement européen: droite et extrême droite unies contre la protection de la biodiversité",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Critique de la droite et de l'extrême droite sur la protection de l'environnement et des travailleurs, position de gauche écologiste.",
+        "rationale_en": "Criticises the right and far right on environmental and worker protection, a left-ecologist position."
+      },
+      "populism": {
+        "score": 0.5,
+        "markers": [
+          "anti_elites",
+          "delegitimation",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Oppose « la macronie et l'extrême droite » aux travailleurs, avec ton moqueur et indignation mise en avant.",
+        "rationale_en": "Opposes 'macronie and the far right' to workers, with mocking tone and emphasised indignation."
+      },
+      "check": {
+        "claim": "7 300 morts supplémentaires dues à la chaleur cet été.",
+        "why_fr": "Ce chiffre de surmortalité estivale relève d'estimations qui varient selon la méthode et la période de comparaison, qui ne sont pas précisées.",
+        "why_en": "This excess-mortality figure depends on estimates that vary by method and comparison period, which are not specified.",
+        "sources": [
+          {
+            "title": "Insee, statistiques de démographie",
+            "url": "https://www.insee.fr"
+          }
+        ]
+      },
+      "postTime": "2026-11-27T10:02:21.354Z"
+    },
+    "yt:-2ReNndbKfM": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-29T07:56:50.607Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Critique d'avantages fiscaux accordés aux grands groupes, position de gauche sur la fiscalité.",
+        "rationale_en": "Criticises tax advantages for large groups, a left-leaning position on taxation."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Critique argumentée d'un texte fiscal, sans rhétorique populiste marquée.",
+        "rationale_en": "Reasoned critique of a tax text, without marked populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-11-26T16:15:55.000Z"
+    },
+    "yt:a1lFEcaD-4E": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-29T07:56:50.607Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": 0.5,
+        "rationale_fr": "Demande de sanction pénale contre les employeurs de travailleurs clandestins, position de droite sur l'immigration.",
+        "rationale_en": "Calls for criminal penalties for employers of undocumented workers, a right-wing position on immigration."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [
+          "nativisme"
+        ],
+        "rationale_fr": "Thème de l'immigration clandestine mis en avant, sans argumentation détaillée.",
+        "rationale_en": "Highlights illegal immigration without detailed argument."
+      },
+      "check": null,
+      "postTime": "2026-11-26T11:38:12.000Z"
     }
   },
   "failures": {
