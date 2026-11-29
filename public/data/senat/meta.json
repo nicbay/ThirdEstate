@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-11-28T15:36:23.159Z",
+ "syncedAt": "2026-11-29T15:38:06.212Z",
  "firstSession": "2023-2024",
  "sources": {
   "api": "https://www.senat.fr/api-senat/senateurs.json",
@@ -32,13 +32,13 @@
    "max": 340
   },
   "session2026": {
-   "listed": 194,
-   "max": 194
+   "listed": 206,
+   "max": 206
   },
   "votes": {
-   "listed": 1116,
-   "written": 1116,
-   "fetchedThisRun": 97,
+   "listed": 1128,
+   "written": 1128,
+   "fetchedThisRun": 109,
    "failed": [],
    "noNominativeList": [
     "2023-100",
@@ -679,9 +679,9 @@
   "coverage": {
    "senat": {
     "twitter": 208,
-    "instagram": 30,
-    "linkedin": 104,
-    "facebook": 241,
+    "instagram": 28,
+    "linkedin": 103,
+    "facebook": 240,
     "bluesky": 1,
     "tiktok": 1,
     "youtube": 2,
@@ -690,8 +690,8 @@
    },
    "wikidata": {
     "twitter": 247,
-    "instagram": 43,
-    "linkedin": 119,
+    "instagram": 41,
+    "linkedin": 118,
     "facebook": 255,
     "bluesky": 12,
     "tiktok": 3,
@@ -701,8 +701,8 @@
    },
    "site": {
     "twitter": 247,
-    "instagram": 60,
-    "linkedin": 125,
+    "instagram": 58,
+    "linkedin": 124,
     "facebook": 258,
     "bluesky": 15,
     "tiktok": 7,
@@ -712,8 +712,8 @@
    },
    "final": {
     "twitter": 247,
-    "instagram": 60,
-    "linkedin": 125,
+    "instagram": 58,
+    "linkedin": 124,
     "facebook": 258,
     "bluesky": 15,
     "tiktok": 7,
@@ -986,7 +986,7 @@
     "platform": "twitter",
     "kept": "senat: https://x.com/SautarelS",
     "others": [
-     "site: https://x.com/lesrep_senat"
+     "site: https://x.com/nouv_energie"
     ]
    },
    {
@@ -1024,6 +1024,7 @@
     "kept": "senat: https://x.com/hconwaymouret",
     "others": [
      "wikidata: https://x.com/HMouretConway",
+     "site: https://x.com/publicsenatpro",
      "site: https://x.com/francerugby"
     ]
    },
@@ -1529,8 +1530,7 @@
     "platform": "facebook",
     "kept": "wikidata: https://www.facebook.com/DiazEdwige",
     "others": [
-     "site: https://www.facebook.com/400338823633387",
-     "site: https://www.facebook.com/109576115736240"
+     "site: https://www.facebook.com/400338823633387"
     ]
    }
   ],
@@ -1558,6 +1558,14 @@
     "value": "https://www.linkedin.com/search/results/all/?keywords=christian%20cambon&origin=RICH_QUERY_SUGGESTION&position=0&searchId=474f809b-4870-4f82-87cd-0472aa063e99",
     "source": "senat",
     "reason": "not a LinkedIn profile: https://www.linkedin.com/search/results/all/?keywords=christian%20cambon&origin=RICH_QUERY_SUGGESTION&position=0&searchId=474f809b-4870-4f82-87cd-0472aa063e99"
+   },
+   {
+    "id": "19111A",
+    "nom": "Isabelle Florennes",
+    "platform": "facebook",
+    "value": "https://www.facebook.com/share/1A3EDU9vDC/?mibextid=wwXIfr",
+    "source": "senat",
+    "reason": "not a Facebook page: https://www.facebook.com/share/1A3EDU9vDC/?mibextid=wwXIfr"
    },
    {
     "id": "07004J",
@@ -1632,20 +1640,20 @@
     "reason": "institution or party site, not the senator's own: http://lurel.parti-socialiste.fr"
    },
    {
-    "id": "20040T",
-    "nom": "Alain Duffourg",
-    "platform": "website",
-    "value": "http://www.senat.fr/senateur/duffourg_alain20040t.html",
-    "source": "wikidata",
-    "reason": "institution or party site, not the senator's own: http://www.senat.fr/senateur/duffourg_alain20040t.html"
-   },
-   {
     "id": "17229F",
     "nom": "Stéphane Demilly",
     "platform": "facebook",
     "value": "Stéphane-Demilly-1497343097190263",
     "source": "wikidata",
     "reason": "not a Facebook page: Stéphane-Demilly-1497343097190263"
+   },
+   {
+    "id": "20040T",
+    "nom": "Alain Duffourg",
+    "platform": "website",
+    "value": "http://www.senat.fr/senateur/duffourg_alain20040t.html",
+    "source": "wikidata",
+    "reason": "institution or party site, not the senator's own: http://www.senat.fr/senateur/duffourg_alain20040t.html"
    },
    {
     "id": "11048N",
@@ -1779,7 +1787,7 @@
    {
     "id": "21436Q",
     "url": "https://marieangerousselot.fr/",
-    "error": "robots.txt disallows"
+    "error": "fetch failed for https://marieangerousselot.fr/"
    },
    {
     "id": "14215L",
