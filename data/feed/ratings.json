@@ -1,47 +1,5 @@
 {
   "ratings": {
-    "bsky:at://did:plc:bnulcjvue27qpnwzup3y7hv3/app.bsky.feed.post/3n2ejc7ttgc2z": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-15T17:24:32.623Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Appel à un embargo sur le matériel de guerre vendu à Israël et soutien au mouvement BDS, positions classées à gauche.",
-        "rationale_en": "Calls for an arms embargo on Israel and supports the BDS movement, positions typically placed on the left."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Message militant sans opposition au peuple contre des élites ; quelques formules d'appui sans rhétorique populiste marquée.",
-        "rationale_en": "Activist message with no people-versus-elites framing; only a few supportive slogans, no marked populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-15T17:15:54.557Z"
-    },
-    "bsky:at://did:plc:inuy32xledgkurdb4vjgvnqf/app.bsky.feed.post/3n2ej54jwvs25": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-15T17:24:32.623Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message de commémoration du 11 novembre sans position politique.",
-        "rationale_en": "Armistice commemoration message with no political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-15T17:13:03.317Z"
-    },
     "bsky:at://did:plc:m5u2srpgzpqqo2x3k6uwi5ng/app.bsky.feed.post/3n2h6jf5wps2r": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -18645,6 +18603,219 @@
       },
       "check": null,
       "postTime": "2026-11-27T15:34:36.356Z"
+    },
+    "yt:nU3YkNqWlpc": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-30T00:45:47.127Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": 0.8,
+        "rationale_fr": "Oppose « mondialistes » et « nationaux » comme clivage principal, positionnement de droite nationaliste.",
+        "rationale_en": "Frames the main divide as 'globalists' versus 'nationals', a nationalist right-wing positioning."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "delegitimation"
+        ],
+        "rationale_fr": "Présente les adversaires comme des « mondialistes » opposés au peuple national, sans argument détaillé.",
+        "rationale_en": "Casts opponents as 'globalists' opposed to the national people, without detailed argument."
+      },
+      "check": null,
+      "postTime": "2026-11-29T23:30:02.000Z"
+    },
+    "yt:3ZbvPpryXCA": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-30T00:45:47.127Z",
+      "storyItems": [
+        "c730dffad621",
+        "11fad3764f22",
+        "2a5dc9eafa2d",
+        "b95d8c019997",
+        "10794633ee46",
+        "2ca7f1ded92a"
+      ],
+      "storyTitle": "Marine Le Pen promet une \"grande loi-programme\" pour l'outre-mer",
+      "political": true,
+      "lean": {
+        "score": 0.5,
+        "rationale_fr": "Défend l'unité nationale (« c'est le même pays ») et critique la vision des outre-mer comme charge, positionnement national-conservateur.",
+        "rationale_en": "Defends national unity ('same country') and criticises viewing overseas territories as a burden, a national-conservative stance."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Critique politique d'un bilan présidentiel, sans rhétorique populiste marquée.",
+        "rationale_en": "Political critique of presidential record, without marked populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-11-29T22:30:03.000Z"
+    },
+    "yt:DsgZxa_XOPA": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-30T00:45:47.127Z",
+      "storyItems": [
+        "e191bedf88d0"
+      ],
+      "storyTitle": "Logement: «Les solutions de Marine Le Pen sont à côté de la plaque»",
+      "political": true,
+      "lean": {
+        "score": 0.2,
+        "rationale_fr": "Propose la reconversion de bureaux vacants en logements, proposition pragmatique sans marqueur idéologique fort.",
+        "rationale_en": "Proposes converting vacant offices into housing, a pragmatic proposal with no strong ideological marker."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Argumentation chiffrée et proposition concrète, sans rhétorique populiste.",
+        "rationale_en": "Numerical argument and concrete proposal, without populist rhetoric."
+      },
+      "check": {
+        "claim": "6 millions de mètres carrés de bureaux vides en Île-de-France, soit 100 000 logements de 50 m² après transformation.",
+        "why_fr": "À 50 m² par logement, 6 millions de m² donneraient environ 120 000 logements ; le chiffre de 100 000 suppose une surface moyenne plus élevée ou des pertes non précisées. Le nombre de m² vacants mérite aussi une source précise.",
+        "why_en": "At 50 m² per unit, 6 million m² would give about 120,000 units; the figure of 100,000 implies a larger average or unspecified losses. The vacant floor area also needs a precise source.",
+        "sources": [
+          {
+            "title": "Insee, statistiques et études",
+            "url": "https://www.insee.fr"
+          }
+        ]
+      },
+      "postTime": "2026-11-29T21:30:21.000Z"
+    },
+    "yt:rF-V9PJW4WI": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-30T00:45:47.127Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": 0.4,
+        "rationale_fr": "Critique du système éducatif valorisant les diplômes et plaide pour le travail manuel, positionnement conservateur.",
+        "rationale_en": "Criticises an education system that values degrees and argues for manual work, a conservative positioning."
+      },
+      "populism": {
+        "score": 0.4,
+        "markers": [
+          "anti_elites",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Accuse implicitement les élites éducatives de tromper les jeunes, avec un appel à la colère (« on leur a menti »).",
+        "rationale_en": "Implicitly accuses educational elites of deceiving young people, appealing to anger ('we lied to them')."
+      },
+      "check": null,
+      "postTime": "2026-11-29T20:30:19.000Z"
+    },
+    "bsky:at://did:plc:bnulcjvue27qpnwzup3y7hv3/app.bsky.feed.post/3n3hwqj5gac2x": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-30T00:45:47.127Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.6,
+        "rationale_fr": "Dénonce la colonisation en Cisjordanie et les « crimes israéliens », positionnement de gauche radicale sur la question palestinienne.",
+        "rationale_en": "Denounces settlement in the West Bank and 'Israeli crimes', a far-left position on the Palestinian question."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Message de soutien engagé, sans opposition peuple contre élites.",
+        "rationale_en": "Committed solidarity message, without people-versus-elites framing."
+      },
+      "check": null,
+      "postTime": "2026-11-29T19:19:43.561Z"
+    },
+    "yt:Sbkpp2gn_wE": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-30T00:45:47.127Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Annonce d'une interview télévisée, slogan sans contenu idéologique précis.",
+        "rationale_en": "Announces a TV interview with a slogan and no specific ideological content."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Simple annonce d'agenda, aucune rhétorique populiste.",
+        "rationale_en": "Simple agenda announcement, no populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-11-29T19:03:04.000Z"
+    },
+    "bsky:at://did:plc:yphqj24zexmev436eeyx6gof/app.bsky.feed.post/3n3huqjcmv22b": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-30T00:45:47.127Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.3,
+        "rationale_fr": "Défend le maintien des écoles de proximité face à une fermeture municipale, positionnement de gauche sur les services publics.",
+        "rationale_en": "Defends keeping neighbourhood schools against a municipal closure, a left-leaning public services position."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Appel à la mobilisation pétitionnaire, sans opposition peuple contre élites.",
+        "rationale_en": "Calls for petition mobilisation, without people-versus-elites framing."
+      },
+      "check": null,
+      "postTime": "2026-11-29T18:43:56.249Z"
+    },
+    "bsky:at://did:plc:yiitgmldz3gwyxmz3p5fqcwv/app.bsky.feed.post/3n3hri7jyvs2l": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-30T00:45:47.127Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.7,
+        "rationale_fr": "Parle de « génocide en cours » à Gaza et exprime un soutien au peuple palestinien, positionnement de gauche radicale.",
+        "rationale_en": "Speaks of an 'ongoing genocide' in Gaza and expresses support for the Palestinian people, a far-left position."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Message de soutien sans rhétorique populiste.",
+        "rationale_en": "Solidarity message without populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-11-29T17:45:36.344Z"
+    },
+    "bsky:at://did:plc:5s35d5bkcdc4i6msaogvvl7k/app.bsky.feed.post/3n3ebnainis2a": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-11-30T00:45:49.806Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message promotionnel annonçant un épisode de podcast, sans position politique exprimée par l'auteur.",
+        "rationale_en": "Promotional post announcing a podcast episode, with no political position expressed by the author."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Le titre provocateur est une question d'émission et non un argument ; aucune rhétorique populiste relevée.",
+        "rationale_en": "The provocative title is a show question rather than an argument; no populist rhetoric identified."
+      },
+      "check": null,
+      "postTime": "2026-11-28T08:24:06.037Z"
     }
   },
   "failures": {
