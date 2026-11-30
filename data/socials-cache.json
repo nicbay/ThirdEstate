@@ -427,10 +427,34 @@
    "url": "https://bsky.app/profile/fredericvalletoux.bsky.social",
    "confidence": "high",
    "why": "The candidate's display name matches the MP's full name, and the bio explicitly identifies the account holder as the Député de Seine-et-Marne, with a consistent career history (ex-maire de Fontainebleau, former minister for health and prevention) that matches this MP's profile. No sign of a party, group, staff, or namesake account."
+  },
+  "PA840119:facebook:100067528573519,109902791249904,155583567943997,499222440164387,544651458913182,9913257558717210": {
+   "at": "2026-11-30T21:44:31.811Z",
+   "url": null,
+   "confidence": "medium",
+   "why": "The only evidence is that six Facebook URLs appear as links on the MP's website. The candidates are bare numeric IDs with no names, bios, or content tying them to Sandra Delannoy, and the pipeline collected no evidence distinguishing a personal account from a party, group, or staff page. Nothing clearly identifies any single candidate as her own personal account, so the answer is null."
+  },
+  "PA793744:youtube:@FranceInsoumiseAN,JLMelenchon,UCKHKSD-yanY2ZwwU_4Tgf0w,UCSmP6K8RyXVZIzPWYUy-4eA,UCxc4L2LKEeViVyNA5taSBIA": {
+   "at": "2026-11-30T21:44:33.811Z",
+   "url": null,
+   "confidence": "medium",
+   "why": "Candidate 0 is linked from the MP's own website, but the evidence provided does not establish that this YouTube channel is her personal account rather than a party or group channel. Candidates 1-4 are linked from the France Insoumise social media page and are party, group, or leader accounts (e.g., JLMelenchon is another politician's account), so none is her personal account. Without clear confirmation for candidate 0, the answer is null."
+  },
+  "PA793744:tiktok:@franceinsoumisean,@insoumission_,@institutlaboetie,@jlmelenchon": {
+   "at": "2026-11-30T21:44:35.604Z",
+   "url": null,
+   "confidence": "high",
+   "why": "All four candidates are party, group, movement or institute accounts (Mélenchon's account, the FI national account, an insoumission account, and the Institut La Boétie), sourced from the FI social media listing page. None is clearly Anne Stambach-Terrenoir's personal TikTok account, and the evidence does not link any of them to her."
+  },
+  "PA793744:linkedin:jlmelenchon": {
+   "at": "2026-11-30T21:44:37.305Z",
+   "url": null,
+   "confidence": "high",
+   "why": "The only candidate is the LinkedIn profile jlmelenchon, which is the handle of Jean-Luc Mélenchon, not Anne Stambach-Terrenoir. The evidence is a party social media listing, not proof of this MP's personal account, and the handle does not contain her name. No candidate matches."
   }
  },
  "nosdeputes": {
-  "at": "2026-11-07T12:09:34.999Z",
+  "at": "2026-11-30T21:40:39.376Z",
   "rows": [
    {
     "id_an": "642847",
@@ -770,18 +794,6 @@
      }
     ],
     "twitter": "iordanoff"
-   },
-   {
-    "id_an": "796042",
-    "sites_web": [
-     {
-      "site": "https://twitter.com/Boccaletti83"
-     },
-     {
-      "site": "https://fr-fr.facebook.com/Boccaletti83"
-     }
-    ],
-    "twitter": "Boccaletti83"
    },
    {
     "id_an": "793432",
@@ -5383,21 +5395,6 @@
     "twitter": "warsmann"
    },
    {
-    "id_an": "1592",
-    "sites_web": [
-     {
-      "site": "http://www.david-habib.fr"
-     },
-     {
-      "site": "https://twitter.com/DavidDhabib"
-     },
-     {
-      "site": "https://fr-fr.facebook.com/DavidHabib64"
-     }
-    ],
-    "twitter": "DavidDhabib"
-   },
-   {
     "id_an": "817203",
     "sites_web": [
      {
@@ -9886,6 +9883,22 @@
   },
   "PA796046:isabelle-delyon.com": {
    "at": "2026-11-23T20:34:54.590Z",
+   "ok": false
+  },
+  "PA642905:davidduizidouagest.fr": {
+   "at": "2026-11-30T21:40:39.381Z",
+   "ok": false
+  },
+  "PA642905:david-duizidou-agest.fr": {
+   "at": "2026-11-30T21:40:40.597Z",
+   "ok": false
+  },
+  "PA642905:davidduizidouagest.com": {
+   "at": "2026-11-30T21:40:41.865Z",
+   "ok": false
+  },
+  "PA642905:david-duizidou-agest.com": {
+   "at": "2026-11-30T21:40:43.113Z",
    "ok": false
   }
  }

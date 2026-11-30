@@ -1,14 +1,14 @@
 {
- "generatedAt": "2026-11-23T20:39:35.956Z",
+ "generatedAt": "2026-11-30T21:44:37.313Z",
  "mps": 574,
  "coverage": {
   "twitter": 534,
-  "instagram": 355,
-  "linkedin": 219,
-  "facebook": 410,
+  "instagram": 354,
+  "linkedin": 218,
+  "facebook": 411,
   "bluesky": 174,
   "tiktok": 48,
-  "youtube": 102,
+  "youtube": 100,
   "mastodon": 7,
   "website": 343,
   "anySocial": 549
@@ -46,11 +46,11 @@
    "after": "site",
    "twitter": 534,
    "instagram": 308,
-   "linkedin": 217,
-   "facebook": 363,
+   "linkedin": 216,
+   "facebook": 364,
    "bluesky": 76,
    "tiktok": 46,
-   "youtube": 101,
+   "youtube": 100,
    "mastodon": 7,
    "website": 343,
    "anySocial": 546,
@@ -61,12 +61,12 @@
   {
    "after": "group",
    "twitter": 534,
-   "instagram": 355,
-   "linkedin": 219,
-   "facebook": 404,
+   "instagram": 354,
+   "linkedin": 218,
+   "facebook": 405,
    "bluesky": 76,
    "tiktok": 48,
-   "youtube": 101,
+   "youtube": 100,
    "mastodon": 7,
    "website": 343,
    "anySocial": 549,
@@ -76,7 +76,7 @@
    },
    "RN (deputes-rn.fr)": {
     "mps": 112,
-    "newAccounts": 70
+    "newAccounts": 69
    },
    "Horizons (horizonsleparti.fr)": {
     "mps": 28,
@@ -106,12 +106,12 @@
   {
    "after": "nosdeputes",
    "twitter": 534,
-   "instagram": 355,
-   "linkedin": 219,
-   "facebook": 410,
+   "instagram": 354,
+   "linkedin": 218,
+   "facebook": 411,
    "bluesky": 76,
    "tiktok": 48,
-   "youtube": 101,
+   "youtube": 100,
    "mastodon": 7,
    "website": 343,
    "anySocial": 549,
@@ -120,12 +120,12 @@
   {
    "after": "bluesky",
    "twitter": 534,
-   "instagram": 355,
-   "linkedin": 219,
-   "facebook": 410,
+   "instagram": 354,
+   "linkedin": 218,
+   "facebook": 411,
    "bluesky": 153,
    "tiktok": 48,
-   "youtube": 101,
+   "youtube": 100,
    "mastodon": 7,
    "website": 343,
    "anySocial": 549,
@@ -136,49 +136,49 @@
   {
    "after": "linkpages",
    "twitter": 534,
-   "instagram": 355,
-   "linkedin": 219,
-   "facebook": 410,
+   "instagram": 354,
+   "linkedin": 218,
+   "facebook": 411,
    "bluesky": 153,
    "tiktok": 48,
-   "youtube": 101,
+   "youtube": 100,
    "mastodon": 7,
    "website": 343,
    "anySocial": 549,
-   "bios": 145,
+   "bios": 146,
    "fromBios": 0,
-   "hubs": 77,
+   "hubs": 128,
    "fromHubs": 0,
-   "blockedByRobots": 77
+   "blockedByRobots": 128
   },
   {
    "after": "ai",
    "twitter": 534,
-   "instagram": 355,
-   "linkedin": 219,
-   "facebook": 410,
+   "instagram": 354,
+   "linkedin": 218,
+   "facebook": 411,
    "bluesky": 174,
    "tiktok": 48,
-   "youtube": 102,
+   "youtube": 100,
    "mastodon": 7,
    "website": 343,
    "anySocial": 549,
-   "candidates": 78,
-   "asked": 11,
-   "accepted": 6,
-   "cached": 58,
+   "candidates": 79,
+   "asked": 4,
+   "accepted": 0,
+   "cached": 66,
    "skipped": null,
-   "spentUsd": 0.0021
+   "spentUsd": 0.0006
   },
   {
    "after": "override",
    "twitter": 534,
-   "instagram": 355,
-   "linkedin": 219,
-   "facebook": 410,
+   "instagram": 354,
+   "linkedin": 218,
+   "facebook": 411,
    "bluesky": 174,
    "tiktok": 48,
-   "youtube": 102,
+   "youtube": 100,
    "mastodon": 7,
    "website": 343,
    "anySocial": 549,
@@ -187,7 +187,7 @@
  ],
  "bySource": {
   "instagram": {
-   "group": 47,
+   "group": 46,
    "assemblee": 234,
    "site": 47,
    "override": 1,
@@ -197,7 +197,7 @@
    "group": 41,
    "assemblee": 260,
    "wikidata": 62,
-   "site": 41,
+   "site": 42,
    "nosdeputes": 6
   },
   "twitter": {
@@ -221,7 +221,7 @@
    "wikidata": 69,
    "override": 1,
    "assemblee": 120,
-   "site": 27,
+   "site": 26,
    "group": 2
   },
   "tiktok": {
@@ -230,9 +230,8 @@
    "group": 2
   },
   "youtube": {
-   "site": 61,
-   "wikidata": 40,
-   "ai": 1
+   "site": 60,
+   "wikidata": 40
   },
   "mastodon": {
    "wikidata": 7
@@ -240,12 +239,12 @@
  },
  "byConfidence": {
   "instagram": {
-   "high": 344,
+   "high": 343,
    "medium": 11
   },
   "facebook": {
-   "high": 372,
-   "medium": 37,
+   "high": 371,
+   "medium": 39,
    "low": 1
   },
   "twitter": {
@@ -260,7 +259,7 @@
    "medium": 68
   },
   "linkedin": {
-   "high": 215,
+   "high": 214,
    "medium": 4
   },
   "tiktok": {
@@ -268,7 +267,7 @@
    "medium": 4
   },
   "youtube": {
-   "medium": 35,
+   "medium": 33,
    "high": 67
   },
   "mastodon": {
@@ -276,42 +275,6 @@
   }
  },
  "conflicts": [
-  {
-   "mpId": "PA719550",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/lilianatanguy",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://x.com/LilianeTanguyAN",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA719550",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/liliana.tanguy.9",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/LilianeTanguyAN",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA795100",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/EMericmartineau",
-    "source": "wikidata"
-   },
-   "other": {
-    "url": "https://x.com/EricMartineau72",
-    "source": "wikidata"
-   }
-  },
   {
    "mpId": "PA795868",
    "platform": "twitter",
@@ -409,6 +372,54 @@
    }
   },
   {
+   "mpId": "PA719550",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/lilianatanguy",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://x.com/LilianeTanguyAN",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA719550",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/liliana.tanguy.9",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/LilianeTanguyAN",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA795100",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/EMericmartineau",
+    "source": "wikidata"
+   },
+   "other": {
+    "url": "https://x.com/EricMartineau72",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA1567",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/jeromeguedj",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/jerome.guedj",
+    "source": "wikidata"
+   }
+  },
+  {
    "mpId": "PA722382",
    "platform": "facebook",
    "kept": {
@@ -433,14 +444,38 @@
    }
   },
   {
-   "mpId": "PA1567",
+   "mpId": "PA795722",
    "platform": "facebook",
    "kept": {
-    "url": "https://www.facebook.com/jeromeguedj",
+    "url": "https://www.facebook.com/karlolive",
     "source": "assemblee"
    },
    "other": {
-    "url": "https://www.facebook.com/jerome.guedj",
+    "url": "https://www.facebook.com/karl.olive",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA795722",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/karlolive",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/karlolivepoissy",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA841845",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/saintmartin2022",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/61562092840186",
     "source": "wikidata"
    }
   },
@@ -489,186 +524,6 @@
    },
    "other": {
     "url": "https://www.facebook.com/SylvainCarriere34",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA795258",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/frantzgumbs",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://x.com/frantzgumbs1",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA841199",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/thierryperez43",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://x.com/thierryperez_",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA721426",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/veronique.riotton.2017",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/Veronique.Riotton74",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA793696",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/Serge_Muller24",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://x.com/muller49_muller",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA722162",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/TurquoisNicolas",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://x.com/enmarche8604",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA608416",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/Patrick-Hetzel",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/Hetzel2017",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA795350",
-   "platform": "linkedin",
-   "kept": {
-    "url": "https://www.linkedin.com/in/Fr%C3%A9d%C3%A9ric/",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.linkedin.com/in/fr%C3%A9d%C3%A9ric-valletoux-57402770/",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA794008",
-   "platform": "linkedin",
-   "kept": {
-    "url": "https://www.linkedin.com/in/cyrielle-chatelain/",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.linkedin.com/in/cyrielle-chatelain-644b32226/",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA795722",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/karlolive",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/karl.olive",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA795722",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/karlolive",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/karlolivepoissy",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA841845",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/saintmartin2022",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/61562092840186",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA607090",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/VigierJP",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/1413258195581316",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA794166",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/MatthiasTavelfr",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/Tavel2017",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA794166",
-   "platform": "linkedin",
-   "kept": {
-    "url": "https://www.linkedin.com/in/matthiastavel/",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.linkedin.com/in/matthias-tavel-0a769582/",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA793270",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/JF_Rousset2",
-    "source": "wikidata"
-   },
-   "other": {
-    "url": "https://x.com/rousset33638791",
     "source": "wikidata"
    }
   },
@@ -733,162 +588,6 @@
    }
   },
   {
-   "mpId": "PA610002",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/_EvaSas",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://x.com/EvaSasAN",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA722150",
-   "platform": "linkedin",
-   "kept": {
-    "url": "https://www.linkedin.com/in/sacha/",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.linkedin.com/in/sacha-houli%C3%A9-a1892a72/",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA795644",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/NathCarvalho91",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://x.com/Natalie9106",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA840857",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/nadinelechon",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://x.com/NadineLechonRN",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA791812",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/sochik75",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://x.com/chikirouparis",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA794670",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/Parmentier_RN",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://x.com/Parmentiercaro7",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA795664",
-   "platform": "linkedin",
-   "kept": {
-    "url": "https://www.linkedin.com/in/paulmidy/",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.linkedin.com/in/paul-midy-1711a22/",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA721296",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/G_GouffierVal",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://x.com/G_GouffierCha",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA721296",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/GouffierChaLegislatives",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/GouffierChaDepute",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA793744",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/Anne-Stambach-Terrenoir-106633648813593",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/AnneStambach",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA793532",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/circo2204",
-    "source": "wikidata"
-   },
-   "other": {
-    "url": "https://www.facebook.com/Lepvraud.Murielle",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA719756",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/ChrisCloarec",
-    "source": "wikidata"
-   },
-   "other": {
-    "url": "https://x.com/ChrisLenabour",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA842045",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/OzenneJulie",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://x.com/argonaute1984",
-    "source": "wikidata"
-   }
-  },
-  {
    "mpId": "PA794486",
    "platform": "twitter",
    "kept": {
@@ -897,102 +596,6 @@
    },
    "other": {
     "url": "https://x.com/VSpilleboutSNCF",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA794206",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/MarionDepute41",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://x.com/CTHS_Marion_DG",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA607395",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/StTRAVERT",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://x.com/Stravert",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA642764",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/profile.php?id=100001391067319",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/joel.aviragnet",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA719512",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/CorinneVignonDeputee",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/CorinneVignon.REM",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA842037",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/slappy_w",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://x.com/BerengerCernon",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA335999",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/DelphineBatho",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/Delphine-BATHO-52641261852",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA331582",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/vigierphilippe",
-    "source": "wikidata"
-   },
-   "other": {
-    "url": "https://www.facebook.com/Philippe.Vigier.28",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA608826",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/vir.muller",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/virginiedubymuller",
     "source": "wikidata"
    }
   },
@@ -1069,14 +672,374 @@
    }
   },
   {
-   "mpId": "PA687214",
-   "platform": "facebook",
+   "mpId": "PA722162",
+   "platform": "twitter",
    "kept": {
-    "url": "https://www.facebook.com/berrios",
+    "url": "https://x.com/TurquoisNicolas",
     "source": "assemblee"
    },
    "other": {
-    "url": "https://www.facebook.com/sylvainberrios",
+    "url": "https://x.com/enmarche8604",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA795258",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/frantzgumbs",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://x.com/frantzgumbs1",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA841199",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/thierryperez43",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://x.com/thierryperez_",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA791812",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/sochik75",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://x.com/chikirouparis",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA794206",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/MarionDepute41",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://x.com/CTHS_Marion_DG",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA643089",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/JL_Thieriot",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://x.com/jlthieriot",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA610002",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/_EvaSas",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://x.com/EvaSasAN",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA722150",
+   "platform": "linkedin",
+   "kept": {
+    "url": "https://www.linkedin.com/in/sacha/",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.linkedin.com/in/sacha-houli%C3%A9-a1892a72/",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA795644",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/NathCarvalho91",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://x.com/Natalie9106",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA840857",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/nadinelechon",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://x.com/NadineLechonRN",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA607090",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/VigierJP",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/1413258195581316",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA794166",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/MatthiasTavelfr",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/Tavel2017",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA794166",
+   "platform": "linkedin",
+   "kept": {
+    "url": "https://www.linkedin.com/in/matthiastavel/",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.linkedin.com/in/matthias-tavel-0a769582/",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA793270",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/JF_Rousset2",
+    "source": "wikidata"
+   },
+   "other": {
+    "url": "https://x.com/rousset33638791",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA794670",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/Parmentier_RN",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://x.com/Parmentiercaro7",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA795664",
+   "platform": "linkedin",
+   "kept": {
+    "url": "https://www.linkedin.com/in/paulmidy/",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.linkedin.com/in/paul-midy-1711a22/",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA721296",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/G_GouffierVal",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://x.com/G_GouffierCha",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA721296",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/GouffierChaLegislatives",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/GouffierChaDepute",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA793744",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/Anne-Stambach-Terrenoir-106633648813593",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/AnneStambach",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA793532",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/circo2204",
+    "source": "wikidata"
+   },
+   "other": {
+    "url": "https://www.facebook.com/Lepvraud.Murielle",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA719512",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/CorinneVignonDeputee",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/CorinneVignon.REM",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA842037",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/slappy_w",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://x.com/BerengerCernon",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA608416",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/Patrick-Hetzel",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/Hetzel2017",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA795350",
+   "platform": "linkedin",
+   "kept": {
+    "url": "https://www.linkedin.com/in/Fr%C3%A9d%C3%A9ric/",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.linkedin.com/in/fr%C3%A9d%C3%A9ric-valletoux-57402770/",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA794008",
+   "platform": "linkedin",
+   "kept": {
+    "url": "https://www.linkedin.com/in/cyrielle-chatelain/",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.linkedin.com/in/cyrielle-chatelain-644b32226/",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA721426",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/veronique.riotton.2017",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/Veronique.Riotton74",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA793696",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/Serge_Muller24",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://x.com/muller49_muller",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA335999",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/DelphineBatho",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/Delphine-BATHO-52641261852",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA331582",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/vigierphilippe",
+    "source": "wikidata"
+   },
+   "other": {
+    "url": "https://www.facebook.com/Philippe.Vigier.28",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA608826",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/vir.muller",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/virginiedubymuller",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA795318",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/LouisBoyard",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://x.com/l_boyard",
     "source": "wikidata"
    }
   },
@@ -1125,6 +1088,174 @@
    },
    "other": {
     "url": "https://x.com/MartineFroger",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA607395",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/StTRAVERT",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://x.com/Stravert",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA642764",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/profile.php?id=100001391067319",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/joel.aviragnet",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA687214",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/berrios",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/sylvainberrios",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA794494",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/rvicot",
+    "source": "wikidata"
+   },
+   "other": {
+    "url": "https://x.com/Vicot2017",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA721896",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/elsafaucillondeputee",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/elsa.faucillon",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA719756",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/ChrisCloarec",
+    "source": "wikidata"
+   },
+   "other": {
+    "url": "https://x.com/ChrisLenabour",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA842045",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/OzenneJulie",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://x.com/argonaute1984",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA719632",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/SoPanonacle",
+    "source": "wikidata"
+   },
+   "other": {
+    "url": "https://x.com/SPanonacle",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA794994",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/Portier_A_",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://x.com/APortier_off",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA719286",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/PAcolombani",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/pac.pinarello",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA719032",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/bertrandbouyx.fr",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/bertrandbouyx",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA719118",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/francoiscormierbouligeonmajoritepresidentielle",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/francoiscormierbouligeon2017",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA719914",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/Darrieussecq",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://x.com/gdarrieussecq",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA721202",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/eric.coquerel.1",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/EricCoquerelPG",
     "source": "wikidata"
    }
   },
@@ -1189,98 +1320,14 @@
    }
   },
   {
-   "mpId": "PA794434",
-   "platform": "facebook",
+   "mpId": "PA793166",
+   "platform": "linkedin",
    "kept": {
-    "url": "https://www.facebook.com/ChristopheBentzDepute",
+    "url": "https://www.linkedin.com/in/jocelyn-dessigny/",
     "source": "assemblee"
    },
    "other": {
-    "url": "https://www.facebook.com/christophe.bentz",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA794114",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/AvecMandon2022",
-    "source": "wikidata"
-   },
-   "other": {
-    "url": "https://x.com/EmmanuelMandon",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA795318",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/LouisBoyard",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://x.com/l_boyard",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA719914",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/Darrieussecq",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://x.com/gdarrieussecq",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA721202",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/eric.coquerel.1",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/EricCoquerelPG",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA643089",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/JL_Thieriot",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://x.com/jlthieriot",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA794494",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/rvicot",
-    "source": "wikidata"
-   },
-   "other": {
-    "url": "https://x.com/Vicot2017",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA721896",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/elsafaucillondeputee",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/elsa.faucillon",
+    "url": "https://www.linkedin.com/in/jocelyn-dessigny-6b21a3127/",
     "source": "wikidata"
    }
   },
@@ -1357,78 +1404,6 @@
    }
   },
   {
-   "mpId": "PA719632",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/SoPanonacle",
-    "source": "wikidata"
-   },
-   "other": {
-    "url": "https://x.com/SPanonacle",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA794994",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/Portier_A_",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://x.com/APortier_off",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA793166",
-   "platform": "linkedin",
-   "kept": {
-    "url": "https://www.linkedin.com/in/jocelyn-dessigny/",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.linkedin.com/in/jocelyn-dessigny-6b21a3127/",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA719286",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/PAcolombani",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/pac.pinarello",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA719032",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/bertrandbouyx.fr",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/bertrandbouyx",
-    "source": "wikidata"
-   }
-  },
-  {
-   "mpId": "PA719118",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/francoiscormierbouligeonmajoritepresidentielle",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/francoiscormierbouligeon2017",
-    "source": "wikidata"
-   }
-  },
-  {
    "mpId": "PA720334",
    "platform": "facebook",
    "kept": {
@@ -1501,6 +1476,30 @@
    }
   },
   {
+   "mpId": "PA794434",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/ChristopheBentzDepute",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/christophe.bentz",
+    "source": "wikidata"
+   }
+  },
+  {
+   "mpId": "PA794114",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/AvecMandon2022",
+    "source": "wikidata"
+   },
+   "other": {
+    "url": "https://x.com/EmmanuelMandon",
+    "source": "wikidata"
+   }
+  },
+  {
    "mpId": "PA719558",
    "platform": "facebook",
    "kept": {
@@ -1513,18 +1512,6 @@
    }
   },
   {
-   "mpId": "PA720256",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/geraldine.bannier.1",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/DeputeeGBannier",
-    "source": "site"
-   }
-  },
-  {
    "mpId": "PA335999",
    "platform": "facebook",
    "kept": {
@@ -1533,6 +1520,18 @@
    },
    "other": {
     "url": "https://www.facebook.com/profile.php?id=61596675395141",
+    "source": "site"
+   }
+  },
+  {
+   "mpId": "PA720256",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/geraldine.bannier.1",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/DeputeeGBannier",
     "source": "site"
    }
   },
@@ -1585,18 +1584,6 @@
    }
   },
   {
-   "mpId": "PA795762",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/2020Elie",
-    "source": "wikidata"
-   },
-   "other": {
-    "url": "https://x.com/ElieCalifer",
-    "source": "site"
-   }
-  },
-  {
    "mpId": "PA719472",
    "platform": "facebook",
    "kept": {
@@ -1605,6 +1592,18 @@
    },
    "other": {
     "url": "https://www.facebook.com/cazeneuvejeanrene",
+    "source": "site"
+   }
+  },
+  {
+   "mpId": "PA795762",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/2020Elie",
+    "source": "wikidata"
+   },
+   "other": {
+    "url": "https://x.com/ElieCalifer",
     "source": "site"
    }
   },
@@ -1669,14 +1668,14 @@
    }
   },
   {
-   "mpId": "PA607193",
-   "platform": "facebook",
+   "mpId": "PA842155",
+   "platform": "instagram",
    "kept": {
-    "url": "https://www.facebook.com/SophieErrante",
+    "url": "https://www.instagram.com/aly.diouara/",
     "source": "wikidata"
    },
    "other": {
-    "url": "https://www.facebook.com/sophie.errante.351",
+    "url": "https://www.instagram.com/93aucoeur/",
     "source": "site"
    }
   },
@@ -1789,18 +1788,6 @@
    }
   },
   {
-   "mpId": "PA608416",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/Patrick-Hetzel",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/patrick.hetzel.564",
-    "source": "site"
-   }
-  },
-  {
    "mpId": "PA840947",
    "platform": "instagram",
    "kept": {
@@ -1809,6 +1796,18 @@
    },
    "other": {
     "url": "https://www.instagram.com/catherine.hervieu/",
+    "source": "site"
+   }
+  },
+  {
+   "mpId": "PA608416",
+   "platform": "facebook",
+   "kept": {
+    "url": "https://www.facebook.com/Patrick-Hetzel",
+    "source": "assemblee"
+   },
+   "other": {
+    "url": "https://www.facebook.com/patrick.hetzel.564",
     "source": "site"
    }
   },
@@ -1837,18 +1836,6 @@
    }
   },
   {
-   "mpId": "PA795672",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/Arnaud_LeGall",
-    "source": "wikidata"
-   },
-   "other": {
-    "url": "https://x.com/Arnaud_Le_Gall_",
-    "source": "site"
-   }
-  },
-  {
    "mpId": "PA719388",
    "platform": "facebook",
    "kept": {
@@ -1857,6 +1844,18 @@
    },
    "other": {
     "url": "https://www.facebook.com/annaiglemeurdeputee",
+    "source": "site"
+   }
+  },
+  {
+   "mpId": "PA795672",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/Arnaud_LeGall",
+    "source": "wikidata"
+   },
+   "other": {
+    "url": "https://x.com/Arnaud_Le_Gall_",
     "source": "site"
    }
   },
@@ -1885,14 +1884,14 @@
    }
   },
   {
-   "mpId": "PA335612",
+   "mpId": "PA227089",
    "platform": "facebook",
    "kept": {
-    "url": "https://www.facebook.com/jplecoq76",
+    "url": "https://www.facebook.com/people/Val%C3%A9rie-L%C3%A9tard/100058007233955",
     "source": "assemblee"
    },
    "other": {
-    "url": "https://www.facebook.com/jeanpaul.lecoq76",
+    "url": "https://www.facebook.com/unionpourlenord",
     "source": "site"
    }
   },
@@ -1909,14 +1908,14 @@
    }
   },
   {
-   "mpId": "PA227089",
-   "platform": "facebook",
+   "mpId": "PA794114",
+   "platform": "twitter",
    "kept": {
-    "url": "https://www.facebook.com/people/Val%C3%A9rie-L%C3%A9tard/100058007233955",
-    "source": "assemblee"
+    "url": "https://x.com/AvecMandon2022",
+    "source": "wikidata"
    },
    "other": {
-    "url": "https://www.facebook.com/unionpourlenord",
+    "url": "https://x.com/EmmanuelMandon",
     "source": "site"
    }
   },
@@ -1929,18 +1928,6 @@
    },
    "other": {
     "url": "https://x.com/aude_vrillet",
-    "source": "site"
-   }
-  },
-  {
-   "mpId": "PA794114",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/AvecMandon2022",
-    "source": "wikidata"
-   },
-   "other": {
-    "url": "https://x.com/EmmanuelMandon",
     "source": "site"
    }
   },
@@ -1977,6 +1964,18 @@
    },
    "other": {
     "url": "https://x.com/LouiseMorel67",
+    "source": "site"
+   }
+  },
+  {
+   "mpId": "PA841191",
+   "platform": "linkedin",
+   "kept": {
+    "url": "https://www.linkedin.com/in/sandrine-nosbe/",
+    "source": "wikidata"
+   },
+   "other": {
+    "url": "https://www.linkedin.com/in/sandrine-nosb%C3%A9-a45642195/",
     "source": "site"
    }
   },
@@ -2053,6 +2052,18 @@
    }
   },
   {
+   "mpId": "PA794270",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/PicAnna3",
+    "source": "wikidata"
+   },
+   "other": {
+    "url": "https://x.com/AnnaPic_An",
+    "source": "site"
+   }
+  },
+  {
    "mpId": "PA721182",
    "platform": "facebook",
    "kept": {
@@ -2073,18 +2084,6 @@
    },
    "other": {
     "url": "https://www.youtube.com/channel/UCrrM0eIgst0FwePqgBNI-lA",
-    "source": "site"
-   }
-  },
-  {
-   "mpId": "PA794270",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/PicAnna3",
-    "source": "wikidata"
-   },
-   "other": {
-    "url": "https://x.com/AnnaPic_An",
     "source": "site"
    }
   },
@@ -2149,18 +2148,6 @@
    }
   },
   {
-   "mpId": "PA795528",
-   "platform": "twitter",
-   "kept": {
-    "url": "https://x.com/charles_rodwell",
-    "source": "wikidata"
-   },
-   "other": {
-    "url": "https://x.com/charlesrodwell_",
-    "source": "site"
-   }
-  },
-  {
    "mpId": "PA841717",
    "platform": "twitter",
    "kept": {
@@ -2169,6 +2156,18 @@
    },
    "other": {
     "url": "https://x.com/themes_ancora",
+    "source": "site"
+   }
+  },
+  {
+   "mpId": "PA795528",
+   "platform": "twitter",
+   "kept": {
+    "url": "https://x.com/charles_rodwell",
+    "source": "wikidata"
+   },
+   "other": {
+    "url": "https://x.com/charlesrodwell_",
     "source": "site"
    }
   },
@@ -2221,18 +2220,6 @@
    }
   },
   {
-   "mpId": "PA795596",
-   "platform": "facebook",
-   "kept": {
-    "url": "https://www.facebook.com/paulvannier",
-    "source": "assemblee"
-   },
-   "other": {
-    "url": "https://www.facebook.com/PaulVannier95",
-    "source": "site"
-   }
-  },
-  {
    "mpId": "PA331582",
    "platform": "facebook",
    "kept": {
@@ -2245,14 +2232,14 @@
    }
   },
   {
-   "mpId": "PA795046",
-   "platform": "linkedin",
+   "mpId": "PA795596",
+   "platform": "facebook",
    "kept": {
-    "url": "https://www.linkedin.com/in/caroline-yadan-pesah-08a80711/",
-    "source": "wikidata"
+    "url": "https://www.facebook.com/paulvannier",
+    "source": "assemblee"
    },
    "other": {
-    "url": "https://www.linkedin.com/in/caroline-yadan-05259625a/",
+    "url": "https://www.facebook.com/PaulVannier95",
     "source": "site"
    }
   },
@@ -2265,6 +2252,18 @@
    },
    "other": {
     "url": "https://www.facebook.com/Olivier.serva.oficiel1",
+    "source": "site"
+   }
+  },
+  {
+   "mpId": "PA795046",
+   "platform": "linkedin",
+   "kept": {
+    "url": "https://www.linkedin.com/in/caroline-yadan-pesah-08a80711/",
+    "source": "wikidata"
+   },
+   "other": {
+    "url": "https://www.linkedin.com/in/caroline-yadan-05259625a/",
     "source": "site"
    }
   },
@@ -3948,13 +3947,6 @@
    "reason": "not a Facebook page: Frédéric Pierre Vos"
   },
   {
-   "mpId": "PA794686",
-   "platform": "website",
-   "source": "wikidata",
-   "value": "https://x.com/mariannemaximi?lang=en",
-   "reason": "social link, not a website: https://x.com/mariannemaximi?lang=en"
-  },
-  {
    "mpId": "PA842155",
    "platform": "website",
    "source": "wikidata",
@@ -3962,18 +3954,11 @@
    "reason": "social link, not a website: https://x.com/alydiouara?lang=en"
   },
   {
-   "mpId": "PA795200",
+   "mpId": "PA794686",
    "platform": "website",
    "source": "wikidata",
-   "value": "https://x.com/alma_dufour",
-   "reason": "social link, not a website: https://x.com/alma_dufour"
-  },
-  {
-   "mpId": "PA794106",
-   "platform": "website",
-   "source": "wikidata",
-   "value": "https://www.instagram.com/andreetaurinya/?hl=en",
-   "reason": "social link, not a website: https://www.instagram.com/andreetaurinya/?hl=en"
+   "value": "https://x.com/mariannemaximi?lang=en",
+   "reason": "social link, not a website: https://x.com/mariannemaximi?lang=en"
   },
   {
    "mpId": "PA841183",
@@ -3997,6 +3982,20 @@
    "reason": "not a Facebook page: Anaïs-Belouassa-Cherifi-61574880399133"
   },
   {
+   "mpId": "PA841023",
+   "platform": "website",
+   "source": "wikidata",
+   "value": "https://x.com/pycadalen?lang=en",
+   "reason": "social link, not a website: https://x.com/pycadalen?lang=en"
+  },
+  {
+   "mpId": "PA795200",
+   "platform": "website",
+   "source": "wikidata",
+   "value": "https://x.com/alma_dufour",
+   "reason": "social link, not a website: https://x.com/alma_dufour"
+  },
+  {
    "mpId": "PA842029",
    "platform": "website",
    "source": "wikidata",
@@ -4011,11 +4010,18 @@
    "reason": "social link, not a website: https://x.com/mariemesmeur?lang=en"
   },
   {
-   "mpId": "PA841023",
+   "mpId": "PA721314",
+   "platform": "facebook",
+   "source": "wikidata",
+   "value": "Raphaël-Schellenberger-2017-843461165808658",
+   "reason": "not a Facebook page: Raphaël-Schellenberger-2017-843461165808658"
+  },
+  {
+   "mpId": "PA794106",
    "platform": "website",
    "source": "wikidata",
-   "value": "https://x.com/pycadalen?lang=en",
-   "reason": "social link, not a website: https://x.com/pycadalen?lang=en"
+   "value": "https://www.instagram.com/andreetaurinya/?hl=en",
+   "reason": "social link, not a website: https://www.instagram.com/andreetaurinya/?hl=en"
   },
   {
    "mpId": "PA342384",
@@ -4030,13 +4036,6 @@
    "source": "wikidata",
    "value": "Anne-Cécile_VIOLLAND",
    "reason": "not a Facebook page: Anne-Cécile_VIOLLAND"
-  },
-  {
-   "mpId": "PA720614",
-   "platform": "website",
-   "source": "wikidata",
-   "value": "https://mlafrance.fr",
-   "reason": "institution or party site, not the MP's own: https://mlafrance.fr"
   },
   {
    "mpId": "PA795318",
@@ -4067,18 +4066,18 @@
    "reason": "institution or party site, not the MP's own: https://www2.assemblee-nationale.fr/deputes/fiche/OMC_PA720038"
   },
   {
-   "mpId": "PA721314",
-   "platform": "facebook",
-   "source": "wikidata",
-   "value": "Raphaël-Schellenberger-2017-843461165808658",
-   "reason": "not a Facebook page: Raphaël-Schellenberger-2017-843461165808658"
-  },
-  {
    "mpId": "PA795616",
    "platform": "facebook",
    "source": "wikidata",
    "value": "Député-Carlos-Martens-Bilongo-100081114586234",
    "reason": "not a Facebook page: Député-Carlos-Martens-Bilongo-100081114586234"
+  },
+  {
+   "mpId": "PA720614",
+   "platform": "website",
+   "source": "wikidata",
+   "value": "https://mlafrance.fr",
+   "reason": "institution or party site, not the MP's own: https://mlafrance.fr"
   },
   {
    "mpId": "PA793772",
@@ -4214,20 +4213,6 @@
    "reason": "shared by 2 MPs (avenirfrancais.fr): not the MP's own site"
   },
   {
-   "mpId": "PA793262",
-   "platform": "twitter",
-   "source": "site",
-   "value": "https://x.com/mbompard",
-   "reason": "shared account (linked from 2 MPs' sites)"
-  },
-  {
-   "mpId": "PA793444",
-   "platform": "twitter",
-   "source": "site",
-   "value": "https://x.com/mbompard",
-   "reason": "shared account (linked from 2 MPs' sites)"
-  },
-  {
    "mpId": "PA840119",
    "platform": "facebook",
    "source": "site",
@@ -4242,13 +4227,6 @@
    "reason": "shared account (linked from 3 MPs' sites)"
   },
   {
-   "mpId": "PA795672",
-   "platform": "twitter",
-   "source": "site",
-   "value": "https://x.com/fiassemblee",
-   "reason": "shared account (linked from 3 MPs' sites)"
-  },
-  {
    "mpId": "PA721004",
    "platform": "linkedin",
    "source": "site",
@@ -4256,10 +4234,24 @@
    "reason": "LinkedIn profile on the MP's site without the MP's name (credit or staff link)"
   },
   {
+   "mpId": "PA795672",
+   "platform": "twitter",
+   "source": "site",
+   "value": "https://x.com/jlmelenchon",
+   "reason": "shared account (linked from 3 MPs' sites)"
+  },
+  {
    "mpId": "PA793872",
    "platform": "twitter",
    "source": "site",
    "value": "https://x.com/fiassemblee",
+   "reason": "shared account (linked from 2 MPs' sites)"
+  },
+  {
+   "mpId": "PA793872",
+   "platform": "twitter",
+   "source": "site",
+   "value": "https://x.com/jlmelenchon",
    "reason": "shared account (linked from 3 MPs' sites)"
   },
   {
@@ -4287,8 +4279,15 @@
    "mpId": "PA793744",
    "platform": "twitter",
    "source": "site",
-   "value": "https://x.com/FiAssemblee",
+   "value": "https://x.com/JLMelenchon",
    "reason": "shared account (linked from 3 MPs' sites)"
+  },
+  {
+   "mpId": "PA793744",
+   "platform": "twitter",
+   "source": "site",
+   "value": "https://x.com/FiAssemblee",
+   "reason": "shared account (linked from 2 MPs' sites)"
   },
   {
    "mpId": "PA841553",
@@ -5098,20 +5097,15 @@
  ],
  "undecided": [
   {
-   "mpId": "PA793262",
-   "platform": "youtube",
+   "mpId": "PA841067",
+   "platform": "facebook",
    "source": "site",
-   "context": "links found on the MP's website https://www.laurent-alexandre.fr/",
+   "context": "linked from https://alexandreallegretpilot.fr/, a website found by guessing the domain or from the previous term; the handle does not contain the MP's name",
    "candidates": [
     {
-     "url": "https://www.youtube.com/@laurentalexandre9868",
-     "handle": "@laurentalexandre9868",
-     "page": "https://www.laurent-alexandre.fr/"
-    },
-    {
-     "url": "https://www.youtube.com/@laurentalexandre12",
-     "handle": "@laurentalexandre12",
-     "page": "https://www.laurent-alexandre.fr/contact/"
+     "url": "https://www.facebook.com/profile.php?id=61573958668533",
+     "handle": "61573958668533",
+     "page": "https://alexandreallegretpilot.fr/contact/"
     }
    ]
   },
@@ -5130,6 +5124,24 @@
      "url": "https://www.facebook.com/business",
      "handle": "business",
      "page": "https://www.whatsapp.com/contact"
+    }
+   ]
+  },
+  {
+   "mpId": "PA793262",
+   "platform": "youtube",
+   "source": "site",
+   "context": "links found on the MP's website https://www.laurent-alexandre.fr/",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/@laurentalexandre9868",
+     "handle": "@laurentalexandre9868",
+     "page": "https://www.laurent-alexandre.fr/"
+    },
+    {
+     "url": "https://www.youtube.com/@laurentalexandre12",
+     "handle": "@laurentalexandre12",
+     "page": "https://www.laurent-alexandre.fr/contact/"
     }
    ]
   },
@@ -5165,15 +5177,40 @@
    ]
   },
   {
-   "mpId": "PA841067",
+   "mpId": "PA840119",
    "platform": "facebook",
    "source": "site",
-   "context": "linked from https://alexandreallegretpilot.fr/, a website found by guessing the domain or from the previous term; the handle does not contain the MP's name",
+   "context": "links found on the MP's website https://sandra-delannoy.com/",
    "candidates": [
     {
-     "url": "https://www.facebook.com/profile.php?id=61573958668533",
-     "handle": "61573958668533",
-     "page": "https://alexandreallegretpilot.fr/contact/"
+     "url": "https://www.facebook.com/profile.php?id=100067528573519",
+     "handle": "100067528573519",
+     "page": "https://sandra-delannoy.com/"
+    },
+    {
+     "url": "https://www.facebook.com/109902791249904",
+     "handle": "109902791249904",
+     "page": "https://sandra-delannoy.com/"
+    },
+    {
+     "url": "https://www.facebook.com/155583567943997",
+     "handle": "155583567943997",
+     "page": "https://sandra-delannoy.com/"
+    },
+    {
+     "url": "https://www.facebook.com/9913257558717210",
+     "handle": "9913257558717210",
+     "page": "https://sandra-delannoy.com/"
+    },
+    {
+     "url": "https://www.facebook.com/499222440164387",
+     "handle": "499222440164387",
+     "page": "https://sandra-delannoy.com/"
+    },
+    {
+     "url": "https://www.facebook.com/544651458913182",
+     "handle": "544651458913182",
+     "page": "https://sandra-delannoy.com/"
     }
    ]
   },
@@ -5192,24 +5229,6 @@
      "url": "https://www.youtube.com/channel/UCqiJSHUcjlGIHcejo5B1NSA",
      "handle": "UCqiJSHUcjlGIHcejo5B1NSA",
      "page": "https://agriculture.gouv.fr/questions-frequentes-contacts"
-    }
-   ]
-  },
-  {
-   "mpId": "PA840119",
-   "platform": "facebook",
-   "source": "site",
-   "context": "links found on the MP's website https://sandra-delannoy.com/",
-   "candidates": [
-    {
-     "url": "https://www.facebook.com/profile.php?id=100067528573519",
-     "handle": "100067528573519",
-     "page": "https://sandra-delannoy.com/"
-    },
-    {
-     "url": "https://www.facebook.com/109902791249904",
-     "handle": "109902791249904",
-     "page": "https://sandra-delannoy.com/"
     }
    ]
   },
@@ -5280,18 +5299,74 @@
   },
   {
    "mpId": "PA793744",
+   "platform": "youtube",
+   "source": "site",
+   "context": "links found on the MP's website http://fi31.fr/",
+   "candidates": [
+    {
+     "url": "https://www.youtube.com/channel/UCKHKSD-yanY2ZwwU_4Tgf0w",
+     "handle": "UCKHKSD-yanY2ZwwU_4Tgf0w",
+     "page": "http://fi31.fr/"
+    },
+    {
+     "url": "https://www.youtube.com/c/JLMelenchon",
+     "handle": "JLMelenchon",
+     "page": "https://lafranceinsoumise.fr/les-reseaux-sociaux-de-la-france-insoumise/"
+    },
+    {
+     "url": "https://www.youtube.com/@FranceInsoumiseAN",
+     "handle": "@FranceInsoumiseAN",
+     "page": "https://lafranceinsoumise.fr/les-reseaux-sociaux-de-la-france-insoumise/"
+    },
+    {
+     "url": "https://www.youtube.com/channel/UCxc4L2LKEeViVyNA5taSBIA",
+     "handle": "UCxc4L2LKEeViVyNA5taSBIA",
+     "page": "https://lafranceinsoumise.fr/les-reseaux-sociaux-de-la-france-insoumise/"
+    },
+    {
+     "url": "https://www.youtube.com/channel/UCSmP6K8RyXVZIzPWYUy-4eA",
+     "handle": "UCSmP6K8RyXVZIzPWYUy-4eA",
+     "page": "https://lafranceinsoumise.fr/les-reseaux-sociaux-de-la-france-insoumise/"
+    }
+   ]
+  },
+  {
+   "mpId": "PA793744",
    "platform": "tiktok",
    "source": "site",
    "context": "links found on the MP's website http://fi31.fr/",
    "candidates": [
+    {
+     "url": "https://www.tiktok.com/@jlmelenchon",
+     "handle": "@jlmelenchon",
+     "page": "https://lafranceinsoumise.fr/les-reseaux-sociaux-de-la-france-insoumise/"
+    },
     {
      "url": "https://www.tiktok.com/@franceinsoumisean",
      "handle": "@franceinsoumisean",
      "page": "https://lafranceinsoumise.fr/les-reseaux-sociaux-de-la-france-insoumise/"
     },
     {
+     "url": "https://www.tiktok.com/@insoumission_",
+     "handle": "@insoumission_",
+     "page": "https://lafranceinsoumise.fr/les-reseaux-sociaux-de-la-france-insoumise/"
+    },
+    {
      "url": "https://www.tiktok.com/@institutlaboetie",
      "handle": "@institutlaboetie",
+     "page": "https://lafranceinsoumise.fr/les-reseaux-sociaux-de-la-france-insoumise/"
+    }
+   ]
+  },
+  {
+   "mpId": "PA793744",
+   "platform": "linkedin",
+   "source": "site",
+   "context": "linked from http://fi31.fr/, a website found by guessing the domain or from the previous term; the handle does not contain the MP's name",
+   "candidates": [
+    {
+     "url": "https://www.linkedin.com/in/jlmelenchon/",
+     "handle": "jlmelenchon",
      "page": "https://lafranceinsoumise.fr/les-reseaux-sociaux-de-la-france-insoumise/"
     }
    ]
