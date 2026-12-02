@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-11-29T15:38:06.212Z",
+ "syncedAt": "2026-12-02T02:43:47.945Z",
  "firstSession": "2023-2024",
  "sources": {
   "api": "https://www.senat.fr/api-senat/senateurs.json",
@@ -32,13 +32,13 @@
    "max": 340
   },
   "session2026": {
-   "listed": 206,
-   "max": 206
+   "listed": 212,
+   "max": 212
   },
   "votes": {
-   "listed": 1128,
-   "written": 1128,
-   "fetchedThisRun": 109,
+   "listed": 1134,
+   "written": 1134,
+   "fetchedThisRun": 100,
    "failed": [],
    "noNominativeList": [
     "2023-100",
@@ -858,6 +858,16 @@
     "kept": "senat: http://alain-houpert.fr/",
     "others": [
      "wikidata: http://www.alainhoupert.fr/"
+    ]
+   },
+   {
+    "id": "20074E",
+    "nom": "Françoise Dumont",
+    "platform": "facebook",
+    "kept": "senat: https://www.facebook.com/p/Fran%C3%A7oise-Dumont-100005755008668",
+    "others": [
+     "senat: https://www.facebook.com/FrancoiseDumont83",
+     "site: https://www.facebook.com/FrancoiseDumont83"
     ]
    },
    {
