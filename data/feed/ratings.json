@@ -1,237 +1,5 @@
 {
   "ratings": {
-    "bsky:at://did:plc:zvgnnx7oncrqqqlwmhqiccpv/app.bsky.feed.post/3n2tu6f5ahk2w": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-21T20:40:19.155Z",
-      "storyItems": [
-        "2bd3bb127664",
-        "e8475e13f80e",
-        "251bdfa8fcdd",
-        "fec6c9446b3d",
-        "04a9bb54dbd7",
-        "49430fc85f85"
-      ],
-      "storyTitle": "Qui est Hugues Moutouh, le préfet soupçonné d’être la taupe du RN ?",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Critique de la gestion d'une mise en retrait d'un préfet soupçonné de fuites ; aucun contenu idéologique sur l'économie ou les institutions.",
-        "rationale_en": "Criticizes how a prefect's suspension was handled; no ideological content on economics or institutions."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Critique ciblée d'un fonctionnaire, sans rhétorique populiste.",
-        "rationale_en": "Targeted criticism of an official, without populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-21T19:40:33.131Z"
-    },
-    "bsky:at://did:plc:vjwqkzs27ge527nmwckanige/app.bsky.feed.post/3n2tn7ydvqc2p": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-21T20:40:19.155Z",
-      "storyItems": [
-        "90c7b6b274d7"
-      ],
-      "storyTitle": "Deux enseignants et onze élèves blessés ou choqués dans des lycées d'Île-de-France en marge des mobilisations lycéennes",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Condamnation des menaces contre les établissements scolaires, sans position idéologique explicite.",
-        "rationale_en": "Condemns threats against schools, without explicit ideological position."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Indignation exprimée mais sans opposition peuple contre élites.",
-        "rationale_en": "Expresses outrage but no people-versus-elites framing."
-      },
-      "check": null,
-      "postTime": "2026-11-21T17:36:10.631Z"
-    },
-    "bsky:at://did:plc:wu3up6kgql5q3v4wtdh2h624/app.bsky.feed.post/3n2tlh7gids2i": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-21T20:40:19.155Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Annonce d'un vernissage local, sans position politique.",
-        "rationale_en": "Announcement of a local exhibition opening, with no political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-21T17:04:25.454Z"
-    },
-    "bsky:at://did:plc:e3tbauupqe4xf7qrnyv7rlkt/app.bsky.feed.post/3n2tl7vunb222": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-21T20:40:19.155Z",
-      "storyItems": [
-        "6922628a9111",
-        "dc709154782a",
-        "bab5736e0938",
-        "a45507c40a56",
-        "8a4ec2055cb3",
-        "44cf90d8d45e"
-      ],
-      "storyTitle": "Présidentielle 2027 : François Ruffin renonce à sa candidature",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Annonce de retrait de candidature sans contenu idéologique explicite.",
-        "rationale_en": "Announcement of withdrawal from the race with no explicit ideological content."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Formule alarmiste (« risque du pire ») sans rhétorique populiste.",
-        "rationale_en": "Alarmist phrasing (\"risk of the worst\") without populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-21T17:00:20.554Z"
-    },
-    "x:2124186142836674569": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-21T20:40:19.155Z",
-      "storyItems": [
-        "6922628a9111",
-        "dc709154782a",
-        "bab5736e0938",
-        "a45507c40a56",
-        "8a4ec2055cb3",
-        "44cf90d8d45e"
-      ],
-      "storyTitle": "Présidentielle 2027 : François Ruffin renonce à sa candidature",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Annonce de retrait de candidature sans contenu idéologique explicite.",
-        "rationale_en": "Announcement of withdrawal from the race with no explicit ideological content."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Formule alarmiste (« risque du pire ») sans rhétorique populiste.",
-        "rationale_en": "Alarmist phrasing (\"risk of the worst\") without populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-21T17:00:16.579Z"
-    },
-    "bsky:at://did:plc:bnulcjvue27qpnwzup3y7hv3/app.bsky.feed.post/3n2tl3pqyas2b": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-21T20:40:19.155Z",
-      "storyItems": [
-        "6fa8483842c6"
-      ],
-      "storyTitle": "Des militants en «convois» là où LFI perce sans exister: la nouvelle idée de la campagne Mélenchon",
-      "political": true,
-      "lean": {
-        "score": -0.7,
-        "rationale_fr": "Soutien à la campagne de Jean-Luc Mélenchon et à La France insoumise, formation de gauche radicale.",
-        "rationale_en": "Supports Jean-Luc Mélenchon's campaign and La France insoumise, a radical left party."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Enthousiasme militant (« force inarrêtable ») mis en avant plutôt que des arguments.",
-        "rationale_en": "Militant enthusiasm (\"unstoppable force\") emphasized over arguments."
-      },
-      "check": null,
-      "postTime": "2026-11-21T16:57:59.901Z"
-    },
-    "bsky:at://did:plc:hiebgjpdm7uhdm2zjafcg5on/app.bsky.feed.post/3n2tiainshy2c": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-21T20:40:19.155Z",
-      "storyItems": [
-        "1e807bc6452b",
-        "ab9845493774",
-        "3a55b90cc699",
-        "23729fd39711",
-        "4ceed5c99367",
-        "f371e392f0d9"
-      ],
-      "storyTitle": "Affaire Michel Zecler: la justice reconnaît enfin le racisme des policiers",
-      "political": true,
-      "lean": {
-        "score": -0.4,
-        "rationale_fr": "Salue une condamnation pour racisme policier, thème de l'antiracisme de gauche.",
-        "rationale_en": "Welcomes a conviction for police racism, a theme of left-leaning anti-racism."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Jugement sur un verdict, sans opposition peuple contre élites.",
-        "rationale_en": "Judgment on a verdict, without people-versus-elites framing."
-      },
-      "check": null,
-      "postTime": "2026-11-21T16:06:58.791Z"
-    },
-    "yt:VwHsNB8D2gE": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-21T20:40:19.155Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.7,
-        "rationale_fr": "Priorité donnée à la sécurité, peines fermes et présence policière, positions de droite nationaliste.",
-        "rationale_en": "Prioritizes security, firm sentences and police presence, positions of the nationalist right."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "simplisme"
-        ],
-        "rationale_fr": "Formule simplificatrice (« la première des libertés, c'est la sécurité ») pour un sujet complexe.",
-        "rationale_en": "Simplifying slogan (\"the first freedom is security\") on a complex issue."
-      },
-      "check": null,
-      "postTime": "2026-11-21T16:00:21.000Z"
-    },
-    "bsky:at://did:plc:zvgnnx7oncrqqqlwmhqiccpv/app.bsky.feed.post/3n2th45vuq22w": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-21T20:40:24.819Z",
-      "storyItems": [
-        "ec05d0ef595c",
-        "de1a4169d573",
-        "ead50a8c2810",
-        "4658b3f09174",
-        "0c87d45a0ec0",
-        "2955cfe7b0ac"
-      ],
-      "storyTitle": "L'écologiste Marine Tondelier se dit \"prête à travailler à une coalition autour de la candidature de Jean-Luc Mélenchon\" pour la présidentielle 2027",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Critique d'un choix de rapprochement avec Mélenchon, au sein de la gauche écologiste ; position de gauche sans idée économique explicite.",
-        "rationale_en": "Criticizes a rapprochement with Mélenchon within the left-ecologist camp; left-of-centre position without explicit economic ideas."
-      },
-      "populism": {
-        "score": 0.05,
-        "markers": [],
-        "rationale_fr": "Message court, critique d'une stratégie d'alliance sans rhétorique anti-élite ni appel au peuple.",
-        "rationale_en": "Short message criticizing an alliance strategy with no anti-elite or people-based rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-21T15:46:39.794Z"
-    },
     "yt:xmCnnR2KWpc": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -927,39 +695,6 @@
         ]
       },
       "postTime": "2026-11-22T20:53:42.519Z"
-    },
-    "bsky:at://did:plc:m5u2srpgzpqqo2x3k6uwi5ng/app.bsky.feed.post/3n2tlhyxc2222": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-22T23:48:39.789Z",
-      "storyItems": [
-        "3ea598daae1f"
-      ],
-      "storyTitle": "Organisations présentes, dispositif de sécurité... A quoi faut-il s'attendre pour les manifestations du samedi 21 novembre ?",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Soutien aux étudiants, au blocage des prix et à la hausse des salaires, revendications de gauche sociale.",
-        "rationale_en": "Support for students, price freezes and wage increases, social left-leaning demands."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Message syndical classique sans rhétorique populiste.",
-        "rationale_en": "Standard union-style message without populist rhetoric."
-      },
-      "check": {
-        "claim": "Des milliers de personnes ont manifesté samedi aux côtés des étudiants et des syndicats.",
-        "why_fr": "Les chiffres de participation varient selon les organisateurs et les autorités ; le terme « milliers » demande à être confronté à un décompte d'article.",
-        "why_en": "Participation figures vary between organizers and authorities; the term « thousands » should be checked against a reported count.",
-        "sources": [
-          {
-            "title": "Organisations présentes, dispositif de sécurité... A quoi faut-il s'attendre pour les manifestations du samedi 21 novembre ?",
-            "url": "https://www.franceinfo.fr/economie/greve/organisations-presentes-dispositif-de-securite-a-quoi-faut-il-s-attendre-pour-les-manifestations-du-samedi-21-novembre_8292461.html"
-          }
-        ]
-      },
-      "postTime": "2026-11-21T17:04:52.215Z"
     },
     "masto:https://mastodon.social/users/_EvaSas/statuses/117664720901017071": {
       "model": "claude-haiku-5-5",
@@ -20472,6 +20207,396 @@
       },
       "check": null,
       "postTime": "2026-12-02T17:03:09.000Z"
+    },
+    "yt:VURb3fGa3V8": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-05T22:01:03.343Z",
+      "storyItems": [
+        "641caee78537",
+        "32b505b7d201",
+        "724251c8b2ed",
+        "03bd183c4063",
+        "576910d17ff1",
+        "08904c5d7eec"
+      ],
+      "storyTitle": "Les retrouvailles calculées de Marine Le Pen et Giorgia Meloni",
+      "political": true,
+      "lean": {
+        "score": 0.8,
+        "rationale_fr": "Mise en avant de Giorgia Meloni, de la « minorité de blocage » européenne et de la critique de l'extrême gauche : positionnement de droite nationaliste.",
+        "rationale_en": "Highlights Meloni, a European 'blocking minority' and criticism of the far left: national-right positioning."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Ton institutionnel de présentation d'une interview, sans opposition peuple contre élites visible.",
+        "rationale_en": "Institutional tone promoting an interview, with no visible people-versus-elites framing."
+      },
+      "check": null,
+      "postTime": "2026-12-05T20:45:52.000Z"
+    },
+    "bsky:at://did:plc:k4zxrbhn35w47kyskzs3pse4/app.bsky.feed.post/3n3x4ynaink2f": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-05T22:01:03.343Z",
+      "storyItems": [
+        "36f04fdc54c6",
+        "c808f92637c8",
+        "a8b32d6c1e80",
+        "c19eebce7758",
+        "c07e618a08ba",
+        "3239cfb192ed"
+      ],
+      "storyTitle": "Jean-Luc Mélenchon au Havre, Raphaël Glucksmann à Paris : un week-end de duel à distance pour la gauche",
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message de satisfaction sur l'organisation d'un meeting, sans position politique.",
+        "rationale_en": "Satisfaction about organising a rally, with no political position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste.",
+        "rationale_en": "No populist rhetoric."
+      },
+      "check": {
+        "claim": "Près de 10 000 personnes réunies au meeting du Havre",
+        "why_fr": "Le chiffre est communiqué par l'organisateur du meeting ; il s'agit donc d'un décompte d'une seule partie, qui mérite d'être recoupé.",
+        "why_en": "The figure comes from the rally organiser, a single-party count that merits cross-checking.",
+        "sources": [
+          {
+            "title": "Présidentielle 2027 : lors de son meeting au Havre, Mélenchon indique vouloir élargir la base électorale de LFI",
+            "url": "https://www.lopinion.fr/politique/presidentielle-2027-lors-de-son-meeting-au-havre-melenchon-indique-vouloir-elargir-la-base-electorale-de-lfi"
+          }
+        ]
+      },
+      "postTime": "2026-12-05T20:21:34.815Z"
+    },
+    "yt:UQXaQ-Ox_eE": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-05T22:01:03.343Z",
+      "storyItems": [
+        "641caee78537",
+        "32b505b7d201",
+        "724251c8b2ed",
+        "03bd183c4063",
+        "576910d17ff1",
+        "08904c5d7eec"
+      ],
+      "storyTitle": "Les retrouvailles calculées de Marine Le Pen et Giorgia Meloni",
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Annonce d'une émission en direct, sans contenu idéologique.",
+        "rationale_en": "Announcement of a live broadcast, with no ideological content."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste.",
+        "rationale_en": "No populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-05T19:34:49.000Z"
+    },
+    "bsky:at://did:plc:5s35d5bkcdc4i6msaogvvl7k/app.bsky.feed.post/3n3wwvdyn4c2m": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-05T22:01:03.343Z",
+      "storyItems": [
+        "36f04fdc54c6",
+        "c808f92637c8",
+        "a8b32d6c1e80",
+        "c19eebce7758",
+        "c07e618a08ba",
+        "3239cfb192ed"
+      ],
+      "storyTitle": "Jean-Luc Mélenchon au Havre, Raphaël Glucksmann à Paris : un week-end de duel à distance pour la gauche",
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message d'enthousiasme militant sur la dynamique d'un meeting, sans proposition politique.",
+        "rationale_en": "Enthusiastic campaign message about rally momentum, with no policy proposal."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Mise en avant de l'enthousiasme et de la « dynamique » plutôt que d'arguments.",
+        "rationale_en": "Emphasises enthusiasm and momentum rather than arguments."
+      },
+      "check": {
+        "claim": "10 000 personnes au meeting, dont une énorme foule devant la salle",
+        "why_fr": "Le chiffre est celui de l'auteur, militant de la campagne ; il s'agit d'un décompte d'une seule partie à recouper.",
+        "why_en": "The figure is from a campaign supporter, a single-side count to be cross-checked.",
+        "sources": [
+          {
+            "title": "Présidentielle 2027 : lors de son meeting au Havre, Mélenchon indique vouloir élargir la base électorale de LFI",
+            "url": "https://www.lopinion.fr/politique/presidentielle-2027-lors-de-son-meeting-au-havre-melenchon-indique-vouloir-elargir-la-base-electorale-de-lfi"
+          }
+        ]
+      },
+      "postTime": "2026-12-05T18:32:22.013Z"
+    },
+    "bsky:at://did:plc:vjwqkzs27ge527nmwckanige/app.bsky.feed.post/3n3wwuv7fkk2z": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-05T22:01:03.343Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": 0,
+        "rationale_fr": "Souhait général de faire de la France un leader de l'intelligence artificielle, sans clivage gauche-droite marqué.",
+        "rationale_en": "General wish for France to lead in AI adoption, with no marked left-right divide."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Message promotionnel sans rhétorique populiste.",
+        "rationale_en": "Promotional message without populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-05T18:32:06.504Z"
+    },
+    "bsky:at://did:plc:hiebgjpdm7uhdm2zjafcg5on/app.bsky.feed.post/3n3wvsghlzg2b": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-05T22:01:03.343Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.6,
+        "rationale_fr": "Défense de la Sécurité sociale et des services publics, orientation sociale-démocrate ou de gauche.",
+        "rationale_en": "Defends social security and public services, a social-democratic or left orientation."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Débat présenté sans opposition peuple contre élites.",
+        "rationale_en": "Debate presented without people-versus-elites framing."
+      },
+      "check": null,
+      "postTime": "2026-12-05T18:12:49.955Z"
+    },
+    "yt:E7pOtbWJLiI": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-05T22:01:03.343Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.4,
+        "rationale_fr": "Proposition de création d'un centre national et d'une taxe publique pour financer la création, orientation de gauche.",
+        "rationale_en": "Proposes a national centre and a public tax to fund creation, a left-leaning orientation."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Proposition de politique publique sans rhétorique populiste.",
+        "rationale_en": "Policy proposal without populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-05T17:49:19.000Z"
+    },
+    "bsky:at://did:plc:wu3up6kgql5q3v4wtdh2h624/app.bsky.feed.post/3n3wu23gd3s23": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-05T22:01:03.343Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Hommage et remerciements aux sapeurs-pompiers, sans position politique.",
+        "rationale_en": "Tribute and thanks to firefighters, with no political position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste.",
+        "rationale_en": "No populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-05T17:41:19.555Z"
+    },
+    "bsky:at://did:plc:5s35d5bkcdc4i6msaogvvl7k/app.bsky.feed.post/3n3wtxtmew22n": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-05T22:01:10.575Z",
+      "storyItems": [
+        "96d9f56e5372"
+      ],
+      "storyTitle": "La Ville de Paris veut débaptiser l’avenue Lamoricière pour la renommer Malik Oussekine",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Hommage à Malik Oussekine, victime de violences policières, objet de la gauche militante ; le message n'énonce pas de position économique ou institutionnelle explicite.",
+        "rationale_en": "Tribute to Malik Oussekine, a victim of police violence, a cause championed by the left; the message states no explicit economic or institutional position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Message de commémoration sans attaque d'élites ni appel au peuple.",
+        "rationale_en": "Commemorative message with no attack on elites and no appeal to the people."
+      },
+      "check": null,
+      "postTime": "2026-12-05T17:40:04.268Z"
+    },
+    "yt:y2gn5GVLXE4": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-05T22:01:10.575Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message promotionnel listant des liens vers des réseaux sociaux, sans contenu idéologique.",
+        "rationale_en": "Promotional message listing social media links, with no ideological content."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans ce message de promotion.",
+        "rationale_en": "No populist rhetoric in this promotional message."
+      },
+      "check": null,
+      "postTime": "2026-12-05T17:00:01.000Z"
+    },
+    "bsky:at://did:plc:7qlw6gig76xhkjjkxl35xpxe/app.bsky.feed.post/3n3wqmclses2i": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-05T22:01:10.575Z",
+      "storyItems": [
+        "fd570ff76106",
+        "aa9fbd599a6d"
+      ],
+      "storyTitle": "« Plus rien qui rentre, plus rien qui sort » : la grève des marins remorqueurs français reconduite dans les principaux ports",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Critique du gouvernement sur la réquisition des marins et demande de protection du pavillon contre le dumping social, position de gauche sociale.",
+        "rationale_en": "Criticizes the government over the sailors' requisition and calls for protecting the French flag against social dumping, a center-left social position."
+      },
+      "populism": {
+        "score": 0.15,
+        "markers": [
+          "delegitimation"
+        ],
+        "rationale_fr": "Critique frontale du ministre et du gouvernement, sans rhétorique de peuple contre élites.",
+        "rationale_en": "Direct criticism of the minister and government, without a people-versus-elites rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-05T16:39:56.099Z"
+    },
+    "yt:YH_sZI4S8jo": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-05T22:01:10.575Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Dénonce une proposition du RN d'amende pour le port du voile au nom de la laïcité et de l'émancipation, position de gauche républicaine.",
+        "rationale_en": "Denounces an RN proposal to fine the wearing of the veil in the name of secularism and emancipation, a left-republican position."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "delegitimation",
+          "nativisme"
+        ],
+        "rationale_fr": "Présente le RN comme contre la République et qualifie la proposition d'islamophobe, sans opposer le peuple aux élites.",
+        "rationale_en": "Presents the RN as opposed to the Republic and calls the proposal Islamophobic, without opposing the people to elites."
+      },
+      "check": null,
+      "postTime": "2026-12-05T16:30:12.000Z"
+    },
+    "yt:uWTz23UGSvM": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-05T22:01:10.575Z",
+      "storyItems": [
+        "94725ef4ab19",
+        "be92ab899e3f",
+        "ed051e8f2903",
+        "718d92c27f70",
+        "afe486fb1534",
+        "814307ba6382"
+      ],
+      "storyTitle": "DIRECT. Présidentielle 2027 : suivez le meeting de Jean-Luc Mélenchon au Havre sur les terres d'Édouard Philippe",
+      "political": true,
+      "lean": {
+        "score": -0.8,
+        "rationale_fr": "Soutien au meeting de Mélenchon, candidat de La France insoumise, figure de la gauche radicale.",
+        "rationale_en": "Support for Mélenchon's rally, the candidate of La France insoumise, a figure of the radical left."
+      },
+      "populism": {
+        "score": 0.25,
+        "markers": [
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Message d'enthousiasme militant sans argument, centré sur l'ambiance du meeting.",
+        "rationale_en": "Militant enthusiasm message without argument, focused on the rally's atmosphere."
+      },
+      "check": null,
+      "postTime": "2026-12-05T14:54:30.000Z"
+    },
+    "bsky:at://did:plc:dzhhf6dtekdyjpcvm5xr6jeb/app.bsky.feed.post/3n3u2ced43k2i": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-05T22:01:10.575Z",
+      "storyItems": [
+        "ac4cece26dba",
+        "d8bbed2feed6",
+        "84110a2b2f4b"
+      ],
+      "storyTitle": "Congé climatique: face à l'aggravation des canicules, les députés écologistes veulent adapter le droit du travail",
+      "political": true,
+      "lean": {
+        "score": -0.6,
+        "rationale_fr": "Dénonce le double discours de ceux qui prétendent réparer les dégâts écologiques des plus riches, position écologiste de gauche.",
+        "rationale_en": "Denounces the double talk of those who claim to repair ecological damage caused by the richest, a left-wing ecologist position."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [
+          "anti_elites"
+        ],
+        "rationale_fr": "Vise les plus riches et un double discours, sans appel au peuple homogène.",
+        "rationale_en": "Targets the richest and a double discourse, without appeal to a homogeneous people."
+      },
+      "check": null,
+      "postTime": "2026-12-04T14:55:20.575Z"
+    },
+    "yt:5GN6aEBrgMk": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-05T22:01:10.575Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Compte rendu d'un festival local et de rencontres avec des citoyens, sans position politique.",
+        "rationale_en": "Report on a local festival and citizen encounters, with no political position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans ce compte rendu local.",
+        "rationale_en": "No populist rhetoric in this local report."
+      },
+      "check": null,
+      "postTime": "2026-12-04T11:00:14.000Z"
     }
   },
   "failures": {
