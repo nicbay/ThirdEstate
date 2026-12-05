@@ -15,6 +15,10 @@ const ORIGIN = "https://www.thirdestate.fr";
 const DIST = "dist";
 const DATA = "public/data";
 const TODAY = new Date().toISOString().slice(0, 10);
+// The 34,920 town pages (/ville/…) are no longer written or listed: crawlers walking them used up the hosting
+// quota (Vercel paused the site, December 2026). Readers still get every town from the app (app.html, noindex),
+// and robots.txt keeps crawlers off them. Set to true to bring them back.
+const TOWN_PAGES = false;
 const json = (p) => JSON.parse(readFileSync(join(DATA, p), "utf8"));
 const tryJson = (p) => { try { return json(p); } catch { return null; } };
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -368,8 +372,9 @@ for (const d of departments) {
       ])],
       ["Toutes les communes", linkList([...list].sort((a, b) => a.name.localeCompare(b.name, "fr")).map((c) => [c.name, `/ville/${c.code}`, c.postcodes?.[0]]))],
     ],
-    group: "communes", priority: 0.5,
+    group: "departements", priority: 0.5,
   });
+  if (!TOWN_PAGES) continue;
   const muni = tryJson(`municipal/${depCode}.json`)?.communes ?? {};
   const ranks = tryJson(`rankings/ranks/${depCode}.json`) ?? {};
   const located = list.filter((c) => c.centroid && c.type === "commune");
@@ -480,9 +485,13 @@ ${SECTIONS.filter(([p]) => /^\/(explorer|comparer|classements|resultats|chiffres
 // Search engines and AI *search* crawlers are welcome (they send readers); crawlers that collect pages to train
 // AI models are not. Each company names its training crawler separately from its search crawler.
 const AI_TRAINING = ["GPTBot", "ClaudeBot", "anthropic-ai", "CCBot", "Google-Extended", "Applebot-Extended", "Bytespider", "meta-externalagent", "FacebookBot", "cohere-training-data-crawler", "Diffbot", "Omgilibot", "Timpibot", "ImagesiftBot"];
+// SEO-tool crawlers send no readers and crawl every page they find, often several times a day.
+const SEO_TOOLS = ["AhrefsBot", "SemrushBot", "MJ12bot", "DotBot", "BLEXBot", "DataForSeoBot", "SeekportBot", "PetalBot", "serpstatbot", "Barkrowler"];
+// Per-town addresses: the town pages, their comparisons and their place in each ranking (one URL per town each).
+const TOWN_PATHS = TOWN_PAGES ? [] : ["/ville/", "/comparer/", "/classements/*/"];
 writeFileSync(join(DIST, "robots.txt"), [
-  ...AI_TRAINING.map((b) => `User-agent: ${b}\nDisallow: /\n`),
-  `User-agent: *\nAllow: /\nDisallow: /kit\nDisallow: /compte\n`,
+  ...[...AI_TRAINING, ...SEO_TOOLS].map((b) => `User-agent: ${b}\nDisallow: /\n`),
+  `User-agent: *\nAllow: /\nDisallow: /kit\nDisallow: /compte\n${TOWN_PATHS.map((p) => `Disallow: ${p}\n`).join("")}Crawl-delay: 5\n`,
   `Sitemap: ${ORIGIN}/sitemap.xml\n`,
 ].join("\n"));
 
