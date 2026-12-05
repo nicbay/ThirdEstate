@@ -1,133 +1,5 @@
 {
   "ratings": {
-    "yt:WMe7YRdbVxU": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-20T21:58:01.725Z",
-      "storyItems": [
-        "a84f0203ad36",
-        "5faf7551877f",
-        "7176c0750e94",
-        "b6cb480e1ce3",
-        "76a4a571277a",
-        "a6e3d4ca86e2"
-      ],
-      "storyTitle": "Débat de la présidentielle : Marine Le Pen cible les associations « politisées », dont la Ligue des droits de l’homme, « ramassis de gauchistes »",
-      "political": true,
-      "lean": {
-        "score": 0.7,
-        "rationale_fr": "Propose de couper les subventions aux associations « politisées » et qualifie la LDH de « ramassis de gauchistes », position de droite nationaliste.",
-        "rationale_en": "Proposes cutting subsidies to 'politicised' associations and calls the LDH a 'bunch of leftists', a nationalist-right position."
-      },
-      "populism": {
-        "score": 0.4,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Présente la LDH comme illégitime en la qualifiant de ramassis de gauchistes plutôt que d'argumenter.",
-        "rationale_en": "Presents the LDH as illegitimate by calling it a bunch of leftists rather than arguing the point."
-      },
-      "check": null,
-      "postTime": "2026-11-20T21:30:01.000Z"
-    },
-    "bsky:at://did:plc:yphqj24zexmev436eeyx6gof/app.bsky.feed.post/3n2rjo5gmqs2i": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-20T21:58:01.725Z",
-      "storyItems": [
-        "21d99f4b45d4",
-        "5a007fc3b7b4",
-        "bd1c29e6d3f1",
-        "9a45ad7f6b58",
-        "4b9848f6030b",
-        "ee7a16861df6"
-      ],
-      "storyTitle": "La proposition de loi instaurant une présomption de légitime défense pour les forces de l’ordre définitivement adoptée par le Parlement, après le vote du Sénat",
-      "political": true,
-      "lean": {
-        "score": -0.7,
-        "rationale_fr": "Dénonce une loi sur l'usage des armes et accuse macronistes et LR de s'allier au RN, position de gauche radicale.",
-        "rationale_en": "Denounces the weapons-use law and accuses macronists and LR of allying with the RN, a far-left position."
-      },
-      "populism": {
-        "score": 0.4,
-        "markers": [
-          "delegitimation",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Parle de honte pour la République et présente les soutiens de la loi comme discrédités, avec un ton d'indignation.",
-        "rationale_en": "Speaks of shame for the Republic and portrays the law's backers as discredited, in an indignant tone."
-      },
-      "check": null,
-      "postTime": "2026-11-20T21:27:11.283Z"
-    },
-    "yt:u4vpALrawEE": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-21T03:28:24.210Z",
-      "storyItems": [
-        "62cc43d451fe",
-        "a2ff86b0f2b4",
-        "1c642152988f",
-        "9d02bdad508b",
-        "f50114b3c842",
-        "4590357e7832"
-      ],
-      "storyTitle": "Logement : les députés adoptent un amendement RN supprimant les interdictions de louer des passoires thermiques",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Le message cite un constat sur la construction et le logement sans proposition idéologique explicite.",
-        "rationale_en": "The message cites a finding on housing construction without an explicit ideological proposal."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Formule alarmiste (« tout est en train de s'effondrer », « dramatique ») mise en avant sans argument développé.",
-        "rationale_en": "Alarmist wording (\"everything is collapsing\", \"dramatic\") without developed argument."
-      },
-      "check": null,
-      "postTime": "2026-11-21T00:30:23.000Z"
-    },
-    "yt:OIMNYwy5hG0": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-21T03:28:24.211Z",
-      "storyItems": [
-        "03d61ab3cf54",
-        "b7178ad1f020",
-        "64be748facbd"
-      ],
-      "storyTitle": "\"C'était une grave erreur\" : à Londres, des Britanniques regrettent le Brexit et se disent prêts à revenir dans l'Union européenne",
-      "political": true,
-      "lean": {
-        "score": 0.5,
-        "rationale_fr": "Demande de remise en cause de la tarification européenne de l'électricité pour réindustrialiser, orientation souverainiste de droite.",
-        "rationale_en": "Calls to end EU electricity pricing to reindustrialise, a right-leaning sovereigntist stance."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "souverainete_populaire"
-        ],
-        "rationale_fr": "Opposition entre « nous » producteurs d'électricité peu chère et le système européen, sans appui à un peuple homogène.",
-        "rationale_en": "Contrast between cheap French electricity and the EU system, without a homogeneous people framing."
-      },
-      "check": {
-        "claim": "Production d'électricité à 45-50 euros le mégawattheure",
-        "why_fr": "Ce chiffre date d'une émission de décembre 2024 et correspond à un coût de production ou à un prix donné à une période précise ; la base de calcul n'est pas précisée, et le message ne reprend pas de source chiffrée.",
-        "why_en": "This figure comes from a December 2024 broadcast and reflects a specific cost or price basis that is not specified; no source is given for it.",
-        "sources": [
-          {
-            "title": "Vie publique, énergie et électricité",
-            "url": "https://www.vie-publique.fr"
-          }
-        ]
-      },
-      "postTime": "2026-11-20T23:30:27.000Z"
-    },
     "yt:4tgUTzRgFpQ": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -20383,6 +20255,88 @@
       },
       "check": null,
       "postTime": "2026-12-02T05:00:38.000Z"
+    },
+    "x:2128393553424400538": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-05T03:50:03.297Z",
+      "storyItems": [
+        "dafab58075bf",
+        "3016fc208da6",
+        "47000e35184b",
+        "7a06a218dcb8",
+        "6b36f6bf8a34",
+        "e49a3119c604"
+      ],
+      "storyTitle": "Mathilde Panot appelle les jeunes à convaincre \"leurs parents et grands-parents\" de voter LFI",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Critique de la concentration médiatique (« bollorisation ») et défense de la qualité de l'information, thèmes proches de la gauche.",
+        "rationale_en": "Criticizes media concentration ('bollorisation') and defends information quality, themes typical of the left."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "delegitimation"
+        ],
+        "rationale_fr": "Qualifie la couverture médiatique de « lamentable opération » sans argumenter en détail, ce qui délégitime la presse.",
+        "rationale_en": "Calls the media coverage a 'lamentable operation' without detailed argument, delegitimizing the press."
+      },
+      "check": null,
+      "postTime": "2026-12-03T07:39:01.433Z"
+    },
+    "x:2128169200762208661": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-05T03:50:03.297Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Critique du traitement public d'un événement lié à l'extrême droite et appel à élargir le débat ; orientation de gauche.",
+        "rationale_en": "Criticizes the public handling of an event linked to the far right and calls for a broader debate; left-leaning."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Ton argumentatif et interrogatif, sans opposition peuple contre élites ni appel émotionnel marqué.",
+        "rationale_en": "Argumentative, questioning tone with no people-versus-elites framing or strong emotional appeal."
+      },
+      "check": null,
+      "postTime": "2026-12-02T16:47:31.590Z"
+    },
+    "x:2128057456962011139": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-05T03:50:03.297Z",
+      "storyItems": [
+        "dafab58075bf",
+        "3016fc208da6",
+        "47000e35184b",
+        "7a06a218dcb8",
+        "6b36f6bf8a34",
+        "e49a3119c604"
+      ],
+      "storyTitle": "Mathilde Panot appelle les jeunes à convaincre \"leurs parents et grands-parents\" de voter LFI",
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Réaction de rejet à l'égard d'un groupe politique sans contenu idéologique explicite.",
+        "rationale_en": "Reaction of rejection toward a political group with no explicit ideological content."
+      },
+      "populism": {
+        "score": 0.5,
+        "markers": [
+          "delegitimation",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Présente les adversaires comme « humainement terrifiants » et mise sur l'indignation plutôt que sur des arguments.",
+        "rationale_en": "Describes opponents as 'humanly terrifying' and relies on indignation rather than arguments."
+      },
+      "check": null,
+      "postTime": "2026-12-02T09:23:29.792Z"
     }
   },
   "failures": {
