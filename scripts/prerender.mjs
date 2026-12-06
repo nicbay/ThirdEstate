@@ -14,7 +14,6 @@ import { dirname, join } from "node:path";
 const ORIGIN = "https://www.thirdestate.fr";
 const DIST = "dist";
 const DATA = "public/data";
-const TODAY = new Date().toISOString().slice(0, 10);
 // The 34,920 town pages (/ville/…) are no longer written or listed: crawlers walking them used up the hosting
 // quota (Vercel paused the site, December 2026). Readers still get every town from the app (app.html, noindex),
 // and robots.txt keeps crawlers off them. Set to true to bring them back.
@@ -39,7 +38,7 @@ if (template.includes('<main id="app" tabindex="-1"></main>')) { mkdirSync(".cac
 else if (existsSync(SHELL)) template = readFileSync(SHELL, "utf8");
 if (!template.includes('<main id="app" tabindex="-1"></main>')) throw new Error("prerender: dist/index.html has no empty <main id=\"app\">");
 
-/** @type {{ loc: string, group: string, priority: number }[]} */
+/** @type {{ loc: string, group: string, priority: number, lastmod?: string }[]} */
 const urls = [];
 
 function htmlFor({ path, title, desc, body, ld, image }) {
@@ -72,7 +71,7 @@ const linkList = (items) => `<ul>${items.map(([name, href, note]) => `<li><a hre
  * One page. `trail` is the breadcrumb above it ([name, href] pairs, home first); `sections` are [heading, html]
  * blocks under the summary.
  */
-function page({ path, title, h1, desc, trail = [["Accueil", "/"]], sections = [], ld = [], image, group = "pages", priority = 0.5 }) {
+function page({ path, title, h1, desc, trail = [["Accueil", "/"]], sections = [], ld = [], image, group = "pages", priority = 0.5, lastmod }) {
   const body = `${crumbsHtml(trail)}<header class="page-head"><h1>${esc(h1 ?? title)}</h1><p>${esc(desc)}</p></header>`
     + sections.map(([head, html]) => `<section><h2>${esc(head)}</h2>${html}</section>`).join("");
   const ldAll = path === "/" ? ld : [...ld, crumbsLd(trail, [h1 ?? title, path])];
@@ -80,7 +79,7 @@ function page({ path, title, h1, desc, trail = [["Accueil", "/"]], sections = []
   const out = path === "/" ? join(DIST, "index.html") : join(DIST, `${path.slice(1)}.html`);
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, htmlFor({ path, title, desc, body, ld: ldAll, image }));
-  urls.push({ loc: ORIGIN + path, group, priority });
+  urls.push({ loc: ORIGIN + path, group, priority, ...(lastmod ? { lastmod } : {}) });
 }
 
 // ---------------------------------------------------------------- data
@@ -90,6 +89,14 @@ const meps = json("pe/meps.json").filter((m) => m.current !== false);
 const candidates = json("candidates/index.json").candidates;
 const programmes = json("programmes/index.json").programmes;
 const elections = json("history/presidential/index.json").elections;
+// Sitemap <lastmod>: only where the data says when the page's content last changed. The latest first-round poll
+// dates the pages built on the polls; the candidates' index is rewritten only when a candidate's entry changes.
+// Everything else has no trustworthy date (its files are re-stamped on every sync), so it gets none: a build date
+// on every address would tell crawlers that unchanged pages changed.
+const isoDay = (v) => (typeof v === "string" && /^\d{4}-\d{2}-\d{2}/.test(v) ? v.slice(0, 10) : undefined);
+const POLLS_DATE = isoDay((tryJson("polls/2027.json")?.firstRound ?? []).map((p) => p.end).filter(Boolean).sort().at(-1));
+const CANDIDATES_DATE = isoDay(json("candidates/index.json").generatedAt);
+const LASTMOD = { "/": POLLS_DATE, "/2027": POLLS_DATE, "/sondages": POLLS_DATE, "/simulateur": POLLS_DATE };
 const depFiles = readdirSync(join(DATA, "communes-dep")).filter((f) => /^\w{2,3}\.json$/.test(f)).sort();
 const departments = depFiles.map((f) => json(`communes-dep/${f}`));
 const districtCodes = readdirSync(join(DATA, "districts")).filter((f) => /^\w{4,5}\.json$/.test(f)).map((f) => f.replace(".json", "")).sort();
@@ -147,7 +154,7 @@ const SECTIONS = [
   ["/chiffres", "La France en chiffres", "La dette publique en direct, l’emploi, les prix, le déficit : la France en chiffres, président par président.", 0.7],
   ["/sources", "Sources et méthode", "D’où viennent les données de Third Estate, et comment elles sont traitées.", 0.3],
   ["/mentions-legales", "Mentions légales et contact", "Mentions légales, données personnelles, et comment écrire à Third Estate (contact@thirdestate.fr) : signaler une erreur, demander une rectification, presse et recherche.", 0.3],
-  ["/contributeurs", "Les contributeurs", "Les personnes qui ont contribué à Third Estate.", 0.2],
+  ["/contributeurs", "Les contributeurs", "Les personnes qui ont contribué à Third Estate : données, corrections, relectures et code du site.", 0.2],
 ];
 const sectionLinks = linkList(SECTIONS.slice(0, 28).map(([p, t]) => [t, p]));
 
@@ -155,8 +162,8 @@ const sectionLinks = linkList(SECTIONS.slice(0, 28).map(([p, t]) => [t, p]));
 page({
   path: "/",
   title: "Third Estate — Élections et vie publique en France",
-  h1: "Third Estate : les élections et la vie publique en France",
-  desc: "Sondages et prévision de la présidentielle 2027, programmes des candidats, résultats de chaque élection depuis 1848, vos députés et sénateurs et leurs votes, la vie de votre commune. Sources publiques, méthode ouverte.",
+  h1: "La politique française, chiffres à l’appui",
+  desc: "Sondages, prévisions, programmes, votes des élus et données de votre commune, de la présidentielle 2027 à chaque élection depuis 1848. Chaque chiffre sourcé, chaque méthode expliquée.",
   sections: [
     ["Rubriques", sectionLinks],
     ["Candidats à la présidentielle 2027", linkList(candidates.map((c) => [c.name, `/candidat/${c.slug}`, c.party?.fr]))],
@@ -167,6 +174,7 @@ page({
     { "@type": "Organization", name: "Third Estate", url: ORIGIN + "/", logo: ORIGIN + "/favicon.svg", email: "contact@thirdestate.fr", contactPoint: { "@type": "ContactPoint", email: "contact@thirdestate.fr", contactType: "customer support", availableLanguage: ["fr", "en"] } },
   ],
   priority: 1,
+  lastmod: POLLS_DATE,
 });
 
 for (const [p, t, d, pr] of SECTIONS) {
@@ -179,7 +187,7 @@ for (const [p, t, d, pr] of SECTIONS) {
   if (p === "/2027") sections = [["Les candidats", linkList(candidates.map((c) => [c.name, `/candidat/${c.slug}`, c.party?.fr]))], ...sections];
   if (p === "/resultats") sections = [["Chaque élection présidentielle", linkList(elections.map((e) => [e.title.fr, `/histoire/${e.id}`, e.winner?.name ? `élu : ${e.winner.name}` : ""]))], ...sections];
   if (p === "/classements") sections = [["Les classements", linkList(RANKINGS().map(([slug, t]) => [t, `/classements/${slug}`]))], ...sections];
-  page({ path: p, title: t, desc: d, sections, priority: pr });
+  page({ path: p, title: t, desc: d, sections, priority: pr, lastmod: LASTMOD[p] });
 }
 
 // ---------------------------------------------------------------- rankings (slugs and titles from src/lib/rankings.ts)
@@ -331,7 +339,7 @@ for (const c of candidates) {
     ],
     ...(/^https:\/\/(commons|upload)\.wikimedia\.org\//.test(c.photo ?? "") ? { image: c.photo } : {}),
     ld: [{ "@type": "Person", name: c.name, ...(c.photo ? { image: c.photo } : {}), ...(c.party?.fr ? { affiliation: { "@type": "Organization", name: c.party.fr } } : {}), ...(full?.born?.date ? { birthDate: full.born.date } : {}), ...(full?.wikidata ? { sameAs: [`https://www.wikidata.org/wiki/${full.wikidata}`] } : {}), url: ORIGIN + `/candidat/${c.slug}` }],
-    group: "pages", priority: 0.8,
+    group: "pages", priority: 0.8, lastmod: CANDIDATES_DATE,
   });
 }
 for (const p of programmes) {
@@ -457,14 +465,14 @@ for (const g of groups) {
   const list = urls.filter((u) => u.group === g);
   for (let i = 0; i < list.length; i += 45000) {
     const name = `sitemap-${g}${i ? `-${i / 45000 + 1}` : ""}.xml`;
-    writeFileSync(join(DIST, name), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${list.slice(i, i + 45000).map((u) => `<url><loc>${esc(u.loc)}</loc><lastmod>${TODAY}</lastmod><priority>${u.priority.toFixed(1)}</priority></url>`).join("\n")}\n</urlset>\n`);
-    files.push(name);
+    writeFileSync(join(DIST, name), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${list.slice(i, i + 45000).map((u) => `<url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ""}<priority>${u.priority.toFixed(1)}</priority></url>`).join("\n")}\n</urlset>\n`);
+    files.push({ name, lastmod: list.slice(i, i + 45000).map((u) => u.lastmod).filter(Boolean).sort().at(-1) });
   }
 }
-writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${files.map((f) => `<sitemap><loc>${ORIGIN}/${f}</loc><lastmod>${TODAY}</lastmod></sitemap>`).join("\n")}\n</sitemapindex>\n`);
+writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${files.map((f) => `<sitemap><loc>${ORIGIN}/${f.name}</loc>${f.lastmod ? `<lastmod>${f.lastmod}</lastmod>` : ""}</sitemap>`).join("\n")}\n</sitemapindex>\n`);
 writeFileSync(join(DIST, "llms.txt"), `# Third Estate
 
-> Données électorales et civiques françaises, de la commune à l’Élysée : sondages et prévision de la présidentielle 2027, programmes des candidats, résultats de chaque élection depuis 1848, les 577 députés, 348 sénateurs et eurodéputés français avec leurs votes, et une page pour chacune des 34 920 communes (maire, municipales 2026, sécurité, prix de l’immobilier, services). Sources publiques, citées sur chaque page. Site en français et en anglais.
+> Données électorales et civiques françaises, de la commune à l’Élysée : sondages et prévision de la présidentielle 2027, programmes des candidats, résultats de chaque élection depuis 1848, les 577 députés, 348 sénateurs et eurodéputés français avec leurs votes, et une page par département. Dans l’application, chacune des 34 920 communes a aussi sa fiche (maire, municipales 2026, sécurité, prix de l’immobilier, services), mais ces fiches ne sont pas publiées comme pages statiques et restent hors de l’index (robots.txt). Sources publiques, citées sur chaque page. Pages publiées en français ; l’anglais est une langue d’affichage de l’application, sans adresses propres.
 
 Citer : « Source : Third Estate (thirdestate.fr) » avec un lien vers la page.
 

@@ -49,8 +49,9 @@ export function armsSlot(path: string | null | undefined, label: string, size: "
 }
 
 const cache = new Map<string, Promise<ImageData | null>>();
-function pixelate(path: string): Promise<ImageData | null> {
-  if (cache.has(path)) return cache.get(path)!;
+function pixelate(path: string, boxW = BOX_W, boxH = BOX_H): Promise<ImageData | null> {
+  const key = `${path}|${boxW}x${boxH}`;
+  if (cache.has(key)) return cache.get(key)!;
   const p = new Promise<ImageData | null>((resolve) => {
     const img = new Image();
     img.crossOrigin = "anonymous";
@@ -58,10 +59,10 @@ function pixelate(path: string): Promise<ImageData | null> {
     img.onerror = () => resolve(null);
     img.onload = () => {
       try {
-        const k = Math.min(BOX_W / Math.max(1, img.naturalWidth), BOX_H / Math.max(1, img.naturalHeight));
+        const k = Math.min(boxW / Math.max(1, img.naturalWidth), boxH / Math.max(1, img.naturalHeight));
         const w = Math.max(4, Math.round(img.naturalWidth * k)), h = Math.max(4, Math.round(img.naturalHeight * k));
         // centred in the shared box
-        const ox = Math.floor((BOX_W - w) / 2), oy = Math.floor((BOX_H - h) / 2);
+        const ox = Math.floor((boxW - w) / 2), oy = Math.floor((boxH - h) / 2);
         const src = document.createElement("canvas");
         src.width = w; src.height = h;
         const sx = src.getContext("2d", { willReadFrequently: true })!;
@@ -83,7 +84,7 @@ function pixelate(path: string): Promise<ImageData | null> {
           cells.push(best);
         }
         // one pixel of ink around the shape, like the fox
-        const W = BOX_W + 2, H = BOX_H + 2;
+        const W = boxW + 2, H = boxH + 2;
         const out = new ImageData(W, H);
         const at = (x: number, y: number) => { x -= ox; y -= oy; return x >= 0 && y >= 0 && x < w && y < h ? cells[y * w + x] : null; };
         for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -98,9 +99,11 @@ function pixelate(path: string): Promise<ImageData | null> {
     };
     img.src = commonsThumb(path, 120);
   });
-  cache.set(path, p);
+  cache.set(key, p);
   return p;
 }
+/** A coat of arms as pixels in a smaller box (the town's flag in its night strip), outline included. */
+export const armsPixels = (path: string, boxW: number, boxH: number) => pixelate(path, boxW, boxH);
 
 /** Draw every unpainted arms slot under `root`; slots whose file can't be drawn are removed. */
 export function paintArms(root: ParentNode = document) {

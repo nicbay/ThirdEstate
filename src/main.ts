@@ -9,25 +9,12 @@ import "./redesign.css";
 import "./styles/overhaul.css";
 import { L, getLang, setLang, t } from "./i18n";
 import { renderHome } from "./views/home";
-import { renderPolls } from "./views/polls";
-import { renderSimulator } from "./views/simulator";
-import { renderResults } from "./views/results";
-import { renderAssemblee } from "./views/assemblee";
-import { renderCirco } from "./views/circo";
-import { renderDepute } from "./views/depute";
-import { renderSources } from "./views/sources";
 import { initTooltip } from "./lib/tooltip";
 import { joinPresence } from "./lib/cloud";
-import { renderElection } from "./views/history";
-import { renderFeed } from "./views/feed";
-import { renderRace } from "./views/race";
-import { renderSenat, renderSenateur } from "./views/senat";
-import { depOf, loadDepartmentTowns, loadTownBundle, plmWhole, renderExplorer, renderTown } from "./views/explore";
+import { depOf, loadDepartmentTowns, loadTownBundle, renderExplorer, renderTown } from "./views/explore";
 import { getHome, onHome } from "./lib/cloud";
 import { esc, FEED_ON } from "./util";
-import { renderEconomy } from "./views/economy";
-import { renderQuiz } from "./views/quiz";
-import { fetchJson, loadDeputes } from "./data";
+import { fetchJson } from "./data";
 import { foxCells, foxSvg } from "./lib/fox";
 import { wordmarkSvg } from "./lib/wordmark";
 import { pixelIcon, type PixelIcon } from "./lib/pixel-icons";
@@ -36,9 +23,10 @@ import { toast } from "./lib/toast";
 import { foxBusy, initFox, initMotion, pageTransition } from "./lib/motion";
 import { foxLeave, foxVisit } from "./lib/fox-pet";
 import { paintDepArms } from "./lib/arms";
-import { renderCandidate } from "./views/candidate";
 import { currentRoute, hrefKey, prettifyLinks, prettyHref } from "./lib/url";
 import { applyPageMeta } from "./lib/page-meta";
+import { myMp, resolveMyMp } from "./lib/my-mp";
+import { track } from "./lib/track";
 import { getMyCandidate, initProfile, onProfile, setMyCandidate, signedInUser } from "./lib/profile";
 
 const app = document.getElementById("app")!;
@@ -90,29 +78,29 @@ new ResizeObserver(setVw).observe(document.documentElement);
 const routes: [RegExp, (m: RegExpMatchArray) => Promise<void> | void][] = [
   [/^#\/$/, () => renderHome(app)],
   [/^#\/apercu$/, () => void (location.hash = "#/")], // the hero preview became the homepage
-  [/^#\/sondages$/, () => renderPolls(app)],
+  [/^#\/sondages$/, () => import("./views/polls").then((v) => v.renderPolls(app))],
   [/^#\/sondages\/instituts$/, () => import("./views/pollsters").then((v) => v.renderPollsters(app))],
-  [/^#\/simulateur(?:\/([\w-]+))?$/, (m) => renderSimulator(app, m[1])],
-  [/^#\/resultats(?:\/([\w-]+))?$/, (m) => renderResults(app, m[1])],
+  [/^#\/simulateur(?:\/([\w-]+))?$/, (m) => import("./views/simulator").then((v) => v.renderSimulator(app, m[1]))],
+  [/^#\/resultats(?:\/([\w-]+))?$/, (m) => import("./views/results").then((v) => v.renderResults(app, m[1]))],
   [/^#\/presidentielle(?:\/\d{4})?$/, () => void (location.hash = "#/resultats/presidentielle-2022")], // old links
-  [/^#\/assemblee(?:\/(deputes|composition|loyaute|themes))?$/, (m) => renderAssemblee(app, m[1] ?? "carte")],
-  [/^#\/assemblee\/(\w{2,3})$/, (m) => renderAssemblee(app, "carte", m[1])],
+  [/^#\/assemblee(?:\/(deputes|composition|loyaute|themes))?$/, (m) => import("./views/assemblee").then((v) => v.renderAssemblee(app, m[1] ?? "carte"))],
+  [/^#\/assemblee\/(\w{2,3})$/, (m) => import("./views/assemblee").then((v) => v.renderAssemblee(app, "carte", m[1]))],
   [/^#\/deputes$/, () => void (location.hash = "#/assemblee/deputes")], // old links
-  [/^#\/circo\/(\w{4,5})$/, (m) => renderCirco(app, m[1])],
-  [/^#\/depute\/(PA\d+)$/, (m) => renderDepute(app, m[1])],
-  [/^#\/sources$/, () => renderSources(app)],
+  [/^#\/circo\/(\w{4,5})$/, (m) => import("./views/circo").then((v) => v.renderCirco(app, m[1]))],
+  [/^#\/depute\/(PA\d+)$/, (m) => import("./views/depute").then((v) => v.renderDepute(app, m[1]))],
+  [/^#\/sources$/, () => import("./views/sources").then((v) => v.renderSources(app))],
   [/^#\/mentions-legales$/, () => import("./views/legal").then((v) => v.renderLegal(app))],
   [/^#\/kit$/, () => import("./views/kit").then((v) => v.renderKit(app))], // design kit: beta and local only (the view checks the host)
-  [/^#\/histoire\/([\w-]+)$/, (m) => renderElection(app, m[1])],
-  [/^#\/fil$/, () => renderFeed(app)],
-  [/^#\/2027$/, () => renderRace(app)],
+  [/^#\/histoire\/([\w-]+)$/, (m) => import("./views/history").then((v) => v.renderElection(app, m[1]))],
+  [/^#\/fil$/, () => import("./views/feed").then((v) => v.renderFeed(app))],
+  [/^#\/2027$/, () => import("./views/race").then((v) => v.renderRace(app))],
   [/^#\/2027\/voter$/, () => import("./views/vote").then((v) => v.renderVote(app))],
   [/^#\/2027\/comment-ca-marche$/, () => import("./views/explainers").then((v) => v.renderExplainers(app))],
   [/^#\/2027\/calendrier$/, () => import("./views/calendar").then((v) => v.renderCalendar(app))],
   [/^#\/2027\/parrainages$/, () => import("./views/parrainages").then((v) => v.renderParrainages(app))],
-  [/^#\/senat(?:\/(\w{2,3}))?$/, (m) => renderSenat(app, m[1])],
-  [/^#\/candidat\/([\w-]+)$/, (m) => renderCandidate(app, m[1])],
-  [/^#\/senateur\/([\w-]+)$/, (m) => renderSenateur(app, m[1])],
+  [/^#\/senat(?:\/(\w{2,3}))?$/, (m) => import("./views/senat").then((v) => v.renderSenat(app, m[1]))],
+  [/^#\/candidat\/([\w-]+)$/, (m) => import("./views/candidate").then((v) => v.renderCandidate(app, m[1]))],
+  [/^#\/senateur\/([\w-]+)$/, (m) => import("./views/senat").then((v) => v.renderSenateur(app, m[1]))],
   [/^#\/elus$/, () => import("./views/elus").then((v) => v.renderElus(app))],
   [/^#\/europe$/, () => import("./views/europe").then((v) => v.renderEurope(app))],
   [/^#\/eurodepute\/(\d+)$/, (m) => import("./views/europe").then((v) => v.renderEurodepute(app, m[1]))],
@@ -121,10 +109,10 @@ const routes: [RegExp, (m: RegExpMatchArray) => Promise<void> | void][] = [
   [/^#\/ville\/(\w{5})$/, (m) => renderTown(app, m[1])],
   [/^#\/comparer(?:\/(\w{5}))?(?:\/(\w{5}))?$/, (m) => import("./views/compare").then((v) => v.renderCompare(app, m[1], m[2]))],
   [/^#\/classements(?:\/([\w-]+))?(?:\/(\w{5}))?$/, (m) => import("./views/rankings").then((v) => v.renderRankings(app, m[1], m[2]))],
-  [/^#\/chiffres$/, () => renderEconomy(app)],
+  [/^#\/chiffres$/, () => import("./views/economy").then((v) => v.renderEconomy(app))],
   [/^#\/compte$/, () => import("./views/account").then((v) => v.renderAccount(app))],
   [/^#\/quiz\/citations$/, () => import("./views/quiz-quotes").then((v) => v.renderQuotes(app))],
-  [/^#\/quiz(?:\/([\w-]+))?$/, (m) => renderQuiz(app, m[1])],
+  [/^#\/quiz(?:\/([\w-]+))?$/, (m) => import("./views/quiz").then((v) => v.renderQuiz(app, m[1]))],
   // section names as paths, so a typed or shared section link lands somewhere
   // (old six-section names included: "la-france" and "france" now live under Data & archives)
   [/^#\/(chez-vous|votre-ville|parlement|eurodeputes|la-france|france|archives|donnees)$/, (m) => void (location.hash = { "chez-vous": homeHref(), "votre-ville": homeHref(), parlement: "#/elus", eurodeputes: "#/europe", "la-france": "#/chiffres", france: "#/chiffres", archives: "#/resultats", donnees: "#/resultats" }[m[1]]!)],
@@ -137,24 +125,10 @@ const routes: [RegExp, (m: RegExpMatchArray) => Promise<void> | void][] = [
 
 // ---------- the reader's own officials (remembered town → its MP, its department → its senators) ----------
 const homeHref = () => { const h = getHome(); return h?.code ? `#/ville/${h.code}` : "#/explorer"; };
-const MY_MP = "te-my-mp";
-type MyMp = { code: string; id: string | null; name?: string };
-function myMp(code: string): MyMp | null {
-  try { const v = JSON.parse(localStorage.getItem(MY_MP) ?? "null") as MyMp | null; return v?.code === code && (v.id === null || /^PA\d+$/.test(String(v.id))) ? v : null; } catch { return null; }
-}
-let mpLookup = "";
 /** The town's MP when one district covers (nearly) all of it; otherwise none ("Mon député" stays hidden). */
 async function findMyMp(code: string) {
-  if (mpLookup === code) return;
-  mpLookup = code;
-  try {
-    const [{ towns }, deputes] = await Promise.all([loadDepartmentTowns(depOf(code)), loadDeputes()]);
-    const ds = [...((towns.get(code) ?? plmWhole(towns, code))?.districts ?? [])].sort((a, b) => b.share - a.share);
-    const one = ds.length === 1 || (ds[0] && ds[0].share >= 0.9) ? ds[0] : null;
-    const mp = one ? deputes.find((d) => d.circo === one.code) : undefined;
-    try { localStorage.setItem(MY_MP, JSON.stringify(mp ? { code, id: mp.id, name: `${mp.prenom} ${mp.nom}` } : { code, id: null })); } catch { /* private mode */ }
-    if (mp && getHome()?.code === code) renderChrome(split().path);
-  } catch { /* offline: try again next visit */ mpLookup = ""; }
+  const mp = await resolveMyMp(code);
+  if (mp?.id && getHome()?.code === code) renderChrome(split().path);
 }
 
 // Information architecture: four sections, organised by what the reader wants to know.
@@ -657,6 +631,8 @@ async function render(path: string, anchor: string | undefined) {
         const page = app.querySelector(":scope > .page");
         if (page && !page.querySelector(".next-steps")) page.insertAdjacentHTML("beforeend", nextSteps(path));
         applyPageMeta(app, path);
+        if (path === "#/2027") track("forecast_opened");
+        else if (path === "#/sources") track("source_opened");
         if (anchor) document.getElementById(anchor)?.scrollIntoView();
         else window.scrollTo(0, 0);
       } catch (err) {
@@ -674,6 +650,7 @@ async function render(path: string, anchor: string | undefined) {
 
 langBtn.addEventListener("click", () => {
   setLang(getLang() === "fr" ? "en" : "fr");
+  track("language_changed", { to: getLang() });
   lastPath = "";
   route();
 });

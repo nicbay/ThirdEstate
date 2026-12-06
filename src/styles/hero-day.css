@@ -254,7 +254,8 @@
 .hday-art .hd-toggle.hd-toggle button[aria-pressed="true"] { background: var(--night-text); color: var(--night); }
 
 /* the quiz, beside the forecast, in the flag's red */
-.hday-doors a.hday-quiz { background: var(--split-red); border-color: var(--split-red); color: var(--night); }
+/* the quiz is the third way in: outlined, not a second filled button competing with the race */
+.hday-doors a.hday-quiz { background: transparent; border-color: var(--split-red); color: var(--night-text); }
 .hday-doors a.hday-quiz:hover, .hday-doors a.hday-quiz:focus-visible { border-color: var(--night-text); }
 /* the note of the day, boxed so it reads as its own piece */
 .hday-chart .ed { padding: 1.1rem 1.2rem calc(1.2rem + var(--box-bar-h)); margin-bottom: 1.2rem; } /* the box: overhaul.css */
@@ -519,10 +520,29 @@
 .du-d, .du-src { font: 500 0.75rem var(--mono); color: var(--ink-3); }
 @media (max-width: 640px) { .du-list li { grid-template-columns: 1fr; gap: 0.15rem; } }
 /* the polls chart: its own box under the note of the day, in the paper palette of the box */
-.hday-chart .ed-pollbox { gap: 0.6rem; }
+.hday-chart .ed-pollbox { gap: 0.6rem; } .ed-pollbox > * { min-width: 0; } /* the view tabs scroll on a phone instead of widening the card */
 .ed-pollbox .hday-small, .ed-updates .hday-small { color: var(--ink-3); }
 .ed-pollbox :is(.hday-small a, .hday-fc a) { color: var(--link); }
 .ed-pollbox .hday-fc { color: var(--ink-2); }
 .ed-pollbox .hday-fc b { color: var(--ink); }
 .hday-chart .ed-pollbox .scn-more summary { color: var(--ink-2); }
 .hday-chart .ed-pollbox .scn-more a { color: var(--link); }
+
+/* First screen before the data: the words and doors are drawn at once; the art and the chart keep their room
+   (no jump when they arrive). */
+.hday-art.is-waiting { aspect-ratio: 640 / 560; max-height: 440px; }
+@media (max-width: 860px) { .hday-art.is-waiting { max-height: 320px; } }
+#trend.is-waiting { min-height: 340px; display: grid; place-items: center; }
+/* what the numbers rest on, and how fresh they are: one quiet line under the doors */
+.hday-trust { margin: 0.8rem 0 0; font: 500 0.8rem/1.4 var(--mono); color: var(--night-text-2); }
+.hday-trust a { color: var(--night-text); }
+.hday-town-me p { margin: 0; }
+.hday-town-me .hday-me-tools { margin-top: 0.35rem; }
+.hday-town-me .linkish { font-size: 0.8rem; color: var(--night-text-2); }
+.hday-town-me .linkish:hover, .hday-town-me .linkish:focus-visible { color: var(--night-text); }
+
+/* The reader's town at night, full width along the foot of the band: a canvas at the art's pixel size, scaled by a
+   whole number (src/lib/town-strip.ts sets its size), so it is never smoothed. */
+.town-strip { margin: 1.5rem calc(-1 * max(var(--gutter), calc((var(--vw) - var(--col)) / 2))) 0; line-height: 0; overflow: hidden; display: flex; justify-content: center; pointer-events: none; }
+.town-strip canvas { display: block; flex: none; image-rendering: pixelated; image-rendering: crisp-edges; }
+.hero-x .town-strip + .px-edge { margin-top: 0; } /* the village stands on the fade: no band of plain night under the street */

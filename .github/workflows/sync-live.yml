@@ -1,5 +1,5 @@
-# Hourly refresh of polls (Wikipedia) and prediction markets (Kalshi, Polymarket), and the day's entry
-# in the forecast history (public/data/forecast/history.json).
+# Hourly refresh of polls (Wikipedia) and prediction markets (Kalshi, Polymarket), the day's entry
+# in the forecast history (public/data/forecast/history.json), and the weather (public/data/weather.json).
 # Runs on GitHub's US servers, which can reach Polymarket (blocked from France).
 name: Sync polls and markets
 
@@ -46,11 +46,16 @@ jobs:
         run: npm run sync:forecast
         continue-on-error: true
 
+      # The sky over each department's largest town, for the homepage's town strip (Open-Meteo, CC BY 4.0)
+      - name: Weather
+        run: npm run sync:weather
+        continue-on-error: true # keep the last good file if Open-Meteo is down
+
       - name: Commit if the data changed
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          files="public/data/markets.json $(ls public/data/polls/*.json) public/data/forecast/history.json"
+          files="public/data/markets.json $(ls public/data/polls/*.json) public/data/forecast/history.json public/data/weather.json"
           node scripts/data-changed.mjs $files || exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"

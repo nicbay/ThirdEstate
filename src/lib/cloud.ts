@@ -2,13 +2,35 @@
 // Configured with VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY (the anon key is public by design;
 // access is restricted by row-level security, see supabase/schema.sql). Without them the site
 // works offline: scenarios are saved in the browser and the live map shows only this visit.
-import { createClient, type SupabaseClient, type User } from "@supabase/supabase-js";
+// The client library is large and nothing on a first screen needs it: it is loaded on demand (getCloud), right
+// away only when a sign-in is under way or remembered, otherwise once the page has settled. `cloud` is the loaded
+// client (a live binding: null until then); code reached only after a sign-in can use it directly.
+import type { SupabaseClient, User } from "@supabase/supabase-js";
 
 const env = import.meta.env;
 const url = (env.VITE_SUPABASE_URL ?? env.NEXT_PUBLIC_SUPABASE_URL) as string | undefined;
 const key = (env.VITE_SUPABASE_ANON_KEY ?? env.VITE_SUPABASE_PUBLISHABLE_KEY ?? env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) as string | undefined;
-export const cloud: SupabaseClient | null = url && key ? createClient(url, key) : null;
-export const cloudEnabled = () => !!cloud;
+const configured = !!(url && key);
+export let cloud: SupabaseClient | null = null;
+let loading: Promise<SupabaseClient | null> | null = null;
+export function getCloud(): Promise<SupabaseClient | null> {
+  if (!configured) return Promise.resolve(null);
+  return (loading ??= import("@supabase/supabase-js")
+    .then((m) => (cloud = m.createClient(url!, key!)))
+    .catch(() => { loading = null; return null; }));
+}
+export const cloudEnabled = () => configured;
+/** A sign-in link being opened, or a session kept from a previous visit: the account is needed at once. */
+const authPending = () => {
+  if (/access_token=|[?&]code=|error_description=/.test(location.href)) return true;
+  try { return Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k)); } catch { return false; }
+};
+/** Runs fn once the page has settled (or at once when an account is involved). */
+const whenSettled = (fn: () => void) => {
+  if (authPending()) return fn();
+  const idle = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => void }).requestIdleCallback;
+  setTimeout(() => (idle ? idle(fn, { timeout: 3000 }) : fn()), 1500);
+};
 
 // ---------- where the visitor is from (asked, never inferred from the IP) ----------
 /** Where the reader lives: the department (shared anonymously with live presence) and, once chosen, their town. */
@@ -77,10 +99,15 @@ function townName(code: string, then: () => void): string | null {
 }
 
 export function joinPresence() {
-  if (!cloud || presence) return;
+  if (!configured) return;
+  whenSettled(() => void startPresence());
+}
+async function startPresence() {
+  const c = await getCloud();
+  if (!c || presence) return;
   void logVisit();
   const id = crypto.randomUUID();
-  presence = cloud.channel("visitors", { config: { presence: { key: id } } });
+  presence = c.channel("visitors", { config: { presence: { key: id } } });
   const sync = () => {
     const state = presence!.presenceState<{ dep: string | null; code?: string | null }>();
     const counts: Counts = new Map();
@@ -111,6 +138,7 @@ export function joinPresence() {
 const VISITOR_KEY = "pv-visitor", VISIT_DAY_KEY = "pv-visit-day";
 /** Logs this browser's visit once a day: a random id, and the department if the reader chose one. */
 async function logVisit() {
+  const cloud = await getCloud();
   if (!cloud) return;
   try {
     const day = new Date().toISOString().slice(0, 10), dep = getHome()?.dep ?? null;
@@ -126,6 +154,7 @@ async function logVisit() {
 }
 /** Distinct readers over the last 7 days, in total and per department; null without the backend or the migration. */
 export async function weeklyReaders(): Promise<{ readers: number; deps: Map<string, number> } | null> {
+  const cloud = await getCloud();
   if (!cloud) return null;
   const { data, error } = await cloud.rpc("weekly_readers");
   if (error || !data || typeof data.readers !== "number") return null;
@@ -136,7 +165,7 @@ export async function weeklyReaders(): Promise<{ readers: number; deps: Map<stri
 
 export function onPresence(fn: (c: Counts, total: number, towns: TownCounts) => void) {
   presenceListeners.add(fn);
-  if (!cloud) {
+  if (!configured) {
     // offline: only this visit
     const h = getHome();
     fn(new Map(h ? [[h.dep, 1]] : []), 1, h?.code ? new Map([[h.code, { name: h.commune ?? h.code, dep: h.dep, n: 1 }]]) : new Map());
@@ -147,16 +176,20 @@ export function onPresence(fn: (c: Counts, total: number, towns: TownCounts) => 
 
 // ---------- accounts ----------
 export async function currentUser(): Promise<User | null> {
+  const cloud = await getCloud();
   if (!cloud) return null;
   return (await cloud.auth.getUser()).data.user;
 }
 export async function sendLoginLink(email: string) {
+  const cloud = await getCloud();
   if (!cloud) throw new Error("offline");
   const { error } = await cloud.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname + location.hash } });
   if (error) throw error;
 }
-export const signOut = () => cloud?.auth.signOut();
-export const onAuth = (fn: (u: User | null) => void) => cloud?.auth.onAuthStateChange((_e, s) => fn(s?.user ?? null));
+export const signOut = async () => (await getCloud())?.auth.signOut();
+export const onAuth = (fn: (u: User | null) => void) => {
+  if (configured) whenSettled(() => void getCloud().then((c) => c?.auth.onAuthStateChange((_e, s) => fn(s?.user ?? null))));
+};
 
 // ---------- scenarios: cloud when signed in, browser storage otherwise ----------
 export interface SavedScenario<T = unknown> { id: string; name: string; data: T; updated_at: string; cloud: boolean }

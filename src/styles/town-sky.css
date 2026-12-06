@@ -1,0 +1,57 @@
+/* The sky over the town strip, from the department's current weather (public/data/weather.json, set as
+   data-sky on .town-strip): clouds drifting behind the houses, rain or snow falling only in columns under the
+   clouds and moving with them, fog banks over the street. Loaded with the strip (src/lib/town-strip.ts).
+   Pixel art at 2x, moving one art pixel at a time; still under reduced motion; no lightning (no flashing). */
+/* a column: the notes at the top, the drawing at the foot, centred */
+.town-strip { position: relative; flex-direction: column; align-items: center; justify-content: flex-end; }
+/* room above the roofs for the clouds, only when there are clouds to show */
+.town-strip:is([data-sky="nuages"], [data-sky="pluie"], [data-sky="neige"], [data-sky="orage"]) { min-height: 260px; }
+.town-strip canvas { position: relative; }
+.sky-clouds, .sky-fall, .sky-fog { position: absolute; left: 0; right: 0; pointer-events: none; image-rendering: pixelated; display: none; }
+
+/* two bands of clouds, the near one drifting twice as fast as the far one; behind the houses (z-index -1 in the
+   band's stacking context: the canvas's sky is transparent) */
+.sky-clouds { top: 0; height: 250px; z-index: -1; opacity: 0.9;
+  background: url(../art/sky/clouds-near.png) 0 100% / 1440px 128px repeat-x, url(../art/sky/clouds-far.png) 0 0 / 1440px 128px repeat-x;
+  animation: sky-clouds 480s steps(1440) infinite; }
+.town-strip:is([data-sky="nuages"], [data-sky="pluie"], [data-sky="neige"], [data-sky="orage"]) .sky-clouds { display: block; }
+.town-strip[data-sky="orage"] .sky-clouds { opacity: 1; filter: brightness(0.75); }
+@keyframes sky-clouds { to { background-position: 2880px 100%, 1440px 0; } }
+
+/* rain and snow: masked to the columns under each cloud (the masks follow the cloud bands' own drift) */
+.sky-fall { top: 0; bottom: 0;
+  -webkit-mask: url(../art/sky/rainmask-near.png) 0 0 / 1440px 400px repeat-x, url(../art/sky/rainmask-far.png) 0 0 / 1440px 400px repeat-x;
+  mask: url(../art/sky/rainmask-near.png) 0 0 / 1440px 400px repeat-x, url(../art/sky/rainmask-far.png) 0 0 / 1440px 400px repeat-x; }
+.town-strip:is([data-sky="pluie"], [data-sky="orage"]) .sky-fall { display: block; opacity: 0.6;
+  background: url(../art/sky/wx-rain.png) 0 0 / 144px 144px; animation: sky-rain 0.5s steps(12) infinite, sky-under 480s steps(1440) infinite; }
+.town-strip[data-sky="orage"] .sky-fall { opacity: 0.8; animation-duration: 0.32s, 480s; }
+.town-strip[data-sky="neige"] .sky-fall { display: block; opacity: 0.85;
+  background: url(../art/sky/wx-snow.png) 0 0 / 192px 192px; animation: sky-snow 10s steps(64) infinite, sky-under 480s steps(1440) infinite; }
+@keyframes sky-rain { to { background-position: 0 144px; } }
+@keyframes sky-snow { to { background-position: 48px 192px; } }
+@keyframes sky-under { to { -webkit-mask-position: 2880px 0, 1440px 0; mask-position: 2880px 0, 1440px 0; } }
+
+/* fog: two dithered banks drifting over the street */
+.town-strip[data-sky="brouillard"] .sky-fog { display: block; bottom: 0; height: 130px; opacity: 0.7;
+  background: url(../art/sky/wx-fog.png) 0 30px / 288px 48px repeat-x, url(../art/sky/wx-fog.png) 0 80px / 288px 48px repeat-x;
+  animation: sky-drift 24s steps(96) infinite; }
+@keyframes sky-drift { to { background-position: 288px 30px, -288px 80px; } }
+
+/* the notes over the town: what the sky is, where and when, credited; whose photo the landmark was drawn from.
+   Quiet lines at the top left of the band, aligned with the page's column */
+.town-notes { position: relative; z-index: 1; align-self: stretch; margin: 0.6rem 0 auto; padding: 0 max(var(--gutter), calc((var(--vw) - var(--col)) / 2)) 0.5rem;
+  font: 500 0.75rem/1.4 var(--mono); color: var(--night-text-2); pointer-events: auto;
+  /* a one-pixel night outline keeps them readable when a cloud drifts behind */
+  text-shadow: 1px 0 0 var(--night), -1px 0 0 var(--night), 0 1px 0 var(--night), 0 -1px 0 var(--night); }
+.town-notes:empty { display: none; }
+.town-notes p { margin: 0; }
+.town-notes a { color: inherit; }
+.town-credit { font-size: 0.6875rem; color: var(--night-text-3); }
+
+@media (prefers-reduced-motion: reduce) { .sky-clouds, .sky-fall, .sky-fog { animation: none; } }
+@media (max-width: 640px) {
+  .town-strip:is([data-sky="nuages"], [data-sky="pluie"], [data-sky="neige"], [data-sky="orage"]) { min-height: 200px; }
+  /* on a phone: what the sky is on one line, when and whose on the next */
+  .town-sky-line > span { display: block; white-space: nowrap; }
+  .town-sky-line .sky-sep { display: none; }
+}
