@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-05T15:41:28.098Z",
+ "syncedAt": "2026-12-06T15:43:37.619Z",
  "firstSession": "2023-2024",
  "sources": {
   "api": "https://www.senat.fr/api-senat/senateurs.json",
@@ -32,13 +32,13 @@
    "max": 340
   },
   "session2026": {
-   "listed": 234,
-   "max": 234
+   "listed": 238,
+   "max": 238
   },
   "votes": {
-   "listed": 1156,
-   "written": 1156,
-   "fetchedThisRun": 94,
+   "listed": 1160,
+   "written": 1160,
+   "fetchedThisRun": 98,
    "failed": [],
    "noNominativeList": [
     "2023-100",
@@ -679,47 +679,47 @@
   "coverage": {
    "senat": {
     "twitter": 208,
-    "instagram": 28,
-    "linkedin": 103,
+    "instagram": 26,
+    "linkedin": 101,
     "facebook": 240,
     "bluesky": 1,
     "tiktok": 1,
     "youtube": 2,
     "mastodon": 0,
-    "website": 45
+    "website": 43
    },
    "wikidata": {
     "twitter": 247,
-    "instagram": 41,
-    "linkedin": 118,
+    "instagram": 39,
+    "linkedin": 116,
     "facebook": 255,
     "bluesky": 12,
     "tiktok": 3,
     "youtube": 6,
     "mastodon": 2,
-    "website": 107
+    "website": 106
    },
    "site": {
     "twitter": 247,
-    "instagram": 58,
-    "linkedin": 124,
+    "instagram": 55,
+    "linkedin": 122,
     "facebook": 258,
     "bluesky": 15,
     "tiktok": 7,
-    "youtube": 24,
+    "youtube": 25,
     "mastodon": 3,
-    "website": 107
+    "website": 106
    },
    "final": {
     "twitter": 247,
-    "instagram": 58,
-    "linkedin": 124,
+    "instagram": 55,
+    "linkedin": 122,
     "facebook": 258,
     "bluesky": 15,
     "tiktok": 7,
-    "youtube": 24,
+    "youtube": 25,
     "mastodon": 3,
-    "website": 107
+    "website": 106
    }
   },
   "withAnyAccount": 289,
@@ -798,15 +798,6 @@
     ]
    },
    {
-    "id": "19820Y",
-    "nom": "Hervé Gillé",
-    "platform": "website",
-    "kept": "senat: http://herve-gille.fr/",
-    "others": [
-     "wikidata: https://herve-gille.fr/"
-    ]
-   },
-   {
     "id": "14229S",
     "nom": "Sylvie Robert",
     "platform": "facebook",
@@ -866,7 +857,6 @@
     "platform": "facebook",
     "kept": "senat: https://www.facebook.com/p/Fran%C3%A7oise-Dumont-100005755008668",
     "others": [
-     "senat: https://www.facebook.com/FrancoiseDumont83",
      "site: https://www.facebook.com/FrancoiseDumont83"
     ]
    },
@@ -996,6 +986,7 @@
     "platform": "twitter",
     "kept": "senat: https://x.com/SautarelS",
     "others": [
+     "site: https://x.com/dominiquereynie",
      "site: https://x.com/nouv_energie"
     ]
    },
@@ -1033,9 +1024,7 @@
     "platform": "twitter",
     "kept": "senat: https://x.com/hconwaymouret",
     "others": [
-     "wikidata: https://x.com/HMouretConway",
-     "site: https://x.com/publicsenatpro",
-     "site: https://x.com/francerugby"
+     "wikidata: https://x.com/HMouretConway"
     ]
    },
    {
@@ -1602,14 +1591,6 @@
     "reason": "institution or party site, not the senator's own: http://www.senat.fr/"
    },
    {
-    "id": "19826F",
-    "nom": "Pascal Martin",
-    "platform": "facebook",
-    "value": "https://www.facebook.com/ 100057628916285",
-    "source": "senat",
-    "reason": "not a Facebook page: https://www.facebook.com/ 100057628916285"
-   },
-   {
     "id": "07033P",
     "nom": "Catherine Dumas",
     "platform": "linkedin",
@@ -1642,6 +1623,14 @@
     "reason": "institution or party site, not the senator's own: http://www.senat.fr/"
    },
    {
+    "id": "20040T",
+    "nom": "Alain Duffourg",
+    "platform": "website",
+    "value": "http://www.senat.fr/senateur/duffourg_alain20040t.html",
+    "source": "wikidata",
+    "reason": "institution or party site, not the senator's own: http://www.senat.fr/senateur/duffourg_alain20040t.html"
+   },
+   {
     "id": "12016W",
     "nom": "Victorin Lurel",
     "platform": "website",
@@ -1656,14 +1645,6 @@
     "value": "Stéphane-Demilly-1497343097190263",
     "source": "wikidata",
     "reason": "not a Facebook page: Stéphane-Demilly-1497343097190263"
-   },
-   {
-    "id": "20040T",
-    "nom": "Alain Duffourg",
-    "platform": "website",
-    "value": "http://www.senat.fr/senateur/duffourg_alain20040t.html",
-    "source": "wikidata",
-    "reason": "institution or party site, not the senator's own: http://www.senat.fr/senateur/duffourg_alain20040t.html"
    },
    {
     "id": "11048N",
@@ -1728,6 +1709,11 @@
     "id": "20070A",
     "url": "http://www.thierrycozic.fr/",
     "error": "HTTP 403"
+   },
+   {
+    "id": "19820Y",
+    "url": "https://herve-gille.fr/",
+    "error": "fetch failed for https://herve-gille.fr/"
    },
    {
     "id": "19413M",
@@ -1888,6 +1874,11 @@
     "id": "20264J",
     "url": "https://www.yanchantrel.com/",
     "error": "fetch failed for https://www.yanchantrel.com/"
+   },
+   {
+    "id": "21095P",
+    "url": "http://www.stasassocies.com/",
+    "error": "The operation was aborted due to timeout for http://www.stasassocies.com/"
    },
    {
     "id": "21094N",
