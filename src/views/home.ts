@@ -1,74 +1,94 @@
-// Front page, top to bottom: the polls and on to the first round (on the dark hero, under the day's headline);
-// one quiet line for the quiz; the reader's own town (when known); the note of the day (key
-// takeaways, polls, what changed, stories, posts); two widgets, the Assembly's 577 seats and the shift map.
-// The parts are built in views/hero-day.ts.
+// Front page, top to bottom: what the site is and where to start (on the dark hero, drawn at once, no data to wait
+// for), then the day's updates, the note of the day and the polls carried forward to the first round; the reader's
+// own town (when known); two widgets, the readers' live map and the shift map.
+// Order of loading: the words and doors first; the polls next (the chart and the forecast); the maps, the MPs and
+// the shift data last, once the first screen is up. The parts are built in views/hero-day.ts.
 import { loadMarkets, loadPolls } from "../data";
 import { L, fmtDate } from "../i18n";
 import { registerParties } from "../lib/candidates";
-import { getHome } from "../lib/cloud";
+import { getHome, onHome } from "../lib/cloud";
 import { average, latestPollDate, pollsInWindow, WINDOW } from "../lib/polls";
 import { colon } from "../lib/format";
 import { esc, safeUrl } from "../util";
 import { mpChip, townBrief } from "./brief";
-import { bindSearch, byTownHall, depOf, eventItem, loadDepartmentTowns, loadTownBundle, searchBox, townExtra, upcoming } from "./explore";
+import { byTownHall, depOf, eventItem, loadDepartmentTowns, loadTownBundle, townExtra, upcoming } from "./explore";
 import { fetchJson } from "../data";
 import { armsSlot, loadCommuneArms, loadDepartmentArms, paintArms } from "../lib/arms";
 import { mountForecastChart, scenarioForecast, scenarioFromUrl } from "./forecast-chart";
-import { forecastLine, heroDay } from "./hero-day";
+import { forecastLine, heroHead, heroWidgets, paintFreshness, startHead } from "./hero-day";
 import { mountOcean } from "../lib/ocean";
 import { mountEdition } from "./edition";
 import { mountDayUpdates } from "./day-updates";
-import { mountDebtStrip } from "./economy";
 import { mountFox } from "../lib/fox-pet";
 
 export async function renderHome(app: HTMLElement) {
-  const [polls, markets, hero] = await Promise.all([loadPolls("2027"), loadMarkets().catch(() => null), heroDay()]);
-  registerParties(polls.parties);
-  const latest = latestPollDate(polls.firstRound);
-  const now = average(polls.firstRound, latest);
-  const nPolls = pollsInWindow(polls.firstRound, latest).length;
   const home = getHome();
-
   app.innerHTML = `
     <section class="page home">
       <section class="hero-x hday" aria-labelledby="hday-title">
-        <div class="hday-top">${hero.headHtml}${hero.artHtml}</div>
+        <div class="hday-top">${heroHead()}<figure class="hday-art hw-fig is-waiting" aria-hidden="true"></figure></div>
         <div class="hday-chart">
           <section id="day-updates" class="ed ed-updates" aria-label="${L("Du nouveau aujourd’hui", "What’s new today")}"></section>
           <div class="ed-wrap"><div class="ed-perch"></div>
           <section id="edition" class="ed" aria-label="${L("L’édition du jour", "The day’s edition")}"></section></div>
-          <section class="ed ed-pollbox" aria-labelledby="ed-pollbox-k">
-            <div class="ed-nav"><span></span><p class="ed-k" id="ed-pollbox-k"><b>${L("Les sondages", "The polls")}</b><span>${L("Moyenne au", "Average as of")} ${esc(fmtDate(latest))}</span></p><span></span></div>
-            <div id="trend" class="reveal"></div>
-            <div id="hq-num">${forecastLine(scenarioForecast(polls, markets, scenarioFromUrl()))}</div>
+          <section class="ed ed-pollbox" aria-labelledby="ed-pollbox-k" aria-busy="true">
+            <div class="ed-nav"><span></span><p class="ed-k" id="ed-pollbox-k"><b>${L("Les sondages", "The polls")}</b><span id="pollbox-date"></span></p><span></span></div>
+            <div id="trend" class="reveal is-waiting"><p class="hday-small hday-wait">${L("Chargement des sondages…", "Loading the polls…")}</p></div>
+            <div id="hq-num"></div>
             <div id="hq-foot" class="hday-small"></div>
           </section>
         </div>
+        <div class="town-strip" id="town-strip"></div>
         <div class="px-edge" aria-hidden="true"></div>
       </section>
 
-      <p class="box quiz-line"><b>${L("Le quiz : qui vous ressemble ?", "The quiz: who is closest to you?")}</b> <span>${L("Douze questions tirées au sort (votes, programmes, annonces), et le candidat le plus proche de vous.", "Twelve questions drawn at random (votes, programs, announcements), and the candidate closest to you.")}</span> <a class="button" href="#/quiz">${L("Faire le quiz", "Take the quiz")}</a></p>
-
       <div id="mine"></div>
 
-      <div class="hw-row">
-        ${hero.parliamentHtml}
-        ${hero.shiftsHtml}
-      </div>
+      <div class="hw-row" id="hw-row"></div>
       <div id="home-debt"></div>
     </section>`;
-  hero.start(app);
+  startHead(app);
   mountOcean(app.querySelector<HTMLElement>(".hday")!);
   void mountDayUpdates(app.querySelector<HTMLElement>("#day-updates")!);
   void mountEdition(app.querySelector<HTMLElement>("#edition")!);
-  void mountDebtStrip(app.querySelector<HTMLElement>("#home-debt")!);
   // the fox lives on the note of the day's top edge (its own perch, so changing day doesn't redraw it)
   const perch = app.querySelector<HTMLElement>(".ed-perch");
   if (perch) mountFox(perch);
-  if (home?.code) drawMine(app.querySelector<HTMLElement>("#mine")!, home.code, home.commune ?? home.code);
-  else drawFindTown(app.querySelector<HTMLElement>("#mine")!);
+  if (home?.code) void drawMine(app.querySelector<HTMLElement>("#mine")!, home.code, home.commune ?? home.code);
+  // the polls next; the maps and the debt strip once the browser is free (they sit lower down)
+  void drawPolls(app);
+  const later = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => void }).requestIdleCallback;
+  const rest = () => { if (!document.body.contains(app.querySelector(".hday"))) return; void drawWidgets(app); void drawTown(app); void import("./economy").then((m) => m.mountDebtStrip(app.querySelector<HTMLElement>("#home-debt")!)).catch(() => {}); };
+  if (later) later(rest, { timeout: 1500 }); else setTimeout(rest, 300);
+}
 
-  // ---------- polls chart with the projection to election day and the scenarios ----------
+/** The poll average carried forward to the first round, the forecast line under it, and the method folded below. */
+async function drawPolls(app: HTMLElement) {
+  const box = app.querySelector<HTMLElement>(".ed-pollbox");
+  const trendBox = app.querySelector<HTMLElement>("#trend");
+  if (!box || !trendBox) return;
+  let polls, markets;
+  try {
+    [polls, markets] = await Promise.all([loadPolls("2027"), loadMarkets().catch(() => null)]);
+  } catch {
+    if (!document.body.contains(box)) return;
+    box.removeAttribute("aria-busy");
+    trendBox.innerHTML = `<p class="hday-small">${L("Les sondages n’ont pas pu être chargés. Ils restent consultables sur", "The polls could not be loaded. They are still on")} <a href="#/sondages">${L("la page des sondages", "the polls page")}</a>.</p>`;
+    return;
+  }
+  if (!document.body.contains(box)) return; // the reader left the page meanwhile
+  registerParties(polls.parties);
+  const latest = latestPollDate(polls.firstRound);
+  const now = average(polls.firstRound, latest);
+  const nPolls = pollsInWindow(polls.firstRound, latest).length;
+  app.querySelector("#pollbox-date")!.textContent = `${L("Moyenne au", "Average as of")} ${fmtDate(latest)}`;
+  paintFreshness(app, latest);
+  const num = app.querySelector<HTMLElement>("#hq-num");
+  if (num) num.innerHTML = forecastLine(scenarioForecast(polls, markets, scenarioFromUrl()));
+  trendBox.innerHTML = "";
+  trendBox.classList.remove("is-waiting");
+  box.removeAttribute("aria-busy");
+
   // five months back on a wide screen, about three on a phone: the projection to the first round gets as much room
   const from = shiftDays(latest, window.innerWidth < 640 ? -100 : -150);
   // every candidate in the model (polled at least FIELD_MIN_POLLS times lately), largest first; the chart leaves out
@@ -76,9 +96,7 @@ export async function renderHome(app: HTMLElement) {
   const field = scenarioForecast(polls, markets, []).projection.map((p) => p.name);
   const rank = (n: string) => now.find((r) => r.name === n)?.avg ?? 0;
   const shown = [...field].sort((a, b) => rank(b) - rank(a));
-  const num = app.querySelector<HTMLElement>("#hq-num");
   const foot = app.querySelector<HTMLElement>("#hq-foot")!;
-  const trendBox = app.querySelector<HTMLElement>("#trend")!;
   const redraw = mountForecastChart(trendBox, {
     polls, markets, from: () => from, shown: () => shown, height: 340, after: foot, views: true, minShare: 4,
     onChange: (fc) => { if (num) num.innerHTML = forecastLine(fc, fc.scenarios.length ? scenarioForecast(polls, markets, []) : undefined); },
@@ -95,14 +113,62 @@ export async function renderHome(app: HTMLElement) {
   app.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 }
 
-/** No town set yet: a search box for it, and the comparison of two towns. */
-function drawFindTown(box: HTMLElement) {
-  box.innerHTML = `<section class="card mine mine-find">
-    <header class="card-head"><h2>${L("Et chez vous ?", "What about where you live?")}</h2><a href="#/comparer">${L("Comparer deux communes", "Compare two towns")} →</a></header>
-    <p class="muted small">${L("Vos élus, la sécurité, les écoles, ce que la commune reçoit de l’État, et comment elle se compare aux autres.", "Your officials, safety, schools, what the town gets from the state, and how it compares with others.")}</p>
-    ${searchBox(L("Votre commune ou votre code postal", "Your town or postcode"))}
-  </section>`;
-  bindSearch(box);
+/** The reader's town at night along the foot of the band (a village of France until they claim one); drawn again when
+ *  they claim, change or forget their town. The renderer and its art load only now, after the page is up. */
+async function drawTown(app: HTMLElement) {
+  const host = app.querySelector<HTMLElement>("#town-strip");
+  if (!host) return;
+  let current: { stop: () => void } | null = null;
+  const paint = async () => {
+    const home = getHome();
+    let town = {};
+    let extra: { photo?: { thumb: string; file: string; author?: string; licence?: string; page?: string } | null; arms?: string | null } = {};
+    if (home?.code) {
+      const dep = depOf(home.code);
+      const [bundle, arms] = await Promise.all([loadTownBundle(dep).catch(() => ({})), loadCommuneArms(dep)]);
+      const c = (bundle as Record<string, any>)[home.code]; // eslint-disable-line @typescript-eslint/no-explicit-any
+      town = { code: home.code, dep, pop: c?.population?.value, centroid: c?.centroid };
+      // its photo (the one its card shows) may become its landmark; its coat of arms flies as its flag
+      const img = c?.media?.image;
+      extra = { photo: img?.status === "ok" && img.thumb ? { thumb: img.thumb, file: img.file ?? "", author: img.author, licence: img.licence, page: img.page } : null, arms: arms[home.code] ?? null };
+    }
+    try {
+      const m = await import("../lib/town-strip");
+      if (!document.body.contains(host)) return;
+      current?.stop(); host.replaceChildren(); delete host.dataset.sky;
+      current = await m.mountTownStrip(host, town, extra);
+    } catch { host.remove(); return; } // no art, no strip: the band simply ends as before
+    // the sky: the department's weather this hour (public/data/weather.json, read from GitHub like the polls, so no
+    // weather service learns the reader's town). No town, no weather: the village of the day keeps a clear sky.
+    if (!home?.code) return;
+    const w = await fetchJson<{ departments: Record<string, { town: string; code: string; sky: string; temp: number; time: string }> }>("/data/weather.json").catch(() => null);
+    const d = w?.departments?.[depOf(home.code)];
+    if (!d || !document.body.contains(host)) return;
+    host.dataset.sky = d.sky;
+    const hour = d.time?.slice(11, 16).replace(":", " h ") ?? "";
+    (host.querySelector(".town-notes") ?? host).insertAdjacentHTML("afterbegin", `<p class="town-sky-line"><span>${L("Le ciel", "The sky")} ${esc(L(`à ${d.town}`, `in ${d.town}`))}${d.code === home.code ? "" : L(", près de chez vous", ", near you")}${colon()}${esc(L(SKY[d.sky]?.[0] ?? d.sky, SKY[d.sky]?.[1] ?? d.sky))}, ${d.temp} °C</span><span class="sky-sep"> · </span><span class="sky-when">${esc(hour)} · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></span></p>`);
+  };
+  await paint();
+  const off = onHome(() => { if (!document.body.contains(host)) { current?.stop(); return off(); } void paint(); });
+}
+
+const SKY: Record<string, [string, string]> = {
+  clair: ["dégagé", "clear"], nuages: ["nuageux", "cloudy"], pluie: ["pluie", "rain"], neige: ["neige", "snow"], brouillard: ["brouillard", "fog"], orage: ["orage", "thunderstorm"],
+};
+
+/** The hero's art (the Assembly) and the two widgets at the foot of the page; on failure they simply stay out. */
+async function drawWidgets(app: HTMLElement) {
+  const art = app.querySelector<HTMLElement>(".hday-art");
+  const row = app.querySelector<HTMLElement>("#hw-row");
+  try {
+    const hero = await heroWidgets();
+    if (!art || !row || !document.body.contains(art)) return;
+    art.outerHTML = hero.artHtml;
+    row.innerHTML = hero.parliamentHtml + hero.shiftsHtml;
+    hero.start(app);
+  } catch {
+    art?.remove();
+  }
 }
 
 /** The reader's own town, under the hero: the four-sentence brief, their MPs, shortcuts into the town page. */

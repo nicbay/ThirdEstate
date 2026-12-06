@@ -9,7 +9,7 @@
 // Browser storage stays the source while signed out. On sign-in the two are merged field by field: a field edited
 // in this browser since the account was last saved wins; otherwise the account fills the browser.
 import type { User } from "@supabase/supabase-js";
-import { cloud, currentUser, getHome, onAuth, onHome, setHome, type Home } from "./cloud";
+import { cloud, currentUser, getCloud, getHome, onAuth, onHome, setHome, type Home } from "./cloud";
 
 export interface MyCandidate { slug: string; name: string; at: string }
 export interface QuizResult { code: string; top: { slug: string; name: string; score: number } | null; n: number; at: string }
@@ -139,6 +139,7 @@ export async function setPoliticalConsent(on: boolean) {
 export function rememberSignupConsent(political: boolean) { write(SIGNUP_CONSENT, political ? new Date().toISOString() : null); }
 
 export async function sendSignupLink(email: string, political: boolean) {
+  const cloud = await getCloud();
   if (!cloud) throw new Error("offline");
   rememberSignupConsent(political);
   const { error } = await cloud.auth.signInWithOtp({

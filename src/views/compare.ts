@@ -17,6 +17,7 @@ import { loadStateBalance, type StateBalance } from "./town-state";
 import { loadRankMeta, rankHref, rankIn, rankText, townRankings, townRanks, type Meta } from "../lib/rankings";
 import { REDISTRIBUTION_SOURCE } from "../lib/redistribution";
 import "../styles/rankings.css";
+import { track } from "../lib/track";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Any = any;
@@ -346,7 +347,7 @@ export async function renderCompare(app: HTMLElement, codeA?: string, codeB?: st
   if (!a) {
     app.innerHTML = `<section class="page compare">${top}
       <div class="cmp-pick card"><p>${L("Choisissez une première commune.", "Pick a first town.")}</p>${searchBox(L("Une ville, un code postal", "A town, a postcode"))}</div></section>`;
-    bindSearch(app, (c) => (location.hash = `#/comparer/${c}`));
+    bindSearch(app, (c) => (location.hash = `#/comparer/${c}`), "compare");
     void fillFlags(app);
     return;
   }
@@ -359,7 +360,7 @@ export async function renderCompare(app: HTMLElement, codeA?: string, codeB?: st
 
   if (!b) {
     app.innerHTML = `<section class="page compare">${top}${heads}</section>`;
-    bindSearch(app, (c) => (location.hash = `#/comparer/${a.code}/${c}`));
+    bindSearch(app, (c) => (location.hash = `#/comparer/${a.code}/${c}`), "compare");
     void fillFlags(app);
     return;
   }
@@ -413,8 +414,8 @@ export async function renderCompare(app: HTMLElement, codeA?: string, codeB?: st
   // each "change town" box replaces its own side
   const [boxA, boxB] = [app.querySelector<HTMLElement>(".cmp-a"), app.querySelector<HTMLElement>(".cmp-b")];
   void fillFlags(app);
-  if (boxA) bindSearch(boxA, (c) => (location.hash = `#/comparer/${c}/${b.code}`));
-  if (boxB) bindSearch(boxB, (c) => (location.hash = `#/comparer/${a.code}/${c}`));
+  if (boxA) bindSearch(boxA, (c) => (location.hash = `#/comparer/${c}/${b.code}`), "compare");
+  if (boxB) bindSearch(boxB, (c) => (location.hash = `#/comparer/${a.code}/${c}`), "compare");
   // the two balances' labels open the worked calculation
   app.querySelectorAll<HTMLButtonElement>(".cmp-calc-btn").forEach((btn) => btn.addEventListener("click", () => {
     const d = app.querySelector<HTMLDetailsElement>("#cmp-calc");
@@ -424,6 +425,7 @@ export async function renderCompare(app: HTMLElement, codeA?: string, codeB?: st
   }));
   app.querySelectorAll<HTMLDetailsElement>(".cmp-change").forEach((d) => d.addEventListener("toggle", () => { if (d.open) d.querySelector("input")?.focus(); }));
   app.querySelector(".cmp-share")?.addEventListener("click", async () => {
+    track("share_clicked", { page: "compare" });
     try { await navigator.clipboard.writeText(location.href); toast(L("Lien copié", "Link copied"), { uniqueID: "cmp-share" }); }
     catch { toast(location.href, { uniqueID: "cmp-share" }); }
   });

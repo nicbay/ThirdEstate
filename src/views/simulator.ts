@@ -21,6 +21,7 @@ import { SURVEY_SOURCE, TRANSFER_PRESETS, rnSide, transferFor, type Side, type T
 import { cloudEnabled, currentUser, deleteScenario, listScenarios, onAuth, saveScenario, sendLoginLink, signOut, type SavedScenario } from "../lib/cloud";
 import { esc, safeColor } from "../util";
 import "../styles/simulator.css";
+import { track } from "../lib/track";
 
 interface Cand { name: string; share: number; bloc: Bloc | null }
 interface Scenario {
@@ -1122,6 +1123,7 @@ export async function renderSimulator(app: HTMLElement, shared?: string) {
       const name = (box.querySelector<HTMLInputElement>("#save-name")!.value || "Scénario").trim();
       try {
         const saved = await saveScenario<Scenario>(name, structuredClone(s));
+        track("scenario_saved"); // a count only: never the scenario's choices
         if (compare.size < 3) compare.add(saved.id);
         await drawSaves();
         msg(L("Enregistré.", "Saved."));
@@ -1130,7 +1132,7 @@ export async function renderSimulator(app: HTMLElement, shared?: string) {
     const copy = async (link: string) => {
       try { await navigator.clipboard.writeText(link); msg(L("Lien copié.", "Link copied.")); } catch { const inp = box.querySelector<HTMLInputElement>("#share-url")!; inp.value = link; inp.select(); msg(L("Copiez le lien sélectionné.", "Copy the selected link.")); }
     };
-    box.querySelector("#share")!.addEventListener("click", () => copy(shareUrl(s)));
+    box.querySelector("#share")!.addEventListener("click", () => { track("share_clicked", { page: "simulator" }); void copy(shareUrl(s)); });
     box.querySelectorAll<HTMLButtonElement>("[data-link]").forEach((b) => b.addEventListener("click", () => copy(shareUrl(items[Number(b.dataset.link)].sc))));
     box.querySelectorAll<HTMLButtonElement>("[data-load]").forEach((b) => b.addEventListener("click", () => { state = structuredClone(items[Number(b.dataset.load)].sc); renderSimulator(app).then(() => app.querySelector("#sim-app")?.scrollIntoView()); }));
     box.querySelectorAll<HTMLButtonElement>("[data-del]").forEach((b) => b.addEventListener("click", async () => { const it = items[Number(b.dataset.del)]; compare.delete(it.x.id); await deleteScenario(it.x); drawSaves(); }));

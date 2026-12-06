@@ -1,0 +1,1972 @@
+{
+ "palette": "docs/brand/pixel-art/tools/extract.py PALETTE",
+ "scale": "draw at 3x, image-rendering: pixelated",
+ "entries": [
+  {
+   "file": "regions/bretagne-house-1.png",
+   "kind": "building",
+   "style": "bretagne",
+   "role": "house",
+   "size": [
+    36,
+    35
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/bretagne-house-2.png",
+   "kind": "building",
+   "style": "bretagne",
+   "role": "house",
+   "size": [
+    50,
+    46
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/bretagne-house-3.png",
+   "kind": "building",
+   "style": "bretagne",
+   "role": "house",
+   "size": [
+    30,
+    61
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/bretagne-house-4.png",
+   "kind": "building",
+   "style": "bretagne",
+   "role": "house",
+   "size": [
+    43,
+    46
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/bretagne-house-5.png",
+   "kind": "building",
+   "style": "bretagne",
+   "role": "house",
+   "size": [
+    43,
+    61
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/bretagne-mairie.png",
+   "kind": "building",
+   "style": "bretagne",
+   "role": "mairie",
+   "size": [
+    53,
+    61
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/bretagne-church.png",
+   "kind": "building",
+   "style": "bretagne",
+   "role": "church",
+   "size": [
+    47,
+    68
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/bretagne-signature.png",
+   "kind": "building",
+   "style": "bretagne",
+   "role": "signature",
+   "size": [
+    33,
+    60
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/paris-haussmann-house-1.png",
+   "kind": "building",
+   "style": "paris-haussmann",
+   "role": "house",
+   "size": [
+    45,
+    39
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/paris-haussmann-house-2.png",
+   "kind": "building",
+   "style": "paris-haussmann",
+   "role": "house",
+   "size": [
+    50,
+    51
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/paris-haussmann-house-3.png",
+   "kind": "building",
+   "style": "paris-haussmann",
+   "role": "house",
+   "size": [
+    50,
+    41
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/paris-haussmann-house-4.png",
+   "kind": "building",
+   "style": "paris-haussmann",
+   "role": "house",
+   "size": [
+    41,
+    55
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/paris-haussmann-house-5.png",
+   "kind": "building",
+   "style": "paris-haussmann",
+   "role": "house",
+   "size": [
+    50,
+    50
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/paris-haussmann-mairie.png",
+   "kind": "building",
+   "style": "paris-haussmann",
+   "role": "mairie",
+   "size": [
+    54,
+    51
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/paris-haussmann-church.png",
+   "kind": "building",
+   "style": "paris-haussmann",
+   "role": "church",
+   "size": [
+    48,
+    54
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/paris-haussmann-signature.png",
+   "kind": "building",
+   "style": "paris-haussmann",
+   "role": "signature",
+   "size": [
+    50,
+    52
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/banlieue-moderne-house-1.png",
+   "kind": "building",
+   "style": "banlieue-moderne",
+   "role": "house",
+   "size": [
+    47,
+    26
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/banlieue-moderne-house-2.png",
+   "kind": "building",
+   "style": "banlieue-moderne",
+   "role": "house",
+   "size": [
+    52,
+    28
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/banlieue-moderne-house-3.png",
+   "kind": "building",
+   "style": "banlieue-moderne",
+   "role": "house",
+   "size": [
+    50,
+    32
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/banlieue-moderne-house-4.png",
+   "kind": "building",
+   "style": "banlieue-moderne",
+   "role": "house",
+   "size": [
+    46,
+    38
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/banlieue-moderne-house-5.png",
+   "kind": "building",
+   "style": "banlieue-moderne",
+   "role": "house",
+   "size": [
+    49,
+    38
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/banlieue-moderne-mairie.png",
+   "kind": "building",
+   "style": "banlieue-moderne",
+   "role": "mairie",
+   "size": [
+    60,
+    37
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/banlieue-moderne-church.png",
+   "kind": "building",
+   "style": "banlieue-moderne",
+   "role": "church",
+   "size": [
+    44,
+    38
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/banlieue-moderne-signature.png",
+   "kind": "building",
+   "style": "banlieue-moderne",
+   "role": "signature",
+   "size": [
+    50,
+    41
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/nord-flandres-house-1.png",
+   "kind": "building",
+   "style": "nord-flandres",
+   "role": "house",
+   "size": [
+    54,
+    56
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/nord-flandres-house-2.png",
+   "kind": "building",
+   "style": "nord-flandres",
+   "role": "house",
+   "size": [
+    74,
+    55
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/nord-flandres-house-3.png",
+   "kind": "building",
+   "style": "nord-flandres",
+   "role": "house",
+   "size": [
+    43,
+    61
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/nord-flandres-house-4.png",
+   "kind": "building",
+   "style": "nord-flandres",
+   "role": "house",
+   "size": [
+    81,
+    47
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/nord-flandres-house-5.png",
+   "kind": "building",
+   "style": "nord-flandres",
+   "role": "house",
+   "size": [
+    45,
+    61
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/nord-flandres-mairie.png",
+   "kind": "building",
+   "style": "nord-flandres",
+   "role": "mairie",
+   "size": [
+    67,
+    62
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/nord-flandres-church.png",
+   "kind": "building",
+   "style": "nord-flandres",
+   "role": "church",
+   "size": [
+    75,
+    66
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/nord-flandres-signature.png",
+   "kind": "building",
+   "style": "nord-flandres",
+   "role": "signature",
+   "size": [
+    34,
+    66
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/lorraine-champagne-house-1.png",
+   "kind": "building",
+   "style": "lorraine-champagne",
+   "role": "house",
+   "size": [
+    52,
+    40
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/lorraine-champagne-house-2.png",
+   "kind": "building",
+   "style": "lorraine-champagne",
+   "role": "house",
+   "size": [
+    79,
+    43
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/lorraine-champagne-house-3.png",
+   "kind": "building",
+   "style": "lorraine-champagne",
+   "role": "house",
+   "size": [
+    52,
+    45
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/lorraine-champagne-house-4.png",
+   "kind": "building",
+   "style": "lorraine-champagne",
+   "role": "house",
+   "size": [
+    83,
+    44
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/lorraine-champagne-house-5.png",
+   "kind": "building",
+   "style": "lorraine-champagne",
+   "role": "house",
+   "size": [
+    47,
+    45
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/lorraine-champagne-mairie.png",
+   "kind": "building",
+   "style": "lorraine-champagne",
+   "role": "mairie",
+   "size": [
+    64,
+    55
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/lorraine-champagne-church.png",
+   "kind": "building",
+   "style": "lorraine-champagne",
+   "role": "church",
+   "size": [
+    60,
+    54
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/lorraine-champagne-signature.png",
+   "kind": "building",
+   "style": "lorraine-champagne",
+   "role": "signature",
+   "size": [
+    69,
+    44
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/normandie-house-1.png",
+   "kind": "building",
+   "style": "normandie",
+   "role": "house",
+   "size": [
+    57,
+    42
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/normandie-house-2.png",
+   "kind": "building",
+   "style": "normandie",
+   "role": "house",
+   "size": [
+    71,
+    47
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/normandie-house-3.png",
+   "kind": "building",
+   "style": "normandie",
+   "role": "house",
+   "size": [
+    46,
+    49
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/normandie-house-4.png",
+   "kind": "building",
+   "style": "normandie",
+   "role": "house",
+   "size": [
+    69,
+    43
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/normandie-house-5.png",
+   "kind": "building",
+   "style": "normandie",
+   "role": "house",
+   "size": [
+    67,
+    46
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/normandie-mairie.png",
+   "kind": "building",
+   "style": "normandie",
+   "role": "mairie",
+   "size": [
+    61,
+    52
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/normandie-church.png",
+   "kind": "building",
+   "style": "normandie",
+   "role": "church",
+   "size": [
+    53,
+    54
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/normandie-signature.png",
+   "kind": "building",
+   "style": "normandie",
+   "role": "signature",
+   "size": [
+    74,
+    42
+   ],
+   "source": "ai-cut"
+  },
+  {
+   "file": "regions/provence-mediterranee-house-1.png",
+   "kind": "building",
+   "style": "provence-mediterranee",
+   "role": "house",
+   "size": [
+    52,
+    40
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/provence-mediterranee-house-2.png",
+   "kind": "building",
+   "style": "provence-mediterranee",
+   "role": "house",
+   "size": [
+    79,
+    43
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/provence-mediterranee-house-3.png",
+   "kind": "building",
+   "style": "provence-mediterranee",
+   "role": "house",
+   "size": [
+    52,
+    45
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/provence-mediterranee-house-4.png",
+   "kind": "building",
+   "style": "provence-mediterranee",
+   "role": "house",
+   "size": [
+    83,
+    44
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/provence-mediterranee-house-5.png",
+   "kind": "building",
+   "style": "provence-mediterranee",
+   "role": "house",
+   "size": [
+    47,
+    45
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/provence-mediterranee-mairie.png",
+   "kind": "building",
+   "style": "provence-mediterranee",
+   "role": "mairie",
+   "size": [
+    64,
+    55
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/provence-mediterranee-church.png",
+   "kind": "building",
+   "style": "provence-mediterranee",
+   "role": "church",
+   "size": [
+    60,
+    54
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/provence-mediterranee-signature.png",
+   "kind": "building",
+   "style": "provence-mediterranee",
+   "role": "signature",
+   "size": [
+    103,
+    44
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/alsace-house-1.png",
+   "kind": "building",
+   "style": "alsace",
+   "role": "house",
+   "size": [
+    57,
+    42
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/alsace-house-2.png",
+   "kind": "building",
+   "style": "alsace",
+   "role": "house",
+   "size": [
+    71,
+    47
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/alsace-house-3.png",
+   "kind": "building",
+   "style": "alsace",
+   "role": "house",
+   "size": [
+    46,
+    49
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/alsace-house-4.png",
+   "kind": "building",
+   "style": "alsace",
+   "role": "house",
+   "size": [
+    71,
+    47
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/alsace-house-5.png",
+   "kind": "building",
+   "style": "alsace",
+   "role": "house",
+   "size": [
+    67,
+    46
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/alsace-mairie.png",
+   "kind": "building",
+   "style": "alsace",
+   "role": "mairie",
+   "size": [
+    64,
+    55
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/alsace-church.png",
+   "kind": "building",
+   "style": "alsace",
+   "role": "church",
+   "size": [
+    53,
+    54
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/alsace-signature.png",
+   "kind": "building",
+   "style": "alsace",
+   "role": "signature",
+   "size": [
+    71,
+    54
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/pays-basque-bearn-house-1.png",
+   "kind": "building",
+   "style": "pays-basque-bearn",
+   "role": "house",
+   "size": [
+    57,
+    42
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/pays-basque-bearn-house-2.png",
+   "kind": "building",
+   "style": "pays-basque-bearn",
+   "role": "house",
+   "size": [
+    71,
+    47
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/pays-basque-bearn-house-3.png",
+   "kind": "building",
+   "style": "pays-basque-bearn",
+   "role": "house",
+   "size": [
+    46,
+    49
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/pays-basque-bearn-house-4.png",
+   "kind": "building",
+   "style": "pays-basque-bearn",
+   "role": "house",
+   "size": [
+    67,
+    46
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/pays-basque-bearn-house-5.png",
+   "kind": "building",
+   "style": "pays-basque-bearn",
+   "role": "house",
+   "size": [
+    71,
+    47
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/pays-basque-bearn-mairie.png",
+   "kind": "building",
+   "style": "pays-basque-bearn",
+   "role": "mairie",
+   "size": [
+    64,
+    55
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/pays-basque-bearn-church.png",
+   "kind": "building",
+   "style": "pays-basque-bearn",
+   "role": "church",
+   "size": [
+    60,
+    54
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/pays-basque-bearn-signature.png",
+   "kind": "building",
+   "style": "pays-basque-bearn",
+   "role": "signature",
+   "size": [
+    34,
+    40
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/loire-centre-house-1.png",
+   "kind": "building",
+   "style": "loire-centre",
+   "role": "house",
+   "size": [
+    36,
+    35
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/loire-centre-house-2.png",
+   "kind": "building",
+   "style": "loire-centre",
+   "role": "house",
+   "size": [
+    50,
+    46
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/loire-centre-house-3.png",
+   "kind": "building",
+   "style": "loire-centre",
+   "role": "house",
+   "size": [
+    30,
+    61
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/loire-centre-house-4.png",
+   "kind": "building",
+   "style": "loire-centre",
+   "role": "house",
+   "size": [
+    43,
+    46
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/loire-centre-house-5.png",
+   "kind": "building",
+   "style": "loire-centre",
+   "role": "house",
+   "size": [
+    43,
+    61
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/loire-centre-mairie.png",
+   "kind": "building",
+   "style": "loire-centre",
+   "role": "mairie",
+   "size": [
+    53,
+    61
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/loire-centre-church.png",
+   "kind": "building",
+   "style": "loire-centre",
+   "role": "church",
+   "size": [
+    47,
+    68
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/loire-centre-signature.png",
+   "kind": "building",
+   "style": "loire-centre",
+   "role": "signature",
+   "size": [
+    69,
+    44
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/auvergne-massif-central-house-1.png",
+   "kind": "building",
+   "style": "auvergne-massif-central",
+   "role": "house",
+   "size": [
+    36,
+    35
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/auvergne-massif-central-house-2.png",
+   "kind": "building",
+   "style": "auvergne-massif-central",
+   "role": "house",
+   "size": [
+    50,
+    46
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/auvergne-massif-central-house-3.png",
+   "kind": "building",
+   "style": "auvergne-massif-central",
+   "role": "house",
+   "size": [
+    30,
+    61
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/auvergne-massif-central-house-4.png",
+   "kind": "building",
+   "style": "auvergne-massif-central",
+   "role": "house",
+   "size": [
+    43,
+    46
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/auvergne-massif-central-house-5.png",
+   "kind": "building",
+   "style": "auvergne-massif-central",
+   "role": "house",
+   "size": [
+    43,
+    61
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/auvergne-massif-central-mairie.png",
+   "kind": "building",
+   "style": "auvergne-massif-central",
+   "role": "mairie",
+   "size": [
+    53,
+    61
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/auvergne-massif-central-church.png",
+   "kind": "building",
+   "style": "auvergne-massif-central",
+   "role": "church",
+   "size": [
+    47,
+    68
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/auvergne-massif-central-signature.png",
+   "kind": "building",
+   "style": "auvergne-massif-central",
+   "role": "signature",
+   "size": [
+    36,
+    35
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/corse-house-1.png",
+   "kind": "building",
+   "style": "corse",
+   "role": "house",
+   "size": [
+    30,
+    61
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/corse-house-2.png",
+   "kind": "building",
+   "style": "corse",
+   "role": "house",
+   "size": [
+    43,
+    61
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/corse-house-3.png",
+   "kind": "building",
+   "style": "corse",
+   "role": "house",
+   "size": [
+    50,
+    46
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/corse-house-4.png",
+   "kind": "building",
+   "style": "corse",
+   "role": "house",
+   "size": [
+    36,
+    35
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/corse-house-5.png",
+   "kind": "building",
+   "style": "corse",
+   "role": "house",
+   "size": [
+    43,
+    46
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/corse-mairie.png",
+   "kind": "building",
+   "style": "corse",
+   "role": "mairie",
+   "size": [
+    53,
+    61
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/corse-church.png",
+   "kind": "building",
+   "style": "corse",
+   "role": "church",
+   "size": [
+    47,
+    68
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/corse-signature.png",
+   "kind": "building",
+   "style": "corse",
+   "role": "signature",
+   "size": [
+    33,
+    60
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/sud-ouest-house-1.png",
+   "kind": "building",
+   "style": "sud-ouest",
+   "role": "house",
+   "size": [
+    54,
+    56
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/sud-ouest-house-2.png",
+   "kind": "building",
+   "style": "sud-ouest",
+   "role": "house",
+   "size": [
+    74,
+    55
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/sud-ouest-house-3.png",
+   "kind": "building",
+   "style": "sud-ouest",
+   "role": "house",
+   "size": [
+    43,
+    61
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/sud-ouest-house-4.png",
+   "kind": "building",
+   "style": "sud-ouest",
+   "role": "house",
+   "size": [
+    81,
+    47
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/sud-ouest-house-5.png",
+   "kind": "building",
+   "style": "sud-ouest",
+   "role": "house",
+   "size": [
+    45,
+    61
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/sud-ouest-mairie.png",
+   "kind": "building",
+   "style": "sud-ouest",
+   "role": "mairie",
+   "size": [
+    67,
+    62
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/sud-ouest-church.png",
+   "kind": "building",
+   "style": "sud-ouest",
+   "role": "church",
+   "size": [
+    75,
+    66
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/sud-ouest-signature.png",
+   "kind": "building",
+   "style": "sud-ouest",
+   "role": "signature",
+   "size": [
+    34,
+    66
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/rhone-dauphine-house-1.png",
+   "kind": "building",
+   "style": "rhone-dauphine",
+   "role": "house",
+   "size": [
+    45,
+    39
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/rhone-dauphine-house-2.png",
+   "kind": "building",
+   "style": "rhone-dauphine",
+   "role": "house",
+   "size": [
+    50,
+    51
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/rhone-dauphine-house-3.png",
+   "kind": "building",
+   "style": "rhone-dauphine",
+   "role": "house",
+   "size": [
+    50,
+    41
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/rhone-dauphine-house-4.png",
+   "kind": "building",
+   "style": "rhone-dauphine",
+   "role": "house",
+   "size": [
+    41,
+    55
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/rhone-dauphine-house-5.png",
+   "kind": "building",
+   "style": "rhone-dauphine",
+   "role": "house",
+   "size": [
+    50,
+    50
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/rhone-dauphine-mairie.png",
+   "kind": "building",
+   "style": "rhone-dauphine",
+   "role": "mairie",
+   "size": [
+    54,
+    51
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/rhone-dauphine-church.png",
+   "kind": "building",
+   "style": "rhone-dauphine",
+   "role": "church",
+   "size": [
+    48,
+    54
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/rhone-dauphine-signature.png",
+   "kind": "building",
+   "style": "rhone-dauphine",
+   "role": "signature",
+   "size": [
+    43,
+    61
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/bourgogne-jura-house-1.png",
+   "kind": "building",
+   "style": "bourgogne-jura",
+   "role": "house",
+   "size": [
+    52,
+    40
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/bourgogne-jura-house-2.png",
+   "kind": "building",
+   "style": "bourgogne-jura",
+   "role": "house",
+   "size": [
+    79,
+    43
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/bourgogne-jura-house-3.png",
+   "kind": "building",
+   "style": "bourgogne-jura",
+   "role": "house",
+   "size": [
+    52,
+    45
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/bourgogne-jura-house-4.png",
+   "kind": "building",
+   "style": "bourgogne-jura",
+   "role": "house",
+   "size": [
+    83,
+    44
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/bourgogne-jura-house-5.png",
+   "kind": "building",
+   "style": "bourgogne-jura",
+   "role": "house",
+   "size": [
+    47,
+    45
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/bourgogne-jura-mairie.png",
+   "kind": "building",
+   "style": "bourgogne-jura",
+   "role": "mairie",
+   "size": [
+    64,
+    55
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/bourgogne-jura-church.png",
+   "kind": "building",
+   "style": "bourgogne-jura",
+   "role": "church",
+   "size": [
+    60,
+    54
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/bourgogne-jura-signature.png",
+   "kind": "building",
+   "style": "bourgogne-jura",
+   "role": "signature",
+   "size": [
+    69,
+    44
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/languedoc-roussillon-house-1.png",
+   "kind": "building",
+   "style": "languedoc-roussillon",
+   "role": "house",
+   "size": [
+    52,
+    40
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/languedoc-roussillon-house-2.png",
+   "kind": "building",
+   "style": "languedoc-roussillon",
+   "role": "house",
+   "size": [
+    79,
+    43
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/languedoc-roussillon-house-3.png",
+   "kind": "building",
+   "style": "languedoc-roussillon",
+   "role": "house",
+   "size": [
+    52,
+    45
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/languedoc-roussillon-house-4.png",
+   "kind": "building",
+   "style": "languedoc-roussillon",
+   "role": "house",
+   "size": [
+    83,
+    44
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/languedoc-roussillon-house-5.png",
+   "kind": "building",
+   "style": "languedoc-roussillon",
+   "role": "house",
+   "size": [
+    47,
+    45
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/languedoc-roussillon-mairie.png",
+   "kind": "building",
+   "style": "languedoc-roussillon",
+   "role": "mairie",
+   "size": [
+    64,
+    55
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/languedoc-roussillon-church.png",
+   "kind": "building",
+   "style": "languedoc-roussillon",
+   "role": "church",
+   "size": [
+    60,
+    54
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/languedoc-roussillon-signature.png",
+   "kind": "building",
+   "style": "languedoc-roussillon",
+   "role": "signature",
+   "size": [
+    34,
+    66
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/alpes-savoie-house-1.png",
+   "kind": "building",
+   "style": "alpes-savoie",
+   "role": "house",
+   "size": [
+    57,
+    42
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/alpes-savoie-house-2.png",
+   "kind": "building",
+   "style": "alpes-savoie",
+   "role": "house",
+   "size": [
+    71,
+    47
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/alpes-savoie-house-3.png",
+   "kind": "building",
+   "style": "alpes-savoie",
+   "role": "house",
+   "size": [
+    46,
+    49
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/alpes-savoie-house-4.png",
+   "kind": "building",
+   "style": "alpes-savoie",
+   "role": "house",
+   "size": [
+    67,
+    46
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/alpes-savoie-house-5.png",
+   "kind": "building",
+   "style": "alpes-savoie",
+   "role": "house",
+   "size": [
+    79,
+    43
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/alpes-savoie-mairie.png",
+   "kind": "building",
+   "style": "alpes-savoie",
+   "role": "mairie",
+   "size": [
+    64,
+    55
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/alpes-savoie-church.png",
+   "kind": "building",
+   "style": "alpes-savoie",
+   "role": "church",
+   "size": [
+    53,
+    54
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/alpes-savoie-signature.png",
+   "kind": "building",
+   "style": "alpes-savoie",
+   "role": "signature",
+   "size": [
+    83,
+    44
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/outre-mer-house-1.png",
+   "kind": "building",
+   "style": "outre-mer",
+   "role": "house",
+   "size": [
+    52,
+    40
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/outre-mer-house-2.png",
+   "kind": "building",
+   "style": "outre-mer",
+   "role": "house",
+   "size": [
+    79,
+    43
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/outre-mer-house-3.png",
+   "kind": "building",
+   "style": "outre-mer",
+   "role": "house",
+   "size": [
+    52,
+    45
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/outre-mer-house-4.png",
+   "kind": "building",
+   "style": "outre-mer",
+   "role": "house",
+   "size": [
+    83,
+    44
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/outre-mer-house-5.png",
+   "kind": "building",
+   "style": "outre-mer",
+   "role": "house",
+   "size": [
+    47,
+    45
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/outre-mer-mairie.png",
+   "kind": "building",
+   "style": "outre-mer",
+   "role": "mairie",
+   "size": [
+    64,
+    55
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/outre-mer-church.png",
+   "kind": "building",
+   "style": "outre-mer",
+   "role": "church",
+   "size": [
+    60,
+    54
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/outre-mer-signature.png",
+   "kind": "building",
+   "style": "outre-mer",
+   "role": "signature",
+   "size": [
+    103,
+    49
+   ],
+   "source": "ai-recoloured"
+  },
+  {
+   "file": "regions/alpes-savoie-snow-house-1.png",
+   "kind": "building",
+   "style": "alpes-savoie-snow",
+   "role": "house",
+   "snow": true,
+   "source": "ai-recoloured",
+   "size": [
+    57,
+    42
+   ]
+  },
+  {
+   "file": "regions/alpes-savoie-snow-house-2.png",
+   "kind": "building",
+   "style": "alpes-savoie-snow",
+   "role": "house",
+   "snow": true,
+   "source": "ai-recoloured",
+   "size": [
+    71,
+    47
+   ]
+  },
+  {
+   "file": "regions/alpes-savoie-snow-house-3.png",
+   "kind": "building",
+   "style": "alpes-savoie-snow",
+   "role": "house",
+   "snow": true,
+   "source": "ai-recoloured",
+   "size": [
+    46,
+    49
+   ]
+  },
+  {
+   "file": "regions/alpes-savoie-snow-house-4.png",
+   "kind": "building",
+   "style": "alpes-savoie-snow",
+   "role": "house",
+   "snow": true,
+   "source": "ai-recoloured",
+   "size": [
+    67,
+    46
+   ]
+  },
+  {
+   "file": "regions/alpes-savoie-snow-house-5.png",
+   "kind": "building",
+   "style": "alpes-savoie-snow",
+   "role": "house",
+   "snow": true,
+   "source": "ai-recoloured",
+   "size": [
+    79,
+    43
+   ]
+  },
+  {
+   "file": "regions/alpes-savoie-snow-mairie.png",
+   "kind": "building",
+   "style": "alpes-savoie-snow",
+   "role": "mairie",
+   "snow": true,
+   "source": "ai-recoloured",
+   "size": [
+    64,
+    55
+   ]
+  },
+  {
+   "file": "regions/alpes-savoie-snow-church.png",
+   "kind": "building",
+   "style": "alpes-savoie-snow",
+   "role": "church",
+   "snow": true,
+   "source": "ai-recoloured",
+   "size": [
+    53,
+    54
+   ]
+  },
+  {
+   "file": "regions/alpes-savoie-snow-signature.png",
+   "kind": "building",
+   "style": "alpes-savoie-snow",
+   "role": "signature",
+   "snow": true,
+   "source": "ai-recoloured",
+   "size": [
+    83,
+    44
+   ]
+  },
+  {
+   "file": "landmarks/assemblee-nationale.png",
+   "kind": "landmark",
+   "city": "assemblee-nationale",
+   "size": [
+    105,
+    72
+   ],
+   "source": "ai-cut",
+   "fallback": true
+  },
+  {
+   "file": "landmarks/bordeaux.png",
+   "kind": "landmark",
+   "city": "bordeaux",
+   "size": [
+    138,
+    76
+   ],
+   "source": "code-drawn",
+   "fallback": false
+  },
+  {
+   "file": "landmarks/lille.png",
+   "kind": "landmark",
+   "city": "lille",
+   "size": [
+    44,
+    132
+   ],
+   "source": "code-drawn",
+   "fallback": false
+  },
+  {
+   "file": "landmarks/lyon.png",
+   "kind": "landmark",
+   "city": "lyon",
+   "size": [
+    110,
+    77
+   ],
+   "source": "code-drawn",
+   "fallback": false
+  },
+  {
+   "file": "landmarks/marseille.png",
+   "kind": "landmark",
+   "city": "marseille",
+   "size": [
+    96,
+    104
+   ],
+   "source": "code-drawn",
+   "fallback": false
+  },
+  {
+   "file": "landmarks/mont-saint-michel.png",
+   "kind": "landmark",
+   "city": "mont-saint-michel",
+   "size": [
+    124,
+    116
+   ],
+   "source": "code-drawn",
+   "fallback": false
+  },
+  {
+   "file": "landmarks/montpellier.png",
+   "kind": "landmark",
+   "city": "montpellier",
+   "size": [
+    68,
+    70
+   ],
+   "source": "code-drawn",
+   "fallback": false
+  },
+  {
+   "file": "landmarks/nantes.png",
+   "kind": "landmark",
+   "city": "nantes",
+   "size": [
+    126,
+    65
+   ],
+   "source": "code-drawn",
+   "fallback": false
+  },
+  {
+   "file": "landmarks/nice.png",
+   "kind": "landmark",
+   "city": "nice",
+   "size": [
+    112,
+    78
+   ],
+   "source": "code-drawn",
+   "fallback": false
+  },
+  {
+   "file": "landmarks/nimes.png",
+   "kind": "landmark",
+   "city": "nimes",
+   "size": [
+    122,
+    54
+   ],
+   "source": "code-drawn",
+   "fallback": false
+  },
+  {
+   "file": "landmarks/paris.png",
+   "kind": "landmark",
+   "city": "paris",
+   "size": [
+    66,
+    132
+   ],
+   "source": "code-drawn",
+   "fallback": false
+  },
+  {
+   "file": "landmarks/reims.png",
+   "kind": "landmark",
+   "city": "reims",
+   "size": [
+    66,
+    106
+   ],
+   "source": "code-drawn",
+   "fallback": false
+  },
+  {
+   "file": "landmarks/strasbourg.png",
+   "kind": "landmark",
+   "city": "strasbourg",
+   "size": [
+    52,
+    131
+   ],
+   "source": "code-drawn",
+   "fallback": false
+  },
+  {
+   "file": "landmarks/toulouse.png",
+   "kind": "landmark",
+   "city": "toulouse",
+   "size": [
+    60,
+    128
+   ],
+   "source": "code-drawn",
+   "fallback": false
+  },
+  {
+   "file": "ranges/alpes.png",
+   "kind": "range",
+   "name": "alpes",
+   "size": [
+    480,
+    50
+   ],
+   "tiles": true,
+   "source": "code-drawn"
+  },
+  {
+   "file": "ranges/campagne.png",
+   "kind": "range",
+   "name": "campagne",
+   "size": [
+    480,
+    50
+   ],
+   "tiles": true,
+   "source": "code-drawn"
+  },
+  {
+   "file": "ranges/corse.png",
+   "kind": "range",
+   "name": "corse",
+   "size": [
+    480,
+    50
+   ],
+   "tiles": true,
+   "source": "code-drawn"
+  },
+  {
+   "file": "ranges/cote-bretagne.png",
+   "kind": "range",
+   "name": "cote-bretagne",
+   "size": [
+    480,
+    50
+   ],
+   "tiles": true,
+   "source": "code-drawn"
+  },
+  {
+   "file": "ranges/cote-normande.png",
+   "kind": "range",
+   "name": "cote-normande",
+   "size": [
+    480,
+    50
+   ],
+   "tiles": true,
+   "source": "code-drawn"
+  },
+  {
+   "file": "ranges/jura.png",
+   "kind": "range",
+   "name": "jura",
+   "size": [
+    480,
+    50
+   ],
+   "tiles": true,
+   "source": "code-drawn"
+  },
+  {
+   "file": "ranges/massif-central.png",
+   "kind": "range",
+   "name": "massif-central",
+   "size": [
+    480,
+    50
+   ],
+   "tiles": true,
+   "source": "code-drawn"
+  },
+  {
+   "file": "ranges/mer-atlantique.png",
+   "kind": "range",
+   "name": "mer-atlantique",
+   "size": [
+    480,
+    50
+   ],
+   "tiles": true,
+   "source": "code-drawn"
+  },
+  {
+   "file": "ranges/mer-mediterranee.png",
+   "kind": "range",
+   "name": "mer-mediterranee",
+   "size": [
+    480,
+    50
+   ],
+   "tiles": true,
+   "source": "code-drawn"
+  },
+  {
+   "file": "ranges/pyrenees.png",
+   "kind": "range",
+   "name": "pyrenees",
+   "size": [
+    480,
+    50
+   ],
+   "tiles": true,
+   "source": "code-drawn"
+  },
+  {
+   "file": "ranges/volcan-outre-mer.png",
+   "kind": "range",
+   "name": "volcan-outre-mer",
+   "size": [
+    480,
+    50
+   ],
+   "tiles": true,
+   "source": "code-drawn"
+  },
+  {
+   "file": "ranges/vosges.png",
+   "kind": "range",
+   "name": "vosges",
+   "size": [
+    480,
+    50
+   ],
+   "tiles": true,
+   "source": "code-drawn"
+  }
+ ]
+}

@@ -9,6 +9,7 @@ import { toast } from "../lib/toast";
 import { detailSheet } from "../lib/sheet";
 import { fetchJson, loadDeputes, type Depute } from "../data";
 import { getHome, setHome } from "../lib/cloud";
+import { track } from "../lib/track";
 import { L, colon, fmtDate, fmtNum, getLang, plural } from "../i18n";
 import { rewind } from "../lib/map";
 import { esc, safeUrl, safeColor } from "../util";
@@ -215,20 +216,37 @@ export async function searchPlaces(q: string): Promise<Place[]> {
   return [...t, ...a].slice(0, 9);
 }
 
+let searchN = 0;
 export function searchBox(placeholder?: string) {
+  const id = `town-sg-${++searchN}`;
+  const label = placeholder ?? L("Une adresse, une ville, un code postal", "An address, a town, a postcode");
   return `<form class="town-search" role="search" autocomplete="off">
-    <input type="search" name="q" placeholder="${esc(placeholder ?? L("Une adresse, une ville, un code postal", "An address, a town, a postcode"))}" aria-label="${L("Rechercher", "Search")}"/>
-    <ul class="suggest" role="listbox" hidden></ul>
+    <input type="search" name="q" placeholder="${esc(label)}" aria-label="${esc(label)}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}"/>
+    <ul class="suggest" id="${id}" role="listbox" aria-label="${L("Communes trouvées", "Towns found")}" hidden></ul>
   </form>`;
 }
-/** Wire the town search boxes under root. By default a pick opens the town page; onPick overrides that (the comparison page). */
-export function bindSearch(root: HTMLElement, onPick?: (code: string) => void) {
+/**
+ * Wire the town search boxes under root. By default a pick opens the town page; onPick overrides that (the
+ * comparison page). Keyboard: arrows move through the suggestions, Enter opens the highlighted one (or the first),
+ * Escape closes the list. `where` only labels the aggregate event (never the town itself).
+ */
+export function bindSearch(root: HTMLElement, onPick?: (code: string) => void, where: "home" | "explorer" | "compare" | "other" = "other") {
   root.querySelectorAll<HTMLFormElement>(".town-search").forEach((form) => {
     const input = form.querySelector("input")!;
     const list = form.querySelector<HTMLUListElement>(".suggest")!;
-    let timer = 0, seq = 0;
+    let timer = 0, seq = 0, active = -1, started = false;
+    const opts = () => [...list.querySelectorAll<HTMLLIElement>("li[role=option]")];
+    const show = (on: boolean) => { list.hidden = !on; input.setAttribute("aria-expanded", String(on)); if (!on) setActive(-1); };
+    const setActive = (n: number) => {
+      const all = opts();
+      active = all.length ? Math.max(-1, Math.min(all.length - 1, n)) : -1;
+      all.forEach((li, i) => li.setAttribute("aria-selected", String(i === active)));
+      const on = all[active];
+      if (on) { input.setAttribute("aria-activedescendant", on.id); on.scrollIntoView({ block: "nearest" }); } else input.removeAttribute("aria-activedescendant");
+    };
     const go = (code: string) => {
-      list.hidden = true;
+      show(false);
+      track("town_selected", { where });
       if (onPick) return onPick(code);
       try { sessionStorage.setItem("te-picked", code); } catch { /* private mode */ }
       location.hash = `#/ville/${code}`;
@@ -236,20 +254,30 @@ export function bindSearch(root: HTMLElement, onPick?: (code: string) => void) {
     input.addEventListener("input", () => {
       clearTimeout(timer);
       const q = input.value.trim();
-      if (q.length < 3) { list.hidden = true; return; }
+      if (!started && q) { started = true; track("town_search_started", { where }); }
+      if (q.length < 3) { show(false); return; }
       timer = window.setTimeout(async () => {
         const my = ++seq;
         try {
           const items = await searchPlaces(q);
           if (my !== seq) return;
-          list.innerHTML = items.map((f, i) => `<li role="option" data-code="${esc(f.code)}" data-i="${i}"><b>${esc(f.label)}</b><span class="muted small">${esc(f.context)}</span></li>`).join("");
-          list.hidden = !items.length;
-          list.querySelectorAll<HTMLLIElement>("li").forEach((li) => li.addEventListener("mousedown", (e) => { e.preventDefault(); go(li.dataset.code!); }));
-        } catch { list.hidden = true; }
+          list.innerHTML = items.map((f, i) => `<li role="option" id="${list.id}-${i}" aria-selected="false" data-code="${esc(f.code)}" data-i="${i}"><b>${esc(f.label)}</b><span class="muted small">${esc(f.context)}</span></li>`).join("")
+            || `<li class="muted small" role="presentation">${L("Aucune commune trouvée", "No town found")}</li>`;
+          show(true);
+          setActive(-1);
+          opts().forEach((li) => li.addEventListener("mousedown", (e) => { e.preventDefault(); go(li.dataset.code!); }));
+        } catch { show(false); }
       }, 220);
     });
-    input.addEventListener("blur", () => setTimeout(() => (list.hidden = true), 150));
-    form.addEventListener("submit", (e) => { e.preventDefault(); const first = list.querySelector<HTMLLIElement>("li"); if (first) go(first.dataset.code!); });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        if (list.hidden) { if (opts().length) show(true); else return; }
+        e.preventDefault();
+        setActive(active + (e.key === "ArrowDown" ? 1 : -1));
+      } else if (e.key === "Escape" && !list.hidden) { e.preventDefault(); show(false); }
+    });
+    input.addEventListener("blur", () => setTimeout(() => show(false), 150));
+    form.addEventListener("submit", (e) => { e.preventDefault(); const pick = opts()[active] ?? opts()[0]; if (pick) go(pick.dataset.code!); });
   });
 }
 
@@ -291,7 +319,7 @@ export async function renderExplorer(app: HTMLElement, dep?: string) {
       </div>
       <p class="source">${L("Contours : geo.api.gouv.fr. Recherche : Base adresse nationale (Géoplateforme). Chiffres : INSEE, SSMSI, Éducation nationale, OFGL.", "Outlines: geo.api.gouv.fr. Search: National address base (Géoplateforme). Figures: INSEE, SSMSI, Ministry of Education, OFGL.")}</p>
     </section>`;
-  bindSearch(app);
+  bindSearch(app, undefined, "explorer");
   // the department: its coat of arms and its MPs, district by district
   void (async () => {
     const card = app.querySelector<HTMLElement>("#dep-card");

@@ -21,6 +21,7 @@ import { foxSvg } from "../lib/fox";
 import { esc, safeColor, safeUrl } from "../util";
 import { photoUrl } from "./deputes";
 import { THEME_COLOR } from "./speeches";
+import { track } from "../lib/track";
 
 type Pos = "P" | "C" | "A";
 type Mode = "s" | "l";
@@ -350,6 +351,7 @@ function bindKeys(stage: HTMLElement, fn: ((e: KeyboardEvent) => void) | null) {
 /** Starts a run in place (another draw, the complete version, a resumed run): the frame is rebuilt. */
 function begin(stage: HTMLElement, d: QuizData, run: Run) {
   st = run;
+  if (run.step === 0 && run.a.size === 0) track("quiz_started"); // a count only: never the answers
   if (location.pathname !== "/quiz" || location.hash) history.replaceState(null, "", "/quiz");
   saveRun(d);
   stage.innerHTML = "";
@@ -621,6 +623,7 @@ function results(stage: HTMLElement, d: QuizData) {
     stage.querySelector("#qz-resume")!.addEventListener("click", () => { s.step = 0; history.replaceState(null, "", "/quiz"); stage.innerHTML = ""; draw(stage, d, -1); });
     return;
   }
+  if (!s.shared) track("quiz_completed"); // a count only: never the answers, the score or the matched candidate
   const order = [...d.candidates].sort((x, y) => spectrumRank(x.pollName) - spectrumRank(y.pollName));
   const scored = d.candidates.map((c) => scoreCand(d, c, a, ownWeight(s.mode)));
   const ranked = scored.filter((r): r is CandScore & { s: number } => r.s != null).sort((x, y) => y.s - x.s || y.n - x.n);
@@ -820,6 +823,7 @@ function results(stage: HTMLElement, d: QuizData) {
   // keep the answers already given: this run only asks what the complete version still needs
   stage.querySelector("#qz-longer")?.addEventListener("click", () => begin(stage, d, { mode: "l", step: 0, a, started: true, ts: moreAsk, all: more }));
   stage.querySelector("#qz-share")!.addEventListener("click", async () => {
+    track("share_clicked", { page: "quiz" });
     const url = `${location.origin}/quiz/${code}`;
     const out = stage.querySelector<HTMLElement>(".qz-copied")!;
     try {
