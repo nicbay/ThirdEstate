@@ -80,7 +80,7 @@ void main(){
   }
   vec2 uv = frag / uRes;
   float dMe = r / uDpr;                             // CSS px from the reader's pixel
-  // no pixels behind the chart or the seats animation: they fade out over a soft edge around each box (CSS px)
+  // no pixels behind the chart: they fade out over a soft edge around it (CSS px)
   vec2 q = max(uMask.xy - frag, frag - uMask.zw) / uDpr;
   vec2 q2 = max(uMask2.xy - frag, frag - uMask2.zw) / uDpr;
   float outside = min(length(max(q, 0.0)) + min(max(q.x, q.y), 0.0), length(max(q2, 0.0)) + min(max(q2.x, q2.y), 0.0));
@@ -163,7 +163,7 @@ export function mountOcean(host: HTMLElement) {
   const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (canHover) host.append(me, say);
   const chart = host.querySelector<HTMLElement>(".hday-chart");
-  const art = host.querySelector<HTMLElement>(".hday-art"), intro = host.querySelector<HTMLElement>(".hday-intro");
+  const art = host.querySelector<HTMLElement>(".hday-town"), intro = host.querySelector<HTMLElement>(".hday-intro");
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // a pixel and its separator are whole screen pixels (cellPx, gapPx), whatever the zoom or the display scaling:
@@ -222,7 +222,7 @@ export function mountOcean(host: HTMLElement) {
     R = Math.max(90, Math.min(wide ? 120 : 104, (room - 6) / 1.6));
     meX = Math.floor(Math.min(r.width * (wide ? 0.8 : 0.84), r.width - R * 0.8 - 6) / cs) * cs;
     meY = Math.floor((R * 0.8 + 3) / cs) * cs;
-    // an easter egg: the reader's pixel hides to the right of the map of France, in the margin when there is one
+    // an easter egg: the reader's pixel hides to the right of the town card, in the margin when there is one
     if (art && wide) {
       const ab = art.getBoundingClientRect();
       R = 84;

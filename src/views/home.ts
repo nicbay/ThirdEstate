@@ -1,8 +1,9 @@
-// Front page, top to bottom: what the site is and where to start (on the dark hero, drawn at once, no data to wait
-// for), then the day's updates, the note of the day and the polls carried forward to the first round; the reader's
-// own town (when known); two widgets, the readers' live map and the shift map.
-// Order of loading: the words and doors first; the polls next (the chart and the forecast); the maps, the MPs and
-// the shift data last, once the first screen is up. The parts are built in views/hero-day.ts.
+// Front page, top to bottom: what the site is and where to start beside the reader's town drawn under its own sky
+// (on the dark hero, drawn at once, no data to wait for), four doors into the rest of the site, then the day's
+// updates, the note of the day and the polls carried forward to the first round; the reader's own town (when known);
+// two widgets, the readers' live map and the shift map.
+// Order of loading: the words and doors first; the polls next (the chart and the forecast); the town's drawing, the
+// maps and the shift data last, once the first screen is up. The parts are built in views/hero-day.ts.
 import { loadMarkets, loadPolls } from "../data";
 import { L, fmtDate } from "../i18n";
 import { registerParties } from "../lib/candidates";
@@ -26,7 +27,7 @@ export async function renderHome(app: HTMLElement) {
   app.innerHTML = `
     <section class="page home">
       <section class="hero-x hday" aria-labelledby="hday-title">
-        <div class="hday-top">${heroHead()}<figure class="hday-art hw-fig is-waiting" aria-hidden="true"></figure></div>
+        ${heroHead()}
         <div class="hday-chart">
           <section id="day-updates" class="ed ed-updates" aria-label="${L("Du nouveau aujourd’hui", "What’s new today")}"></section>
           <div class="ed-wrap"><div class="ed-perch"></div>
@@ -38,7 +39,6 @@ export async function renderHome(app: HTMLElement) {
             <div id="hq-foot" class="hday-small"></div>
           </section>
         </div>
-        <div class="town-strip" id="town-strip"></div>
         <div class="px-edge" aria-hidden="true"></div>
       </section>
 
@@ -113,12 +113,12 @@ async function drawPolls(app: HTMLElement) {
   app.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 }
 
-/** The reader's town at night along the foot of the band (a village of France until they claim one); drawn again when
- *  they claim, change or forget their town. The renderer and its art load only now, after the page is up. */
+/** The reader's town at night at the top of the town card (a village of France until they claim one); drawn again
+ *  when they claim, change or forget their town. The renderer and its art load only now, after the page is up. */
 async function drawTown(app: HTMLElement) {
   const host = app.querySelector<HTMLElement>("#town-strip");
   if (!host) return;
-  let current: { stop: () => void } | null = null;
+  let current: { stop: () => void; notes: HTMLElement } | null = null;
   const paint = async () => {
     const home = getHome();
     let town = {};
@@ -137,10 +137,13 @@ async function drawTown(app: HTMLElement) {
       if (!document.body.contains(host)) return;
       current?.stop(); host.replaceChildren(); delete host.dataset.sky;
       current = await m.mountTownStrip(host, town, extra);
-    } catch { host.remove(); return; } // no art, no strip: the band simply ends as before
+    } catch { host.remove(); return; } // no art, no drawing: the card keeps its words
     // the sky: the department's weather this hour (public/data/weather.json, read from GitHub like the polls, so no
     // weather service learns the reader's town). No town, no weather: the village of the day keeps a clear sky.
-    if (!home?.code) return;
+    if (!home?.code) {
+      current.notes.insertAdjacentHTML("afterbegin", `<p class="town-sky-line">${L("Un village de France, en attendant le vôtre", "A village of France, until yours")}</p>`);
+      return;
+    }
     const w = await fetchJson<{ departments: Record<string, { town: string; code: string; sky: string; temp: number; time: string }> }>("/data/weather.json").catch(() => null);
     const d = w?.departments?.[depOf(home.code)];
     if (!d || !document.body.contains(host)) return;
@@ -156,18 +159,16 @@ const SKY: Record<string, [string, string]> = {
   clair: ["dégagé", "clear"], nuages: ["nuageux", "cloudy"], pluie: ["pluie", "rain"], neige: ["neige", "snow"], brouillard: ["brouillard", "fog"], orage: ["orage", "thunderstorm"],
 };
 
-/** The hero's art (the Assembly) and the two widgets at the foot of the page; on failure they simply stay out. */
+/** The two widgets at the foot of the page; on failure they simply stay out. */
 async function drawWidgets(app: HTMLElement) {
-  const art = app.querySelector<HTMLElement>(".hday-art");
   const row = app.querySelector<HTMLElement>("#hw-row");
   try {
     const hero = await heroWidgets();
-    if (!art || !row || !document.body.contains(art)) return;
-    art.outerHTML = hero.artHtml;
+    if (!row || !document.body.contains(row)) return;
     row.innerHTML = hero.parliamentHtml + hero.shiftsHtml;
     hero.start(app);
   } catch {
-    art?.remove();
+    /* no widgets */
   }
 }
 
