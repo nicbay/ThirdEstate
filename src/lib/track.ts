@@ -11,7 +11,7 @@ export type EventName =
 
 /** The only properties each event may carry, and the only values each may take. */
 const ALLOWED: Record<EventName, Record<string, readonly string[]>> = {
-  primary_cta_click: { action: ["race", "quiz", "town", "my_mp"] },
+  primary_cta_click: { action: ["race", "quiz", "town", "my_mp", "assembly", "how_to_vote", "history", "second_round"] },
   town_search_started: { where: ["home", "explorer", "compare", "other"] },
   town_selected: { where: ["home", "explorer", "compare", "other"] },
   forecast_opened: {},

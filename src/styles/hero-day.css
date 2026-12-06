@@ -49,30 +49,6 @@
 .hds-who i { width: 7px; height: 7px; }
 .hds-who span { font: 600 0.69rem var(--mono); color: var(--ink-3); }
 
-/* the dots (restored from the earlier hero) */
-.hero-dots { width: 100%; height: auto; display: block; overflow: visible; }
-.hero-dots .hd { cursor: pointer; transform: translate(var(--mx), var(--my)) scale(0); transition: transform 1.5s cubic-bezier(0.7, 0, 0.25, 1) var(--dm), opacity 0.3s; }
-.hero-dots.ready .hd { transform: translate(var(--mx), var(--my)) scale(1); }
-.hero-dots.ready.is-hemi .hd { transform: translate(var(--hx), var(--hy)) scale(1.18); transition-delay: var(--dh); }
-.hero-dots .hd:hover { stroke: var(--night-text); stroke-width: 2; }
-.hero-dots .hd-map path { fill: var(--night-panel); stroke: var(--night-rule-2); stroke-width: 0.6; }
-.hero-dots .hd-map, .hero-dots .hd-hemi { transition: opacity 0.9s 0.4s; }
-.hero-dots.is-hemi .hd-map { opacity: 0; transition-delay: 0s; }
-.hero-dots:not(.is-hemi) .hd-hemi { opacity: 0; transition-delay: 0s; }
-.hero-dots .hd-hemi line { stroke: var(--night-label); stroke-dasharray: 3 4; }
-.hd-total { font: 850 64px var(--display); font-stretch: 72%; fill: var(--night-text); letter-spacing: -0.02em; font-variant-numeric: tabular-nums lining-nums; }
-/* the dots sit on the night band in both themes: night colours, not the page's ink */
-.hd-note { font: 500 13px var(--mono); fill: var(--night-label); text-transform: uppercase; letter-spacing: 0.08em; }
-.hd-toggle { display: inline-flex; justify-self: start; border: 2px solid var(--rule-2); padding: 2px; }
-.hd-toggle button { font: 600 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-2); background: none; border: 0; padding: 0.45rem 0.7rem; cursor: pointer; }
-.hw .hd-toggle.hd-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.hd-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.85rem; font: 500 0.72rem var(--mono); color: var(--ink-2); }
-.hd-legend li { display: inline-flex; align-items: center; gap: 0.3rem; }
-.hd-legend i { width: 8px; height: 8px; }
-.hd-legend b { color: var(--ink); font-weight: 600; }
-
-@media (prefers-reduced-motion: reduce) { .hero-dots .hd { transition: none; } }
-
 /* ===================== homepage order: polls hero → quiz line → note of the day → widgets ===================== */
 /* the polls chart sits on the night band: the chart reads its colours from these variables */
 .hday-chart { --ink: var(--night-text); --ink-2: var(--night-text-2); --ink-3: var(--night-text-3); --paper: var(--night); --panel: var(--night-2); --wash: #20243a; --rule: var(--night-rule); --rule-2: var(--night-rule-2); --link: #c4b5ff; --accent: #8f7bff; --far-right: #6a78e0; color: var(--night-text); display: grid; gap: 0.6rem; margin-top: 0.4rem; }
@@ -127,7 +103,6 @@
 .hw .home-arrows { width: 100%; height: auto; max-height: 420px; display: block; }
 .hw .home-arrows .shift-base { fill: var(--panel); stroke: var(--rule-2); stroke-width: 0.8; }
 .hw .home-arrows .arrow { cursor: pointer; }
-.hw-parl .hero-dots { max-height: 420px; }
 /* the national change at each election: one bar per pair, each a button that redraws the map above in place */
 .hw-time { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.4rem; }
 .hw-step { display: grid; place-items: center; width: 32px; height: 44px; padding: 0; font: 700 1rem var(--mono); color: var(--ink); background: none; border: 1px solid var(--rule-2); cursor: pointer; transition: border-color 0.15s, background-color 0.15s; }
@@ -227,8 +202,9 @@
 @media (prefers-reduced-motion: reduce) { .ed.is-in * { animation: none !important; } }
 @media (max-width: 760px) { .ed-body { grid-template-columns: 1fr; } .ed-k { font-size: 0.68rem; } }
 
-/* the hero's opening: what the site is (left), the 577 seats animation (right) */
-.hday-top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; align-items: center; margin-bottom: 1.6rem; }
+/* the hero's opening: what the site is (left), the reader's town (right); one column under 860px */
+.hday-top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; align-items: center; margin-bottom: 1.4rem; }
+@media (max-width: 860px) { .hday-top { grid-template-columns: 1fr; } }
 .hday-intro { display: grid; gap: 0.2rem; align-content: center; }
 .hday .hday-intro h1 { font-size: clamp(2.2rem, 1.3rem + 3.4vw, 4rem); line-height: 0.98; margin: 0.3rem 0 0.8rem; max-width: 14ch; }
 .hday-dek { margin: 0 0 1.1rem; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.18rem); line-height: 1.45; color: var(--night-text-2); max-width: 38ch; }
@@ -237,10 +213,6 @@
 .hday-doors .hday-break { flex-basis: 100%; height: 0; } /* the two main doors on the first line, the others below */
 .hday-doors a:first-child { background: var(--night-text); color: var(--night); border-color: var(--night-text); }
 .hday-doors a:hover, .hday-doors a:focus-visible { border-color: var(--night-text); }
-.hday-art { margin: 0; }
-.hday-art .hero-dots { width: 100%; height: auto; max-height: 440px; }
-.hday-art figcaption { color: var(--night-text-3); }
-@media (max-width: 860px) { .hday-top { grid-template-columns: 1fr; } .hday-art .hero-dots { max-height: 320px; } }
 /* the note of the day: named as such */
 .ed-k { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
 .ed-k b { font: 800 1rem var(--display); letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink); }
@@ -249,9 +221,6 @@
 .ed-wk-go { display: block; text-decoration: none; color: var(--ink-3); font-size: 0.76rem; }
 .ed-wk-go span { display: block; margin-top: 0.3rem; }
 .ed-wk-go:hover span, .ed-wk-go:focus-visible span { color: var(--ink); text-decoration: underline; }
-.hday-art .hd-toggle { border-color: var(--night-rule-2, #3a3f5a); }
-.hday-art .hd-toggle button { color: var(--night-text-2); }
-.hday-art .hd-toggle.hd-toggle button[aria-pressed="true"] { background: var(--night-text); color: var(--night); }
 
 /* the quiz, beside the forecast, in the flag's red */
 /* the quiz is the third way in: outlined, not a second filled button competing with the race */
@@ -305,15 +274,53 @@
 .hday-count time { font: 500 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--night-text-3); }
 @media (max-width: 520px) { .hday-titlerow { grid-template-columns: 1fr; } .hday-count { padding-left: 0; border-left: 0; grid-template-columns: auto 1fr; align-items: end; column-gap: 0.6rem; } .hday-count time { grid-column: 2; } }
 
-/* "Your town": the reader's own entry point, a box on the night band */
-.hday-town { --box-line: var(--night-rule-2, #3a3f5a); --box-bg: color-mix(in srgb, var(--night-2) 88%, transparent); margin-top: 1.1rem; padding: 0.9rem 1rem calc(1rem + var(--box-bar-h)); max-width: 34rem; }
+/* "Your town": the call to action beside the headline, a box on the night band. Its top is the reader's town drawn
+   under its own sky (lib/town-strip.ts, styles/town-sky.css), a village of France until they claim one; under it
+   their town and MP, or the button that opens the town search. */
+.hday-town { --box-line: var(--night-rule-2, #3a3f5a); --box-bg: color-mix(in srgb, var(--night-2) 88%, transparent); display: grid; min-width: 0; padding: 0 0 var(--box-bar-h); }
+/* the drawing keeps its room before it arrives (no jump): the tallest one (a city's landmark and its flag, 157 art
+   pixels at 2x) under two lines of notes. The clouds behind the houses stay inside it (isolation); the drawing
+   stands on the line over the card's text */
+.hday-town .town-strip.town-strip { margin: 0; min-height: 366px; isolation: isolate; border-bottom: 1px solid var(--night-rule-2, #3a3f5a); }
+.hday-town .town-notes { padding: 0 1.1rem 0.5rem; }
+.hday-town-body { padding: 0.9rem 1.1rem 1.1rem; }
 .hday-town-k { margin: 0; font: 500 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--night-text-3); }
-.hday-town h2 { margin: 0.25rem 0 0; font: 700 1.15rem/1.15 var(--display); font-stretch: 85%; color: var(--night-text); text-wrap: balance; }
-.hday-town .town-search { margin-top: 0.7rem; max-width: none; }
-.hday-town .town-search input { font-size: 1rem; padding: 0.7rem 0.9rem 0.7rem 2.7rem; box-shadow: none; border-width: 1px; border-color: var(--night-rule-2, #3a3f5a); }
-.hday-town .town-search input:focus { box-shadow: none; border-color: var(--night-text); }
-.hday-town-me { margin: 0.6rem 0 0; font-size: 0.86rem; color: var(--night-text-2); }
+.hday-town h2 { margin: 0.25rem 0 0; font: 700 1.35rem/1.15 var(--display); font-stretch: 85%; color: var(--night-text); text-wrap: balance; }
+.hday-town h2 a { color: inherit; text-decoration: none; }
+.hday-town h2 a:hover, .hday-town h2 a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+/* the claim: the largest button of the opening, white like the first door */
+.hday-claim { display: flex; align-items: center; justify-content: center; gap: 0.8rem; width: 100%; min-height: 56px; margin-top: 0.8rem; padding: 0 1.2rem; font: 800 1.2rem var(--display); font-stretch: 85%; color: var(--night); background: var(--night-text); border: 0; cursor: pointer; }
+.hday-claim:hover, .hday-claim:focus-visible { background: var(--night-text-2); }
+.hday-claim[hidden] { display: none; }
+.hday-find .town-search { margin-top: 0.7rem; max-width: none; }
+.hday-find .town-search input { font-size: 1rem; padding: 0.7rem 0.9rem 0.7rem 2.7rem; box-shadow: none; border-width: 1px; border-color: var(--night-rule-2, #3a3f5a); }
+.hday-find .town-search input:focus { box-shadow: none; border-color: var(--night-text); }
+.hday-town-me { font-size: 0.86rem; color: var(--night-text-2); }
 .hday-town-me a { color: var(--night-text); }
+@media (max-width: 640px) { .hday-town .town-strip.town-strip { min-height: 290px; } .hday-town-body { padding: 0.8rem 0.9rem 1rem; } }
+
+/* four doors into the rest of the site, on one line under the opening (two by two on a tablet and on a phone, where
+   only their titles show): the site's box, each with its pixel drawing on the paper it was drawn on. Like the note of the day, white
+   paper in the light theme, the band's own ground in the dark one. */
+.hday-next { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin: 0 0 1.4rem; }
+.hday-next a { --box-line: var(--night-rule-2, #3a3f5a); --box-bg: color-mix(in srgb, var(--night-2) 88%, transparent); display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 0.85rem; padding: 0.5rem 0.8rem calc(0.5rem + var(--box-bar-h)) 0.5rem; color: var(--night-text); text-decoration: none;
+  border: 1px solid var(--box-line); border-bottom: 0; background: var(--box-bar) left bottom / 100% var(--box-bar-h) no-repeat border-box, var(--box-bg); transition: background-size 0.15s var(--ease), border-color 0.15s; }
+.hday-next a:hover, .hday-next a:focus-visible { --box-bar-h: 7px; border-color: var(--night-text-3); }
+.hday-next-art { display: grid; place-items: center; height: 80px; background: #f2f0e9; }
+.hday-next-art img { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+.hday-next-text { display: grid; gap: 0.2rem; min-width: 0; }
+.hday-next b { font: 700 1rem/1.2 var(--display); font-stretch: 88%; text-wrap: balance; }
+.hday-next b::after { content: " →"; }
+.hday-next-text > span { font-size: 0.8rem; line-height: 1.35; color: var(--night-text-2); }
+:root[data-theme="light"] .hday-next a { --box-line: #cfcabb; --box-bg: #fff; color: #0d0f1a; }
+:root[data-theme="light"] .hday-next-text > span { color: #474c56; }
+:root[data-theme="light"] .hday-next a:hover, :root[data-theme="light"] .hday-next a:focus-visible { border-color: #686d77; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .hday-next a { --box-line: #cfcabb; --box-bg: #fff; color: #0d0f1a; }
+  :root:not([data-theme]) .hday-next-text > span { color: #474c56; }
+}
+@media (max-width: 1100px) { .hday-next { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .hday-next { gap: 0.5rem; } .hday-next a { grid-template-columns: 1fr; align-content: start; gap: 0.45rem; padding: 0.45rem 0.45rem calc(0.6rem + var(--box-bar-h)); } .hday-next-art { height: 76px; } .hday-next b { font-size: 0.92rem; } .hday-next-text > span { display: none; } }
 
 /* widget: readers this week, the count as the headline */
 .hw-count { font-variant-numeric: tabular-nums; }
@@ -394,11 +401,6 @@
 .ed-city-name { font: 700 1.02rem var(--display); }
 .ed .ed-by { margin: 0; }
 .ed.is-in .lg-row { animation: ed-rise 0.45s ease-out backwards; }
-
-/* the hero's seats legend sits on the night band in both themes: its counts take the band's text colour, not the
-   page's ink (which is dark in light mode and made the numbers vanish) */
-.hday-art .hd-legend { color: var(--night-text-2); }
-.hday-art .hd-legend b { color: var(--night-text); }
 
 /* the debt since the reader arrived (views/economy.ts, mountDebtStrip): one box across the two widgets, the whole
    of it a link to the debt page */
@@ -528,21 +530,20 @@
 .hday-chart .ed-pollbox .scn-more summary { color: var(--ink-2); }
 .hday-chart .ed-pollbox .scn-more a { color: var(--link); }
 
-/* First screen before the data: the words and doors are drawn at once; the art and the chart keep their room
-   (no jump when they arrive). */
-.hday-art.is-waiting { aspect-ratio: 640 / 560; max-height: 440px; }
-@media (max-width: 860px) { .hday-art.is-waiting { max-height: 320px; } }
+/* First screen before the data: the words and doors are drawn at once; the chart keeps its room (no jump when it
+   arrives). */
 #trend.is-waiting { min-height: 340px; display: grid; place-items: center; }
 /* what the numbers rest on, and how fresh they are: one quiet line under the doors */
 .hday-trust { margin: 0.8rem 0 0; font: 500 0.8rem/1.4 var(--mono); color: var(--night-text-2); }
 .hday-trust a { color: var(--night-text); }
 .hday-town-me p { margin: 0; }
 .hday-town-me .hday-me-tools { margin-top: 0.35rem; }
+.hday-town-me .hday-town-mp { margin-top: 0.3rem; font-size: 1rem; color: var(--night-text); }
+.hday-town-me .hday-town-why { margin-top: 0.65rem; line-height: 1.45; }
 .hday-town-me .linkish { font-size: 0.8rem; color: var(--night-text-2); }
 .hday-town-me .linkish:hover, .hday-town-me .linkish:focus-visible { color: var(--night-text); }
 
-/* The reader's town at night, full width along the foot of the band: a canvas at the art's pixel size, scaled by a
-   whole number (src/lib/town-strip.ts sets its size), so it is never smoothed. */
-.town-strip { margin: 1.5rem calc(-1 * max(var(--gutter), calc((var(--vw) - var(--col)) / 2))) 0; line-height: 0; overflow: hidden; display: flex; justify-content: center; pointer-events: none; }
+/* The reader's town at night, at the top of the town card: a canvas at the art's pixel size, scaled by a whole number
+   (src/lib/town-strip.ts sets its size), so it is never smoothed. */
+.town-strip { line-height: 0; overflow: hidden; display: flex; justify-content: center; pointer-events: none; }
 .town-strip canvas { display: block; flex: none; image-rendering: pixelated; image-rendering: crisp-edges; }
-.hero-x .town-strip + .px-edge { margin-top: 0; } /* the village stands on the fade: no band of plain night under the street */
