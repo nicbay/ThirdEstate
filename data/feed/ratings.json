@@ -122,27 +122,6 @@
       },
       "postTime": "2026-11-22T06:30:03.000Z"
     },
-    "yt:u9i0qGniSAo": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-22T10:16:24.102Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.3,
-        "rationale_fr": "Prêts à taux zéro pour les jeunes et hausse de la transmission en franchise à 150 000 euros : mesures de droite libérale-conservatrice sur la propriété.",
-        "rationale_en": "Zero-rate loans for young buyers and a higher tax-free transfer of 150,000 euros: center-right property policy."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Proposition concrète sans rhétorique populiste.",
-        "rationale_en": "Concrete proposal without populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-22T00:30:12.000Z"
-    },
     "yt:lrGNfeNN5dA": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -20597,6 +20576,53 @@
       },
       "check": null,
       "postTime": "2026-12-04T11:00:14.000Z"
+    },
+    "yt:4HhDiFO8qYo": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-06T03:28:57.503Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": 0.7,
+        "rationale_fr": "Critique de l'immigration de travail et explication des métiers en tension par le logement, cadrage de droite nationale.",
+        "rationale_en": "Criticizes labour immigration as a fix for hard-to-fill jobs and attributes shortages to housing, a national-right framing."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "simplisme"
+        ],
+        "rationale_fr": "Présente le logement comme explication principale d'un problème complexe, sans nuance.",
+        "rationale_en": "Presents housing as the main explanation of a complex problem without nuance."
+      },
+      "check": null,
+      "postTime": "2026-12-06T03:00:29.000Z"
+    },
+    "bsky:at://did:plc:5s35d5bkcdc4i6msaogvvl7k/app.bsky.feed.post/3n3r23zcpgc2k": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-06T03:28:57.503Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.6,
+        "rationale_fr": "Critique de la réduction des déficits et d'une politique d'austérité, position de gauche anti-austérité.",
+        "rationale_en": "Criticizes deficit reduction and austerity policy, a left-wing anti-austerity position."
+      },
+      "populism": {
+        "score": 0.35,
+        "markers": [
+          "delegitimation",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Qualifie la politique du gouvernement de catastrophe et mobilise la peur plutôt que des arguments chiffrés.",
+        "rationale_en": "Describes the government's policy as a catastrophe and relies on fear rather than detailed arguments."
+      },
+      "check": null,
+      "postTime": "2026-12-03T10:13:48.486Z"
     }
   },
   "failures": {
