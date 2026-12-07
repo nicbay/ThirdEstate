@@ -73,27 +73,6 @@
       },
       "postTime": "2026-11-23T07:20:10.441Z"
     },
-    "yt:RGNpmm06Pys": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-23T08:11:23.442Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.5,
-        "rationale_fr": "Aide conditionnée à la « valeur travail », argument typique de la droite conservatrice, sans remise en cause des équilibres économiques.",
-        "rationale_en": "Aid tied to the 'value of work', a conservative right argument, without challenging economic balances."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Annonce d'une mesure concrète, sans opposition peuple contre élites.",
-        "rationale_en": "Announces a concrete measure, without people-versus-elites framing."
-      },
-      "check": null,
-      "postTime": "2026-11-23T00:30:01.000Z"
-    },
     "bsky:at://did:plc:zvgnnx7oncrqqqlwmhqiccpv/app.bsky.feed.post/3n2yx6cebi22k": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -20551,6 +20530,27 @@
       },
       "check": null,
       "postTime": "2026-12-04T03:00:13.000Z"
+    },
+    "yt:4cmbgId4LwE": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-07T03:47:47.234Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": 0.8,
+        "rationale_fr": "Le message lie le droit de rester au fait de travailler et de détenir un titre de séjour, sur fond de débat sur l'immigration, positions de droite nationaliste.",
+        "rationale_en": "The message ties the right to stay to holding a residence permit and working, in a debate on immigration, a nationalist right-wing position."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [],
+        "rationale_fr": "Formule tranchée (« Les choses sont très claires ») sans rhétorique anti-élites ni appel au peuple ; faible niveau de simplisme.",
+        "rationale_en": "Categorical phrasing (\"Les choses sont très claires\") without anti-elite or people-versus-elites rhetoric; mild simplism at most."
+      },
+      "check": null,
+      "postTime": "2026-12-05T01:00:01.000Z"
     }
   },
   "failures": {
