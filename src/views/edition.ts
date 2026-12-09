@@ -44,7 +44,9 @@ interface Ledger {
   recap: { polls: { up: Ext | null; down: Ext | null }; markets: { up: Ext | null; down: Ext | null }; newPolls: { pollster: string; end: string; url: string | null }[]; stories: Headline[] } | null;
   table: Row[];
   city: { code: string; name: string; depName: string; arms: string; title: string; link: string; outlet: string } | null;
+  then?: Then | null;
 }
+interface Then { daysOut: number; races: { year: string; asOf: string; polls: number; top: { name: string; poll: number; result: number | null }[]; runoffThen: string[]; runoffActual: string[] }[] }
 interface Edition {
   date: string; head: T; rows: Row[]; provisional?: boolean; insight?: Insight; ledger?: Ledger;
   analysis: { name: string; market: number | null; d1: number | null; d7: number | null; factors: Factor[] }[];
@@ -243,6 +245,29 @@ const linesHtml = (xs: Line[]) => `<ul class="lg-list">${xs.map((l) => `<li>${l.
 const postHtml = (p: NonNullable<Ledger["post"]>) => `<blockquote class="lg-post">${esc(p.text)}</blockquote>
   <span class="ed-src"><a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">@${esc(p.handle)}</a>${p.name ? ` (${esc(p.name)})` : ""} · X${p.outlets.length ? ` · ${L("repris par", "quoted by")} ${esc(p.outlets.join(", "))}` : ""}</span>${!p.outlets.length && p.why ? ` <span class="ed-src">${esc(L(p.why.fr, p.why.en))}</span>` : ""}`;
 
+/** The same point in past races: how often one of the top two in the polls this many days out missed the runoff, and
+ *  per race the two widest gaps between the average then and the result (scripts/daily-brief.ts computes them). */
+function thenHtml(t: Then) {
+  const n = t.races.length;
+  const missed = t.races.filter((r) => r.runoffThen.some((x) => !r.runoffActual.includes(x)));
+  const head = `<p class="lg-then-head">${missed.length
+    ? L(`Sur les ${n} dernières présidentielles, à ${t.daysOut} jours du premier tour, l’un des deux premiers des sondages a manqué le second tour ${missed.length} fois.`, `In the last ${n} presidential races, ${t.daysOut} days before the first round, one of the top two in the polls missed the runoff ${missed.length} times.`)
+    : L(`Sur les ${n} dernières présidentielles, les deux premiers des sondages à ${t.daysOut} jours du vote ont toujours atteint le second tour.`, `In the last ${n} presidential races, the top two in the polls ${t.daysOut} days out always made the runoff.`)}</p>`;
+  const pc = (v: number) => `${dec(v)}${L(" %", "%")}`;
+  const items = t.races.map((r) => {
+    // a then-finalist who missed the runoff is always shown, with the two widest gaps
+    const missedThen = r.runoffThen.filter((x) => !r.runoffActual.includes(x));
+    const byGap = r.top.filter((c) => c.result != null).sort((a, b) => Math.abs(b.result! - b.poll) - Math.abs(a.result! - a.poll));
+    const shown = [...byGap.filter((c) => missedThen.includes(c.name)), ...byGap.filter((c) => !missedThen.includes(c.name))].slice(0, 2);
+    const note = (x: string) => {
+      const rank = r.runoffThen.indexOf(x) === 0 ? L("1er", "1st") : L("2e", "2nd");
+      return L(` (${rank} des sondages, absent du second tour)`, ` (${rank} in the polls, out in the first round)`);
+    };
+    return `<li><b class="lg-then-y">${esc(r.year)}</b> ${shown.map((c) => `${sur(c.name)} ${pc(c.poll)} → <b>${pc(c.result!)}</b>${missedThen.includes(c.name) ? note(c.name) : ""}`).join(" · ")}</li>`;
+  }).join("");
+  return `${head}<ul class="lg-then">${items}</ul><p class="ed-src">${L("Moyenne des sondages sur 30 jours à la même distance du vote, puis le résultat du premier tour.", "Polling average over 30 days at the same distance from the vote, then the first-round result.")} <a href="#/sondages/instituts">${L("Les instituts notés", "Pollster ratings")}</a></p>`;
+}
+
 /** The note's body. A day: our take, then the facts on the left and the table on the right. A week: the brief across
  *  the box, a rule, the polls (table and trend) beside the week's key numbers, then the recap and the facts across the box. */
 function bodyHtml(g: Ledger, s: Pick | null | undefined) {
@@ -258,7 +283,8 @@ function bodyHtml(g: Ledger, s: Pick | null | undefined) {
     ${surprises.length ? row(surprises.length > 1 ? L("Les surprises", "Surprises") : L("La surprise", "Surprise"), linesHtml(surprises)) : ""}
     ${g.declarations?.length ? row(L("Déclarations", "Statements"), linesHtml(g.declarations)) : ""}
     ${g.post ? row(wk ? L("Le post de la semaine", "Post of the week") : L("Le post du jour", "Post of the day"), postHtml(g.post)) : ""}
-    ${row(L("Dynamique", "Momentum"), leadHtml(g))}`;
+    ${row(L("Dynamique", "Momentum"), leadHtml(g))}
+    ${g.then?.races.length ? row(L("À la même époque", "This far out, before"), thenHtml(g.then)) : ""}`;
   const why = (g.notes?.polls ?? []).slice(0, 3).map(noteHtml).join("");
   // a day: our analysis across the whole note, then the facts on the left and the table on the right
   if (!wk) return `${takeRow ? `<div class="lg lg-take">${takeRow}</div>` : ""}<div class="ed-lg"><div class="lg">${facts}</div><div class="lg-side">${why}${tableHtml(g)}</div></div>`;

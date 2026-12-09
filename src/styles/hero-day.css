@@ -289,27 +289,36 @@
   .hday-town-me > .hday-claim { width: 100%; min-width: 0; margin-top: 0.8rem; }
 }
 
-/* the poll race beside the headline (lib/poll-race.ts): the leading candidates' average drawing itself in pixels,
-   names riding at the heads; the stage keeps its room before the polls arrive (no jump) */
-.hday-race { margin: 0; display: grid; gap: 0.6rem; min-width: 0; }
-.hday-race-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--night-rule-2, #3a3f5a); font: 500 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--night-text-2); }
-.hday-race-when { color: var(--night-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.hday-race-stage { position: relative; height: clamp(240px, 26vw, 340px); }
-.hday-race-stage canvas { position: absolute; left: 0; top: 0; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
-.hday-race-axis span { position: absolute; left: 0; transform: translateY(-115%); font: 500 0.66rem var(--mono); color: var(--night-text-3); pointer-events: none; }
-.hday-race-tags { list-style: none; margin: 0; padding: 0; }
-.hday-race.is-ready .hday-race-tags li { position: absolute; left: 0; top: 0; white-space: nowrap; font: 700 0.95rem/1 var(--display); font-stretch: 85%; color: var(--night-text); will-change: transform; }
-.hday-race-tags li b { font-weight: 700; color: var(--c); filter: brightness(1.25); }
-.hday-race-tags li span { margin-left: 0.35rem; font: 700 0.85rem var(--mono); font-variant-numeric: tabular-nums; }
-.hday-race-wait { font: 500 0.8rem var(--mono); color: var(--night-text-3); padding-top: 1rem; }
-.hday-race.is-empty .hday-race-stage { display: none; }
-.hday-race-foot { margin: 0; display: flex; gap: 1.2rem; align-items: baseline; font-size: 0.88rem; }
-.hday-race-foot a { font: 700 0.95rem var(--display); color: var(--night-text); text-decoration: none; }
-.hday-race-foot a:hover, .hday-race-foot a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
-.hday-race-foot .linkish { font-size: 0.8rem; color: var(--night-text-2); }
-.hday-race-foot .linkish[hidden] { display: none; }
-@media (max-width: 860px) { .hday-race-stage { height: 240px; } }
-@media (max-width: 520px) { .hday-race.is-ready .hday-race-tags li { font-size: 0.82rem; } .hday-race-tags li span { font-size: 0.74rem; margin-left: 0.25rem; } }
+/* the map of the day beside the headline (lib/day-map.ts): France in pixels, the candidates' trips blinking in their
+   colours, the day's known events as solid squares; the list under it says what, when, and who reported it. The
+   stage keeps its room before the agenda arrives (no jump). */
+.hday-map { margin: 0; display: grid; gap: 0.55rem; min-width: 0; }
+.hday-map-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--night-rule-2, #3a3f5a); font: 500 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--night-text-2); }
+.hday-map-head time { color: var(--night-text); white-space: nowrap; }
+.hday-map-stage { position: relative; height: clamp(260px, 24vw, 330px); overflow: hidden; }
+.hday-map-stage canvas { position: absolute; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+.hday-map-name { position: absolute; left: 0; top: 0; font: 700 0.78rem/1 var(--mono); white-space: nowrap; text-shadow: 0 1px 0 var(--night), 0 0 3px var(--night); pointer-events: none; }
+.hday-map-tip { position: absolute; left: 0; top: 0; margin: 0; padding: 0.2rem 0.45rem; font: 700 0.78rem var(--mono); color: var(--night-text); background: color-mix(in srgb, var(--night) 85%, transparent); border: 1px solid #46518f; white-space: nowrap; pointer-events: none; }
+.hday-map-tip[hidden] { display: none; }
+.hday-map-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; font-size: 0.84rem; color: var(--night-text-2); max-height: 8.6em; overflow: hidden auto; }
+.hday-map-list li { min-width: 0; display: flex; align-items: baseline; gap: 0.45rem; padding: 0.12rem 0.3rem; border-left: 2px solid transparent; cursor: default; }
+.hday-map-list li.is-on { border-left-color: var(--c); background: color-mix(in srgb, var(--night-2) 70%, transparent); color: var(--night-text); }
+.hday-map-list li:focus-visible { outline: 2px solid var(--night-text); outline-offset: 1px; }
+.hday-map-list .hday-map-what { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hday-map-list b { color: var(--c); }
+.hday-map-list a { flex: none; font: 500 0.72rem var(--mono); color: var(--night-text-3); }
+.hday-map-list a:hover, .hday-map-list a:focus-visible { color: var(--night-text); }
+.hday-map-none { color: var(--night-text-3); font: 500 0.8rem var(--mono); }
+.hday-map i { flex: none; display: inline-block; width: 8px; height: 8px; }
+.hday-map-list i.is-trip { background: var(--c); }
+.hday-map i.is-event { background: #f2c14e; }
+.hday-map-key { margin: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font: 500 0.7rem var(--mono); color: var(--night-text-3); }
+.hday-map-key i { margin-right: 0.4rem; vertical-align: -1px; }
+.hday-map-key i.is-trip { background: var(--night-text); animation: hday-blink 0.84s steps(2, end) infinite; }
+@keyframes hday-blink { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .hday-map-key i.is-trip { animation: none; } }
+.hday-map.is-empty .hday-map-stage { display: none; }
+@media (max-width: 860px) { .hday-map-stage { height: 250px; } }
 /* the drawing keeps room for a village and its notes before it arrives (a city's landmark, taller, grows it; the line
    sits under the fold, so that move goes unseen). The clouds behind the houses stay inside it (isolation); the
    drawing stands on the line over the card's text */
@@ -405,6 +414,11 @@
 .lg-b a { color: var(--ink); text-decoration: none; }
 .lg-b a:hover, .lg-b a:focus-visible { text-decoration: underline; }
 .lg-list, .lg-recap, .lg-recap ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+/* the same point in past races: one line per race, the year in mono */
+.lg-then-head { margin: 0 0 0.45rem; }
+.lg-then { list-style: none; margin: 0 0 0.4rem; padding: 0; display: grid; gap: 0.25rem; font-size: 0.92em; color: var(--ink-2); }
+.lg-then b { color: var(--ink); }
+.lg-then .lg-then-y { display: inline-block; min-width: 3.2em; font: 700 0.8em var(--mono); color: var(--ink-3); }
 .lg-who { white-space: nowrap; }
 .lg-who i { display: inline-block; width: 9px; height: 9px; margin-right: 0.35rem; background: var(--c); }
 .lg-recap > li > span { display: block; font: 600 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-3); }

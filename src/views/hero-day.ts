@@ -59,8 +59,8 @@ const NEXT: { href: string; cta: string; art: string; w: number; h: number; fr: 
 ];
 
 /** What the site is and where to start: no data needed, so it is on screen at once. The
- *  right half is the poll race (lib/poll-race.ts), drawn once the polls are in; the reader's town has its own line
- *  lower down (townLine). */
+ *  right half is the map of the day (lib/day-map.ts): where the candidates are travelling today and the day's known
+ *  events, drawn once the agenda is in; the reader's town has its own line lower down (townLine). */
 export function heroHead() {
   const daysToGo = Math.max(0, Math.round((Date.parse(ELECTION_DAY) - Date.parse(today())) / DAY));
   return `<div class="hday-top">
@@ -75,10 +75,11 @@ export function heroHead() {
       </nav>
       <p class="hday-trust"><a href="#/sources">${L("Sources publiques et méthode", "Public sources and method")}</a><span id="hday-fresh"></span></p>
     </div>
-    <figure class="hday-race" aria-labelledby="hday-race-k">
-      <figcaption class="hday-race-head"><span id="hday-race-k">${L("Premier tour · moyenne des sondages", "First round · polling average")}</span><span class="hday-race-when" aria-hidden="true"></span></figcaption>
-      <div class="hday-race-stage"><canvas aria-hidden="true"></canvas><div class="hday-race-axis" aria-hidden="true"></div><ol class="hday-race-tags"><li class="hday-race-wait">${L("Chargement des sondages…", "Loading the polls…")}</li></ol></div>
-      <p class="hday-race-foot"><a href="#/2027" data-cta="race_anim">${L("La course en détail", "The race in detail")} →</a><button type="button" class="linkish" data-race="replay" hidden>${L("Rejouer", "Replay")}</button></p>
+    <figure class="hday-map" aria-labelledby="hday-map-k">
+      <figcaption class="hday-map-head"><span id="hday-map-k">${L("Où sont les candidats aujourd’hui", "Where the candidates are today")}</span><time datetime="${today()}">${new Date().toLocaleDateString(L("fr-FR", "en-GB"), { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/Paris" })}</time></figcaption>
+      <div class="hday-map-stage"><canvas aria-hidden="true"></canvas></div>
+      <ol class="hday-map-list" aria-label="${L("Déplacements et rendez-vous du jour", "Today’s trips and events")}"><li class="hday-map-none">${L("Chargement de l’agenda…", "Loading the agenda…")}</li></ol>
+      <p class="hday-map-key"><span><i class="is-trip" aria-hidden="true"></i>${L("clignotant : en déplacement", "blinking: on a trip")}</span><span><i class="is-event" aria-hidden="true"></i>${L("fixe : rendez-vous connu", "solid: known event")}</span></p>
     </figure>
   </div>
   <nav class="hday-next" aria-label="${L("Ailleurs sur Third Estate", "Elsewhere on Third Estate")}">${NEXT.map((d) => `<a href="${d.href}" data-cta="${d.cta}"><span class="hday-next-art"><img src="${d.art}" alt="" width="${d.w}" height="${d.h}" decoding="async"/></span><span class="hday-next-text"><b>${L(d.fr[0], d.en[0])}</b><span>${L(d.fr[1], d.en[1])}</span></span></a>`).join("")}</nav>`;

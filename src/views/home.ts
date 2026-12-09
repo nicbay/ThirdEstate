@@ -1,8 +1,8 @@
-// Front page, top to bottom: what the site is and where to start beside the poll race (on the dark hero, the words
-// drawn at once, the race once the polls are in), four doors into the rest of the site, then the day's updates, the
+// Front page, top to bottom: what the site is and where to start beside the map of the day (on the dark hero, the
+// words drawn at once, the map once the agenda is in), four doors into the rest of the site, then the day's updates, the
 // reader's town drawn under its own sky on a line of its own, the note of the day and the polls carried forward to
 // the first round; the reader's own town (when known); two widgets, the readers' live map and the shift map.
-// Order of loading: the words and doors first; the polls next (the race, the chart and the forecast); the town's
+// Order of loading: the words and doors first; the agenda and the polls next (the map, the chart, the forecast); the town's
 // drawing, the maps and the shift data last, once the first screen is up. The parts are built in views/hero-day.ts.
 import { loadMarkets, loadPolls } from "../data";
 import { L, fmtDate } from "../i18n";
@@ -49,6 +49,8 @@ export async function renderHome(app: HTMLElement) {
       <div id="home-debt"></div>
     </section>`;
   startHead(app);
+  const dayMap = app.querySelector<HTMLElement>(".hday-map");
+  if (dayMap) void import("../lib/day-map").then((m) => m.mountDayMap(dayMap)).catch(() => dayMap.classList.add("is-empty"));
   mountOcean(app.querySelector<HTMLElement>(".hday")!);
   void mountDayUpdates(app.querySelector<HTMLElement>("#day-updates")!);
   void mountEdition(app.querySelector<HTMLElement>("#edition")!);
@@ -72,7 +74,6 @@ async function drawPolls(app: HTMLElement) {
   try {
     [polls, markets] = await Promise.all([loadPolls("2027"), loadMarkets().catch(() => null)]);
   } catch {
-    app.querySelector(".hday-race")?.classList.add("is-empty");
     if (!document.body.contains(box)) return;
     box.removeAttribute("aria-busy");
     trendBox.innerHTML = `<p class="hday-small">${L("Les sondages n’ont pas pu être chargés. Ils restent consultables sur", "The polls could not be loaded. They are still on")} <a href="#/sondages">${L("la page des sondages", "the polls page")}</a>.</p>`;
@@ -85,8 +86,6 @@ async function drawPolls(app: HTMLElement) {
   const nPolls = pollsInWindow(polls.firstRound, latest).length;
   app.querySelector("#pollbox-date")!.textContent = `${L("Moyenne au", "Average as of")} ${fmtDate(latest)}`;
   paintFreshness(app, latest);
-  const race = app.querySelector<HTMLElement>(".hday-race");
-  if (race) void import("../lib/poll-race").then((m) => m.mountPollRace(race, polls.firstRound, shiftDays(latest, -182))).catch(() => race.classList.add("is-empty"));
   const num = app.querySelector<HTMLElement>("#hq-num");
   if (num) num.innerHTML = forecastLine(scenarioForecast(polls, markets, scenarioFromUrl()));
   trendBox.innerHTML = "";
