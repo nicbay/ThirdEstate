@@ -3850,6 +3850,75 @@
    "iv": true,
    "presidential": true,
    "legislative": true
+  },
+  "2430": {
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf",
+   "fieldwork": [
+    "2026-11-24",
+    "2026-11-26"
+   ],
+   "samples": [
+    1534,
+    1640,
+    1441,
+    1416,
+    1395,
+    1356,
+    1369,
+    1092,
+    1065,
+    1031,
+    995,
+    1014,
+    11534,
+    11441,
+    11416,
+    11395,
+    11369,
+    21356,
+    21092,
+    31065,
+    31031,
+    31014,
+    3995,
+    200000
+   ],
+   "iv": true,
+   "presidential": true,
+   "legislative": false
+  },
+  "2431": {
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf",
+   "fieldwork": [
+    "2026-11-27",
+    "2026-11-30"
+   ],
+   "samples": [
+    1694,
+    1820,
+    1000,
+    1100,
+    1200,
+    1300,
+    1400,
+    1500,
+    1089,
+    1096,
+    1086,
+    1013,
+    1036,
+    1010,
+    1030,
+    912,
+    1009,
+    959,
+    978,
+    870,
+    911
+   ],
+   "iv": true,
+   "presidential": true,
+   "legislative": true
   }
  },
  "lookups": {
@@ -3884,6 +3953,9 @@
   },
   "presidential|cluster17|2026-11-09|2026-11-10": {
    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf"
+  },
+  "presidential|cluster17|2026-11-24|2026-11-26": {
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf"
   },
   "presidential|elabe|2026-07-09|2026-07-10": {
    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf"
@@ -3957,6 +4029,9 @@
   },
   "presidential|ifop|2026-11-13|2026-11-16": {
    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10384-pres-iv-ifop-18-novembre.pdf"
+  },
+  "presidential|ifop|2026-11-27|2026-11-30": {
+   "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10405-pres-iv-ifop-1er-decembre.pdf"
   },
   "presidential|ipsos|2021-06-25|2021-06-26": {
    "url": "https://www.commission-des-sondages.fr/notices/files/notices/2021/juillet/9199-pres-ipsos-france-tv.pdf"

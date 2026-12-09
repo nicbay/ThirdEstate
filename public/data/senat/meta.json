@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-11-27T16:44:09.505Z",
+ "syncedAt": "2026-12-08T18:35:52.874Z",
  "firstSession": "2023-2024",
  "sources": {
   "api": "https://www.senat.fr/api-senat/senateurs.json",
@@ -32,13 +32,13 @@
    "max": 340
   },
   "session2026": {
-   "listed": 177,
-   "max": 177
+   "listed": 250,
+   "max": 250
   },
   "votes": {
-   "listed": 1099,
-   "written": 1099,
-   "fetchedThisRun": 101,
+   "listed": 1172,
+   "written": 1172,
+   "fetchedThisRun": 95,
    "failed": [],
    "noNominativeList": [
     "2023-100",
@@ -579,23 +579,6 @@
     "positions": "dropped"
    },
    {
-    "id": "2023-100",
-    "published": {
-     "pour": 103,
-     "contre": 228,
-     "abstention": 10,
-     "nppv": 7
-    },
-    "nominative": {
-     "P": 340,
-     "C": 0,
-     "A": 0,
-     "N": 8
-    },
-    "gap": 475,
-    "positions": "dropped"
-   },
-   {
     "id": "2023-99",
     "published": {
      "pour": 341,
@@ -610,6 +593,23 @@
      "N": 7
     },
     "gap": 476,
+    "positions": "dropped"
+   },
+   {
+    "id": "2023-100",
+    "published": {
+     "pour": 103,
+     "contre": 228,
+     "abstention": 10,
+     "nppv": 7
+    },
+    "nominative": {
+     "P": 340,
+     "C": 0,
+     "A": 0,
+     "N": 8
+    },
+    "gap": 475,
     "positions": "dropped"
    }
   ],
@@ -679,47 +679,47 @@
   "coverage": {
    "senat": {
     "twitter": 208,
-    "instagram": 30,
-    "linkedin": 104,
-    "facebook": 241,
+    "instagram": 26,
+    "linkedin": 101,
+    "facebook": 240,
     "bluesky": 1,
     "tiktok": 1,
     "youtube": 2,
     "mastodon": 0,
-    "website": 45
+    "website": 43
    },
    "wikidata": {
     "twitter": 247,
-    "instagram": 43,
-    "linkedin": 119,
+    "instagram": 39,
+    "linkedin": 116,
     "facebook": 255,
     "bluesky": 12,
     "tiktok": 3,
     "youtube": 6,
     "mastodon": 2,
-    "website": 107
+    "website": 106
    },
    "site": {
     "twitter": 247,
-    "instagram": 60,
-    "linkedin": 125,
+    "instagram": 55,
+    "linkedin": 122,
     "facebook": 258,
     "bluesky": 15,
     "tiktok": 7,
-    "youtube": 24,
+    "youtube": 25,
     "mastodon": 3,
-    "website": 107
+    "website": 106
    },
    "final": {
     "twitter": 247,
-    "instagram": 60,
-    "linkedin": 125,
+    "instagram": 55,
+    "linkedin": 122,
     "facebook": 258,
     "bluesky": 15,
     "tiktok": 7,
-    "youtube": 24,
+    "youtube": 25,
     "mastodon": 3,
-    "website": 107
+    "website": 106
    }
   },
   "withAnyAccount": 289,
@@ -798,15 +798,6 @@
     ]
    },
    {
-    "id": "19820Y",
-    "nom": "Hervé Gillé",
-    "platform": "website",
-    "kept": "senat: http://herve-gille.fr/",
-    "others": [
-     "wikidata: https://herve-gille.fr/"
-    ]
-   },
-   {
     "id": "14229S",
     "nom": "Sylvie Robert",
     "platform": "facebook",
@@ -858,6 +849,15 @@
     "kept": "senat: http://alain-houpert.fr/",
     "others": [
      "wikidata: http://www.alainhoupert.fr/"
+    ]
+   },
+   {
+    "id": "20074E",
+    "nom": "Françoise Dumont",
+    "platform": "facebook",
+    "kept": "senat: https://www.facebook.com/p/Fran%C3%A7oise-Dumont-100005755008668",
+    "others": [
+     "site: https://www.facebook.com/FrancoiseDumont83"
     ]
    },
    {
@@ -986,7 +986,8 @@
     "platform": "twitter",
     "kept": "senat: https://x.com/SautarelS",
     "others": [
-     "site: https://x.com/lesrep_senat"
+     "site: https://x.com/dominiquereynie",
+     "site: https://x.com/nouv_energie"
     ]
    },
    {
@@ -1023,8 +1024,7 @@
     "platform": "twitter",
     "kept": "senat: https://x.com/hconwaymouret",
     "others": [
-     "wikidata: https://x.com/HMouretConway",
-     "site: https://x.com/francerugby"
+     "wikidata: https://x.com/HMouretConway"
     ]
    },
    {
@@ -1529,8 +1529,7 @@
     "platform": "facebook",
     "kept": "wikidata: https://www.facebook.com/DiazEdwige",
     "others": [
-     "site: https://www.facebook.com/400338823633387",
-     "site: https://www.facebook.com/109576115736240"
+     "site: https://www.facebook.com/400338823633387"
     ]
    }
   ],
@@ -1560,6 +1559,14 @@
     "reason": "not a LinkedIn profile: https://www.linkedin.com/search/results/all/?keywords=christian%20cambon&origin=RICH_QUERY_SUGGESTION&position=0&searchId=474f809b-4870-4f82-87cd-0472aa063e99"
    },
    {
+    "id": "19111A",
+    "nom": "Isabelle Florennes",
+    "platform": "facebook",
+    "value": "https://www.facebook.com/share/1A3EDU9vDC/?mibextid=wwXIfr",
+    "source": "senat",
+    "reason": "not a Facebook page: https://www.facebook.com/share/1A3EDU9vDC/?mibextid=wwXIfr"
+   },
+   {
     "id": "07004J",
     "nom": "Nathalie Goulet",
     "platform": null,
@@ -1582,14 +1589,6 @@
     "value": "http://www.senat.fr/",
     "source": "senat",
     "reason": "institution or party site, not the senator's own: http://www.senat.fr/"
-   },
-   {
-    "id": "19826F",
-    "nom": "Pascal Martin",
-    "platform": "facebook",
-    "value": "https://www.facebook.com/ 100057628916285",
-    "source": "senat",
-    "reason": "not a Facebook page: https://www.facebook.com/ 100057628916285"
    },
    {
     "id": "07033P",
@@ -1624,20 +1623,20 @@
     "reason": "institution or party site, not the senator's own: http://www.senat.fr/"
    },
    {
-    "id": "12016W",
-    "nom": "Victorin Lurel",
-    "platform": "website",
-    "value": "http://lurel.parti-socialiste.fr",
-    "source": "wikidata",
-    "reason": "institution or party site, not the senator's own: http://lurel.parti-socialiste.fr"
-   },
-   {
     "id": "20040T",
     "nom": "Alain Duffourg",
     "platform": "website",
     "value": "http://www.senat.fr/senateur/duffourg_alain20040t.html",
     "source": "wikidata",
     "reason": "institution or party site, not the senator's own: http://www.senat.fr/senateur/duffourg_alain20040t.html"
+   },
+   {
+    "id": "12016W",
+    "nom": "Victorin Lurel",
+    "platform": "website",
+    "value": "http://lurel.parti-socialiste.fr",
+    "source": "wikidata",
+    "reason": "institution or party site, not the senator's own: http://lurel.parti-socialiste.fr"
    },
    {
     "id": "17229F",
@@ -1712,6 +1711,11 @@
     "error": "HTTP 403"
    },
    {
+    "id": "19820Y",
+    "url": "https://herve-gille.fr/",
+    "error": "fetch failed for https://herve-gille.fr/"
+   },
+   {
     "id": "19413M",
     "url": "http://jc-tissot.fr/",
     "error": "fetch failed for http://jc-tissot.fr/"
@@ -1779,7 +1783,7 @@
    {
     "id": "21436Q",
     "url": "https://marieangerousselot.fr/",
-    "error": "robots.txt disallows"
+    "error": "fetch failed for https://marieangerousselot.fr/"
    },
    {
     "id": "14215L",
@@ -1870,6 +1874,11 @@
     "id": "20264J",
     "url": "https://www.yanchantrel.com/",
     "error": "fetch failed for https://www.yanchantrel.com/"
+   },
+   {
+    "id": "21095P",
+    "url": "http://www.stasassocies.com/",
+    "error": "The operation was aborted due to timeout for http://www.stasassocies.com/"
    },
    {
     "id": "21094N",
