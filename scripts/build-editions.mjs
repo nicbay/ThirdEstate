@@ -104,6 +104,15 @@ function borrowing(D, sunday, headlines) {
 const cities = await read("daily/cities.json").catch(() => ({}));
 let citiesChanged = false, localNews = null;
 const GRIM = /meurtr|\bmorts?\b|\bmorte|tu[ée]e?s?\b|d[ée]c[èe]s|d[ée]c[èe]d|\bviols?\b|agress|accident|poignard|fusillade|incendie|drame|suicide|disparu|bless[ée]|proc[èe]s|condamn|prison|drogue|narco|braquage|cambriol|attentat|homicide|f[ée]minicide|noyade|cadavre|\bcorps\b|garde à vue|mis en examen|interpell|lacrymog|violen|heurts|[ée]meut|menac|enqu[êe]te|plainte/i;
+// The town of the day is chosen for political reasons: a local story about its mayor, its council, an election, a
+// party, a candidate, a row or a protest. Each signal below counts once; the presidential race counts double.
+const POLITICS = [/\bmaires?\b|\bmairie\b|municipa/i, /conseil (municipal|communautaire|d[ée]partemental|r[ée]gional)/i, /\b[ée]lu(e|s|es)?\b/i,
+  /[ée]lections?|scrutin|\bvote\b|r[ée]f[ée]rendum/i, /candidat|\bliste\b|investiture|comptes de campagne/i, /opposition|majorit[ée]/i,
+  /d[ée]put[ée]|s[ée]nat|ministre|gouvernement|assembl[ée]e nationale/i, /pr[ée]f[eè]te?\b|pr[ée]fecture/i,
+  /\bRN\b|\bLFI\b|insoumis|rassemblement national|reconqu[êe]te|renaissance|les r[ée]publicains|\bPS\b|[ée]cologistes?\b|communistes?\b|socialistes?\b|canon fran[çc]ais/i,
+  /meeting|manifest|gr[èe]ve|p[ée]tition|(^|[\s'’«])motions?\b|tribune|militant/i, /pol[ée]mique|politique|la[ïi]cit[ée]/i, /budget|imp[ôo]ts?\b|\btaxe/i];
+const RACE = /pr[ée]sidentielle|2027|lisnard|le pen|bardella|m[ée]lenchon|philippe|retailleau|attal|glucksmann|zemmour|tondelier|ruffin|hollande/i;
+const politics = (t) => POLITICS.filter((r) => r.test(t)).length + (RACE.test(t) ? 2 : 0);
 const hashStr = (t) => { let h = 2166136261; for (const c of t) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 async function cityOf(D) {
   if (cities[D]) return cities[D];
@@ -127,18 +136,22 @@ async function cityOf(D) {
       const c = com[x.code];
       if (!c || !arms[x.code] || (c.population?.value ?? 0) < 10000 || c.name.length < 4) continue;
       if (!new RegExp("(^|[^a-z])" + norm(c.name).replace(/[^a-z0-9]+/g, "[^a-z0-9]+") + "([^a-z]|$)").test(norm(x.item.title))) continue;
-      cands.push({ code: x.code, name: c.name, dep, depName: x.depName, arms: arms[x.code], title: x.item.title, link: x.item.link, outlet: x.item.outlet, time: x.item.time });
+      const score = politics(x.item.title);
+      if (!score) continue; // not a political story: never the town of the day
+      cands.push({ code: x.code, name: c.name, dep, depName: x.depName, arms: arms[x.code], title: x.item.title, link: x.item.link, outlet: x.item.outlet, time: x.item.time, score });
     }
   }
   if (!cands.length) return null;
-  cands.sort((a, b) => (b.time.slice(0, 10) === D) - (a.time.slice(0, 10) === D) || hashStr(D + a.code) - hashStr(D + b.code));
-  cities[D] = cands[0]; citiesChanged = true;
-  return cands[0];
+  // the most political story first (the day's before the eve's when they tie), then a stable draw
+  cands.sort((a, b) => b.score - a.score || (b.time.slice(0, 10) === D) - (a.time.slice(0, 10) === D) || hashStr(D + a.code) - hashStr(D + b.code));
+  const { score, ...town } = cands[0];
+  cities[D] = town; citiesChanged = true;
+  return town;
 }
 
 // The X post of the day (of the week on a Sunday): among the posts the press embedded in its articles
-// (feed/archive/<date>.json, stories[].press), the one the most outlets quoted. With fewer than two outlets: the post
-// the day's web research ranked first, else the latest post one outlet quoted, else none.
+// (feed/archive/<date>.json, stories[].press), the one the most outlets quoted; one outlet and its link are enough.
+// When the press quoted none: the post the day's research ranked first (once the brief has checked it against X).
 const archive = async (date) => (await read(`feed/archive/${date}.json`).catch(() => null))?.stories ?? [];
 async function postOf(D, sunday) {
   const span = sunday ? 6 : 1, from = iso(Date.parse(D) - span * DAY), seen = new Map();
@@ -149,11 +162,10 @@ async function postOf(D, sunday) {
     seen.set(p.id, cur);
   }
   const best = [...seen.values()].sort((a, b) => b.outs.size - a.outs.size || b.p.time.localeCompare(a.p.time))[0];
-  if (!best || best.outs.size < 2) {
-    // none quoted by two outlets: the post the day's web research ranked first (checked against X by the brief)
-    const r = (await read(`daily/research/${D}.json`).catch(() => null))?.posts?.[0];
-    if (r) return { handle: r.handle, name: r.name ?? null, text: r.text, url: r.url, time: r.time, outlets: [], why: r.why };
-    if (!best?.outs.size) return null;
+  if (!best?.outs.size) {
+    const res = await read(`daily/research/${D}.json`).catch(() => null);
+    const r = res?.checked ? res.posts?.[0] : null;
+    return r?.handle ? { handle: r.handle, name: r.name ?? null, text: r.text, url: r.url, time: r.time, outlets: r.outlet ? [r.outlet] : [], why: r.why } : null;
   }
   return { handle: best.p.handle, name: best.p.author?.name ?? null, text: best.p.text.replace(/\s*https:\/\/t\.co\/\S+/g, "").trim().slice(0, 420), url: best.p.url, time: best.p.time, outlets: [...best.outs].map((o) => outletName.get(o) ?? o) };
 }

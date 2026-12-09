@@ -38,12 +38,15 @@ poll list is read from that hourly file, so a poll appears on the page within th
   They are context, never a stated cause: a thinly traded market can move on one large order, and the polling
   average also moves when an old poll leaves the window. The page says so next to the list.
 - **The numbers are computed by the script.** The default summary is a template that restates them.
-- **Research (2026-12).** Before writing, Claude Opus 5.5 searches the web (up to 10 searches, then reads up to 6 articles for the X posts they embed; about $2 a run, never more than $5) for the day's
-  important political news and the X posts that mattered. A news item is kept only if its link is one the search
-  returned; an X post only if X's free oEmbed endpoint returns it (text and author are X's) and it is under two days
-  old. Saved to `public/data/daily/research/<date>.json`; the note and the verdict read it, and the edition's post
-  of the day comes from it when no post was quoted by two outlets. `--no-research` skips it.
-- **Claude (Opus 5.5 for the daily edition, shared monthly budget of $75, `scripts/lib/claude.mjs`)** may reword the summary when at least one
+- **Research (2026-12).** The web research is not done through the API (Opus with web search cost about $7 in a
+  day of tests, 2026-12-09). A scheduled Claude Code task ("third-estate-daily-research", 06:30 Paris, on the
+  owner's computer) searches the day's important political news and the X posts that mattered, and commits
+  `public/data/daily/research/<date>.json` to main (a data-only commit: no Vercel build). The brief checks it: a
+  news item needs an https link and a reason in both languages; an X post is kept only if X's free oEmbed endpoint
+  returns it (text and author are X's) and it is under two days old. The checked file is written back with
+  `"checked": true`; the note and the verdict read it, and the edition's post of the day comes from it when the
+  press quoted none (one outlet quoting a post is enough).
+- **Claude (Haiku 5.5 only, shared monthly budget of $15, at most $0.50 per run, `scripts/lib/claude.mjs`)** may reword the summary when at least one
   candidate moved. It receives only the figures and headlines of the brief. Its answer is kept only if it is
   valid JSON, of plausible length, and every number in it is one it was given; otherwise the template stays.
   The page states which of the two wrote the summary. `--no-ai` never calls it.

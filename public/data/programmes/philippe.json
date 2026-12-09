@@ -6,8 +6,8 @@
   "lite": true,
   "status": "partial",
   "statusNote": {
-    "fr": "Au 8 novembre 2026, le site de campagne présente quatre « priorités » détaillées, complétées par des annonces (retraites le 29 septembre, travail et famille le 8 octobre 2026) ; aucun document programme complet ni chiffrage global n'est publié, et l'Institut Montaigne annonce ses chiffrages des candidats pour le premier trimestre 2027.",
-    "en": "As of 8 November 2026, the campaign site sets out four detailed \"priorities\", supplemented by announcements (pensions on 29 September, work and family on 8 October 2026); no full program document or overall costing has been published, and Institut Montaigne plans its costings of candidates for Q1 2027."
+    "fr": "Au 9 décembre 2026, Édouard Philippe a publié le volume 1 de son programme, présenté le 18 novembre 2026 lors d'une conférence de presse à Paris (142 propositions selon LCP). Son site de campagne le détaille en 18 thématiques ; le livret PDF n'est remis qu'après inscription par formulaire. Les mesures ci-dessous reprennent les propositions phares de chaque thématique, citées depuis ce site. Un volume 2 est annoncé pour le début de 2027 : une mesure absente du volume 1 est « pas encore reprise ». Aucun chiffrage global n'est publié ; l'Institut Montaigne chiffrera les candidats au premier trimestre 2027.",
+    "en": "As of 9 December 2026, Édouard Philippe has published volume 1 of his program, presented on 18 November 2026 at a press conference in Paris (142 proposals according to LCP). His campaign site sets it out in 18 themes; the PDF booklet is only sent after signing up through a form. The measures below are each theme's headline proposals, quoted from that site. A volume 2 is announced for early 2027: a measure missing from volume 1 is \"not yet restated\". No overall costing has been published; Institut Montaigne will cost the candidates in Q1 2027."
   },
   "versions": [
     {
@@ -33,6 +33,18 @@
       "date": "2026-10",
       "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-prospere",
       "kind": "announcements"
+    },
+    {
+      "id": "v1",
+      "year": 2027,
+      "label": {
+        "fr": "Programme 2027 — volume 1 (18 novembre 2026)",
+        "en": "2027 program — volume 1 (18 November 2026)"
+      },
+      "title": "Le programme — Avec Édouard 2027 (livret du programme, volume 1)",
+      "date": "2026-11",
+      "url": "https://www.edouardphilippe.fr/programme",
+      "kind": "site"
     }
   ],
   "measures": [
@@ -42,7 +54,8 @@
       "status": "modified",
       "texts": {
         "e24": "Repousser l'âge de départ à la retraite à 64 ans (maintien de la réforme de 2023)",
-        "p27": "Porter progressivement l'âge de départ à 65 ans et la durée de cotisation à 45 ans en moins de dix ans ; permettre à un Français sur trois de partir avant 65 ans"
+        "p27": "Porter progressivement l'âge de départ à 65 ans et la durée de cotisation à 45 ans en moins de dix ans ; permettre à un Français sur trois de partir avant 65 ans",
+        "v1": "Porter progressivement l'âge de départ à 65 ans et la durée de cotisation à 45 ans, en moins de dix ans ; un Français sur trois pourra partir avant 65 ans, et l'âge ne bougera pas pour les personnes en mauvaise santé"
       },
       "change": {
         "fr": "Âge légal : 64 ans (réforme de 2023, conservée en 2024) → 65 ans et 45 annuités en moins de dix ans, avec départs anticipés pour un tiers des assurés.",
@@ -60,6 +73,10 @@
         {
           "title": "Institut Montaigne, législatives 2024 : chiffrages retraites et fiscalité (3 juillet 2024)",
           "url": "https://institutmontaigne.org/communiques-de-presse/legislatives-2024-chiffrages-retraites-et-fiscalite"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Retraites — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/retraites"
         }
       ],
       "cost": {
@@ -87,7 +104,8 @@
       "theme": "social",
       "status": "new",
       "texts": {
-        "p27": "Construire un système mixte associant répartition et capitalisation, avec un premier versement de l'État de 500 € dès le premier emploi"
+        "p27": "Construire un système mixte associant répartition et capitalisation, avec un premier versement de l'État de 500 € dès le premier emploi",
+        "v1": "Généraliser la capitalisation collective à tous les salariés et ouvrir un plan d'épargne retraite à chaque Français, avec un premier versement de 500 € par l'État dès le premier emploi"
       },
       "change": null,
       "sources": [
@@ -98,6 +116,10 @@
         {
           "title": "Public Sénat, 30 septembre 2026 : ce que proposent les candidats sur les retraites",
           "url": "https://www.publicsenat.fr/actualites/politique/reculer-ou-avancer-lage-legal-avec-ou-sans-capitalisation-ce-que-proposent-les-principaux-candidats-a-lelection-presidentielle-sur-les-retraites"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Retraites — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/retraites"
         }
       ],
       "cost": null,
@@ -115,13 +137,21 @@
       "theme": "budget",
       "status": "new",
       "texts": {
-        "p27": "Inscrire dans la Constitution une règle d'or de maîtrise des déficits via un référendum ; ramener le déficit de plus de 5 % à 2 % du PIB à la fin du quinquennat"
+        "p27": "Inscrire dans la Constitution une règle d'or de maîtrise des déficits via un référendum ; ramener le déficit de plus de 5 % à 2 % du PIB à la fin du quinquennat",
+        "v1": "Inscrire dans la Constitution une « règle d'or » budgétaire adoptée par référendum dès le début du quinquennat ; ramener le déficit sous 2,5 % de la richesse nationale à la fin du quinquennat, soit près de 150 milliards d'économies"
       },
-      "change": null,
+      "change": {
+        "fr": "Objectif de déficit en fin de quinquennat : 2 % du PIB (annonces d'octobre 2026) → sous 2,5 % dans le volume 1, soit près de 150 Md€ d'économies.",
+        "en": "End-of-term deficit target: 2% of GDP (October 2026 announcements) → under 2.5% in volume 1, i.e. nearly €150bn of savings."
+      },
       "sources": [
         {
           "title": "Une France plus prospère — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-prospere"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Finances publiques — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
         }
       ],
       "cost": null,
@@ -139,7 +169,8 @@
       "theme": "budget",
       "status": "new",
       "texts": {
-        "p27": "50 % de l'effort sur les dépenses sociales et un quart sur l'État et les collectivités"
+        "p27": "50 % de l'effort sur les dépenses sociales et un quart sur l'État et les collectivités",
+        "v1": "Faire porter l'effort pour moitié sur les dépenses sociales, pour un quart sur l'État et les collectivités, et pour un quart sur la croissance"
       },
       "change": null,
       "sources": [
@@ -150,6 +181,10 @@
         {
           "title": "Euronews, 9 octobre 2026",
           "url": "https://fr.euronews.com/2026/10/09/presidentielle-2027-edouard-philippe-mise-sur-le-travail-et-la-reduction-des-depenses-publ"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Finances publiques — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
         }
       ],
       "cost": null,
@@ -167,7 +202,8 @@
       "theme": "budget",
       "status": "new",
       "texts": {
-        "p27": "Supprimer un tiers des fonctionnaires partant à la retraite, soit plus de 250 000 postes sur le quinquennat"
+        "p27": "Supprimer un tiers des fonctionnaires partant à la retraite, soit plus de 250 000 postes sur le quinquennat",
+        "v1": "Réduire de 250 000 le nombre de postes de fonctionnaires sur le quinquennat, en ne remplaçant pas un fonctionnaire sur trois partant à la retraite dans les fonctions de bureau, grâce aux gains de productivité de l'IA"
       },
       "change": null,
       "sources": [
@@ -178,6 +214,10 @@
         {
           "title": "Echos Plus, 9 octobre 2026",
           "url": "https://echosplus.com/2026/10/09/edouard-philippe-ce-que-ses-propositions-changeraient-pour-les-salaries-et-les-familles/"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Finances publiques — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
         }
       ],
       "cost": null,
@@ -192,13 +232,18 @@
       "theme": "budget",
       "status": "new",
       "texts": {
-        "p27": "Fusionner et supprimer des dizaines d'opérateurs, d'agences et de comités publics"
+        "p27": "Fusionner et supprimer des dizaines d'opérateurs, d'agences et de comités publics",
+        "v1": "Fusionner, supprimer ou privatiser une trentaine d'agences et d'opérateurs de l'État qui font doublon"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus prospère — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-prospere"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Finances publiques — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
         }
       ],
       "cost": null,
@@ -213,13 +258,18 @@
       "theme": "economie",
       "status": "new",
       "texts": {
-        "p27": "50 Md€ de baisses d'impôts de production contre 50 Md€ d'aides publiques improductives en moins"
+        "p27": "50 Md€ de baisses d'impôts de production contre 50 Md€ d'aides publiques improductives en moins",
+        "v1": "Un pacte fiscal massif : 50 milliards d'euros d'impôts de production en moins contre 50 milliards d'euros d'aides en moins"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus prospère — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-prospere"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Entreprises et industrie — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/entreprises"
         }
       ],
       "cost": {
@@ -244,13 +294,18 @@
       "theme": "economie",
       "status": "new",
       "texts": {
-        "p27": "Sceller un moratoire normatif et fiscal : pas de nouvelle norme et de nouvel impôt sur le quinquennat"
+        "p27": "Sceller un moratoire normatif et fiscal : pas de nouvelle norme et de nouvel impôt sur le quinquennat",
+        "v1": "La suppression de normes et un pacte de stabilité : aucun nouvel impôt ni aucune nouvelle norme pendant le quinquennat, et zéro surtransposition des règles européennes"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus prospère — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-prospere"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Entreprises et industrie — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/entreprises"
         }
       ],
       "cost": null,
@@ -268,13 +323,18 @@
       "theme": "travail",
       "status": "new",
       "texts": {
-        "p27": "Permettre aux entreprises de fixer librement le temps de travail pour sortir des 35h"
+        "p27": "Permettre aux entreprises de fixer librement le temps de travail pour sortir des 35h",
+        "v1": "Mettre fin aux 35 heures en laissant les entreprises fixer librement leur temps de travail par accord d'entreprise"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus prospère — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-prospere"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Travail et salaires — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/travail"
         }
       ],
       "cost": null,
@@ -292,9 +352,13 @@
       "theme": "travail",
       "status": "new",
       "texts": {
-        "p27": "Exonérer de cotisations les heures supplémentaires, soit environ 1 000 € de plus par an au SMIC pour deux heures de plus par semaine"
+        "p27": "Exonérer de cotisations les heures supplémentaires, soit environ 1 000 € de plus par an au SMIC pour deux heures de plus par semaine",
+        "v1": "Exonérer d'impôt et de cotisations salariales les heures travaillées au-delà de 35 heures, et supprimer les cotisations patronales au-delà de la 37e heure"
       },
-      "change": null,
+      "change": {
+        "fr": "Octobre 2026 : exonération de cotisations des heures supplémentaires → volume 1 : exonération d'impôt et de cotisations salariales au-delà de 35 heures, plus aucune cotisation patronale au-delà de la 37e heure.",
+        "en": "October 2026: overtime exempt from contributions → volume 1: hours beyond 35 exempt from income tax and employee contributions, and no employer contributions beyond the 37th hour."
+      },
       "sources": [
         {
           "title": "Une France plus prospère — edouardphilippe.fr",
@@ -303,6 +367,10 @@
         {
           "title": "Euronews, 9 octobre 2026",
           "url": "https://fr.euronews.com/2026/10/09/presidentielle-2027-edouard-philippe-mise-sur-le-travail-et-la-reduction-des-depenses-publ"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Travail et salaires — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/travail"
         }
       ],
       "cost": null,
@@ -318,7 +386,8 @@
       "status": "modified",
       "texts": {
         "e24": "Conserver la réforme de l'assurance chômage de juillet 2024 (mesure retenue par l'Institut Montaigne dans le chiffrage du programme)",
-        "p27": "Réduire à 12 mois maximum la durée d'indemnisation chômage pour les moins de 50 ans, contre 18 mois aujourd'hui"
+        "p27": "Réduire à 12 mois maximum la durée d'indemnisation chômage pour les moins de 50 ans, contre 18 mois aujourd'hui",
+        "v1": "Limiter à 12 mois l'indemnisation chômage des moins de 50 ans, contre 18 mois aujourd'hui"
       },
       "change": {
         "fr": "Durée maximale d'indemnisation des moins de 50 ans : 18 mois → 12 mois.",
@@ -332,6 +401,10 @@
         {
           "title": "Institut Montaigne, législatives 2024 : conserver la réforme de l'assurance chômage",
           "url": "https://www.institutmontaigne.org/legislatives-2024/ensemble-majorite-presidentielle/conserver-la-reforme-de-lassurance-chomage-de-juillet-2024/"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Travail et salaires — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/travail"
         }
       ],
       "cost": null,
@@ -349,13 +422,18 @@
       "theme": "travail",
       "status": "new",
       "texts": {
-        "p27": "3 jours de carence pour tout le monde, dans le privé comme le public"
+        "p27": "3 jours de carence pour tout le monde, dans le privé comme le public",
+        "v1": "Trois jours de carence pour tous, dans le privé comme dans le public"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus prospère — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-prospere"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Travail et salaires — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/travail"
         }
       ],
       "cost": null,
@@ -370,7 +448,8 @@
       "theme": "social",
       "status": "new",
       "texts": {
-        "p27": "Créer une allocation familiale unique dès le premier enfant, à hauteur de 350 €, dégressive avec l'impôt sur le revenu"
+        "p27": "Créer une allocation familiale unique dès le premier enfant, à hauteur de 350 €, dégressive avec l'impôt sur le revenu",
+        "v1": "Verser une allocation familiale unique de 350 € par mois dès le premier enfant, dégressive avec le revenu"
       },
       "change": null,
       "sources": [
@@ -381,6 +460,10 @@
         {
           "title": "Euronews, 9 octobre 2026",
           "url": "https://fr.euronews.com/2026/10/09/presidentielle-2027-edouard-philippe-mise-sur-le-travail-et-la-reduction-des-depenses-publ"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Famille — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/famille"
         }
       ],
       "cost": null,
@@ -398,13 +481,18 @@
       "theme": "social",
       "status": "new",
       "texts": {
-        "p27": "Supprimer l'impôt sur le revenu pendant les trois premières années de l'enfant pour les classes moyennes ; accorder une réduction d'impôt de 3 000 € par an sur la même période aux familles plus aisées qui travaillent"
+        "p27": "Supprimer l'impôt sur le revenu pendant les trois premières années de l'enfant pour les classes moyennes ; accorder une réduction d'impôt de 3 000 € par an sur la même période aux familles plus aisées qui travaillent",
+        "v1": "Supprimer l'impôt sur le revenu des classes moyennes les trois premières années de l'enfant ; les familles plus aisées qui travaillent bénéficieront sur la même période d'une réduction d'impôt de 3 000 € par an"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus attentive à ses enfants — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-attentive-a-ses-enfants"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Famille — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/famille"
         }
       ],
       "cost": null,
@@ -419,13 +507,22 @@
       "theme": "logement",
       "status": "new",
       "texts": {
-        "p27": "Faciliter le déménagement des familles qui s'agrandissent grâce à un prêt à taux zéro pour chaque naissance"
+        "p27": "Faciliter le déménagement des familles qui s'agrandissent grâce à un prêt à taux zéro pour chaque naissance",
+        "v1": "Accorder un prêt à taux zéro à chaque naissance (prêt à taux zéro famille)"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus attentive à ses enfants — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-attentive-a-ses-enfants"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Famille — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/famille"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Logement — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/logement"
         }
       ],
       "cost": null,
@@ -440,13 +537,18 @@
       "theme": "social",
       "status": "new",
       "texts": {
-        "p27": "Créer le temps partiel parental : passer à 80 % payés 100 % pendant 2 mois"
+        "p27": "Créer le temps partiel parental : passer à 80 % payés 100 % pendant 2 mois",
+        "v1": "Un temps partiel parental : 80 % payés 100 % pendant 2 mois pour faciliter la reprise du travail"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus attentive à ses enfants — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-attentive-a-ses-enfants"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Famille — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/famille"
         }
       ],
       "cost": null,
@@ -462,11 +564,12 @@
       "status": "modified",
       "texts": {
         "e24": "Relever l'abattement sur les droits de succession à 150 000 € en ligne directe (enfants) et 100 000 € en ligne indirecte",
-        "p27": "Augmenter massivement les plafonds de donation du vivant aux enfants et petits-enfants"
+        "p27": "Augmenter massivement les plafonds de donation du vivant aux enfants et petits-enfants",
+        "v1": "Doubler les plafonds de donation du vivant aux enfants et aux petits-enfants pendant les trois premières années du quinquennat"
       },
       "change": {
-        "fr": "Abattement sur les successions (2024) → plafonds de donation du vivant (2027), sans montant précisé.",
-        "en": "Inheritance allowance (2024) → lifetime gift ceilings (2027), no amount given."
+        "fr": "Abattement sur les successions (2024) → doublement des plafonds de donation du vivant aux enfants et petits-enfants pendant les trois premières années du quinquennat (volume 1).",
+        "en": "Inheritance allowance (2024) → lifetime gift ceilings to children and grandchildren doubled for the first three years of the term (volume 1)."
       },
       "sources": [
         {
@@ -476,6 +579,10 @@
         {
           "title": "Institut Montaigne, législatives 2024 : abattement sur les droits de succession",
           "url": "https://www.institutmontaigne.org/legislatives-2024/ensemble-majorite-presidentielle/synthese"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Famille — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/famille"
         }
       ],
       "cost": null,
@@ -493,13 +600,18 @@
       "theme": "education",
       "status": "new",
       "texts": {
-        "p27": "Concentrer l'enseignement primaire sur les savoirs fondamentaux : lire, écrire, compter ; faire des chefs d'établissements les véritables patrons de l'école"
+        "p27": "Concentrer l'enseignement primaire sur les savoirs fondamentaux : lire, écrire, compter ; faire des chefs d'établissements les véritables patrons de l'école",
+        "v1": "Apprendre à lire dès la maternelle et concentrer l'école primaire sur lire, écrire, compter ; créer un statut d'école publique autonome, où chaque établissement volontaire sera libre d'adapter ses méthodes, ses horaires et l'organisation de ses classes"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus attentive à ses enfants — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-attentive-a-ses-enfants"
+        },
+        {
+          "title": "Programme 2027, volume 1 : École — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/ecole"
         }
       ],
       "cost": null,
@@ -514,13 +626,18 @@
       "theme": "education",
       "status": "new",
       "texts": {
-        "p27": "Augmenter de 20 % la rémunération moyenne des enseignants sur le quinquennat"
+        "p27": "Augmenter de 20 % la rémunération moyenne des enseignants sur le quinquennat",
+        "v1": "Augmenter de 20 % en moyenne le salaire des enseignants pendant le quinquennat"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus attentive à ses enfants — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-attentive-a-ses-enfants"
+        },
+        {
+          "title": "Programme 2027, volume 1 : École — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/ecole"
         }
       ],
       "cost": null,
@@ -538,13 +655,21 @@
       "theme": "education",
       "status": "new",
       "texts": {
-        "p27": "Interdire strictement les téléphones portables à l'école primaire et au collège ; réduire les effectifs d'élèves en classe, en maternelle et en primaire"
+        "p27": "Interdire strictement les téléphones portables à l'école primaire et au collège ; réduire les effectifs d'élèves en classe, en maternelle et en primaire",
+        "v1": "Diminuer la taille des classes en maternelle et en primaire ; interdire strictement le téléphone portable à l'école primaire, au collège et au lycée"
       },
-      "change": null,
+      "change": {
+        "fr": "L'interdiction du portable, annoncée pour le primaire et le collège, s'étend au lycée dans le volume 1.",
+        "en": "The phone ban, announced for primary and middle school, extends to high school in volume 1."
+      },
       "sources": [
         {
           "title": "Une France plus attentive à ses enfants — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-attentive-a-ses-enfants"
+        },
+        {
+          "title": "Programme 2027, volume 1 : École — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/ecole"
         }
       ],
       "cost": null,
@@ -559,13 +684,18 @@
       "theme": "justice",
       "status": "new",
       "texts": {
-        "p27": "Mettre en place des peines planchers pour les infractions les plus graves ; mettre en place des courtes peines, en s'inspirant des pays du Nord"
+        "p27": "Mettre en place des peines planchers pour les infractions les plus graves ; mettre en place des courtes peines, en s'inspirant des pays du Nord",
+        "v1": "Rétablir les peines planchers et prononcer des peines de prison courtes dès la première infraction"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus sûre — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-sure"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Justice — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/justice"
         }
       ],
       "cost": null,
@@ -583,13 +713,22 @@
       "theme": "justice",
       "status": "new",
       "texts": {
-        "p27": "Supprimer le juge d'application des peines ; renforcer l'autorité du Garde des Sceaux sur le parquet ; donner un pouvoir de sanction pénale aux maires"
+        "p27": "Supprimer le juge d'application des peines ; renforcer l'autorité du Garde des Sceaux sur le parquet ; donner un pouvoir de sanction pénale aux maires",
+        "v1": "Supprimer le juge d'application des peines : une peine prononcée sera une peine exécutée ; permettre au garde des Sceaux d'adresser des instructions individuelles aux procureurs ; donner aux maires un pouvoir de sanction contre les incivilités"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus sûre — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-sure"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Justice — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/justice"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Sécurité — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/securite"
         }
       ],
       "cost": null,
@@ -604,13 +743,18 @@
       "theme": "securite",
       "status": "new",
       "texts": {
-        "p27": "Créer un « état d'urgence narco » avec des moyens juridiques d'exception limités dans le temps et dans l'espace ; constituer une « fiche S financière »"
+        "p27": "Créer un « état d'urgence narco » avec des moyens juridiques d'exception limités dans le temps et dans l'espace ; constituer une « fiche S financière »",
+        "v1": "Un « état d'urgence narco » qui donne des moyens exceptionnels dans les zones les plus touchées par le narcotrafic, avec une « fiche S financière » contre les trafiquants"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus sûre — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-sure"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Sécurité — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/securite"
         }
       ],
       "cost": null,
@@ -628,13 +772,18 @@
       "theme": "justice",
       "status": "new",
       "texts": {
-        "p27": "Lever l'excuse de minorité pour les faits en lien avec le narcotrafic"
+        "p27": "Lever l'excuse de minorité pour les faits en lien avec le narcotrafic",
+        "v1": "Lever l'excuse de minorité pour les faits liés au narcotrafic et créer la comparution immédiate des mineurs pour ces infractions"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus sûre — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-sure"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Justice — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/justice"
         }
       ],
       "cost": null,
@@ -652,9 +801,13 @@
       "theme": "immigration",
       "status": "new",
       "texts": {
-        "p27": "Diviser par deux l'immigration dans notre pays ; mettre en place une politique de quotas migratoires"
+        "p27": "Diviser par deux l'immigration dans notre pays ; mettre en place une politique de quotas migratoires",
+        "v1": "Diviser l'immigration légale par deux, pour la ramener au niveau d'il y a 15 ans ; des quotas pour choisir l'immigration de travail"
       },
-      "change": null,
+      "change": {
+        "fr": "Octobre 2026 : diviser par deux « l'immigration » → volume 1 : l'immigration légale, ramenée au niveau d'il y a 15 ans, avec des quotas pour l'immigration de travail.",
+        "en": "October 2026: halve \"immigration\" → volume 1: legal immigration, back to its level of 15 years ago, with quotas for labour migration."
+      },
       "sources": [
         {
           "title": "Une France plus sûre — edouardphilippe.fr",
@@ -663,6 +816,10 @@
         {
           "title": "Euronews, 9 octobre 2026",
           "url": "https://fr.euronews.com/2026/10/09/presidentielle-2027-edouard-philippe-mise-sur-le-travail-et-la-reduction-des-depenses-publ"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Immigration — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/immigration"
         }
       ],
       "cost": null,
@@ -680,13 +837,18 @@
       "theme": "immigration",
       "status": "new",
       "texts": {
-        "p27": "Dénoncer l'accord de 1968 avec l'Algérie"
+        "p27": "Dénoncer l'accord de 1968 avec l'Algérie",
+        "v1": "La dénonciation de l'accord franco-algérien de 1968"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus sûre — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-sure"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Immigration — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/immigration"
         }
       ],
       "cost": null,
@@ -704,13 +866,18 @@
       "theme": "immigration",
       "status": "new",
       "texts": {
-        "p27": "Suspendre le regroupement familial pour la durée du quinquennat"
+        "p27": "Suspendre le regroupement familial pour la durée du quinquennat",
+        "v1": "Un moratoire sur le regroupement familial pendant le quinquennat"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus sûre — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-sure"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Immigration — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/immigration"
         }
       ],
       "cost": null,
@@ -728,7 +895,8 @@
       "theme": "immigration",
       "status": "new",
       "texts": {
-        "p27": "Faire voter chaque année par le Parlement une liste de pays sûrs, en mettant fin à l'asile à vie ; liste européenne de pays « sûrs »"
+        "p27": "Faire voter chaque année par le Parlement une liste de pays sûrs, en mettant fin à l'asile à vie ; liste européenne de pays « sûrs »",
+        "v1": "Faire voter chaque année par le Parlement la liste des pays considérés comme sûrs, et supprimer l'asile à vie"
       },
       "change": null,
       "sources": [
@@ -739,6 +907,10 @@
         {
           "title": "Echos Plus, 9 octobre 2026",
           "url": "https://echosplus.com/2026/10/09/edouard-philippe-ce-que-ses-propositions-changeraient-pour-les-salaries-et-les-familles/"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Immigration — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/immigration"
         }
       ],
       "cost": null,
@@ -756,13 +928,18 @@
       "theme": "immigration",
       "status": "new",
       "texts": {
-        "p27": "Aligner les aides sociales versées aux étrangers sur la moyenne européenne ; expulsion immédiate et fin des aides sociales pour les étrangers délinquants"
+        "p27": "Aligner les aides sociales versées aux étrangers sur la moyenne européenne ; expulsion immédiate et fin des aides sociales pour les étrangers délinquants",
+        "v1": "Aligner les aides sociales versées aux étrangers sur la moyenne européenne ; le retour de la double peine : un étranger qui commet un délit sera expulsé immédiatement et perdra ses aides sociales"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus sûre — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-sure"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Immigration — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/immigration"
         }
       ],
       "cost": null,
@@ -780,13 +957,18 @@
       "theme": "outremer",
       "status": "new",
       "texts": {
-        "p27": "Suspendre, pour la durée du quinquennat, l'enregistrement des demandes d'asile dans les départements d'outre-mer sous pression migratoire (Mayotte, Guyane) ; suspendre le droit du sol à Mayotte"
+        "p27": "Suspendre, pour la durée du quinquennat, l'enregistrement des demandes d'asile dans les départements d'outre-mer sous pression migratoire (Mayotte, Guyane) ; suspendre le droit du sol à Mayotte",
+        "v1": "Suspendre les nouvelles demandes d'asile à Mayotte et en Guyane pendant le quinquennat, et suspendre totalement le droit du sol à Mayotte pendant plusieurs années"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus sûre — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-sure"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Outre-mer — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/outre-mer"
         }
       ],
       "cost": null,
@@ -804,13 +986,18 @@
       "theme": "ecologie",
       "status": "new",
       "texts": {
-        "p27": "Lancement de 8 EPR supplémentaires en plus des 6 déjà prévus ; développer les renouvelables et accélérer l'électrification"
+        "p27": "Lancement de 8 EPR supplémentaires en plus des 6 déjà prévus ; développer les renouvelables et accélérer l'électrification",
+        "v1": "Relancer le nucléaire, avec 8 EPR supplémentaires en plus des 6 déjà prévus, et développer les renouvelables là où elles sont efficaces ; électrifier massivement nos usages pour sortir du pétrole et du gaz"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus conquérante — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-conquerante"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Énergie — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/energie"
         }
       ],
       "cost": null,
@@ -825,13 +1012,18 @@
       "theme": "ecologie",
       "status": "new",
       "texts": {
-        "p27": "Un fonds unique d'adaptation au changement climatique de 2 milliards d'euros par an"
+        "p27": "Un fonds unique d'adaptation au changement climatique de 2 milliards d'euros par an",
+        "v1": "Un fonds d'adaptation au changement climatique de 2 milliards d'euros par an, fusionnant le fonds Barnier et le fonds vert"
       },
       "change": null,
       "sources": [
         {
           "title": "Euronews, 9 octobre 2026",
           "url": "https://fr.euronews.com/2026/10/09/presidentielle-2027-edouard-philippe-mise-sur-le-travail-et-la-reduction-des-depenses-publ"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Adaptation climatique — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/adaptation-climatique"
         }
       ],
       "cost": {
@@ -839,10 +1031,10 @@
         "low": null,
         "high": null,
         "by": "Candidate",
-        "url": "https://fr.euronews.com/2026/10/09/presidentielle-2027-edouard-philippe-mise-sur-le-travail-et-la-reduction-des-depenses-publ",
+        "url": "https://www.edouardphilippe.fr/programme/adaptation-climatique",
         "note": {
-          "fr": "Montant annoncé ; on ignore quelle part regroupe des crédits existants.",
-          "en": "Announced amount; how much merges existing credits is not known."
+          "fr": "Montant inscrit au programme (volume 1) ; le fonds fusionne le fonds Barnier et le fonds vert, sans que la part de crédits nouveaux soit précisée.",
+          "en": "Amount in the program (volume 1); the fund merges the Barnier fund and the green fund, without saying how much is new money."
         }
       },
       "legal": "ok",
@@ -856,13 +1048,18 @@
       "theme": "europe",
       "status": "new",
       "texts": {
-        "p27": "Développer une infrastructure d'intelligence artificielle européenne souveraine, en doublant notre capacité de calcul en cinq ans ; un « Buy European Tech Act »"
+        "p27": "Développer une infrastructure d'intelligence artificielle européenne souveraine, en doublant notre capacité de calcul en cinq ans ; un « Buy European Tech Act »",
+        "v1": "Un pacte européen de puissance numérique, avec une priorité européenne dans l'achat technologique (« Buy European Tech Act ») ; faire de la France le leader européen de la puissance de calcul et des data centers, avec des « zones d'accélération de l'IA »"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus conquérante — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-conquerante"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Intelligence artificielle — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/intelligence-artificielle"
         }
       ],
       "cost": null,
@@ -880,13 +1077,22 @@
       "theme": "economie",
       "status": "new",
       "texts": {
-        "p27": "Créer un « livret capital France » pour mobiliser l'épargne dormante des Français ; massifier la production d'ingénieurs, de 40 000 à 100 000 par an en cinq ans"
+        "p27": "Créer un « livret capital France » pour mobiliser l'épargne dormante des Français ; massifier la production d'ingénieurs, de 40 000 à 100 000 par an en cinq ans",
+        "v1": "Un « livret capital France » et des fonds de capitalisation pour diriger l'épargne vers nos entreprises ; 100 000 ingénieurs formés chaque année, contre 40 000 aujourd'hui"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus conquérante — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-conquerante"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Entreprises et industrie — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/entreprises"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Intelligence artificielle — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/intelligence-artificielle"
         }
       ],
       "cost": null,
@@ -901,13 +1107,18 @@
       "theme": "agriculture",
       "status": "new",
       "texts": {
-        "p27": "Accélérer le stockage de l'eau agricole en plaçant « la protection avant la procédure » ; atteindre 10 % de réutilisation des eaux usées traitées, contre moins de 1 % aujourd'hui"
+        "p27": "Accélérer le stockage de l'eau agricole en plaçant « la protection avant la procédure » ; atteindre 10 % de réutilisation des eaux usées traitées, contre moins de 1 % aujourd'hui",
+        "v1": "Stocker davantage l'eau et mieux la réutiliser : accélérer le stockage de l'eau agricole en plaçant « la protection avant la procédure » et réutiliser 10 % des eaux usées traitées, contre moins de 1 % aujourd'hui"
       },
       "change": null,
       "sources": [
         {
           "title": "Une France plus conquérante — edouardphilippe.fr",
           "url": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-conquerante"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Adaptation climatique — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/adaptation-climatique"
         }
       ],
       "cost": null,
@@ -956,8 +1167,8 @@
         "e24": "Baisser les factures d'électricité de 15 % dès février 2025"
       },
       "change": {
-        "fr": "Absente des propositions 2027 publiées au 8 novembre 2026.",
-        "en": "Absent from the 2027 proposals published as of 8 November 2026."
+        "fr": "Absente des propositions 2027 publiées au 9 décembre 2026, y compris du volume 1 du programme (18 novembre 2026).",
+        "en": "Absent from the 2027 proposals published as of 9 December 2026, including volume 1 of the program (18 November 2026)."
       },
       "sources": [
         {
@@ -985,18 +1196,23 @@
     {
       "id": "m38",
       "theme": "education",
-      "status": "dropped",
+      "status": "modified",
       "texts": {
-        "e24": "Généraliser le service national universel d'ici 2026"
+        "e24": "Généraliser le service national universel d'ici 2026",
+        "v1": "Rétablir un service national obligatoire et universel, avec le choix entre une option militaire et plusieurs options civiles, et 250 000 réservistes"
       },
       "change": {
-        "fr": "Absente des propositions 2027 publiées au 8 novembre 2026.",
-        "en": "Absent from the 2027 proposals published as of 8 November 2026."
+        "fr": "Service national universel généralisé d'ici 2026 (2024) → service national obligatoire et universel, avec une option militaire ou civile, et 250 000 réservistes (volume 1).",
+        "en": "Universal national service rolled out by 2026 (2024) → compulsory universal national service, with a military or civilian option, and 250,000 reservists (volume 1)."
       },
       "sources": [
         {
           "title": "Institut Montaigne, législatives 2024 : généraliser le SNU",
           "url": "https://www.institutmontaigne.org/legislatives-2024/ensemble-majorite-presidentielle/synthese"
+        },
+        {
+          "title": "Programme 2027, volume 1 : Défense — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/defense"
         }
       ],
       "cost": {
@@ -1011,6 +1227,1413 @@
         }
       },
       "legal": "ok",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m39",
+      "theme": "securite",
+      "status": "new",
+      "texts": {
+        "v1": "Utiliser la vidéoprotection avec intelligence artificielle pour identifier les casseurs et les criminels"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Sécurité — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/securite"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m40",
+      "theme": "securite",
+      "status": "new",
+      "texts": {
+        "v1": "La saisie de l'argent des trafiquants et des amendes plus fortes pour les consommateurs de drogue"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Sécurité — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/securite"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m41",
+      "theme": "securite",
+      "status": "new",
+      "texts": {
+        "v1": "Le prélèvement des amendes impayées sur les aides sociales"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Sécurité — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/securite"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m42",
+      "theme": "securite",
+      "status": "new",
+      "texts": {
+        "v1": "Suspendre automatiquement le RSA pour les délinquants condamnés, sauf décision contraire du maire après examen individuel"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Sécurité — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/securite"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m43",
+      "theme": "securite",
+      "status": "new",
+      "texts": {
+        "v1": "Utiliser contre les casseurs les mêmes mesures de prévention que contre le terrorisme"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Sécurité — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/securite"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m44",
+      "theme": "justice",
+      "status": "new",
+      "texts": {
+        "v1": "Construire 30 000 places de prison pour les peines courtes, avec une loi d'accélération des prisons"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Justice — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/justice"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m45",
+      "theme": "justice",
+      "status": "new",
+      "texts": {
+        "v1": "Le retour des juges de paix : une justice civile plus rapide et plus proche"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Justice — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/justice"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m46",
+      "theme": "justice",
+      "status": "new",
+      "texts": {
+        "v1": "Interdire aux magistrats de se syndiquer"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Justice — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/justice"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m47",
+      "theme": "justice",
+      "status": "new",
+      "texts": {
+        "v1": "Simplifier massivement la procédure pénale et déployer l'intelligence artificielle pour accélérer l'instruction des dossiers"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Justice — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/justice"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m48",
+      "theme": "immigration",
+      "status": "new",
+      "texts": {
+        "v1": "L'utilisation de « centres de retour » à l'étranger pour éloigner effectivement ceux qui n'ont rien à faire en France"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Immigration — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/immigration"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m49",
+      "theme": "immigration",
+      "status": "new",
+      "texts": {
+        "v1": "Renforcer l'intégration et faire que l'acquisition de la nationalité française ne soit plus jamais automatique"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Immigration — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/immigration"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m50",
+      "theme": "international",
+      "status": "new",
+      "texts": {
+        "v1": "Une loi de massification de nos armées pour avoir plus de soldats, de réservistes, de munitions et de drones"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Défense — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/defense"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m51",
+      "theme": "international",
+      "status": "new",
+      "texts": {
+        "v1": "Des armements « made in Europe » : au moins 1 % de la richesse nationale des pays de l'Union européenne consacré à des équipements fabriqués en Europe"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Défense — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/defense"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m52",
+      "theme": "international",
+      "status": "new",
+      "texts": {
+        "v1": "Soutenir pleinement l'Ukraine, qui a vocation à intégrer l'OTAN"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Défense — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/defense"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m53",
+      "theme": "international",
+      "status": "new",
+      "texts": {
+        "v1": "Une dissuasion nucléaire modernisée"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Défense — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/defense"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m54",
+      "theme": "travail",
+      "status": "new",
+      "texts": {
+        "v1": "Augmenter le salaire net en baissant la dépense sociale : une partie des économies sur les retraites, l'assurance chômage et les arrêts maladie sera redistribuée en pouvoir d'achat"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Travail et salaires — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/travail"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m55",
+      "theme": "travail",
+      "status": "new",
+      "texts": {
+        "v1": "Développer l'apprentissage"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Travail et salaires — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/travail"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m56",
+      "theme": "europe",
+      "status": "new",
+      "texts": {
+        "v1": "L'achèvement du marché unique européen"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Entreprises et industrie — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/entreprises"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m57",
+      "theme": "europe",
+      "status": "new",
+      "texts": {
+        "v1": "La protection du marché européen face à la concurrence déloyale chinoise"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Entreprises et industrie — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/entreprises"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m58",
+      "theme": "agriculture",
+      "status": "new",
+      "texts": {
+        "v1": "Un « super Dutreil agricole » pour transmettre et moderniser les exploitations agricoles"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Entreprises et industrie — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/entreprises"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m59",
+      "theme": "travail",
+      "status": "new",
+      "texts": {
+        "v1": "Confier la gestion du système de retraites aux partenaires sociaux une fois les retraites revenues à l'équilibre"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Retraites — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/retraites"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m60",
+      "theme": "education",
+      "status": "new",
+      "texts": {
+        "v1": "Créer un soutien scolaire universel ouvert à tous les élèves"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : École — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/ecole"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m61",
+      "theme": "education",
+      "status": "new",
+      "texts": {
+        "v1": "Recréer des écoles normales pour former les professeurs, plus exigeantes sur les savoirs fondamentaux, et ouvrir les carrières à des professionnels venus de l'extérieur"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : École — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/ecole"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m62",
+      "theme": "social",
+      "status": "new",
+      "texts": {
+        "v1": "Lancer un plan Marshall pour la garde d'enfants"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Famille — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/famille"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m63",
+      "theme": "social",
+      "status": "new",
+      "texts": {
+        "v1": "Un « droit de savoir » qui permet aux parents de vérifier le passé des adultes proches de leur enfant"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Protection de l'enfance — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/protection-de-l-enfance"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m64",
+      "theme": "justice",
+      "status": "new",
+      "texts": {
+        "v1": "Des crimes sur mineurs poursuivis sans limite de temps"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Protection de l'enfance — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/protection-de-l-enfance"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m65",
+      "theme": "justice",
+      "status": "new",
+      "texts": {
+        "v1": "L'éloignement immédiat de l'adulte en cause dès qu'une plainte concerne un enfant"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Protection de l'enfance — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/protection-de-l-enfance"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m66",
+      "theme": "social",
+      "status": "new",
+      "texts": {
+        "v1": "Une Inspection nationale de l'enfance qui contrôle tous les lieux d'accueil au moins tous les trois ans"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Protection de l'enfance — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/protection-de-l-enfance"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m67",
+      "theme": "social",
+      "status": "new",
+      "texts": {
+        "v1": "La vérification des antécédents de tous ceux qui encadrent des enfants"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Protection de l'enfance — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/protection-de-l-enfance"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m68",
+      "theme": "culture",
+      "status": "new",
+      "texts": {
+        "v1": "Renforcer la responsabilité des plateformes face aux contenus illicites"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Protection de l'enfance — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/protection-de-l-enfance"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m69",
+      "theme": "culture",
+      "status": "new",
+      "texts": {
+        "v1": "Réécrire la loi d'interdiction des réseaux sociaux aux moins de 15 ans"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Protection de l'enfance — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/protection-de-l-enfance"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m70",
+      "theme": "sante",
+      "status": "new",
+      "texts": {
+        "v1": "Investir plus pour la santé et remettre à l'équilibre l'Assurance maladie sans nouvel impôt"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Santé — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/sante"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m71",
+      "theme": "sante",
+      "status": "new",
+      "texts": {
+        "v1": "Construire avec les médecins le nouveau modèle de leur répartition sur le territoire, avec une régulation de l'installation des médecins si la concertation échoue"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Santé — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/sante"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m72",
+      "theme": "sante",
+      "status": "new",
+      "texts": {
+        "v1": "Une obligation de solidarité : chaque médecin consacrera au moins une semaine par an à des consultations ou à des gardes dans les zones qui manquent de soignants"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Santé — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/sante"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m73",
+      "theme": "sante",
+      "status": "new",
+      "texts": {
+        "v1": "Une équipe de soins primaires pluriprofessionnelle pour chaque Français"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Santé — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/sante"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m74",
+      "theme": "sante",
+      "status": "new",
+      "texts": {
+        "v1": "14 000 médecins formés par an pendant le quinquennat, 20 000 assistants médicaux et 10 000 infirmiers en pratique avancée recrutés"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Santé — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/sante"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m75",
+      "theme": "sante",
+      "status": "new",
+      "texts": {
+        "v1": "De nouvelles vaccinations obligatoires : contre la grippe pour les soignants et les résidents d'Ehpad, contre les papillomavirus pour les filles comme pour les garçons"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Santé — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/sante"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m76",
+      "theme": "sante",
+      "status": "new",
+      "texts": {
+        "v1": "Un bilan de santé mentale à l'école pour chaque enfant, à six et à douze ans"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Santé — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/sante"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m77",
+      "theme": "sante",
+      "status": "new",
+      "texts": {
+        "v1": "Un hôpital plus libre dans ses recrutements et son fonctionnement"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Santé — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/sante"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m78",
+      "theme": "sante",
+      "status": "new",
+      "texts": {
+        "v1": "Transparence totale sur les résultats et la qualité des soins de chaque hôpital et clinique"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Santé — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/sante"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m79",
+      "theme": "sante",
+      "status": "new",
+      "texts": {
+        "v1": "Un assistant médical personnel fondé sur l'intelligence artificielle pour chaque Français, gratuit, souverain et hébergé en France"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Santé — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/sante"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m80",
+      "theme": "logement",
+      "status": "new",
+      "texts": {
+        "v1": "Construire 4 millions de logements en dix ans, soit 400 000 par an"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Logement — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/logement"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m81",
+      "theme": "logement",
+      "status": "new",
+      "texts": {
+        "v1": "Suppression des « frais de notaire » pour le premier achat des moins de 35 ans"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Logement — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/logement"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m82",
+      "theme": "logement",
+      "status": "new",
+      "texts": {
+        "v1": "Moratoire de cinq ans sur l'ensemble des normes relatives à la construction et à l'habitation des logements"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Logement — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/logement"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m83",
+      "theme": "logement",
+      "status": "new",
+      "texts": {
+        "v1": "Affectation aux maires de la TVA sur les logements neufs construits dans leur commune"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Logement — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/logement"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m84",
+      "theme": "logement",
+      "status": "new",
+      "texts": {
+        "v1": "Mise en place du prélèvement forfaitaire unique sur les revenus de la location longue durée"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Logement — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/logement"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m85",
+      "theme": "logement",
+      "status": "new",
+      "texts": {
+        "v1": "Défiscalisation des donations aux enfants et petits-enfants pour un premier achat"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Logement — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/logement"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m86",
+      "theme": "social",
+      "status": "new",
+      "texts": {
+        "v1": "Une solution d'accompagnement pour chaque enfant et chaque adulte, avec une loi sur l'école inclusive pour en finir avec les listes d'attente en IME"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Handicap — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/handicap"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m87",
+      "theme": "social",
+      "status": "new",
+      "texts": {
+        "v1": "Une garantie nationale pour les aidants : 15 jours de répit par an pour les proches aidants les plus mobilisés"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Handicap — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/handicap"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m88",
+      "theme": "social",
+      "status": "new",
+      "texts": {
+        "v1": "Le cumul intégral de l'AAH et des revenus du travail pendant un an après la reprise d'un emploi"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Handicap — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/handicap"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m89",
+      "theme": "social",
+      "status": "new",
+      "texts": {
+        "v1": "Une première réponse de la MDPH sous deux mois, et une décision définitive sous trois mois"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Handicap — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/handicap"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m90",
+      "theme": "social",
+      "status": "new",
+      "texts": {
+        "v1": "Des centres-villes et des centres-bourgs accessibles, grâce au soutien des collectivités sur tout le territoire"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Handicap — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/handicap"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m91",
+      "theme": "social",
+      "status": "new",
+      "texts": {
+        "v1": "100 000 places créées en habitat partagé et inclusif"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Handicap — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/handicap"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m92",
+      "theme": "institutions",
+      "status": "new",
+      "texts": {
+        "v1": "Un grand plan pour transformer les services publics grâce à l'intelligence artificielle"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Intelligence artificielle — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/intelligence-artificielle"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m93",
+      "theme": "travail",
+      "status": "new",
+      "texts": {
+        "v1": "Un « droit à la reconversion » pour les métiers menacés par l'intelligence artificielle"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Intelligence artificielle — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/intelligence-artificielle"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m94",
+      "theme": "economie",
+      "status": "new",
+      "texts": {
+        "v1": "Lancer le plan Horizon 2050 pour succéder à France 2030 : un euro public pour un euro privé"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Intelligence artificielle — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/intelligence-artificielle"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m95",
+      "theme": "institutions",
+      "status": "new",
+      "texts": {
+        "v1": "Déployer un Bouclier Cyber et protéger le débat démocratique"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Intelligence artificielle — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/intelligence-artificielle"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m96",
+      "theme": "ecologie",
+      "status": "new",
+      "texts": {
+        "v1": "Renforcer le prix du carbone aux frontières européennes et protéger les industries qui décarbonent face aux concurrents qui ne le font pas"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Énergie — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/energie"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m97",
+      "theme": "ecologie",
+      "status": "new",
+      "texts": {
+        "v1": "Engager un plan Messmer des énergies de la Terre, géothermie et biométhane, avec les collectivités et les agriculteurs"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Énergie — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/energie"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m98",
+      "theme": "ecologie",
+      "status": "new",
+      "texts": {
+        "v1": "Lancer un grand plan fret ferroviaire : porter sa part à 20 % à la fin du quinquennat, contre moins de 10 % aujourd'hui"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Énergie — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/energie"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m99",
+      "theme": "europe",
+      "status": "new",
+      "texts": {
+        "v1": "Faire de l'Europe une puissance énergétique, avec la Banque européenne d'investissement pour financer le nucléaire et les interconnexions"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Énergie — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/energie"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m100",
+      "theme": "agriculture",
+      "status": "new",
+      "texts": {
+        "v1": "Zéro surtransposition normative pour l'agriculture française"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Adaptation climatique — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/adaptation-climatique"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m101",
+      "theme": "outremer",
+      "status": "new",
+      "texts": {
+        "v1": "La modernisation de l'octroi de mer et plus de concurrence sur les transports pour faire baisser la vie chère"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Outre-mer — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/outre-mer"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m102",
+      "theme": "outremer",
+      "status": "new",
+      "texts": {
+        "v1": "Lancement d'une nouvelle piste d'aéroport sur Grande-Terre et un deuxième hôpital de plein exercice à Mayotte"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Outre-mer — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/outre-mer"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m103",
+      "theme": "outremer",
+      "status": "new",
+      "texts": {
+        "v1": "Un moratoire total sur l'immigration à Mayotte pendant tout le quinquennat, y compris pour l'immigration familiale"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Outre-mer — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/outre-mer"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m104",
+      "theme": "outremer",
+      "status": "new",
+      "texts": {
+        "v1": "Un centre de retour français en Afrique de l'Est pour éloigner les étrangers en situation irrégulière à Mayotte"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Outre-mer — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/outre-mer"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
+      "legalNote": null,
+      "feasibility": null,
+      "feasibilityNote": null,
+      "broadBenefit": false
+    },
+    {
+      "id": "m105",
+      "theme": "outremer",
+      "status": "new",
+      "texts": {
+        "v1": "Faire de la lutte contre le narcotrafic une priorité aux Antilles, notamment avec une présence en mer renforcée"
+      },
+      "change": null,
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Outre-mer — edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/outre-mer"
+        }
+      ],
+      "cost": null,
+      "legal": "unknown",
       "legalNote": null,
       "feasibility": null,
       "feasibilityNote": null,
@@ -1076,8 +2699,8 @@
           "net": null,
           "date": "2026-09-30",
           "note": {
-            "fr": "Seul chiffre global avancé : 30 Md€ par an d'économies attendues de la réforme des retraites ; objectif de déficit de 2 % du PIB en fin de quinquennat. Pas de chiffrage d'ensemble ; l'Institut Montaigne chiffrera les candidats au 1er trimestre 2027.",
-            "en": "Only overall figure given: €30bn a year expected from the pension reform; deficit target of 2% of GDP by the end of the term. No full costing; Institut Montaigne will cost candidates in Q1 2027."
+            "fr": "Seul chiffre global avancé : 30 Md€ par an d'économies attendues de la réforme des retraites ; objectif de déficit sous 2,5 % du PIB en fin de quinquennat, avec environ 150 Md€ d'économies (programme, volume 1, 18 novembre 2026). Pas de chiffrage d'ensemble ; l'Institut Montaigne chiffrera les candidats au 1er trimestre 2027.",
+            "en": "Only overall figure given: €30bn a year expected from the pension reform; deficit target under 2.5% of GDP by the end of the term, with about €150bn of savings (program, volume 1, 18 November 2026). No full costing; Institut Montaigne will cost candidates in Q1 2027."
           },
           "url": "https://www.publicsenat.fr/actualites/politique/reculer-ou-avancer-lage-legal-avec-ou-sans-capitalisation-ce-que-proposent-les-principaux-candidats-a-lelection-presidentielle-sur-les-retraites"
         },
@@ -1087,8 +2710,8 @@
     "checked": "2026-11-08"
   },
   "summary": {
-    "fr": "Les propositions 2027 d'Édouard Philippe portent sur la baisse des dépenses publiques (règle d'or constitutionnelle, déficit ramené à 2 % du PIB, 250 000 postes de fonctionnaires en moins), le travail, une politique familiale refondue et un durcissement de la politique migratoire et pénale. Par rapport au programme commun d'Ensemble de 2024, l'âge de départ passe de 64 à 65 ans avec 45 annuités et un volet par capitalisation, et la durée d'indemnisation chômage des moins de 50 ans est ramenée à 12 mois. Aucune estimation indépendante n'existe à ce stade ; le candidat attend 30 Md€ par an de sa réforme des retraites, et l'Institut Montaigne avait estimé le programme Ensemble 2024 à 20,6 Md€ de déficit supplémentaire par an.",
-    "en": "Édouard Philippe's 2027 proposals centre on cutting public spending (constitutional golden rule, deficit down to 2% of GDP, 250,000 fewer civil-service posts), work, an overhauled family policy and tougher migration and criminal-justice policy. Compared with the 2024 joint Ensemble program, the retirement age moves from 64 to 65 with 45 contribution years and a funded component, and unemployment benefits for under-50s are capped at 12 months. No independent estimate exists yet; the candidate expects €30bn a year from his pension reform, and Institut Montaigne had put the 2024 Ensemble program at €20.6bn a year of extra deficit."
+    "fr": "Le volume 1 du programme d'Édouard Philippe (18 novembre 2026) fait de l'ordre et du redressement des comptes ses priorités : règle d'or constitutionnelle par référendum, déficit ramené sous 2,5 % de la richesse nationale en fin de quinquennat (près de 150 Md€ d'économies), 250 000 postes de fonctionnaires en moins, « état d'urgence narco », peines planchers et 30 000 places de prison, immigration légale divisée par deux. Il y ajoute la santé, le logement (4 millions de logements en dix ans), le handicap, la protection de l'enfance, l'IA et la défense, avec le retour d'un service national obligatoire. Par rapport au programme commun d'Ensemble de 2024, l'âge de départ passe de 64 à 65 ans avec 45 annuités et un volet par capitalisation, et l'indemnisation chômage des moins de 50 ans est limitée à 12 mois. Aucune estimation indépendante n'existe à ce stade ; le candidat attend 30 Md€ par an de sa réforme des retraites, et l'Institut Montaigne avait estimé le programme Ensemble 2024 à 20,6 Md€ de déficit supplémentaire par an.",
+    "en": "Volume 1 of Édouard Philippe's program (18 November 2026) puts order and fixing the public finances first: a constitutional golden rule by referendum, the deficit brought under 2.5% of GDP by the end of the term (nearly €150bn of savings), 250,000 fewer civil-service posts, a \"narco state of emergency\", minimum sentences and 30,000 prison places, and legal immigration halved. It adds health, housing (4 million homes in ten years), disability, child protection, AI and defence, with a return of compulsory national service. Compared with the 2024 joint Ensemble program, the retirement age moves from 64 to 65 with 45 contribution years and a funded component, and unemployment benefits for under-50s are capped at 12 months. No independent estimate exists yet; the candidate expects €30bn a year from his pension reform, and Institut Montaigne had put the 2024 Ensemble program at €20.6bn a year of extra deficit."
   },
   "group": "HOR",
   "votes": [
@@ -1500,14 +3123,14 @@
   ],
   "growth": {
     "assumed": {
-      "fr": "Aucun taux de croissance publié ; objectif d'un déficit de 2 % du PIB fin 2032, contre plus de 5 % aujourd'hui.",
-      "en": "No growth rate published; target of a 2% of GDP deficit by end-2032, against over 5% today."
+      "fr": "Aucun taux de croissance publié ; objectif d'un déficit sous 2,5 % du PIB en fin de quinquennat (programme, volume 1), contre plus de 5 % aujourd'hui, avec environ 150 Md€ d'économies.",
+      "en": "No growth rate published; target of a deficit under 2.5% of GDP by the end of the term (program, volume 1), against over 5% today, with about €150bn of savings."
     },
     "rate": null,
     "verdict": "unstated",
     "reason": {
-      "fr": "C'est la cible la plus exigeante des candidats, mais sans hypothèse de croissance ni chiffrage d'ensemble elle ne peut pas être vérifiée. Passer de plus de 5 % à 2 % suppose une croissance au moins au niveau du potentiel (environ 1 %) pendant tout le quinquennat, au-dessus de ce que prévoient l'OFCE (0,7 %) et la Banque de France (0,9 %) pour 2027.",
-      "en": "It is the most demanding target of any candidate, but with no growth assumption or full costing it cannot be checked. Going from over 5% to 2% needs growth at least at potential (about 1%) throughout the term, above what OFCE (0.7%) and the Banque de France (0.9%) forecast for 2027."
+      "fr": "La cible reste parmi les plus exigeantes des candidats, mais sans hypothèse de croissance ni chiffrage d'ensemble elle ne peut pas être vérifiée. Passer de plus de 5 % à moins de 2,5 % suppose une croissance au moins au niveau du potentiel (environ 1 %) pendant tout le quinquennat, au-dessus de ce que prévoient l'OFCE (0,7 %) et la Banque de France (0,9 %) pour 2027.",
+      "en": "The target is still among the most demanding of any candidate, but with no growth assumption or full costing it cannot be checked. Going from over 5% to under 2.5% needs growth at least at potential (about 1%) throughout the term, above what OFCE (0.7%) and the Banque de France (0.9%) forecast for 2027."
     },
     "sources": [
       {
@@ -1592,5 +3215,6 @@
       }
     ],
     "checked": "2026-11-14"
-  }
+  },
+  "partialLatest": true
 }
