@@ -148,7 +148,11 @@ async function postOf(D, sunday) {
     seen.set(p.id, cur);
   }
   const best = [...seen.values()].sort((a, b) => b.outs.size - a.outs.size || b.p.time.localeCompare(a.p.time))[0];
-  if (!best || best.outs.size < 2) return null;
+  if (!best || best.outs.size < 2) {
+    // none quoted by two outlets: the post the day's web research ranked first (checked against X by the brief)
+    const r = (await read(`daily/research/${D}.json`).catch(() => null))?.posts?.[0];
+    return r ? { handle: r.handle, name: r.name ?? null, text: r.text, url: r.url, time: r.time, outlets: [], why: r.why } : null;
+  }
   return { handle: best.p.handle, name: best.p.author?.name ?? null, text: best.p.text.replace(/\s*https:\/\/t\.co\/\S+/g, "").trim().slice(0, 420), url: best.p.url, time: best.p.time, outlets: [...best.outs].map((o) => outletName.get(o) ?? o) };
 }
 
@@ -248,7 +252,7 @@ for (const day of days) {
   const line = (r, fr) => { const w = why(r, fr); return `${w.charAt(0).toUpperCase()}${w.slice(1)}.`; };
   // the surprise: a newcomer's first poll, else polls and markets pulling apart, else a move on one market only
   const firstPoll = polls.filter((p) => p.end > iso(Date.parse(D) - 7 * DAY) && p.end <= D).flatMap((p) => [...new Set(p.hyps.flatMap((h) => Object.keys(h)))]
-    .filter((n) => !polls.some((q) => q.end <= iso(Date.parse(D) - 7 * DAY) && q.hyps.some((h) => n in h))).map((n) => ({ n, p, v: r1(pollMean(p, n)) })))[0];
+    .filter((n) => !/^(abs|abst|abstention|blancs?|nul|nsp|ne sait pas|autres?|other|none|aucun)(?![a-zà-ÿ])/i.test(n) && !polls.some((q) => q.end <= iso(Date.parse(D) - 7 * DAY) && q.hyps.some((h) => n in h))).map((n) => ({ n, p, v: r1(pollMean(p, n)) })))[0];
   const apart = rows.find((r) => r.d7 != null && r.polls7 != null && Math.abs(r.d7) >= 1.5 && Math.abs(r.polls7) >= 1 && Math.sign(r.d7) !== Math.sign(r.polls7));
   const alone = analysis.find((a) => a.factors.some((f) => f.kind === "split"));
   const surprise = firstPoll
