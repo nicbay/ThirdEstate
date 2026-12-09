@@ -38,7 +38,7 @@ poll list is read from that hourly file, so a poll appears on the page within th
   They are context, never a stated cause: a thinly traded market can move on one large order, and the polling
   average also moves when an old poll leaves the window. The page says so next to the list.
 - **The numbers are computed by the script.** The default summary is a template that restates them.
-- **Research (2026-12).** Before writing, Claude Opus 5.5 searches the web (up to 12 searches) for the day's
+- **Research (2026-12).** Before writing, Claude Opus 5.5 searches the web (up to 8 searches, then reads up to 5 articles for the X posts they embed) for the day's
   important political news and the X posts that mattered. A news item is kept only if its link is one the search
   returned; an X post only if X's free oEmbed endpoint returns it (text and author are X's) and it is under two days
   old. Saved to `public/data/daily/research/<date>.json`; the note and the verdict read it, and the edition's post
