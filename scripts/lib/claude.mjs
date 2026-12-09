@@ -2,8 +2,8 @@
 //
 // - Models: Claude Haiku 5.5 by default (the feed and other bulk jobs); Claude Opus 5.5 (STRONG_MODEL) for the
 //   daily edition's research and writing, where quality matters more than cost (owner's choice, 2026-12-09).
-// - Cap: CAP_USD per calendar month across ALL jobs (owner raised it from $15 to $40 on 2026-12-09 for the
-//   Opus daily edition). Spend is recorded in data/usage/claude-<YYYY-MM>.json,
+// - Cap: CAP_USD per calendar month across ALL jobs (owner raised it from $15 to $75 on 2026-12-09 for the
+//   Opus daily edition). CLAUDE_RUN_CAP_USD, when set, also caps what one process (one job run) may spend. Spend is recorded in data/usage/claude-<YYYY-MM>.json,
 //   which the GitHub jobs commit, so the cap holds across runs.
 // - A call is refused BEFORE it is sent if its worst-case cost would cross the cap.
 // - The API key comes from the ANTHROPIC_API_KEY environment variable (a GitHub secret);
@@ -23,7 +23,10 @@ import { pathToFileURL } from "node:url";
 
 export const MODEL = "claude-haiku-5-5";
 export const STRONG_MODEL = "claude-opus-5-5";
-export const CAP_USD = 40;
+export const CAP_USD = 75;
+// optional ceiling for one run of a job (the daily brief sets $5 in its workflow)
+const RUN_CAP_USD = Number(process.env.CLAUDE_RUN_CAP_USD) || Infinity;
+let runSpent = 0;
 // List prices per million tokens. Haiku 5.5: prompts up to 100K tokens (we never send more).
 const PRICES = {
   "claude-haiku-5-5": { input: 0.1, output: 0.5, cacheWrite: 0.125, cacheRead: 0.01 },
@@ -97,6 +100,9 @@ export async function ask(params, job, opts = {}) {
   if (ledger.spentUsd + worst > CAP_USD) {
     throw new BudgetExceededError(`Monthly Claude budget reached: $${ledger.spentUsd.toFixed(2)} of $${CAP_USD} spent in ${ledger.month}`);
   }
+  if (runSpent + worst > RUN_CAP_USD) {
+    throw new BudgetExceededError(`This run's Claude budget reached: $${runSpent.toFixed(2)} spent, the next call could cost up to $${worst.toFixed(2)}, cap $${RUN_CAP_USD}`);
+  }
   // Opus: if its safety classifiers decline (a news story about violence, say), the API re-runs the request on a
   // fallback model inside the same call instead of returning nothing (server-side fallback, beta).
   const res = strong
@@ -104,6 +110,8 @@ export async function ask(params, job, opts = {}) {
     ? await client.beta.messages.stream({ ...params, model, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" }).finalMessage()
     : await client.messages.create({ ...params, model });
   const cost = costOf(res.usage, priceOf(res.model ?? model));
+  runSpent += cost;
+  ledger.capUsd = CAP_USD;
   ledger.spentUsd = Math.round((ledger.spentUsd + cost) * 1e6) / 1e6;
   ledger.calls += 1;
   ledger.byJob[job] = Math.round(((ledger.byJob[job] ?? 0) + cost) * 1e6) / 1e6;
