@@ -94,7 +94,8 @@ export async function ask(params, job, opts = {}) {
   // Opus: if its safety classifiers decline (a news story about violence, say), the API re-runs the request on a
   // fallback model inside the same call instead of returning nothing (server-side fallback, beta).
   const res = strong
-    ? await client.beta.messages.create({ ...params, model, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" })
+    // streamed: the SDK refuses a non-streamed request whose max_tokens could take over 10 minutes (web research)
+    ? await client.beta.messages.stream({ ...params, model, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" }).finalMessage()
     : await client.messages.create({ ...params, model });
   const cost = costOf(res.usage, priceOf(res.model ?? model));
   ledger.spentUsd = Math.round((ledger.spentUsd + cost) * 1e6) / 1e6;
