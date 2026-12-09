@@ -48,6 +48,7 @@ jobs:
         run: npm run sync:daily
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_RUN_CAP_USD: "5" # one run of the brief may not spend more than $5 on Claude
 
       # Only the brief's own files: polls and markets are committed by the hourly job (no two jobs push the same file).
       - name: Commit
