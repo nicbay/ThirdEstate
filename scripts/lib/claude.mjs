@@ -19,6 +19,7 @@
 
 import Anthropic from "@anthropic-ai/sdk";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { pathToFileURL } from "node:url";
 
 export const MODEL = "claude-haiku-5-5";
 export const STRONG_MODEL = "claude-opus-5-5";
@@ -35,7 +36,10 @@ const WEB_SEARCH_USD = 0.01;
 // worst-case input tokens one search can add to the context (results are fed back to the model)
 const SEARCH_RESULT_TOKENS = 25000;
 
-const USAGE_DIR = new URL("../../data/usage/", import.meta.url);
+// From the working directory (every job runs from the repository root), not from this file: the daily brief is
+// bundled into .cache/, where a path relative to import.meta.url pointed outside the repository and its spend
+// was never recorded.
+const USAGE_DIR = new URL("data/usage/", pathToFileURL(process.cwd() + "/"));
 const month = () => new Date().toISOString().slice(0, 7);
 const ledgerUrl = () => new URL(`claude-${month()}.json`, USAGE_DIR);
 
@@ -86,8 +90,10 @@ export async function ask(params, job, opts = {}) {
   // worst case: count input generously (~3 chars per token) and assume max_tokens are all used
   const approxInput = JSON.stringify([params.system ?? "", params.messages, params.tools ?? []]).length / 3;
   const searches = (params.tools ?? []).filter((t) => t.type?.startsWith("web_search")).reduce((n, t) => n + (t.max_uses ?? 5), 0);
+  // web fetch has no per-use fee: the page it reads is billed as input tokens
+  const fetched = (params.tools ?? []).filter((t) => t.type?.startsWith("web_fetch")).reduce((n, t) => n + (t.max_uses ?? 5) * (t.max_content_tokens ?? 25000), 0);
   const worst =
-    ((approxInput + searches * SEARCH_RESULT_TOKENS) * PRICE.input + (params.max_tokens ?? 1024) * PRICE.output) / 1e6 + searches * WEB_SEARCH_USD;
+    ((approxInput + searches * SEARCH_RESULT_TOKENS + fetched) * PRICE.input + (params.max_tokens ?? 1024) * PRICE.output) / 1e6 + searches * WEB_SEARCH_USD;
   if (ledger.spentUsd + worst > CAP_USD) {
     throw new BudgetExceededError(`Monthly Claude budget reached: $${ledger.spentUsd.toFixed(2)} of $${CAP_USD} spent in ${ledger.month}`);
   }
