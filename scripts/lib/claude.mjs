@@ -1,8 +1,9 @@
 // Shared Claude client for every sync job, with a hard monthly spending cap.
 //
-// - Model: Claude Haiku 5.5 only (owner's choice).
-// - Cap: CAP_USD per calendar month across ALL jobs (owner set €15; $15 is used because it is
-//   stricter than €15 at any recent exchange rate). Spend is recorded in data/usage/claude-<YYYY-MM>.json,
+// - Models: Claude Haiku 5.5 by default (the feed and other bulk jobs); Claude Opus 5.5 (STRONG_MODEL) for the
+//   daily edition's research and writing, where quality matters more than cost (owner's choice, 2026-12-09).
+// - Cap: CAP_USD per calendar month across ALL jobs (owner raised it from $15 to $40 on 2026-12-09 for the
+//   Opus daily edition). Spend is recorded in data/usage/claude-<YYYY-MM>.json,
 //   which the GitHub jobs commit, so the cap holds across runs.
 // - A call is refused BEFORE it is sent if its worst-case cost would cross the cap.
 // - The API key comes from the ANTHROPIC_API_KEY environment variable (a GitHub secret);
@@ -14,14 +15,21 @@
 // Usage:
 //   import { ask, remainingBudget } from "./lib/claude.mjs";
 //   const res = await ask({ system, messages, max_tokens: 1024, output_config: { effort: "low" } }, "feed");
+//   const res = await ask({ system, messages, max_tokens: 16000 }, "daily", { model: STRONG_MODEL });
 
 import Anthropic from "@anthropic-ai/sdk";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 
 export const MODEL = "claude-haiku-5-5";
-export const CAP_USD = 15;
-// Haiku 5.5 list prices per million tokens (prompts up to 100K tokens; we never send more).
-const PRICE = { input: 0.1, output: 0.5, cacheWrite: 0.125, cacheRead: 0.01 };
+export const STRONG_MODEL = "claude-opus-5-5";
+export const CAP_USD = 40;
+// List prices per million tokens. Haiku 5.5: prompts up to 100K tokens (we never send more).
+const PRICES = {
+  "claude-haiku-5-5": { input: 0.1, output: 0.5, cacheWrite: 0.125, cacheRead: 0.01 },
+  "claude-opus-5-5": { input: 4, output: 20, cacheWrite: 5, cacheRead: 0.2 },
+};
+// a model we have no price for (a server-side fallback) is counted at Opus prices, the dearest we use
+const priceOf = (model) => PRICES[model] ?? PRICES[STRONG_MODEL];
 // Server-side web search: $10 per 1,000 searches, on top of tokens (search results are billed as input tokens).
 const WEB_SEARCH_USD = 0.01;
 // worst-case input tokens one search can add to the context (results are fed back to the model)
@@ -50,7 +58,7 @@ export async function remainingBudget() {
   return Math.max(0, CAP_USD - l.spentUsd);
 }
 
-const costOf = (u) =>
+const costOf = (u, PRICE) =>
   ((u.input_tokens ?? 0) * PRICE.input +
     (u.cache_creation_input_tokens ?? 0) * PRICE.cacheWrite +
     (u.cache_read_input_tokens ?? 0) * PRICE.cacheRead +
@@ -60,15 +68,19 @@ const costOf = (u) =>
 
 let client;
 /**
- * One Messages API call on Haiku 5.5, refused if it could push the month over the cap.
+ * One Messages API call, refused if it could push the month over the cap.
  * `params` is a normal messages.create body without `model`. `job` labels the spend in the ledger.
+ * `opts.model`: MODEL (Haiku 5.5, the default) or STRONG_MODEL (Opus 5.5).
  */
-export async function ask(params, job) {
+export async function ask(params, job, opts = {}) {
   if (!process.env.ANTHROPIC_API_KEY) throw new Error("ANTHROPIC_API_KEY is not set");
-  // Haiku 5.5 thinks by default (adaptive, effort "medium") and its thinking counts against max_tokens: with a
-  // few hundred tokens it could think them all away and return no text at all ("Unexpected end of JSON input").
-  // Our jobs are short rewrites, so default to low effort, and leave room for the thinking on top of the answer.
-  params = { ...params, max_tokens: Math.max(params.max_tokens ?? 1024, 4000), output_config: { effort: "low", ...params.output_config } };
+  const model = opts.model ?? MODEL;
+  const strong = model === STRONG_MODEL;
+  const PRICE = priceOf(model);
+  // Both models think by default (adaptive, effort "medium") and thinking counts against max_tokens: with a
+  // few hundred tokens a model could think them all away and return no text at all ("Unexpected end of JSON input").
+  // Haiku's jobs are short rewrites: low effort. Opus writes the daily edition: high effort, and far more room.
+  params = { ...params, max_tokens: Math.max(params.max_tokens ?? 1024, strong ? 16000 : 4000), output_config: { effort: strong ? "high" : "low", ...params.output_config } };
   client ??= new Anthropic();
   const ledger = await readLedger();
   // worst case: count input generously (~3 chars per token) and assume max_tokens are all used
@@ -79,8 +91,12 @@ export async function ask(params, job) {
   if (ledger.spentUsd + worst > CAP_USD) {
     throw new BudgetExceededError(`Monthly Claude budget reached: $${ledger.spentUsd.toFixed(2)} of $${CAP_USD} spent in ${ledger.month}`);
   }
-  const res = await client.messages.create({ ...params, model: MODEL });
-  const cost = costOf(res.usage);
+  // Opus: if its safety classifiers decline (a news story about violence, say), the API re-runs the request on a
+  // fallback model inside the same call instead of returning nothing (server-side fallback, beta).
+  const res = strong
+    ? await client.beta.messages.create({ ...params, model, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" })
+    : await client.messages.create({ ...params, model });
+  const cost = costOf(res.usage, priceOf(res.model ?? model));
   ledger.spentUsd = Math.round((ledger.spentUsd + cost) * 1e6) / 1e6;
   ledger.calls += 1;
   ledger.byJob[job] = Math.round(((ledger.byJob[job] ?? 0) + cost) * 1e6) / 1e6;

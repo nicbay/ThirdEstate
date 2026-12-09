@@ -34,7 +34,7 @@ interface Ledger {
   span: "day" | "week";
   kpis?: { items: Kpi[] } | null;
   take?: { fr: string; en: string; story: Headline | null } | null; surprises?: Line[]; declarations?: Line[];
-  post?: { handle: string; name: string | null; text: string; url: string; outlets: string[] } | null;
+  post?: { handle: string; name: string | null; text: string; url: string; outlets: string[]; why?: { fr: string; en: string } } | null;
   trend?: { date: string; v: Record<string, number | null> }[] | null;
   notes?: { polls: T[]; kpis: T | null; cac: T | null } | null;
   cac?: { asOf: string; level: number; d7: number; movers: { name: string; d7: number }[] } | null;
@@ -241,7 +241,7 @@ const src = (h: Headline) => (h.link ? `<a class="ed-src" href="${esc(safeUrl(h.
 const linesHtml = (xs: Line[]) => `<ul class="lg-list">${xs.map((l) => `<li>${l.fr ? `${figures(esc(L(l.fr, l.en)))}${l.story ? ` ${src(l.story)}` : ""}` : l.story ? story(l.story) : ""}</li>`).join("")}</ul>`;
 /** The X post the press quoted most, with who wrote it and which outlets carried it. */
 const postHtml = (p: NonNullable<Ledger["post"]>) => `<blockquote class="lg-post">${esc(p.text)}</blockquote>
-  <span class="ed-src"><a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">@${esc(p.handle)}</a>${p.name ? ` (${esc(p.name)})` : ""} · X · ${L("repris par", "quoted by")} ${esc(p.outlets.join(", "))}</span>`;
+  <span class="ed-src"><a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">@${esc(p.handle)}</a>${p.name ? ` (${esc(p.name)})` : ""} · X${p.outlets.length ? ` · ${L("repris par", "quoted by")} ${esc(p.outlets.join(", "))}` : ""}</span>${!p.outlets.length && p.why ? ` <span class="ed-src">${esc(L(p.why.fr, p.why.en))}</span>` : ""}`;
 
 /** The note's body. A day: our take, then the facts on the left and the table on the right. A week: the brief across
  *  the box, a rule, the polls (table and trend) beside the week's key numbers, then the recap and the facts across the box. */
