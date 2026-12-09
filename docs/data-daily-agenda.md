@@ -17,8 +17,15 @@ network) and commits the checked file to `main` with the day's research.
 ```json
 { "date": "2026-12-09", "by": "claude-code",
   "trips":  [{ "name": "Marine Le Pen", "code": "62427", "time": "10:30", "fr": "visite d’un marché", "en": "visit to a market", "url": "https://…", "outlet": "La Voix du Nord" }],
-  "events": [{ "code": "75056", "time": "15:00", "fr": "Assemblée : vote sur le budget de l’État", "en": "Assembly: vote on the state budget", "url": "https://…", "outlet": "Assemblée nationale" }] }
+  "events": [{ "code": "75056", "time": "15:00", "fr": "Assemblée : vote sur le budget de l’État", "en": "Assembly: vote on the state budget", "url": "https://…", "outlet": "Assemblée nationale" }],
+  "upcoming": [{ "name": "Marine Le Pen", "date": "2026-12-12", "code": "97611", "time": null, "fr": "déplacement à Mayotte, les 12 et 13 décembre", "en": "trip to Mayotte, 12 and 13 December", "url": "https://…", "outlet": "Le Journal de Mayotte" },
+               { "name": "Édouard Philippe", "date": "2026-12-10", "code": null, "place": "Berlin", "time": null, "fr": "…", "en": "…", "url": "https://…", "outlet": "…" }] }
 ```
+
+- `upcoming`: the candidates' trips announced for the next seven days (the map's "Prochains jours" view), one line
+  per day and place when the source gives them, else one line on the first day naming the span. `date` is required.
+  A trip abroad has `code: null` and its `place`: it is listed under the map, not drawn. Overseas times are local and
+  go in `fr`/`en`, with `time: null`.
 
 - `name`: the candidate's poll name, exactly as in `public/data/candidates/index.json` (trips only).
 - `code`: the INSEE code of the commune (Paris 75056, Lyon 69123, Marseille 13055; an arrondissement code also works).
@@ -38,4 +45,8 @@ https source or a malformed time, and says why. It writes in each line's commune
 ## The map itself
 
 `src/art/france-pixels.json` is France as a 96 × 92 pixel mask and the projection that drew it
-(`node scripts/build-france-pixels.mjs` rebuilds it from the departments' outlines).
+(`node scripts/build-france-pixels.mjs` rebuilds it from the departments' outlines). The five overseas departments
+(Guadeloupe, Martinique, Guyane, La Réunion, Mayotte) are small boxes down the left edge: a line whose commune code
+starts with 971, 972, 973, 974 or 976 is drawn in its box. Two views: "Aujourd'hui" (trips blink, events are solid
+yellow squares) and "Prochains jours" (hollow squares); with nothing today but trips coming, the map opens on the
+second.

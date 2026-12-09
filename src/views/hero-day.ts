@@ -76,7 +76,7 @@ export function heroHead() {
       <p class="hday-trust"><a href="#/sources">${L("Sources publiques et méthode", "Public sources and method")}</a><span id="hday-fresh"></span></p>
     </div>
     <figure class="hday-map" aria-labelledby="hday-map-k">
-      <figcaption class="hday-map-head"><span id="hday-map-k">${L("Où sont les candidats aujourd’hui", "Where the candidates are today")}</span><time datetime="${today()}">${new Date().toLocaleDateString(L("fr-FR", "en-GB"), { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/Paris" })}</time></figcaption>
+      <figcaption class="hday-map-head"><span id="hday-map-k">${L("Où sont les candidats", "Where the candidates are")}</span><span class="hday-map-views" role="group" aria-label="${L("Période", "Period")}"><button type="button" data-view="today" aria-pressed="true">${L("Aujourd’hui", "Today")} <time datetime="${today()}">${new Date().toLocaleDateString(L("fr-FR", "en-GB"), { day: "numeric", month: "short", timeZone: "Europe/Paris" })}</time></button><button type="button" data-view="next" aria-pressed="false">${L("Prochains jours", "Next days")}</button></span></figcaption>
       <div class="hday-map-stage"><canvas aria-hidden="true"></canvas></div>
       <ol class="hday-map-list" aria-label="${L("Déplacements et rendez-vous du jour", "Today’s trips and events")}"><li class="hday-map-none">${L("Chargement de l’agenda…", "Loading the agenda…")}</li></ol>
       <p class="hday-map-key"><span><i class="is-trip" aria-hidden="true"></i>${L("clignotant : en déplacement", "blinking: on a trip")}</span><span><i class="is-event" aria-hidden="true"></i>${L("fixe : rendez-vous connu", "solid: known event")}</span></p>

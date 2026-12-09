@@ -1,7 +1,11 @@
-// The map of the day in the homepage hero (views/hero-day.ts): France in pixels, a blinking dot in the party's colour
-// where a candidate is travelling today, a solid square where a known political event takes place, and a cursor that
-// visits each in turn while the list under the map says what, when, and who reported it. The day's lines come from
-// public/data/daily/agenda/<date>.json, researched each morning and checked by scripts/check-agenda.mjs
+// The map of the day in the homepage hero (views/hero-day.ts): France in pixels with the overseas departments in small
+// boxes on its left. Two views:
+// - "Aujourd'hui": a blinking dot in the party's colour where a candidate is today, a solid square where a known
+//   political event takes place;
+// - "Prochains jours": a hollow square in the party's colour for each trip announced in the next seven days (a trip
+//   abroad is in the list only).
+// A cursor visits each place in turn while the list under the map says what, when, and who reported it. The lines come
+// from public/data/daily/agenda/<date>.json, researched each morning and checked by scripts/check-agenda.mjs
 // (docs/data-daily-agenda.md). Drawn on a canvas at the art's own pixel size, scaled by a whole number; still under
 // reduced motion.
 import { geoConicConformal } from "d3-geo";
@@ -11,14 +15,25 @@ import { L, getLang } from "../i18n";
 import { esc, safeUrl } from "../util";
 import { meta } from "./candidates";
 
-export interface AgendaLine { name?: string; place: string; code: string; lon: number; lat: number; time: string | null; fr: string; en: string; url: string; outlet: string }
-interface Agenda { date: string; checked?: boolean; trips: AgendaLine[]; events: AgendaLine[] }
+export interface AgendaLine { name?: string; date?: string; place: string; label?: string; code: string | null; lon: number | null; lat: number | null; time: string | null; fr: string; en: string; url: string; outlet: string }
+interface Agenda { date: string; checked?: boolean; trips: AgendaLine[]; events: AgendaLine[]; upcoming?: AgendaLine[] }
+type Kind = "trip" | "event" | "next";
+interface Item { l: AgendaLine; kind: Kind; p: readonly [number, number] | null }
 
 const NIGHT = "#0d0f1a";
 const EVENT = "#f2c14e";
 // party colours made for paper, lifted on the night band (as the poll chart does)
 const LIFT: Record<string, string> = { "#1c2c6c": "#6a78e0" };
-const AW = mask.W + 16, AH = mask.H + 8, OX = 8, OY = 4; // the art: the mask with a margin for rings and labels
+const OX = 8, OY = 4, AW = mask.W + OX + 8, AH = mask.H + OY + 4; // the art: the mask, a margin for rings and the insets
+// the overseas departments: a box each down the left edge, over the Atlantic (art pixels)
+const DROM: Record<string, { fr: string; en: string; short: string; y: number }> = {
+  "971": { fr: "Guadeloupe", en: "Guadeloupe", short: "Guad.", y: 52 },
+  "972": { fr: "Martinique", en: "Martinique", short: "Mart.", y: 61 },
+  "973": { fr: "Guyane", en: "French Guiana", short: "Guy.", y: 70 },
+  "974": { fr: "La Réunion", en: "Réunion", short: "Réu.", y: 79 },
+  "976": { fr: "Mayotte", en: "Mayotte", short: "May.", y: 88 },
+};
+const BOX = { x: 1, w: 9, h: 7 };
 
 /** A party colour too dark to read on the night band, mixed with white until it reads. */
 function lift(c: string) {
@@ -39,55 +54,99 @@ export async function mountDayMap(fig: HTMLElement) {
   const stage = fig.querySelector<HTMLElement>(".hday-map-stage");
   const canvas = stage?.querySelector("canvas");
   const list = fig.querySelector<HTMLOListElement>(".hday-map-list");
+  const key = fig.querySelector<HTMLElement>(".hday-map-key");
   const ctx = canvas?.getContext("2d");
-  if (!stage || !canvas || !list || !ctx) return;
+  if (!stage || !canvas || !list || !key || !ctx) return;
   const day = parisDay();
   const agenda = await fetchJson<Agenda>(`/data/daily/agenda/${day}.json`).catch(() => null);
   if (!document.body.contains(fig)) return;
-  const trips = agenda?.checked ? agenda.trips : [], events = agenda?.checked ? agenda.events : [];
-  const proj = geoConicConformal().parallels(mask.parallels as [number, number]).rotate(mask.rotate as [number, number]).scale(mask.scale).translate(mask.translate as [number, number]);
-  const at = (l: AgendaLine) => { const p = proj([l.lon, l.lat]); return p ? [Math.round(p[0]) + OX, Math.round(p[1]) + OY] as const : null; };
-  const colour = (l: AgendaLine) => { const c = meta(l.name ?? "").color; return LIFT[c.toLowerCase()] ?? lift(c); };
-  // "Paris 6e Arrondissement" → "Paris 6e"
-  for (const l of [...trips, ...events]) l.place = l.place.replace(/\s+Arrondissement$/i, "");
-  // trips first (the candidates), then the events, each in the day's order
-  const byTime = (a: AgendaLine, b: AgendaLine) => (a.time ?? "99").localeCompare(b.time ?? "99");
-  const items = [...[...trips].sort(byTime).map((l) => ({ l, trip: true })), ...[...events].sort(byTime).map((l) => ({ l, trip: false }))]
-    .map((x) => ({ ...x, p: at(x.l) })).filter((x): x is typeof x & { p: readonly [number, number] } => !!x.p);
-
+  const ok = !!agenda?.checked;
   const fr = getLang() === "fr";
+  const proj = geoConicConformal().parallels(mask.parallels as [number, number]).rotate(mask.rotate as [number, number]).scale(mask.scale).translate(mask.translate as [number, number]);
+  const drom = (l: AgendaLine) => (l.code ? DROM[l.code.slice(0, 3)] : undefined);
+  const at = (l: AgendaLine): readonly [number, number] | null => {
+    const d = drom(l);
+    if (d) return [BOX.x + Math.floor(BOX.w / 2), d.y + Math.floor(BOX.h / 2)];
+    if (l.lon == null || l.lat == null) return null; // abroad: in the list only
+    const p = proj([l.lon, l.lat]);
+    return p ? [Math.round(p[0]) + OX, Math.round(p[1]) + OY] : null;
+  };
+  const colour = (l: AgendaLine) => { const c = meta(l.name ?? "").color; return LIFT[c.toLowerCase()] ?? lift(c); };
+  // "Paris 6e Arrondissement" → "Paris 6e"; an overseas town goes by its department's name on the map
+  const placeOf = (l: AgendaLine) => { if (l.label) return l.label; const d = drom(l); return d ? `${l.place.replace(/\s+Arrondissement$/i, "")} (${L(d.fr, d.en)})` : l.place.replace(/\s+Arrondissement$/i, ""); };
   const when = (t: string | null) => (t ? (fr ? t.replace(":", " h ").replace(/ h 00$/, " h") : t) : "");
-  list.innerHTML = items.length
-    ? items.map(({ l, trip }, i) => `<li data-i="${i}" tabindex="0" style="--c:${trip ? esc(colour(l)) : EVENT}"><i class="${trip ? "is-trip" : "is-event"}" aria-hidden="true"></i><span class="hday-map-what">${trip ? `<b>${esc(meta(l.name!).surname)}</b> · ` : ""}${esc(l.place)}${l.time ? ` · ${esc(when(l.time))}` : ""} — ${esc(L(l.fr, l.en))}</span> <a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.outlet)}</a></li>`).join("")
-    : `<li class="hday-map-none">${agenda ? L("Aucun déplacement ni rendez-vous annoncé pour aujourd’hui.", "No trip or event announced for today.") : L("L’agenda du jour paraît chaque matin vers 7 h.", "The day’s agenda comes out each morning around 7 a.m.")}</li>`;
-  fig.classList.add("is-ready");
+  const dayName = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(fr ? "fr-FR" : "en-GB", { weekday: "short", day: "numeric", timeZone: "UTC" });
+  const byTime = (a: AgendaLine, b: AgendaLine) => (a.time ?? "99").localeCompare(b.time ?? "99");
 
-  // the candidates' names beside their dots, kept apart; events are named in the list only
-  const labels = items.filter((x) => x.trip).map((x) => {
+  // the overseas boxes' names, beside their boxes
+  for (const d of Object.values(DROM)) {
     const s = document.createElement("span");
-    s.className = "hday-map-name"; s.style.color = colour(x.l); s.textContent = meta(x.l.name!).surname; s.setAttribute("aria-hidden", "true");
+    s.className = "hday-map-drom"; s.textContent = d.short; s.setAttribute("aria-hidden", "true"); s.dataset.y = String(d.y);
     stage.appendChild(s);
-    return { s, x };
-  });
+  }
   const tip = document.createElement("p");
   tip.className = "hday-map-tip"; tip.setAttribute("aria-hidden", "true");
   stage.appendChild(tip);
 
-  let PX = 3;
+  let mode: "today" | "next" = "today";
+  let items: Item[] = [];
+  let labels: { s: HTMLSpanElement; it: Item }[] = [];
+  const build = () => {
+    const lines: Item[] = mode === "today"
+      ? [...[...(agenda?.trips ?? [])].sort(byTime).map((l) => ({ l, kind: "trip" as Kind, p: null })), ...[...(agenda?.events ?? [])].sort(byTime).map((l) => ({ l, kind: "event" as Kind, p: null }))]
+      : (agenda?.upcoming ?? []).map((l) => ({ l, kind: "next" as Kind, p: null }));
+    const all = ok ? lines.map((x) => ({ ...x, p: at(x.l) })) : [];
+    // several lines in one place (Paris often): side by side, four art pixels apart, never on one pixel
+    all.forEach((it, i) => {
+      if (!it.p) return;
+      const near = all.slice(0, i).filter((o) => o.p && Math.abs(o.p[0] - it.p![0]) < 4 && Math.abs(o.p[1] - it.p![1]) < 4).length;
+      if (near) it.p = [it.p[0] + 4 * near, it.p[1]];
+    });
+    items = all.filter((x) => x.p);
+    const none = !ok
+      ? (agenda ? "" : L("L’agenda du jour paraît chaque matin vers 7 h.", "The day’s agenda comes out each morning around 7 a.m."))
+      : mode === "today" ? L("Aucun déplacement ni rendez-vous annoncé pour aujourd’hui.", "No trip or event announced for today.") : L("Aucun déplacement annoncé pour les prochains jours.", "No trip announced for the coming days.");
+    list.innerHTML = all.length
+      ? all.map((it) => {
+        const { l, kind } = it, i = items.indexOf(it);
+        const c = kind === "event" ? EVENT : colour(l);
+        return `<li${i >= 0 ? ` data-i="${i}" tabindex="0"` : ""} style="--c:${esc(c)}"><i class="is-${kind}" aria-hidden="true"></i><span class="hday-map-what">${kind === "next" ? `<span class="hday-map-day">${esc(dayName(l.date!))}</span> ` : ""}${kind !== "event" ? `<b>${esc(meta(l.name!).surname)}</b> · ` : ""}${esc(placeOf(l))}${l.time ? ` · ${esc(when(l.time))}` : ""} — ${esc(L(l.fr, l.en))}</span> <a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.outlet)}</a></li>`;
+      }).join("")
+      : `<li class="hday-map-none">${none}</li>`;
+    key.innerHTML = mode === "today"
+      ? `<span><i class="is-trip" aria-hidden="true"></i>${L("clignotant : en déplacement", "blinking: on a trip")}</span><span><i class="is-event" aria-hidden="true"></i>${L("fixe : rendez-vous connu", "solid: known event")}</span>`
+      : `<span><i class="is-next" aria-hidden="true"></i>${L("contour : annoncé dans les 7 jours", "outline: announced for the next 7 days")}</span>`;
+    // the candidates' names beside their dots; events are named in the list only
+    labels.forEach(({ s }) => s.remove());
+    // (over the next days a candidate is named once, at their first stop; never in an overseas box, which keeps its
+    // own name: the cursor's tip and the list say who)
+    const named = new Set<string>();
+    labels = items.filter((x) => x.kind !== "event" && !drom(x.l) && (x.kind !== "next" || (!named.has(x.l.name!) && named.add(x.l.name!)))).map((it) => {
+      const s = document.createElement("span");
+      s.className = "hday-map-name"; s.style.color = colour(it.l); s.textContent = meta(it.l.name!).surname; s.setAttribute("aria-hidden", "true");
+      stage.insertBefore(s, tip);
+      return { s, it };
+    });
+    fig.classList.add("is-ready");
+  };
+
+  let PX = 3, left = 0, top = 0;
   const size = () => {
     const w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return false;
     PX = Math.max(2, Math.min(4, Math.floor(Math.min(w / AW, h / AH))));
     canvas.width = AW; canvas.height = AH;
     canvas.style.width = `${AW * PX}px`; canvas.style.height = `${AH * PX}px`;
-    const left = (w - AW * PX) / 2, top = (h - AH * PX) / 2;
+    left = (w - AW * PX) / 2; top = (h - AH * PX) / 2;
     canvas.style.left = `${left}px`; canvas.style.top = `${top}px`;
+    stage.querySelectorAll<HTMLElement>(".hday-map-drom").forEach((s) => { s.style.transform = `translate(${Math.round(left + (BOX.x + BOX.w + 1) * PX)}px, ${Math.round(top + (Number(s.dataset.y) + 1) * PX)}px)`; });
     // labels to the right of their dot; one sitting on another moves down a line
     const placed: { x: number; y: number; w: number }[] = [];
-    for (const { s, x } of labels) {
-      let lx = left + (x.p[0] + 3) * PX, ly = top + (x.p[1] - 3) * PX;
+    for (const { s, it } of labels) {
+      const [X, Y] = it.p!;
+      let lx = left + (X + 3) * PX, ly = top + (Y - 3) * PX;
       const lw = s.offsetWidth;
-      if (lx + lw > w) lx = left + (x.p[0] - 3) * PX - lw;
+      if (lx + lw > w) lx = left + (X - 3) * PX - lw;
       while (placed.some((q) => Math.abs(q.y - ly) < 14 && lx < q.x + q.w && q.x < lx + lw)) ly += 14;
       placed.push({ x: lx, y: ly, w: lw });
       s.style.transform = `translate(${Math.round(lx)}px, ${Math.round(ly)}px)`;
@@ -106,9 +165,17 @@ export async function mountDayMap(fig: HTMLElement) {
       ctx.fillStyle = coast ? "#46518f" : (i + j) % 2 ? "#1d2445" : "#222a50";
       ctx.fillRect(i + OX, j + OY, 1, 1);
     }
-    items.forEach(({ l, trip, p: [X, Y] }, k) => {
-      if (!trip) { ctx.fillStyle = EVENT; ctx.fillRect(X - 1, Y - 1, 3, 3); ctx.fillStyle = NIGHT; ctx.fillRect(X, Y, 1, 1); return; }
+    // the overseas boxes: a frame and a small dithered island in each
+    for (const d of Object.values(DROM)) {
+      ctx.fillStyle = "#2c355e";
+      ctx.fillRect(BOX.x, d.y, BOX.w, 1); ctx.fillRect(BOX.x, d.y + BOX.h - 1, BOX.w, 1); ctx.fillRect(BOX.x, d.y, 1, BOX.h); ctx.fillRect(BOX.x + BOX.w - 1, d.y, 1, BOX.h);
+      for (let j = 2; j < BOX.h - 2; j++) for (let i = 2; i < BOX.w - 2; i++) { ctx.fillStyle = (i + j) % 2 ? "#1d2445" : "#2a3360"; ctx.fillRect(BOX.x + i, d.y + j, 1, 1); }
+    }
+    items.forEach(({ l, kind, p }, k) => {
+      const [X, Y] = p!;
+      if (kind === "event") { ctx.fillStyle = EVENT; ctx.fillRect(X - 1, Y - 1, 3, 3); ctx.fillStyle = NIGHT; ctx.fillRect(X, Y, 1, 1); return; }
       const c = colour(l);
+      if (kind === "next") { ctx.fillStyle = c; ctx.fillRect(X - 1, Y - 1, 3, 1); ctx.fillRect(X - 1, Y + 1, 3, 1); ctx.fillRect(X - 1, Y, 1, 1); ctx.fillRect(X + 1, Y, 1, 1); return; }
       // a ring grows out of the dot, one pixel at a time, and fades
       const ph = (t / 1000 + k * 0.37) % 1.6;
       if (!still && ph < 1) {
@@ -124,7 +191,7 @@ export async function mountDayMap(fig: HTMLElement) {
     // the cursor: four ticks around the current line's place
     const it = items[cur];
     if (it && (still || Math.floor(t / 250) % 2 === 0)) {
-      const [X, Y] = it.p; ctx.fillStyle = "#fff";
+      const [X, Y] = it.p!; ctx.fillStyle = "#fff";
       ctx.fillRect(X - 5, Y, 2, 1); ctx.fillRect(X + 4, Y, 2, 1); ctx.fillRect(X, Y - 5, 1, 2); ctx.fillRect(X, Y + 4, 1, 2);
     }
   };
@@ -134,10 +201,10 @@ export async function mountDayMap(fig: HTMLElement) {
     const it = items[i];
     if (!it) { tip.hidden = true; return; }
     tip.hidden = false;
-    tip.textContent = `${it.trip ? `${meta(it.l.name!).surname} · ` : ""}${it.l.place}${it.l.time ? ` · ${when(it.l.time)}` : ""}`;
-    const r = canvas.getBoundingClientRect(), sr = stage.getBoundingClientRect();
-    const x = r.left - sr.left + (it.p[0] + 7) * PX, y = r.top - sr.top + (it.p[1] + 4) * PX;
-    tip.style.transform = `translate(${Math.round(Math.min(x, sr.width - tip.offsetWidth - 4))}px, ${Math.round(Math.min(y, sr.height - 28))}px)`;
+    tip.textContent = `${it.kind === "next" ? `${dayName(it.l.date!)} · ` : ""}${it.kind !== "event" ? `${meta(it.l.name!).surname} · ` : ""}${placeOf(it.l)}${it.l.time ? ` · ${when(it.l.time)}` : ""}`;
+    const w = stage.clientWidth, h = stage.clientHeight;
+    const x = left + (it.p![0] + 7) * PX, y = top + (it.p![1] + 4) * PX;
+    tip.style.transform = `translate(${Math.round(Math.max(4, Math.min(x, w - tip.offsetWidth - 4)))}px, ${Math.round(Math.min(y, h - 28))}px)`;
   };
   const frame = (t: number) => {
     if (!document.body.contains(fig)) return;
@@ -146,8 +213,20 @@ export async function mountDayMap(fig: HTMLElement) {
     paint(t - t0);
     if (!still) raf = requestAnimationFrame(frame);
   };
+
+  // the two views: today, the next days
+  const tabs = [...fig.querySelectorAll<HTMLButtonElement>("[data-view]")];
+  const setMode = (m: "today" | "next") => {
+    mode = m;
+    tabs.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === m)));
+    build(); size(); t0 = 0; hold = -1; show(0);
+    if (still) paint(0);
+  };
+  tabs.forEach((b) => b.addEventListener("click", () => setMode(b.dataset.view === "next" ? "next" : "today")));
+  // with nothing today but trips coming, open on the next days
+  build();
   if (!size()) return;
-  show(0);
+  if (ok && !items.length && (agenda?.upcoming?.length ?? 0) > 0) setMode("next"); else show(0);
   if (still) paint(0); else raf = requestAnimationFrame(frame);
   // pointing at a line (or focusing it) holds the cursor there
   const pin = (e: Event) => { const li = (e.target as Element).closest<HTMLElement>("li[data-i]"); if (!li) return; hold = Number(li.dataset.i); show(hold); if (still) paint(0); };

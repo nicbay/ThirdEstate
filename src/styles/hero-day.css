@@ -294,7 +294,14 @@
    stage keeps its room before the agenda arrives (no jump). */
 .hday-map { margin: 0; display: grid; gap: 0.55rem; min-width: 0; }
 .hday-map-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--night-rule-2, #3a3f5a); font: 500 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--night-text-2); }
-.hday-map-head time { color: var(--night-text); white-space: nowrap; }
+.hday-map-views { display: flex; gap: 0.25rem; }
+.hday-map-views button { padding: 0.2rem 0.5rem; font: 600 0.7rem var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--night-text-2); background: none; border: 1px solid var(--night-rule-2, #3a3f5a); cursor: pointer; white-space: nowrap; }
+.hday-map-views button[aria-pressed="true"] { color: var(--night); background: var(--night-text); border-color: var(--night-text); }
+.hday-map-views button:hover, .hday-map-views button:focus-visible { border-color: var(--night-text); }
+.hday-map-views time { font: inherit; }
+.hday-map-drom { position: absolute; left: 0; top: 0; font: 500 0.62rem/1 var(--mono); color: var(--night-text-3); pointer-events: none; }
+.hday-map-day { font: 600 0.72rem var(--mono); color: var(--night-text-2); text-transform: uppercase; }
+.hday-map i.is-next { box-sizing: border-box; background: none; border: 2px solid var(--c, var(--night-text)); }
 .hday-map-stage { position: relative; height: clamp(260px, 24vw, 330px); overflow: hidden; }
 .hday-map-stage canvas { position: absolute; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
 .hday-map-name { position: absolute; left: 0; top: 0; font: 700 0.78rem/1 var(--mono); white-space: nowrap; text-shadow: 0 1px 0 var(--night), 0 0 3px var(--night); pointer-events: none; }
@@ -319,6 +326,7 @@
 @media (prefers-reduced-motion: reduce) { .hday-map-key i.is-trip { animation: none; } }
 .hday-map.is-empty .hday-map-stage { display: none; }
 @media (max-width: 860px) { .hday-map-stage { height: 250px; } }
+@media (max-width: 520px) { .hday-map-head { flex-wrap: wrap; } .hday-map-tip { font-size: 0.7rem; max-width: calc(100% - 8px); overflow: hidden; text-overflow: ellipsis; } }
 /* the drawing keeps room for a village and its notes before it arrives (a city's landmark, taller, grows it; the line
    sits under the fold, so that move goes unseen). The clouds behind the houses stay inside it (isolation); the
    drawing stands on the line over the card's text */
