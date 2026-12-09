@@ -137,7 +137,8 @@ async function cityOf(D) {
 }
 
 // The X post of the day (of the week on a Sunday): among the posts the press embedded in its articles
-// (feed/archive/<date>.json, stories[].press), the one the most outlets quoted. With fewer than two outlets, none.
+// (feed/archive/<date>.json, stories[].press), the one the most outlets quoted. With fewer than two outlets: the post
+// the day's web research ranked first, else the latest post one outlet quoted, else none.
 const archive = async (date) => (await read(`feed/archive/${date}.json`).catch(() => null))?.stories ?? [];
 async function postOf(D, sunday) {
   const span = sunday ? 6 : 1, from = iso(Date.parse(D) - span * DAY), seen = new Map();
@@ -151,7 +152,8 @@ async function postOf(D, sunday) {
   if (!best || best.outs.size < 2) {
     // none quoted by two outlets: the post the day's web research ranked first (checked against X by the brief)
     const r = (await read(`daily/research/${D}.json`).catch(() => null))?.posts?.[0];
-    return r ? { handle: r.handle, name: r.name ?? null, text: r.text, url: r.url, time: r.time, outlets: [], why: r.why } : null;
+    if (r) return { handle: r.handle, name: r.name ?? null, text: r.text, url: r.url, time: r.time, outlets: [], why: r.why };
+    if (!best?.outs.size) return null;
   }
   return { handle: best.p.handle, name: best.p.author?.name ?? null, text: best.p.text.replace(/\s*https:\/\/t\.co\/\S+/g, "").trim().slice(0, 420), url: best.p.url, time: best.p.time, outlets: [...best.outs].map((o) => outletName.get(o) ?? o) };
 }
