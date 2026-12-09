@@ -274,14 +274,46 @@
 .hday-count time { font: 500 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--night-text-3); }
 @media (max-width: 520px) { .hday-titlerow { grid-template-columns: 1fr; } .hday-count { padding-left: 0; border-left: 0; grid-template-columns: auto 1fr; align-items: end; column-gap: 0.6rem; } .hday-count time { grid-column: 2; } }
 
-/* "Your town": the call to action beside the headline, a box on the night band. Its top is the reader's town drawn
-   under its own sky (lib/town-strip.ts, styles/town-sky.css), a village of France until they claim one; under it
-   their town and MP, or the button that opens the town search. */
-.hday-town { --box-line: var(--night-rule-2, #3a3f5a); --box-bg: color-mix(in srgb, var(--night-2) 88%, transparent); display: grid; min-width: 0; padding: 0 0 var(--box-bar-h); }
-/* the drawing keeps its room before it arrives (no jump): the tallest one (a city's landmark and its flag, 157 art
-   pixels at 2x) under two lines of notes. The clouds behind the houses stay inside it (isolation); the drawing
-   stands on the line over the card's text */
-.hday-town .town-strip.town-strip { margin: 0; min-height: 366px; isolation: isolate; border-bottom: 1px solid var(--night-rule-2, #3a3f5a); }
+/* "Your town": a line of its own, full width above the note of the day, a box on the night band. Its top is the
+   reader's town drawn under its own sky (lib/town-strip.ts, styles/town-sky.css), a village of France until they
+   claim one; under it their town and MP on the left, the claim button (or change / forget) on the right. */
+.hday-town { --box-line: var(--night-rule-2, #3a3f5a); --box-bg: color-mix(in srgb, var(--night-2) 88%, transparent); display: grid; min-width: 0; padding: 0 0 var(--box-bar-h); margin-bottom: 2.6rem; } /* room for the fox standing on the note below */
+.hday-town-me { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; align-items: center; }
+.hday-town-me > * { grid-column: 1; }
+.hday-town-me > .hday-claim, .hday-town-me > .hday-me-tools { grid-column: 2; grid-row: 1 / span 2; }
+.hday-town-me > .hday-claim { width: auto; min-width: 18rem; margin-top: 0; }
+.hday-town-me > .hday-town-why { max-width: 70ch; }
+@media (max-width: 760px) {
+  .hday-town-me { grid-template-columns: 1fr; }
+  .hday-town-me > .hday-claim, .hday-town-me > .hday-me-tools { grid-column: 1; grid-row: auto; }
+  .hday-town-me > .hday-claim { width: 100%; min-width: 0; margin-top: 0.8rem; }
+}
+
+/* the poll race beside the headline (lib/poll-race.ts): the leading candidates' average drawing itself in pixels,
+   names riding at the heads; the stage keeps its room before the polls arrive (no jump) */
+.hday-race { margin: 0; display: grid; gap: 0.6rem; min-width: 0; }
+.hday-race-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--night-rule-2, #3a3f5a); font: 500 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--night-text-2); }
+.hday-race-when { color: var(--night-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hday-race-stage { position: relative; height: clamp(240px, 26vw, 340px); }
+.hday-race-stage canvas { position: absolute; left: 0; top: 0; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+.hday-race-axis span { position: absolute; left: 0; transform: translateY(-115%); font: 500 0.66rem var(--mono); color: var(--night-text-3); pointer-events: none; }
+.hday-race-tags { list-style: none; margin: 0; padding: 0; }
+.hday-race.is-ready .hday-race-tags li { position: absolute; left: 0; top: 0; white-space: nowrap; font: 700 0.95rem/1 var(--display); font-stretch: 85%; color: var(--night-text); will-change: transform; }
+.hday-race-tags li b { font-weight: 700; color: var(--c); filter: brightness(1.25); }
+.hday-race-tags li span { margin-left: 0.35rem; font: 700 0.85rem var(--mono); font-variant-numeric: tabular-nums; }
+.hday-race-wait { font: 500 0.8rem var(--mono); color: var(--night-text-3); padding-top: 1rem; }
+.hday-race.is-empty .hday-race-stage { display: none; }
+.hday-race-foot { margin: 0; display: flex; gap: 1.2rem; align-items: baseline; font-size: 0.88rem; }
+.hday-race-foot a { font: 700 0.95rem var(--display); color: var(--night-text); text-decoration: none; }
+.hday-race-foot a:hover, .hday-race-foot a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.hday-race-foot .linkish { font-size: 0.8rem; color: var(--night-text-2); }
+.hday-race-foot .linkish[hidden] { display: none; }
+@media (max-width: 860px) { .hday-race-stage { height: 240px; } }
+@media (max-width: 520px) { .hday-race.is-ready .hday-race-tags li { font-size: 0.82rem; } .hday-race-tags li span { font-size: 0.74rem; margin-left: 0.25rem; } }
+/* the drawing keeps room for a village and its notes before it arrives (a city's landmark, taller, grows it; the line
+   sits under the fold, so that move goes unseen). The clouds behind the houses stay inside it (isolation); the
+   drawing stands on the line over the card's text */
+.hday-town .town-strip.town-strip { margin: 0; min-height: 230px; isolation: isolate; border-bottom: 1px solid var(--night-rule-2, #3a3f5a); }
 .hday-town .town-notes { padding: 0 1.1rem 0.5rem; }
 .hday-town-body { padding: 0.9rem 1.1rem 1.1rem; }
 .hday-town-k { margin: 0; font: 500 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--night-text-3); }
@@ -297,7 +329,7 @@
 .hday-find .town-search input:focus { box-shadow: none; border-color: var(--night-text); }
 .hday-town-me { font-size: 0.86rem; color: var(--night-text-2); }
 .hday-town-me a { color: var(--night-text); }
-@media (max-width: 640px) { .hday-town .town-strip.town-strip { min-height: 290px; } .hday-town-body { padding: 0.8rem 0.9rem 1rem; } }
+@media (max-width: 640px) { .hday-town .town-strip.town-strip { min-height: 200px; } .hday-town-body { padding: 0.8rem 0.9rem 1rem; } }
 
 /* four doors into the rest of the site, on one line under the opening (two by two on a tablet and on a phone, where
    only their titles show): the site's box, each with its pixel drawing on the paper it was drawn on. Like the note of the day, white

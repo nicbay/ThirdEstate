@@ -1,9 +1,9 @@
-// Front page, top to bottom: what the site is and where to start beside the reader's town drawn under its own sky
-// (on the dark hero, drawn at once, no data to wait for), four doors into the rest of the site, then the day's
-// updates, the note of the day and the polls carried forward to the first round; the reader's own town (when known);
-// two widgets, the readers' live map and the shift map.
-// Order of loading: the words and doors first; the polls next (the chart and the forecast); the town's drawing, the
-// maps and the shift data last, once the first screen is up. The parts are built in views/hero-day.ts.
+// Front page, top to bottom: what the site is and where to start beside the poll race (on the dark hero, the words
+// drawn at once, the race once the polls are in), four doors into the rest of the site, then the day's updates, the
+// reader's town drawn under its own sky on a line of its own, the note of the day and the polls carried forward to
+// the first round; the reader's own town (when known); two widgets, the readers' live map and the shift map.
+// Order of loading: the words and doors first; the polls next (the race, the chart and the forecast); the town's
+// drawing, the maps and the shift data last, once the first screen is up. The parts are built in views/hero-day.ts.
 import { loadMarkets, loadPolls } from "../data";
 import { L, fmtDate } from "../i18n";
 import { registerParties } from "../lib/candidates";
@@ -16,7 +16,7 @@ import { byTownHall, depOf, eventItem, loadDepartmentTowns, loadTownBundle, town
 import { fetchJson } from "../data";
 import { armsSlot, loadCommuneArms, loadDepartmentArms, paintArms } from "../lib/arms";
 import { mountForecastChart, scenarioForecast, scenarioFromUrl } from "./forecast-chart";
-import { forecastLine, heroHead, heroWidgets, paintFreshness, startHead } from "./hero-day";
+import { forecastLine, heroHead, heroWidgets, paintFreshness, startHead, townLine } from "./hero-day";
 import { mountOcean } from "../lib/ocean";
 import { mountEdition } from "./edition";
 import { mountDayUpdates } from "./day-updates";
@@ -30,6 +30,7 @@ export async function renderHome(app: HTMLElement) {
         ${heroHead()}
         <div class="hday-chart">
           <section id="day-updates" class="ed ed-updates" aria-label="${L("Du nouveau aujourd’hui", "What’s new today")}"></section>
+          ${townLine()}
           <div class="ed-wrap"><div class="ed-perch"></div>
           <section id="edition" class="ed" aria-label="${L("L’édition du jour", "The day’s edition")}"></section></div>
           <section class="ed ed-pollbox" aria-labelledby="ed-pollbox-k" aria-busy="true">
@@ -71,6 +72,7 @@ async function drawPolls(app: HTMLElement) {
   try {
     [polls, markets] = await Promise.all([loadPolls("2027"), loadMarkets().catch(() => null)]);
   } catch {
+    app.querySelector(".hday-race")?.classList.add("is-empty");
     if (!document.body.contains(box)) return;
     box.removeAttribute("aria-busy");
     trendBox.innerHTML = `<p class="hday-small">${L("Les sondages n’ont pas pu être chargés. Ils restent consultables sur", "The polls could not be loaded. They are still on")} <a href="#/sondages">${L("la page des sondages", "the polls page")}</a>.</p>`;
@@ -83,6 +85,8 @@ async function drawPolls(app: HTMLElement) {
   const nPolls = pollsInWindow(polls.firstRound, latest).length;
   app.querySelector("#pollbox-date")!.textContent = `${L("Moyenne au", "Average as of")} ${fmtDate(latest)}`;
   paintFreshness(app, latest);
+  const race = app.querySelector<HTMLElement>(".hday-race");
+  if (race) void import("../lib/poll-race").then((m) => m.mountPollRace(race, polls.firstRound, shiftDays(latest, -182))).catch(() => race.classList.add("is-empty"));
   const num = app.querySelector<HTMLElement>("#hq-num");
   if (num) num.innerHTML = forecastLine(scenarioForecast(polls, markets, scenarioFromUrl()));
   trendBox.innerHTML = "";

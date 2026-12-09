@@ -58,12 +58,11 @@ const NEXT: { href: string; cta: string; art: string; w: number; h: number; fr: 
   { href: "#/simulateur", cta: "second_round", art: urneUrl, w: 60, h: 64, fr: ["Votre second tour", "Le simulateur des reports de voix"], en: ["Your second round", "The vote transfer simulator"] },
 ];
 
-/** What the site is, where to start, and the reader's own town: no data needed, so it is on screen at once. The town
- *  card is the call to action: its drawing (home.ts, lib/town-strip.ts) shows the reader's town, or a village of
- *  France until they claim one; the search opens from the claim button, or from "change town". */
+/** What the site is and where to start: no data needed, so it is on screen at once. The
+ *  right half is the poll race (lib/poll-race.ts), drawn once the polls are in; the reader's town has its own line
+ *  lower down (townLine). */
 export function heroHead() {
   const daysToGo = Math.max(0, Math.round((Date.parse(ELECTION_DAY) - Date.parse(today())) / DAY));
-  const home = getHome();
   return `<div class="hday-top">
     <div class="hday-intro">
       <div class="hday-titlerow">
@@ -76,16 +75,27 @@ export function heroHead() {
       </nav>
       <p class="hday-trust"><a href="#/sources">${L("Sources publiques et méthode", "Public sources and method")}</a><span id="hday-fresh"></span></p>
     </div>
-    <section class="box hday-town" aria-labelledby="hday-town-title">
-      <div class="town-strip" id="town-strip"></div>
-      <div class="hday-town-body">
-        <p class="hday-town-k">${L("Votre commune, votre député", "Your town, your MP")}</p>
-        <div class="hday-town-me" id="hday-me" aria-live="polite">${mineHtml(home, home?.code ? myMp(home.code) : null)}</div>
-        <div class="hday-find" hidden>${searchBox(L("Votre commune ou votre code postal", "Your town or postcode"))}</div>
-      </div>
-    </section>
+    <figure class="hday-race" aria-labelledby="hday-race-k">
+      <figcaption class="hday-race-head"><span id="hday-race-k">${L("Premier tour · moyenne des sondages", "First round · polling average")}</span><span class="hday-race-when" aria-hidden="true"></span></figcaption>
+      <div class="hday-race-stage"><canvas aria-hidden="true"></canvas><div class="hday-race-axis" aria-hidden="true"></div><ol class="hday-race-tags"><li class="hday-race-wait">${L("Chargement des sondages…", "Loading the polls…")}</li></ol></div>
+      <p class="hday-race-foot"><a href="#/2027" data-cta="race_anim">${L("La course en détail", "The race in detail")} →</a><button type="button" class="linkish" data-race="replay" hidden>${L("Rejouer", "Replay")}</button></p>
+    </figure>
   </div>
   <nav class="hday-next" aria-label="${L("Ailleurs sur Third Estate", "Elsewhere on Third Estate")}">${NEXT.map((d) => `<a href="${d.href}" data-cta="${d.cta}"><span class="hday-next-art"><img src="${d.art}" alt="" width="${d.w}" height="${d.h}" decoding="async"/></span><span class="hday-next-text"><b>${L(d.fr[0], d.en[0])}</b><span>${L(d.fr[1], d.en[1])}</span></span></a>`).join("")}</nav>`;
+}
+
+/** The reader's town on its own line, full width above the note of the day: its pixel street under its own sky (a
+ *  village of France until they claim one), and under it their town and MP, or the button that opens the search. */
+export function townLine() {
+  const home = getHome();
+  return `<section class="box hday-town" aria-labelledby="hday-town-title">
+    <div class="town-strip" id="town-strip"></div>
+    <div class="hday-town-body">
+      <p class="hday-town-k">${L("Votre commune, votre député", "Your town, your MP")}</p>
+      <div class="hday-town-me" id="hday-me" aria-live="polite">${mineHtml(home, home?.code ? myMp(home.code) : null)}</div>
+      <div class="hday-find" hidden>${searchBox(L("Votre commune ou votre code postal", "Your town or postcode"))}</div>
+    </div>
+  </section>`;
 }
 
 /** Wires the head: the claim button and the town search, the reader's MP (worked out once, then remembered),
