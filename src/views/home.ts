@@ -1,9 +1,9 @@
-// Front page, top to bottom: what the site is and where to start beside the reader's town drawn under its own sky
-// (on the dark hero, drawn at once, no data to wait for), four doors into the rest of the site, then the day's
-// updates, the note of the day and the polls carried forward to the first round; the reader's own town (when known);
-// two widgets, the readers' live map and the shift map.
-// Order of loading: the words and doors first; the polls next (the chart and the forecast); the town's drawing, the
-// maps and the shift data last, once the first screen is up. The parts are built in views/hero-day.ts.
+// Front page, top to bottom: what the site is and where to start beside the map of the day (on the dark hero, the
+// words drawn at once, the map once the agenda is in), four doors into the rest of the site, then the day's updates, the
+// reader's town drawn under its own sky on a line of its own, the note of the day and the polls carried forward to
+// the first round; the reader's own town (when known); two widgets, the readers' live map and the shift map.
+// Order of loading: the words and doors first; the agenda and the polls next (the map, the chart, the forecast); the town's
+// drawing, the maps and the shift data last, once the first screen is up. The parts are built in views/hero-day.ts.
 import { loadMarkets, loadPolls } from "../data";
 import { L, fmtDate } from "../i18n";
 import { registerParties } from "../lib/candidates";
@@ -16,7 +16,7 @@ import { byTownHall, depOf, eventItem, loadDepartmentTowns, loadTownBundle, town
 import { fetchJson } from "../data";
 import { armsSlot, loadCommuneArms, loadDepartmentArms, paintArms } from "../lib/arms";
 import { mountForecastChart, scenarioForecast, scenarioFromUrl } from "./forecast-chart";
-import { forecastLine, heroHead, heroWidgets, paintFreshness, startHead } from "./hero-day";
+import { forecastLine, heroHead, heroWidgets, paintFreshness, startHead, townLine } from "./hero-day";
 import { mountOcean } from "../lib/ocean";
 import { mountEdition } from "./edition";
 import { mountDayUpdates } from "./day-updates";
@@ -30,6 +30,7 @@ export async function renderHome(app: HTMLElement) {
         ${heroHead()}
         <div class="hday-chart">
           <section id="day-updates" class="ed ed-updates" aria-label="${L("Du nouveau aujourd’hui", "What’s new today")}"></section>
+          ${townLine()}
           <div class="ed-wrap"><div class="ed-perch"></div>
           <section id="edition" class="ed" aria-label="${L("L’édition du jour", "The day’s edition")}"></section></div>
           <section class="ed ed-pollbox" aria-labelledby="ed-pollbox-k" aria-busy="true">
@@ -48,6 +49,8 @@ export async function renderHome(app: HTMLElement) {
       <div id="home-debt"></div>
     </section>`;
   startHead(app);
+  const dayMap = app.querySelector<HTMLElement>(".hday-map");
+  if (dayMap) void import("../lib/day-map").then((m) => m.mountDayMap(dayMap)).catch(() => dayMap.classList.add("is-empty"));
   mountOcean(app.querySelector<HTMLElement>(".hday")!);
   void mountDayUpdates(app.querySelector<HTMLElement>("#day-updates")!);
   void mountEdition(app.querySelector<HTMLElement>("#edition")!);

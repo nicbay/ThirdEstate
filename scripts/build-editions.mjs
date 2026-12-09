@@ -335,6 +335,8 @@ for (const day of days) {
     // Sunday: the polling averages of the leading candidates, day by day (up to 30 days), for the small trend chart
     trend: sunday ? days.filter((d) => d.date <= D && d.polls).slice(-30).map((d) => ({ date: d.date, v: Object.fromEntries(tableRows.filter((r) => r.polls != null).slice(0, 5).map((r) => [r.name, d.polls[r.name] ?? null])) })) : null,
     city: await cityOf(D),
+    // the same point in past races (daily-brief.ts): the polling average as many days out, against the result
+    then: ai?.then ?? null,
   };
 
   const edition = { date: D, ledger, provisional: !!day.provisional, note, insight, prev: y1?.date ?? null, head: insight.head ?? head, rows: rows.slice(0, 8), polls: fresh, headlines: headlines.slice(0, 5), analysis, week };

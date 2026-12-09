@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Hero animation options · Third Estate</title>
+<style>
+  :root { --night: #0d0f1a; --night-2: #151a2e; --text: #f2f0e9; --text-2: #b9bccb; --text-3: #7c8096; --rule: #2a3050; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--night); color: var(--text); font: 15px/1.45 system-ui, sans-serif; padding: 32px; }
+  h1 { font: 800 28px/1.1 system-ui; margin: 0 0 6px; }
+  .lede { color: var(--text-2); max-width: 70ch; margin: 0 0 28px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 24px; }
+  .opt { border: 1px solid var(--rule); background: var(--night-2); padding: 18px 18px 16px; display: grid; gap: 12px; }
+  .opt h2 { margin: 0; font: 800 19px system-ui; }
+  .opt h2 span { font: 600 12px ui-monospace, monospace; color: var(--text-3); letter-spacing: .06em; margin-right: 8px; }
+  .stage { position: relative; background: var(--night); border: 1px solid var(--rule); height: 380px; overflow: hidden; }
+  .stage canvas { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); image-rendering: pixelated; }
+  .lab { position: absolute; font: 700 12px ui-monospace, monospace; white-space: nowrap; pointer-events: none; text-shadow: 0 1px 0 #000, 0 0 3px #000; }
+  .opt p { margin: 0; color: var(--text-2); font-size: 14px; }
+  .opt .data { font: 12px ui-monospace, monospace; color: var(--text-3); }
+  .opt .data b { color: var(--text-2); }
+  .key { position: absolute; left: 10px; bottom: 8px; font: 11px ui-monospace, monospace; color: var(--text-3); display: flex; gap: 14px; }
+  .key i { display: inline-block; width: 8px; height: 8px; margin-right: 5px; vertical-align: -1px; }
+  .cap { position: absolute; left: 10px; top: 8px; font: 600 11px ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
+  .cap.r { left: auto; right: 10px; color: var(--text); }
+  .ex { position: absolute; right: 10px; bottom: 8px; font: 10px ui-monospace, monospace; color: #e0703a; }
+</style>
+</head>
+<body>
+<h1>La moitié droite du hero : cinq animations pixel</h1>
+<p class="lede">Every mockup runs on example figures (marked "exemple"). Under each one: what it shows, and the data it would need. They all use the same 2× or 3× pixel grid as the town strip and the fox.</p>
+<div class="grid">
+
+  <section class="opt">
+    <h2><span>A</span>La carte du jour</h2>
+    <div class="stage" id="s-map"><canvas></canvas><p class="cap">Où sont les candidats aujourd’hui</p><p class="cap r" id="map-clock">mer. 9 déc. · 14 h 20</p>
+      <div class="key"><span><i style="background:#fff;animation:none"></i>clignotant : en déplacement</span><span><i style="background:#f2c14e"></i>fixe : rendez-vous connu</span></div><span class="ex">exemple</span></div>
+    <p>A pixel map of France. A blinking dot in the party colour shows where each candidate is today, with a ring pulsing out of it. A solid yellow square marks a known event that day: a TV debate, a vote in the Assembly, a congress, a rally. The cursor turns to each in turn and shows its label.</p>
+    <p class="data"><b>Data:</b> each candidate's announced trips for the day (press agendas, their teams' published schedules, AFP's daily "agenda politique"), gathered each morning by the research step in Claude Code, plus the Assembly agenda and the TV schedule. Today the site has none of this, so it is new work: one small daily file.</p>
+  </section>
+
+  <section class="opt">
+    <h2><span>B</span>La course à l’Élysée</h2>
+    <div class="stage" id="s-road"><canvas></canvas><p class="cap">Premier tour · moyenne des sondages</p><span class="ex">exemple</span></div>
+    <p>Each candidate is a little pixel walker on a road to the Élysée gates. How far they walk is their poll average, and the leaders pull ahead step by step. It replays when it comes back into view.</p>
+    <p class="data"><b>Data:</b> the poll average we already have. Small walker sprites in party colours to draw (no faces, so no likeness issue).</p>
+  </section>
+
+  <section class="opt">
+    <h2><span>C</span>Le dépouillement</h2>
+    <div class="stage" id="s-count"><canvas></canvas><p class="cap">Si l’on votait aujourd’hui</p><p class="cap r" id="count-n">0 bulletins</p><span class="ex">exemple</span></div>
+    <p>Envelopes fall one by one into ballot boxes. Each envelope drops into a pile for a candidate in proportion to the poll average, and the piles stack up like a count on election night until they reach today's figures.</p>
+    <p class="data"><b>Data:</b> the poll average we already have.</p>
+  </section>
+
+  <section class="opt">
+    <h2><span>D</span>L’hémicycle</h2>
+    <div class="stage" id="s-hemi"><canvas></canvas><p class="cap">Assemblée nationale · le vote du jour</p><p class="cap r" id="hemi-t">577 sièges</p><span class="ex">exemple</span></div>
+    <p>The 577 seats fill in one by one in group colours, from left to right. Then the day's main vote plays out: each seat turns For, Against or Abstain, and the tally counts up.</p>
+    <p class="data"><b>Data:</b> the MPs and the votes we already have (the votes data the MP pages use). Picking the vote of the day: the most recent one on the floor.</p>
+  </section>
+
+  <section class="opt">
+    <h2><span>E</span>Le fil de la France</h2>
+    <div class="stage" id="s-feed"><canvas></canvas><p class="cap">Ce que dit la presse, en ce moment</p><span class="ex">exemple</span></div>
+    <p>The same map as A, but driven by the news. Each of the day's stories that names a place lights that place with a small pixel speech bubble and the headline, one after another, like a live wire.</p>
+    <p class="data"><b>Data:</b> the news feed we already have (red/blue feed). Matching a headline to a town is new work, but cheap: the town names are already in our communes index.</p>
+  </section>
+
+</div>
+<script>
+window.FR = {"W":96,"H":92,"rows":["000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000011111000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000111111000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000111111101100000000000000000000000000000000000000000000","000000000000000000000000000000000000000000111111111100000000000000000000000000000000000000000000","000000000000000000000000000000000000000000111111111100000000000000000000000000000000000000000000","000000000000000000000000000000000000000000111111111111000000000000000000000000000000000000000000","000000000000000000000000000000000000000000111111111111111000000000000000000000000000000000000000","000000000000000000000000000000000000000000011111111111111000000000000000000000000000000000000000","000000000000000000000000000000000000000001111111111111111100100000000000000000000000000000000000","000000000000000000000000000000000000000011111111111111111001100000000000000000000000000000000000","000000000000000000000000000000000000111111111111111111111111100000000000000000000000000000000000","000000000000000000000110100000000011111111111111111111111111111000000000000000000000000000000000","000000000000000000000111100000000111111111111111111111111111111100000000000000000000000000000000","000000000000000000000011100000000111111111111111111111111111111111100100000000000000000000000000","000000000000000000000011111000000111111111111111111111111111111111111111000000000000000000000000","000000000000000000000001111111111111111111111111111111111111111111111111000000000000000000000000","000000000000000000000001111111111111111111111111111111111111111111111111111010000000000000000000","000000000000000000000001111111111111111111111111111111111111111111111111111111111000000000000000","000000000000110000000001111111111111111111111111111111111111111111111111111111111000000000000000","000000010101111000000001111111111111111111111111111111111111111111111111111111111000000000000000","000111111111111000001001111111111111111111111111111111111111111111111111111111110000000000000000","000111111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000","000011111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000","000011111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000","000000111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000","000001111111111111111111111111111111111111111111111111111111111111111111111111100000000000000000","000001111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000","000000001111111111111111111111111111111111111111111111111111111111111111111111100000000000000000","000000000011111111111111111111111111111111111111111111111111111111111111111111000000000000000000","000000000000111111111111111111111111111111111111111111111111111111111111111111000000000000000000","000000000000101111111111111111111111111111111111111111111111111111111111111111100000000000000000","000000000000000011111111111111111111111111111111111111111111111111111111111111000000000000000000","000000000000100011111111111111111111111111111111111111111111111111111111111000000000000000000000","000000000000000000111111111111111111111111111111111111111111111111111111111000000000000000000000","000000000000000000111111111111111111111111111111111111111111111111111111110000000000000000000000","000000000000000001011111111111111111111111111111111111111111111111111111110000000000000000000000","000000000000000000011111111111111111111111111111111111111111111111111111000000000000000000000000","000000000000000000111111111111111111111111111111111111111111111111111111000000000000000000000000","000000000000000000011111111111111111111111111111111111111111111111111111000000000000000000000000","000000000000000000001111111111111111111111111111111111111111111111111110000000000000000000000000","000000000000000000001111111111111111111111111111111111111111111111111100000000000000000000000000","000000000000000000000011111111111111111111111111111111111111111111111100000000000000000000000000","000000000000000000000001111111111111111111111111111111111111111111111101111000000000000000000000","000000000000000000000010111111111111111111111111111111111111111111111001111000000000000000000000","000000000000000000000000111111111111111111111111111111111111111111111111111000000000000000000000","000000000000000000000010111111111111111111111111111111111111111111111111111100000000000000000000","000000000000000000000001111111111111111111111111111111111111111111111111111100000000000000000000","000000000000000000000001111111111111111111111111111111111111111111111111111000000000000000000000","000000000000000000000000111111111111111111111111111111111111111111111111111000000000000000000000","000000000000000000000000111111111111111111111111111111111111111111111111111100000000000000000000","000000000000000000000000111111111111111111111111111111111111111111111111111110000000000000000000","000000000000000000000000111111111111111111111111111111111111111111111111111110000000000000000000","000000000000000000000001111111111111111111111111111111111111111111111111111100000000000000000000","000000000000000000000001111111111111111111111111111111111111111111111111110000000000000000000000","000000000000000000000001111111111111111111111111111111111111111111111111111000000000000000000000","000000000000000000000001111111111111111111111111111111111111111111111111111000000000000000000000","000000000000000000000001111111111111111111111111111111111111111111111111111110000000000000000000","000000000000000000000000111111111111111111111111111111111111111111111111111100000000000000000000","000000000000000000000001111111111111111111111111111111111111111111111111111100000000000000000000","000000000000000000000001111111111111111111111111111111111111111111111111111100000000000000000000","000000000000000000000011111111111111111111111111111111111111111111111111111100000000000000000000","000000000000000000000011111111111111111111111111111111111111111111111111111110000000000000000000","000000000000000000000011111111111111111111111111111111111111111111111111111111111000000000000000","000000000000000000000011111111111111111111111111111111111111111111111111111111111000000000000000","000000000000000000000111111111111111111111111111111111111111111111111111111111110000000000000000","000000000000000000000111111111111111111111111111111111111111111111111111111111110000000000000000","000000000000000000000111111111111111111111111111111111111111111111111111111111000000000000000000","000000000000000000001111111111111111111111111111111111111111111111111111111111000000000000000000","000000000000000000001111111111111111111111111111111111111011111111111111111110000000000000000000","000000000000000000011111111111111111111111111111111111100000011001111111111000000000000000000000","000000000000000000000111111111111111111111111111111111000000000000111111111000000000000000000000","000000000000000000000111111111111111111111111111111100000000000000001111110000000000000000000000","000000000000000000000001111111111111111111111111111000000000000000000101000000000000000000000100","000000000000000000000000011111111111111111111111111000000000000000000000000000000000000000000100","000000000000000000000000001111111111111111111111111000000000000000000000000000000000000000011100","000000000000000000000000000001111110001111111111111000000000000000000000000000000000000000111100","000000000000000000000000000000000000000011111111111000000000000000000000000000000000000001111110","000000000000000000000000000000000000000000111111111000000000000000000000000000000000000011111110","000000000000000000000000000000000000000000011111100100000000000000000000000000000000000001111110","000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011111110","000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111110","000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111100","000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111100","000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001111100","000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000111100","000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011100","000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"],"towns":{"Paris":[46,23],"Lyon":[62,51],"Marseille":[66,73],"Lille":[51,6],"Bordeaux":[27,59],"Toulouse":[40,71],"Nantes":[22,37],"Strasbourg":[79,24],"Rennes":[22,29],"Cannes":[77,71],"Le_Havre":[33,17],"Dijon":[63,37],"Clermont":[51,51],"Brest":[5,25],"Grenoble":[68,56],"Montpellier":[56,71],"Ajaccio":[90,85],"Henin":[50,8]}};
+const NIGHT = "#0d0f1a";
+const C = { lepen: "#6a78e0", melenchon: "#e0414f", lisnard: "#4aa3df", glucksmann: "#f08cae", philippe: "#8fd3ff", retailleau: "#2f6fd6", zemmour: "#8b5a2b", attal: "#f2c14e" };
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function setup(id, w, h, px) {
+  const st = document.getElementById(id), cv = st.querySelector("canvas");
+  cv.width = w; cv.height = h; cv.style.width = w * px + "px"; cv.style.height = h * px + "px";
+  const x = cv.getContext("2d");
+  const lab = (txt, ax, ay, color) => { const s = document.createElement("span"); s.className = "lab"; s.style.color = color || "#f2f0e9"; s.textContent = txt; st.appendChild(s); const place = (ax2, ay2) => { const r = cv.getBoundingClientRect(), sr = st.getBoundingClientRect(); s.style.left = r.left - sr.left + ax2 * px + "px"; s.style.top = r.top - sr.top + ay2 * px + "px"; }; place(ax, ay); s.place = place; return s; };
+  return { st, cv, x, lab, px };
+}
+const loop = (f) => { let t0 = performance.now(); const go = (t) => { f(t - t0); requestAnimationFrame(go); }; requestAnimationFrame(go); };
+
+// ---------- the map, shared by A and E
+function drawFrance(x, ox = 0, oy = 0) {
+  const { W, H, rows } = FR;
+  const land = (i, j) => j >= 0 && j < H && i >= 0 && i < W && rows[j][i] === "1";
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    if (!land(i, j)) continue;
+    const coast = !land(i - 1, j) || !land(i + 1, j) || !land(i, j - 1) || !land(i, j + 1);
+    x.fillStyle = coast ? "#46518f" : (i + j) % 2 ? "#1d2445" : "#222a50";
+    x.fillRect(i + ox, j + oy, 1, 1);
+  }
+}
+
+// ---------- A: where the candidates are today
+(() => {
+  const S = setup("s-map", 112, 100, 3.6), { x } = S, T = FR.towns, ox = 8, oy = 6;
+  const trips = [
+    { who: "Le Pen", town: "Henin", c: C.lepen, what: "Le Pen · Hénin-Beaumont, marché" },
+    { who: "Mélenchon", town: "Marseille", c: C.melenchon, what: "Mélenchon · Marseille, meeting 19 h" },
+    { who: "Lisnard", town: "Cannes", c: C.lisnard, what: "Lisnard · Cannes, conseil municipal" },
+    { who: "Philippe", town: "Le_Havre", c: C.philippe, what: "Philippe · Le Havre" },
+    { who: "Glucksmann", town: "Lyon", c: C.glucksmann, what: "Glucksmann · Lyon, université" },
+    { who: "Retailleau", town: "Nantes", c: C.retailleau, what: "Retailleau · Nantes" },
+  ];
+  const events = [
+    { town: "Paris", what: "Assemblée · vote du budget, 15 h", dx: 1 },
+    { town: "Strasbourg", what: "Parlement européen · session", dx: 0 },
+  ];
+  const labs = trips.map((t) => S.lab(t.who, T[t.town][0] + ox + 3, T[t.town][1] + oy - 2, t.c));
+  const big = S.lab("", 0, 0); big.style.font = "700 13px ui-monospace, monospace"; big.style.background = "#0d0f1acc"; big.style.padding = "2px 6px"; big.style.border = "1px solid #46518f";
+  loop((t) => {
+    x.fillStyle = NIGHT; x.fillRect(0, 0, 112, 100);
+    drawFrance(x, ox, oy);
+    for (const e of events) { const [i, j] = T[e.town]; x.fillStyle = "#f2c14e"; x.fillRect(i + ox - 1 + e.dx, j + oy - 1, 3, 3); x.fillStyle = NIGHT; x.fillRect(i + ox + e.dx, j + oy, 1, 1); }
+    trips.forEach((tr, k) => {
+      const [i, j] = T[tr.town], X = i + ox, Y = j + oy;
+      const ph = (t / 1000 + k * 0.37) % 1.6;
+      // the ring: a square outline growing from the dot, steps of one pixel, fading
+      if (!reduced && ph < 1) { const r = 2 + Math.floor(ph * 5); x.globalAlpha = 1 - ph; x.fillStyle = tr.c; x.fillRect(X - r, Y - r, 2 * r + 1, 1); x.fillRect(X - r, Y + r, 2 * r + 1, 1); x.fillRect(X - r, Y - r, 1, 2 * r + 1); x.fillRect(X + r, Y - r, 1, 2 * r + 1); x.globalAlpha = 1; }
+      const on = reduced || Math.floor(t / 420 + k) % 2 === 0;
+      x.fillStyle = on ? tr.c : "#ffffff55"; x.fillRect(X - 1, Y - 1, 3, 3);
+      if (on) { x.fillStyle = "#fff"; x.fillRect(X, Y, 1, 1); }
+    });
+    // the cursor goes round: trips, then events
+    const all = [...trips.map((t) => ({ town: t.town, what: t.what })), ...events];
+    const cur = all[Math.floor(t / 2600) % all.length], [ci, cj] = T[cur.town];
+    if (Math.floor(t / 250) % 2 === 0 || reduced) { x.fillStyle = "#ffffff"; x.fillRect(ci + ox - 4, cj + oy, 2, 1); x.fillRect(ci + ox + 3, cj + oy, 2, 1); x.fillRect(ci + ox, cj + oy - 4, 1, 2); x.fillRect(ci + ox, cj + oy + 3, 1, 2); }
+    big.textContent = cur.what; big.place(Math.min(ci + ox + 6, 70), cj + oy + 4);
+  });
+})();
+
+// ---------- B: the walk to the Élysée
+(() => {
+  const W = 170, H = 100, S = setup("s-road", W, H, 3), { x } = S;
+  const runners = [["Le Pen", 31, C.lepen], ["Mélenchon", 18, C.melenchon], ["Lisnard", 14, C.lisnard], ["Glucksmann", 11, C.glucksmann], ["Philippe", 8, C.philippe]];
+  const x0 = 6, x1 = 150, lane0 = 22, laneH = 14;
+  const labs = runners.map((r) => S.lab("", 0, 0, r[2]));
+  loop((t) => {
+    const p = reduced ? 1 : Math.min(1, ((t % 9000) / 5500));
+    x.fillStyle = NIGHT; x.fillRect(0, 0, W, H);
+    // the gates of the Élysée: two pillars and a railing, a flag on top
+    x.fillStyle = "#c9c3b2"; x.fillRect(156, 14, 4, 76); x.fillRect(166, 14, 4, 76);
+    x.fillStyle = "#8a8572"; for (let y = 18; y < 90; y += 3) x.fillRect(160, y, 6, 1);
+    x.fillStyle = "#4b5bd6"; x.fillRect(161, 8, 2, 4); x.fillStyle = "#fff"; x.fillRect(163, 8, 2, 4); x.fillStyle = "#e0414f"; x.fillRect(165, 8, 2, 4); x.fillStyle = "#c9c3b2"; x.fillRect(160, 8, 1, 7);
+    runners.forEach(([name, v, c], k) => {
+      const y = lane0 + k * laneH;
+      // the lane: dashed pavement
+      x.fillStyle = "#1d2445"; x.fillRect(x0, y + 8, x1 - x0, 1);
+      x.fillStyle = "#2c355e"; for (let i = x0 + ((t / 60) | 0) % 4; i < x1; i += 6) if (false) x.fillRect(i, y + 8, 2, 1);
+      const share = Math.min(1, v / 35);
+      const px = Math.round(x0 + (x1 - x0 - 8) * share * (1 - Math.pow(1 - p, 2)));
+      // trail of footsteps
+      x.fillStyle = c + "55"; for (let i = x0; i < px - 2; i += 4) x.fillRect(i, y + 7, 1, 1);
+      // the walker: head, body in party colour, legs that swap every 150 ms while walking
+      const step = p < 1 && Math.floor(t / 150 + k) % 2;
+      x.fillStyle = "#f2d6b3"; x.fillRect(px + 1, y, 2, 2);
+      x.fillStyle = c; x.fillRect(px, y + 2, 4, 3);
+      x.fillStyle = "#c9cde0"; if (step) { x.fillRect(px, y + 5, 1, 2); x.fillRect(px + 3, y + 5, 1, 2); } else { x.fillRect(px + 1, y + 5, 1, 2); x.fillRect(px + 2, y + 5, 1, 2); }
+      labs[k].textContent = `${name} ${Math.round(v * (1 - Math.pow(1 - p, 2)))} %`; labs[k].place(px + 7, y - 1);
+    });
+  });
+})();
+
+// ---------- C: the count
+(() => {
+  const W = 150, H = 100, S = setup("s-count", W, H, 3.2), { x } = S;
+  const cands = [["Le Pen", 31, C.lepen], ["Mélenchon", 18, C.melenchon], ["Lisnard", 14, C.lisnard], ["Glucksmann", 11, C.glucksmann], ["Philippe", 8, C.philippe], ["Autres", 18, "#7c8096"]];
+  const total = cands.reduce((s, c) => s + c[1], 0), colW = 20, gap = 4, base = 88, maxH = 62;
+  const cx = (k) => 6 + k * (colW + gap);
+  const labs = cands.map((c, k) => S.lab(c[0], cx(k), base + 2, c[2]));
+  labs.forEach((l) => { l.style.font = "700 10px ui-monospace, monospace"; });
+  let piles, flying, n, last, pick;
+  const reset = () => { piles = cands.map(() => 0); flying = []; n = 0; last = 0; };
+  reset();
+  const CAP = 300; // envelopes in a full count
+  pick = () => { let r = Math.random() * total; for (let k = 0; k < cands.length; k++) { r -= cands[k][1]; if (r <= 0) return k; } return 0; };
+  loop((t) => {
+    if (reduced) { piles = cands.map((c) => (c[1] / total) * CAP); n = CAP; }
+    else if (n >= CAP && !flying.length) { if (t - last > 3000) { reset(); last = t; } }
+    else while (n < CAP && t - last > 28) { last += 28; n++; const k = pick(); flying.push({ k, y: 2, x: cx(k) + 6 + Math.floor(Math.random() * 6) }); }
+    x.fillStyle = NIGHT; x.fillRect(0, 0, W, H);
+    flying = flying.filter((e) => { e.y += 3; const top = base - (piles[e.k] / CAP) * (maxH / 0.32) ; if (e.y >= Math.min(base - 2, top)) { piles[e.k]++; return false; } x.fillStyle = "#f2f0e9"; x.fillRect(e.x, e.y, 4, 3); x.fillStyle = "#b9bccb"; x.fillRect(e.x + 1, e.y + 1, 2, 1); return true; });
+    cands.forEach((c, k) => {
+      const h = Math.round((piles[k] / CAP) * (maxH / 0.32));
+      // the pile: bricks of ballots, alternate rows offset
+      for (let r = 0; r < h; r += 2) { x.fillStyle = (r / 2) % 2 ? c[2] : c[2] + "cc"; x.fillRect(cx(k) + 2, base - r - 2, colW - 4, 2); x.fillStyle = NIGHT; x.fillRect(cx(k) + 2 + ((r / 2) % 2 ? 5 : 10), base - r - 2, 1, 2); }
+      // the urn's foot
+      x.fillStyle = "#46518f"; x.fillRect(cx(k), base, colW, 1);
+    });
+    document.getElementById("count-n").textContent = `${(n * 41).toLocaleString("fr-FR")} bulletins`;
+  });
+})();
+
+// ---------- D: the hemicycle
+(() => {
+  const W = 160, H = 96, S = setup("s-hemi", W, H, 3.3), { x } = S;
+  const groups = [["LFI", 71, "#c7243a"], ["GDR", 17, "#dd0000"], ["Écolo", 38, "#2fae66"], ["SOC", 66, "#f08cae"], ["LIOT", 23, "#d6b23c"], ["Dem", 36, "#f2994a"], ["EPR", 92, "#f7c948"], ["HOR", 34, "#4aa3df"], ["LR", 47, "#2f6fd6"], ["UDR", 16, "#24356e"], ["RN", 123, "#6a78e0"], ["NI", 14, "#7c8096"]];
+  const cx = 80, cy = 82, rows = 9, seats = [];
+  const radii = Array.from({ length: rows }, (_, i) => 26 + i * 6);
+  const per = radii.map((r) => r); const sum = per.reduce((a, b) => a + b, 0);
+  const counts = per.map((r) => Math.round((577 * r) / sum)); counts[rows - 1] += 577 - counts.reduce((a, b) => a + b, 0);
+  radii.forEach((r, i) => { for (let s = 0; s < counts[i]; s++) { const a = Math.PI - (Math.PI * (s + 0.5)) / counts[i]; seats.push({ a, x: Math.round(cx + r * Math.cos(a)), y: Math.round(cy - r * Math.sin(a)) }); } });
+  seats.sort((p, q) => q.a - p.a);
+  let k = 0; for (const [, n, c] of groups) for (let i = 0; i < n; i++) seats[k++].c = c;
+  // the vote: by group, mostly together
+  const lean = { LFI: [0.02, 0.97], GDR: [0, 1], "Écolo": [0.05, 0.9], SOC: [0.1, 0.85], LIOT: [0.5, 0.3], Dem: [0.92, 0.03], EPR: [0.97, 0.01], HOR: [0.95, 0.02], LR: [0.75, 0.1], UDR: [0.05, 0.9], RN: [0.02, 0.96], NI: [0.4, 0.4] };
+  k = 0; for (const [g, n] of groups) for (let i = 0; i < n; i++) { const r = Math.random(), [p, c] = lean[g]; seats[k++].v = r < p ? "p" : r < p + c ? "c" : "a"; }
+  const order = seats.map((_, i) => i).sort(() => Math.random() - 0.5);
+  const VOTE = { p: "#3ecf7a", c: "#e0414f", a: "#6b6f82" };
+  const tally = S.lab("", 6, 86); tally.style.font = "700 12px ui-monospace, monospace";
+  const title = S.lab("Projet de loi de finances 2027 · vote solennel", 6, 2); title.style.color = "#b9bccb"; title.style.font = "11px ui-monospace, monospace";
+  loop((t) => {
+    const T = reduced ? 99999 : t % 14000;
+    const filled = Math.min(577, Math.floor(T / 5)); // about 3 s to seat everyone
+    const voted = T < 4500 ? 0 : Math.min(577, Math.floor((T - 4500) / 6));
+    x.fillStyle = NIGHT; x.fillRect(0, 0, W, H);
+    const vset = new Set(order.slice(0, voted));
+    let p = 0, c = 0, a = 0;
+    seats.forEach((s, i) => { if (i >= filled) { x.fillStyle = "#1d2445"; x.fillRect(s.x, s.y, 2, 2); return; } const v = vset.has(i); if (v) { s.v === "p" ? p++ : s.v === "c" ? c++ : a++; } x.fillStyle = v ? VOTE[s.v] : s.c; x.fillRect(s.x, s.y, 2, 2); });
+    // the tribune
+    x.fillStyle = "#c9c3b2"; x.fillRect(cx - 6, cy - 2, 12, 5); x.fillStyle = "#8a8572"; x.fillRect(cx - 6, cy - 2, 12, 1);
+    tally.innerHTML = voted ? `<span style="color:${VOTE.p}">Pour ${p}</span> · <span style="color:${VOTE.c}">Contre ${c}</span> · <span style="color:#9a9fb5">Abst. ${a}</span>${voted >= 577 ? (p > c ? " · <b>adopté</b>" : " · <b>rejeté</b>") : ""}` : "";
+  });
+})();
+
+// ---------- E: the press wire on the map
+(() => {
+  const S = setup("s-feed", 112, 100, 3.6), { x } = S, T = FR.towns, ox = 8, oy = 6;
+  const wire = [
+    ["Paris", "Budget : le gouvernement engage le 49.3", "#f2f0e9"],
+    ["Marseille", "Mélenchon promet « le retour des services publics »", C.melenchon],
+    ["Lille", "Fermeture d’usine : les candidats se succèdent", "#f2f0e9"],
+    ["Toulouse", "Airbus : l’emploi au cœur de la campagne", "#f2f0e9"],
+    ["Cannes", "Lisnard présente son équipe de campagne", C.lisnard],
+    ["Brest", "Pêche : les marins interpellent les candidats", "#f2f0e9"],
+    ["Strasbourg", "Le Parlement européen vote sur les retraites", "#f2f0e9"],
+    ["Henin", "Le Pen tient un meeting dans son fief", C.lepen],
+  ];
+  const head = S.lab("", 0, 0); head.style.font = "600 12px system-ui"; head.style.background = "#f2f0e9"; head.style.color = NIGHT; head.style.padding = "3px 7px"; head.style.maxWidth = "220px"; head.style.whiteSpace = "normal"; head.style.textShadow = "none";
+  loop((t) => {
+    x.fillStyle = NIGHT; x.fillRect(0, 0, 112, 100);
+    drawFrance(x, ox, oy);
+    const k = Math.floor(t / 2400) % wire.length, ph = (t % 2400) / 2400;
+    // the earlier stories stay as small dots
+    wire.forEach(([town], i) => { const [a, b] = T[town]; x.fillStyle = i === k ? "#fff" : "#8f96c4"; x.fillRect(a + ox, b + oy, 1, 1); });
+    const [a, b] = T[wire[k][0]], X = a + ox, Y = b + oy;
+    // a pixel speech bubble that pops (grows in two steps)
+    const s = reduced ? 2 : ph < 0.06 ? 0 : ph < 0.12 ? 1 : 2;
+    if (s) { const w = s === 1 ? 5 : 9, h = s === 1 ? 3 : 5; x.fillStyle = wire[k][2]; x.fillRect(X - 1, Y - h - 3, w, h); x.fillRect(X, Y - 3, 1, 2); x.fillStyle = NIGHT; if (s === 2) for (let d = 0; d < 3; d++) x.fillRect(X + 1 + d * 2, Y - h - 1, 1, 1); }
+    head.textContent = wire[k][1]; head.place(Math.min(X + 9, 66), Math.max(2, Y - 12));
+    head.style.opacity = s === 2 ? 1 : 0;
+  });
+})();
+</script>
+</body>
+</html>

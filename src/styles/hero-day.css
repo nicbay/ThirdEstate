@@ -274,14 +274,63 @@
 .hday-count time { font: 500 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--night-text-3); }
 @media (max-width: 520px) { .hday-titlerow { grid-template-columns: 1fr; } .hday-count { padding-left: 0; border-left: 0; grid-template-columns: auto 1fr; align-items: end; column-gap: 0.6rem; } .hday-count time { grid-column: 2; } }
 
-/* "Your town": the call to action beside the headline, a box on the night band. Its top is the reader's town drawn
-   under its own sky (lib/town-strip.ts, styles/town-sky.css), a village of France until they claim one; under it
-   their town and MP, or the button that opens the town search. */
-.hday-town { --box-line: var(--night-rule-2, #3a3f5a); --box-bg: color-mix(in srgb, var(--night-2) 88%, transparent); display: grid; min-width: 0; padding: 0 0 var(--box-bar-h); }
-/* the drawing keeps its room before it arrives (no jump): the tallest one (a city's landmark and its flag, 157 art
-   pixels at 2x) under two lines of notes. The clouds behind the houses stay inside it (isolation); the drawing
-   stands on the line over the card's text */
-.hday-town .town-strip.town-strip { margin: 0; min-height: 366px; isolation: isolate; border-bottom: 1px solid var(--night-rule-2, #3a3f5a); }
+/* "Your town": a line of its own, full width above the note of the day, a box on the night band. Its top is the
+   reader's town drawn under its own sky (lib/town-strip.ts, styles/town-sky.css), a village of France until they
+   claim one; under it their town and MP on the left, the claim button (or change / forget) on the right. */
+.hday-town { --box-line: var(--night-rule-2, #3a3f5a); --box-bg: color-mix(in srgb, var(--night-2) 88%, transparent); display: grid; min-width: 0; padding: 0 0 var(--box-bar-h); margin-bottom: 2.6rem; } /* room for the fox standing on the note below */
+.hday-town-me { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; align-items: center; }
+.hday-town-me > * { grid-column: 1; }
+.hday-town-me > .hday-claim, .hday-town-me > .hday-me-tools { grid-column: 2; grid-row: 1 / span 2; }
+.hday-town-me > .hday-claim { width: auto; min-width: 18rem; margin-top: 0; }
+.hday-town-me > .hday-town-why { max-width: 70ch; }
+@media (max-width: 760px) {
+  .hday-town-me { grid-template-columns: 1fr; }
+  .hday-town-me > .hday-claim, .hday-town-me > .hday-me-tools { grid-column: 1; grid-row: auto; }
+  .hday-town-me > .hday-claim { width: 100%; min-width: 0; margin-top: 0.8rem; }
+}
+
+/* the map of the day beside the headline (lib/day-map.ts): France in pixels, the candidates' trips blinking in their
+   colours, the day's known events as solid squares; the list under it says what, when, and who reported it. The
+   stage keeps its room before the agenda arrives (no jump). */
+.hday-map { margin: 0; display: grid; gap: 0.55rem; min-width: 0; }
+.hday-map-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--night-rule-2, #3a3f5a); font: 500 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--night-text-2); }
+.hday-map-views { display: flex; gap: 0.25rem; }
+.hday-map-views button { padding: 0.2rem 0.5rem; font: 600 0.7rem var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--night-text-2); background: none; border: 1px solid var(--night-rule-2, #3a3f5a); cursor: pointer; white-space: nowrap; }
+.hday-map-views button[aria-pressed="true"] { color: var(--night); background: var(--night-text); border-color: var(--night-text); }
+.hday-map-views button:hover, .hday-map-views button:focus-visible { border-color: var(--night-text); }
+.hday-map-views time { font: inherit; }
+.hday-map-drom { position: absolute; left: 0; top: 0; font: 500 0.62rem/1 var(--mono); color: var(--night-text-3); pointer-events: none; }
+.hday-map-day { font: 600 0.72rem var(--mono); color: var(--night-text-2); text-transform: uppercase; }
+.hday-map i.is-next { box-sizing: border-box; background: none; border: 2px solid var(--c, var(--night-text)); }
+.hday-map-stage { position: relative; height: clamp(260px, 24vw, 330px); overflow: hidden; }
+.hday-map-stage canvas { position: absolute; display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+.hday-map-name { position: absolute; left: 0; top: 0; font: 700 0.78rem/1 var(--mono); white-space: nowrap; text-shadow: 0 1px 0 var(--night), 0 0 3px var(--night); pointer-events: none; }
+.hday-map-tip { position: absolute; left: 0; top: 0; margin: 0; padding: 0.2rem 0.45rem; font: 700 0.78rem var(--mono); color: var(--night-text); background: color-mix(in srgb, var(--night) 85%, transparent); border: 1px solid #46518f; white-space: nowrap; pointer-events: none; }
+.hday-map-tip[hidden] { display: none; }
+.hday-map-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; font-size: 0.84rem; color: var(--night-text-2); max-height: 8.6em; overflow: hidden auto; }
+.hday-map-list li { min-width: 0; display: flex; align-items: baseline; gap: 0.45rem; padding: 0.12rem 0.3rem; border-left: 2px solid transparent; cursor: default; }
+.hday-map-list li.is-on { border-left-color: var(--c); background: color-mix(in srgb, var(--night-2) 70%, transparent); color: var(--night-text); }
+.hday-map-list li:focus-visible { outline: 2px solid var(--night-text); outline-offset: 1px; }
+.hday-map-list .hday-map-what { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hday-map-list b { color: var(--c); }
+.hday-map-list a { flex: none; font: 500 0.72rem var(--mono); color: var(--night-text-3); }
+.hday-map-list a:hover, .hday-map-list a:focus-visible { color: var(--night-text); }
+.hday-map-none { color: var(--night-text-3); font: 500 0.8rem var(--mono); }
+.hday-map i { flex: none; display: inline-block; width: 8px; height: 8px; }
+.hday-map-list i.is-trip { background: var(--c); }
+.hday-map i.is-event { background: #f2c14e; }
+.hday-map-key { margin: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font: 500 0.7rem var(--mono); color: var(--night-text-3); }
+.hday-map-key i { margin-right: 0.4rem; vertical-align: -1px; }
+.hday-map-key i.is-trip { background: var(--night-text); animation: hday-blink 0.84s steps(2, end) infinite; }
+@keyframes hday-blink { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .hday-map-key i.is-trip { animation: none; } }
+.hday-map.is-empty .hday-map-stage { display: none; }
+@media (max-width: 860px) { .hday-map-stage { height: 250px; } }
+@media (max-width: 520px) { .hday-map-head { flex-wrap: wrap; } .hday-map-tip { font-size: 0.7rem; max-width: calc(100% - 8px); overflow: hidden; text-overflow: ellipsis; } }
+/* the drawing keeps room for a village and its notes before it arrives (a city's landmark, taller, grows it; the line
+   sits under the fold, so that move goes unseen). The clouds behind the houses stay inside it (isolation); the
+   drawing stands on the line over the card's text */
+.hday-town .town-strip.town-strip { margin: 0; min-height: 230px; isolation: isolate; border-bottom: 1px solid var(--night-rule-2, #3a3f5a); }
 .hday-town .town-notes { padding: 0 1.1rem 0.5rem; }
 .hday-town-body { padding: 0.9rem 1.1rem 1.1rem; }
 .hday-town-k { margin: 0; font: 500 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--night-text-3); }
@@ -297,7 +346,7 @@
 .hday-find .town-search input:focus { box-shadow: none; border-color: var(--night-text); }
 .hday-town-me { font-size: 0.86rem; color: var(--night-text-2); }
 .hday-town-me a { color: var(--night-text); }
-@media (max-width: 640px) { .hday-town .town-strip.town-strip { min-height: 290px; } .hday-town-body { padding: 0.8rem 0.9rem 1rem; } }
+@media (max-width: 640px) { .hday-town .town-strip.town-strip { min-height: 200px; } .hday-town-body { padding: 0.8rem 0.9rem 1rem; } }
 
 /* four doors into the rest of the site, on one line under the opening (two by two on a tablet and on a phone, where
    only their titles show): the site's box, each with its pixel drawing on the paper it was drawn on. Like the note of the day, white
@@ -373,6 +422,11 @@
 .lg-b a { color: var(--ink); text-decoration: none; }
 .lg-b a:hover, .lg-b a:focus-visible { text-decoration: underline; }
 .lg-list, .lg-recap, .lg-recap ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+/* the same point in past races: one line per race, the year in mono */
+.lg-then-head { margin: 0 0 0.45rem; }
+.lg-then { list-style: none; margin: 0 0 0.4rem; padding: 0; display: grid; gap: 0.25rem; font-size: 0.92em; color: var(--ink-2); }
+.lg-then b { color: var(--ink); }
+.lg-then .lg-then-y { display: inline-block; min-width: 3.2em; font: 700 0.8em var(--mono); color: var(--ink-3); }
 .lg-who { white-space: nowrap; }
 .lg-who i { display: inline-block; width: 9px; height: 9px; margin-right: 0.35rem; background: var(--c); }
 .lg-recap > li > span { display: block; font: 600 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-3); }

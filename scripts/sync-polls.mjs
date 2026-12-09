@@ -158,9 +158,10 @@ function kindOf(url, firms) {
   const host = u.hostname.toLowerCase().replace(/^www\./, "");
   if (/(^|\.)(wikipedia|wikimedia|wikidata)\.org$/.test(host)) return null;
   if (hostIs(host, COMMISSION)) return "commission";
-  for (const f of firms) {
-    if (f.hosts.some((h) => hostIs(host, h)) || f.files?.some((re) => re.test(host + u.pathname))) return "pollster";
-  }
+  const own = (f) => f.hosts.some((h) => hostIs(host, h)) || f.files?.some((re) => re.test(host + u.pathname));
+  if (firms.some(own)) return "pollster";
+  // another firm's release (a row's footnote shared with a neighbouring poll) is never this poll's source
+  if (FIRMS.some(own)) return null;
   return "press";
 }
 
