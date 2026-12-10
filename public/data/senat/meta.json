@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-09T21:09:19.466Z",
+ "syncedAt": "2026-12-10T22:53:52.689Z",
  "firstSession": "2023-2024",
  "sources": {
   "api": "https://www.senat.fr/api-senat/senateurs.json",
@@ -32,13 +32,13 @@
    "max": 340
   },
   "session2026": {
-   "listed": 252,
-   "max": 252
+   "listed": 260,
+   "max": 260
   },
   "votes": {
-   "listed": 1174,
-   "written": 1174,
-   "fetchedThisRun": 88,
+   "listed": 1182,
+   "written": 1182,
+   "fetchedThisRun": 93,
    "failed": [],
    "noNominativeList": [
     "2023-100",
@@ -562,23 +562,6 @@
     "positions": "kept"
    },
    {
-    "id": "2023-98",
-    "published": {
-     "pour": 191,
-     "contre": 102,
-     "abstention": 49,
-     "nppv": 6
-    },
-    "nominative": {
-     "P": 341,
-     "C": 0,
-     "A": 0,
-     "N": 7
-    },
-    "gap": 301,
-    "positions": "dropped"
-   },
-   {
     "id": "2023-99",
     "published": {
      "pour": 341,
@@ -593,6 +576,23 @@
      "N": 7
     },
     "gap": 476,
+    "positions": "dropped"
+   },
+   {
+    "id": "2023-98",
+    "published": {
+     "pour": 191,
+     "contre": 102,
+     "abstention": 49,
+     "nppv": 6
+    },
+    "nominative": {
+     "P": 341,
+     "C": 0,
+     "A": 0,
+     "N": 7
+    },
+    "gap": 301,
     "positions": "dropped"
    },
    {
