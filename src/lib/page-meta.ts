@@ -29,6 +29,7 @@ const clip = (s: string, n: number) => (s.length <= n ? s : s.slice(0, n - 1).re
  */
 const FALLBACK: [RegExp, string, string][] = [
   [/^#\/$/, "Sondages, prévisions, programmes, votes des élus et données de votre commune. Chaque chiffre sourcé, chaque méthode expliquée.", "Polls, forecasts, party platforms, parliamentary votes and data about your town. Every figure sourced, every method explained."],
+  [/^#\/articles/, "Les articles de Third Estate : ce qui s’est passé dans la campagne présidentielle 2027 et pourquoi cela compte, sources à l’appui.", "Third Estate articles: what happened in the 2027 presidential campaign and why it matters, with sources."],
   [/^#\/(2027|candidat)/, "La présidentielle 2027 : la prévision, les sondages, les candidats, comment voter.", "The 2027 presidential election: the forecast, the polls, the candidates, how to vote."],
   [/^#\/sondages/, "Chaque sondage de la présidentielle 2027, la moyenne pondérée et les instituts notés.", "Every poll of the 2027 presidential election, the weighted average and the graded pollsters."],
   [/^#\/simulateur/, "Composez votre second tour de la présidentielle 2027, report de voix par report.", "Build your own 2027 runoff, vote transfer by vote transfer."],

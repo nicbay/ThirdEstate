@@ -71,8 +71,8 @@ const linkList = (items) => `<ul>${items.map(([name, href, note]) => `<li><a hre
  * One page. `trail` is the breadcrumb above it ([name, href] pairs, home first); `sections` are [heading, html]
  * blocks under the summary.
  */
-function page({ path, title, h1, desc, trail = [["Accueil", "/"]], sections = [], ld = [], image, group = "pages", priority = 0.5, lastmod }) {
-  const body = `${crumbsHtml(trail)}<header class="page-head"><h1>${esc(h1 ?? title)}</h1><p>${esc(desc)}</p></header>`
+function page({ path, title, h1, desc, trail = [["Accueil", "/"]], sections = [], ld = [], image, group = "pages", priority = 0.5, lastmod, lead = "" }) {
+  const body = `${crumbsHtml(trail)}<header class="page-head"><h1>${esc(h1 ?? title)}</h1><p>${esc(desc)}</p></header>${lead}`
     + sections.map(([head, html]) => `<section><h2>${esc(head)}</h2>${html}</section>`).join("");
   const ldAll = path === "/" ? ld : [...ld, crumbsLd(trail, [h1 ?? title, path])];
   // /depute/PA123 → dist/depute/PA123.html, served at /depute/PA123 (vercel.json: cleanUrls)
@@ -352,6 +352,60 @@ for (const p of programmes) {
   });
 }
 
+// ---------------------------------------------------------------- articles (public/data/articles, docs/data-articles.md)
+// The app reads new articles live from GitHub as soon as they are pushed; their static pages, with the full text
+// for search engines, are written here at the next build.
+const pixelSvg = (img, label) => {
+  const byColour = new Map();
+  (img?.rows ?? []).forEach((row, y) => {
+    for (let x = 0; x < row.length;) {
+      let end = x + 1;
+      while (end < row.length && row[end] === row[x]) end++;
+      const c = img.palette?.[row[x]];
+      if (c && /^#[0-9a-fA-F]{3,8}$/.test(c)) byColour.set(c, [...(byColour.get(c) ?? []), `M${x} ${y}h${end - x}v1h-${end - x}z`]);
+      x = end;
+    }
+  });
+  const w = Math.max(0, ...(img?.rows ?? []).map((r) => r.length)), h = img?.rows?.length ?? 0;
+  return `<svg class="px-art" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" role="img" aria-label="${esc(label)}">${[...byColour].map(([c, d]) => `<path fill="${c}" d="${d.join("")}"/>`).join("")}</svg>`;
+};
+const inlineMd = (t) => esc(t).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\[([^\]]+)\]\(((?:#\/|https:\/\/)[^)\s]+)\)/g, (_, l, href) => `<a href="${href.startsWith("#/") ? href.slice(1) : href}">${l}</a>`);
+const articleIndex = tryJson("articles/index.json")?.articles ?? [];
+const articleDate = (iso) => frDate(String(iso).slice(0, 10));
+for (const s of articleIndex) {
+  const a = tryJson(`articles/${s.slug}.json`);
+  if (!a?.body?.fr) continue;
+  const html = a.body.fr.map((b) => b.h2 ? `<h2>${inlineMd(b.h2)}</h2>` : b.p ? `<p>${inlineMd(b.p)}</p>` : b.list ? `<ul>${b.list.map((x) => `<li>${inlineMd(x)}</li>`).join("")}</ul>` : b.quote ? `<blockquote><p>${inlineMd(b.quote)}</p><footer>${inlineMd(b.who ?? "")}</footer></blockquote>` : "").join("");
+  const lead = `<p class="eyebrow"><time datetime="${esc(a.date)}">${esc(articleDate(a.date))}</time></p>`
+    + (a.image ? `<figure>${pixelSvg(a.image, a.image.alt?.fr ?? "")}</figure>` : "")
+    + `<div class="ar-body">${html}</div>`;
+  page({
+    path: `/articles/${a.slug}`, title: a.title.fr, h1: a.title.fr, desc: a.dek.fr, lead,
+    trail: [["Accueil", "/"], ["Articles", "/articles"]],
+    sections: [
+      ["Sources", linkList(a.sources.map((x) => [`${x.title} (${x.outlet})`, x.url]))],
+      ...(a.related?.length ? [["Pour aller plus loin", linkList(a.related.map((r) => [r.fr, r.href.slice(1)]))]] : []),
+    ],
+    ld: [{
+      "@type": "NewsArticle", headline: a.title.fr, description: a.dek.fr, inLanguage: "fr",
+      datePublished: a.date, dateModified: a.updated ?? a.date, mainEntityOfPage: `${ORIGIN}/articles/${a.slug}`,
+      author: { "@type": "Organization", name: "Third Estate", url: ORIGIN + "/" },
+      publisher: { "@type": "Organization", name: "Third Estate", logo: { "@type": "ImageObject", url: ORIGIN + "/favicon.svg" } },
+      ...(a.tags?.length ? { keywords: a.tags.join(", ") } : {}),
+      citation: a.sources.map((x) => x.url),
+    }],
+    group: "articles", priority: 0.7, lastmod: String(a.updated ?? a.date).slice(0, 10),
+  });
+}
+page({
+  path: "/articles", title: "Articles : la campagne présidentielle 2027 au jour le jour",
+  h1: "Articles", desc: "Ce qui s’est passé dans la course à l’Élysée et pourquoi cela compte : des synthèses courtes et neutres de l’actualité de la présidentielle 2027, chaque fait renvoyant à l’article de presse qui le rapporte.",
+  trail: [["Accueil", "/"], ["Présidentielle 2027", "/2027"]],
+  sections: [["Tous les articles", linkList(articleIndex.map((x) => [x.title.fr, `/articles/${x.slug}`, articleDate(x.date)]))], ["Ailleurs sur Third Estate", sectionLinks]],
+  ld: [{ "@type": "CollectionPage", name: "Articles", url: `${ORIGIN}/articles` }],
+  group: "articles", priority: 0.8, lastmod: articleIndex[0] ? String(articleIndex[0].updated ?? articleIndex[0].date).slice(0, 10) : undefined,
+});
+
 // ---------------------------------------------------------------- past elections
 for (const e of elections) {
   page({
@@ -477,6 +531,7 @@ writeFileSync(join(DIST, "llms.txt"), `# Third Estate
 Citer : « Source : Third Estate (thirdestate.fr) » avec un lien vers la page.
 
 ## Présidentielle 2027
+- [Articles](${ORIGIN}/articles): l’actualité de la campagne présidentielle 2027, en synthèses sourcées
 ${SECTIONS.filter(([p]) => /^\/(2027|sondages|programmes|quiz|simulateur)/.test(p)).map(([p, t, d]) => `- [${t}](${ORIGIN}${p}): ${d}`).join("\n")}
 ${candidates.map((c) => `- [${c.name}](${ORIGIN}/candidat/${c.slug}): ${c.party?.fr ?? ""}`).join("\n")}
 

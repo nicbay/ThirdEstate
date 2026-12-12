@@ -1,0 +1,96 @@
+// Articles (#/articles, #/articles/<slug>): short, sourced accounts of the campaign's news, written from the
+// press articles they cite, each with a pixel picture. Data: public/data/articles/index.json and <slug>.json,
+// read live from GitHub (src/data.ts) so a new article appears without a new deployment; the static copies for
+// search engines are written at the next build (scripts/prerender.mjs). Format and rules: docs/data-articles.md.
+import "../styles/articles.css";
+import { fetchJson } from "../data";
+import { L, getLang } from "../i18n";
+import { esc } from "../util";
+import { pixelArtSvg, type PixelImage } from "../lib/pixel-art";
+
+type T2 = { fr: string; en: string };
+export type Block = { h2: string } | { p: string } | { list: string[] } | { quote: string; who: string };
+export interface ArticleSummary { slug: string; date: string; updated?: string; title: T2; dek: T2; tags?: string[]; image?: PixelImage }
+export interface Article extends ArticleSummary {
+  body: { fr: Block[]; en: Block[] };
+  sources: { outlet: string; title: string; url: string; date?: string | null }[];
+  related?: { href: string; fr: string; en: string }[];
+  candidates?: string[];
+}
+
+const tr = (x: T2) => L(x.fr, x.en);
+const day = (iso: string) => new Date(iso).toLocaleDateString(getLang() === "fr" ? "fr-FR" : "en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const time = (iso: string) => new Date(iso).toLocaleTimeString(getLang() === "fr" ? "fr-FR" : "en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" });
+
+/** Inline text: escaped, then **bold** and [label](#/route or https://…) links. */
+export function inline(s: string): string {
+  return esc(s)
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/\[([^\]]+)\]\(((?:#\/|https:\/\/)[^)\s]+)\)/g, (_, label, href) =>
+      href.startsWith("#/") ? `<a href="${href}">${label}</a>` : `<a href="${href}" target="_blank" rel="noopener">${label}</a>`);
+}
+
+function block(b: Block): string {
+  if ("h2" in b) return `<h2>${inline(b.h2)}</h2>`;
+  if ("p" in b) return `<p>${inline(b.p)}</p>`;
+  if ("list" in b) return `<ul>${b.list.map((x) => `<li>${inline(x)}</li>`).join("")}</ul>`;
+  return `<blockquote><p>${inline(b.quote)}</p><footer>${inline(b.who)}</footer></blockquote>`;
+}
+
+const loadIndex = () => fetchJson<{ articles: ArticleSummary[] }>("/data/articles/index.json");
+
+export async function renderArticles(app: HTMLElement) {
+  const { articles } = await loadIndex().catch(() => ({ articles: [] as ArticleSummary[] }));
+  const list = [...articles].sort((a, b) => b.date.localeCompare(a.date));
+  const [first, ...rest] = list;
+  const card = (a: ArticleSummary, big = false) => `
+    <article class="ar-card${big ? " ar-card-big" : ""}">
+      <a href="#/articles/${esc(a.slug)}" class="ar-card-link">
+        ${a.image ? `<span class="ar-thumb">${pixelArtSvg(a.image)}</span>` : ""}
+        <span class="ar-meta">${esc(day(a.date))} · ${esc(time(a.date))}</span>
+        <span class="ar-card-title">${esc(tr(a.title))}</span>
+        <span class="ar-card-dek">${esc(tr(a.dek))}</span>
+      </a>
+    </article>`;
+  app.innerHTML = `
+    <section class="page ar-page">
+      <div class="page-head">
+        <p class="crumbs"><a href="#/2027">${L("Présidentielle 2027", "2027 presidential election")}</a></p>
+        <p class="eyebrow">${L("Le récit de la campagne", "The campaign, as it happens")}</p>
+        <h1>${L("Articles", "Articles")}</h1>
+        <p class="dek">${L("Ce qui s’est passé dans la course à l’Élysée et pourquoi cela compte : des synthèses courtes et neutres, chaque fait renvoyant à l’article de presse qui le rapporte.", "What happened in the race for the Élysée and why it matters: short, neutral summaries, each fact linked to the press report it comes from.")}</p>
+      </div>
+      ${first ? `<div class="ar-grid">${card(first, true)}${rest.map((a) => card(a)).join("")}</div>` : `<p>${L("Aucun article pour l’instant.", "No articles yet.")}</p>`}
+    </section>`;
+}
+
+export async function renderArticle(app: HTMLElement, slug: string) {
+  let a: Article;
+  try { a = await fetchJson<Article>(`/data/articles/${slug}.json`); }
+  catch {
+    app.innerHTML = `<section class="page narrow"><div class="page-head"><p class="crumbs"><a href="#/articles">${L("Articles", "Articles")}</a></p><h1>${L("Article introuvable", "Article not found")}</h1><p><a href="#/articles">${L("Tous les articles", "All articles")}</a></p></div></section>`;
+    return;
+  }
+  const body = getLang() === "fr" ? a.body.fr : a.body.en;
+  const updated = a.updated && a.updated !== a.date ? ` · ${L("mis à jour", "updated")} ${esc(time(a.updated))}` : "";
+  app.innerHTML = `
+    <section class="page narrow ar-page">
+      <article class="ar-article">
+        <div class="page-head">
+          <p class="crumbs"><a href="#/articles">${L("Articles", "Articles")}</a></p>
+          <p class="eyebrow"><time datetime="${esc(a.date)}">${esc(day(a.date))} · ${esc(time(a.date))}</time>${updated}</p>
+          <h1>${esc(tr(a.title))}</h1>
+          <p class="dek">${esc(tr(a.dek))}</p>
+        </div>
+        ${a.image ? `<figure class="ar-figure">${pixelArtSvg(a.image, a.image.alt ? tr(a.image.alt) : "")}</figure>` : ""}
+        <div class="ar-body">${body.map(block).join("")}</div>
+        <section class="ar-sources">
+          <h2>${L("Sources", "Sources")}</h2>
+          <ol>${a.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a> — ${esc(s.outlet)}${s.date ? `, ${esc(new Date(s.date).toLocaleDateString(getLang() === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long" }))}` : ""}</li>`).join("")}</ol>
+          <p class="ar-note">${L("Synthèse rédigée par Third Estate avec l’aide d’une IA, à partir des articles cités ci-dessus. Une erreur ? contact@thirdestate.fr", "Summary written by Third Estate with the help of an AI, from the articles listed above. Spotted an error? contact@thirdestate.fr")}</p>
+        </section>
+        ${a.related?.length ? `<nav class="ar-related" aria-label="${L("Pour aller plus loin", "Further reading")}"><h2>${L("Pour aller plus loin", "Further reading")}</h2><ul>${a.related.filter((r) => r.href.startsWith("#/")).map((r) => `<li><a href="${esc(r.href)}">${esc(tr(r))}</a></li>`).join("")}</ul></nav>` : ""}
+        <p class="ar-all"><a href="#/articles">${L("← Tous les articles", "← All articles")}</a></p>
+      </article>
+    </section>`;
+}

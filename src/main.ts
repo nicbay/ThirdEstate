@@ -93,6 +93,8 @@ const routes: [RegExp, (m: RegExpMatchArray) => Promise<void> | void][] = [
   [/^#\/kit$/, () => import("./views/kit").then((v) => v.renderKit(app))], // design kit: beta and local only (the view checks the host)
   [/^#\/histoire\/([\w-]+)$/, (m) => import("./views/history").then((v) => v.renderElection(app, m[1]))],
   [/^#\/fil$/, () => import("./views/feed").then((v) => v.renderFeed(app))],
+  [/^#\/articles$/, () => import("./views/articles").then((v) => v.renderArticles(app))],
+  [/^#\/articles\/([a-z0-9-]+)$/, (m) => import("./views/articles").then((v) => v.renderArticle(app, m[1]))],
   [/^#\/2027$/, () => import("./views/race").then((v) => v.renderRace(app))],
   [/^#\/2027\/voter$/, () => import("./views/vote").then((v) => v.renderVote(app))],
   [/^#\/2027\/comment-ca-marche$/, () => import("./views/explainers").then((v) => v.renderExplainers(app))],
@@ -155,10 +157,11 @@ function sections(): Section[] {
   const SIM: [string, string] = ["Simuler", "Try it yourself"];
   return [
     {
-      key: "2027", icon: "ballot", short: ["2027", "2027"], href: "#/2027", match: /^#\/(2027|sondages|simulateur|fil|quiz|candidat|programmes)/, fr: "2027", en: "2027",
+      key: "2027", icon: "ballot", short: ["2027", "2027"], href: "#/2027", match: /^#\/(2027|sondages|simulateur|fil|quiz|candidat|programmes|articles)/, fr: "2027", en: "2027",
       blurb: ["La présidentielle : qui est en tête, ce qu’ils proposent, comment voter.", "The presidential race: who leads, what they propose, how to vote."],
       children: [
         { group: RACE, hi: true, href: "#/2027", match: /^#\/(2027$|candidat)/, fr: "La course", en: "The race", desc: ["La prévision, les candidats, leurs fiches", "The forecast, the candidates, their profiles"] },
+        { group: RACE, hi: true, href: "#/articles", match: /^#\/articles/, fr: "Articles", en: "Articles", desc: ["Ce qui s’est passé dans la campagne, et pourquoi cela compte", "What happened in the campaign, and why it matters"] },
         { group: RACE, href: "#/sondages", match: /^#\/sondages$/, fr: "Sondages et marchés", en: "Polls and markets", desc: ["Chaque sondage, et ce que parient les marchés", "Every poll, and what the markets are betting"] },
         { group: RACE, href: "#/sondages/instituts", match: /^#\/sondages\/instituts/, fr: "Les instituts notés", en: "Pollsters graded", sub: ["Instituts", "Pollsters"], desc: ["De A+ à F, sur leurs sondages passés face aux résultats", "A+ to F, on their past polls against the results"] },
         { group: RACE, href: "#/sondages#point", match: NEVER, minor: true, fr: "Le point du jour", en: "Today’s brief", desc: ["Ce qui a bougé en 24 heures, et pourquoi peut-être", "What moved in 24 hours, and perhaps why"] },
@@ -246,6 +249,7 @@ function nextSteps(path: string) {
     : /^#\/2027$/.test(path) ? [progs, vote, quiz]
     : /^#\/(2027|sondages|simulateur)/.test(path) ? [progs, /simulateur/.test(path) ? polls : sim, quiz]
     : /^#\/fil/.test(path) ? [race, mps, mine]
+    : /^#\/articles/.test(path) ? [race, polls, progs]
     : /^#\/resultats\/bascules/.test(path) ? [france, hist, mine]
     : /^#\/(resultats|histoire)/.test(path) ? [race, shifts, mine]
     : /^#\/chiffres/.test(path) ? [race, shifts, mine]

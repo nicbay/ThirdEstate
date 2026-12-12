@@ -1,0 +1,37 @@
+/* Articles (#/articles, #/articles/<slug>): src/views/articles.ts. Every rule is prefixed .ar- or .px-art. */
+
+.px-art { display: block; width: 100%; height: auto; image-rendering: pixelated; background: var(--panel); }
+
+.ar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1.6rem 1.4rem; }
+.ar-card { border-top: 3px solid var(--ink); padding-top: 0.7rem; min-width: 0; }
+.ar-card-big { grid-column: 1 / -1; }
+.ar-card-link { display: grid; gap: 0.4rem; color: var(--ink); text-decoration: none; }
+.ar-card-big .ar-card-link { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 1.4rem; }
+.ar-card-big .ar-thumb { grid-row: 1 / span 3; }
+.ar-thumb { display: block; border: 1px solid var(--rule-2); }
+.ar-meta { font: 500 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); }
+.ar-card-title { font: 800 1.15rem/1.2 var(--display); font-stretch: 88%; }
+.ar-card-big .ar-card-title { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); }
+.ar-card-dek { color: var(--ink-2); font-size: 0.95rem; }
+.ar-card-link:hover .ar-card-title, .ar-card-link:focus-visible .ar-card-title { color: var(--accent); }
+@media (max-width: 720px) {
+  .ar-card-big .ar-card-link { grid-template-columns: 1fr; }
+  .ar-card-big .ar-thumb { grid-row: auto; }
+}
+
+.ar-figure { margin: 0 0 1.6rem; border: 1px solid var(--rule-2); }
+.ar-body { display: grid; gap: 1rem; max-width: var(--measure); font-size: 1.05rem; line-height: 1.6; }
+.ar-body h2 { margin: 1.2rem 0 0; font-size: 1.35rem; line-height: 1.2; }
+.ar-body p, .ar-body ul { margin: 0; }
+.ar-body ul { padding-left: 1.2rem; display: grid; gap: 0.4rem; }
+.ar-body a { color: var(--link); }
+.ar-body blockquote { margin: 0; padding: 0.2rem 0 0.2rem 1rem; border-left: 3px solid var(--accent); }
+.ar-body blockquote footer { font: 500 0.8rem var(--mono); color: var(--ink-3); margin-top: 0.3rem; }
+.ar-sources { margin-top: 2.2rem; border-top: 1px solid var(--rule-2); padding-top: 1rem; max-width: var(--measure); }
+.ar-sources h2, .ar-related h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.6rem; }
+.ar-sources ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; font-size: 0.9rem; overflow-wrap: anywhere; }
+.ar-sources a, .ar-related a { color: var(--link); }
+.ar-note { font: 500 0.74rem var(--mono); color: var(--ink-3); margin: 1rem 0 0; }
+.ar-related { margin-top: 1.6rem; }
+.ar-related ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.3rem; }
+.ar-all { margin-top: 1.6rem; }
