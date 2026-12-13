@@ -115,6 +115,8 @@ const LASTMOD = { "/": HOME_DATE, "/2027": POLLS_DATE, "/sondages": POLLS_DATE, 
 buildSync({ entryPoints: ["src/lib/polls.ts"], bundle: true, platform: "node", format: "esm", outfile: ".cache/polls.mjs", logLevel: "warning" });
 const P = await import(pathToFileURL(".cache/polls.mjs").href + `?t=${Date.now()}`);
 const pollFile = tryJson("polls/2027.json");
+buildSync({ entryPoints: ["src/lib/programme-analysis.ts"], bundle: true, platform: "node", format: "esm", outfile: ".cache/programme-analysis.mjs", logLevel: "warning" });
+const PA = await import(pathToFileURL(".cache/programme-analysis.mjs").href + `?t=${Date.now()}`);
 const POLL = (() => {
   if (!pollFile?.firstRound?.length) return null;
   const latest = P.latestPollDate(pollFile.firstRound);
@@ -174,6 +176,7 @@ const SECTIONS = [
   ["/programmes", "Les programmes des candidats à la présidentielle 2027", "Les programmes de tous les candidats à la présidentielle 2027, de la gauche à la droite : mesures, coûts chiffrés, faisabilité juridique.", 0.9],
   ["/programmes/melenchon/simulateur", "Votre budget selon un programme", "L’effet d’un programme présidentiel sur le budget de votre foyer : impôts, prestations, salaires.", 0.6],
   ["/quiz", "Le quiz : quel candidat vous ressemble ?", "Répondez à quelques questions : le député et le candidat à la présidentielle 2027 les plus proches de vos positions.", 0.9],
+  ["/verifications", "Ce que disent les candidats, vérifié", "Matinales, entretiens et débats de la présidentielle 2027 : chaque affirmation factuelle des candidats vérifiée avec sa source, et comparée à leur programme.", 0.7],
   ["/quiz/citations", "Le quiz des citations", "Qui a dit quoi ? Des citations de responsables politiques français, à attribuer.", 0.5],
   ["/2027/voter", "Comment voter en 2027", "S’inscrire sur les listes électorales, voter par procuration, trouver son bureau de vote pour la présidentielle 2027.", 0.7],
   ["/2027/comment-ca-marche", "Comment marche l’élection présidentielle", "L’élection présidentielle française expliquée, étape par étape : parrainages, campagne, premier et second tours.", 0.6],
@@ -437,6 +440,17 @@ function programmeText(slug) {
   return out;
 }
 for (const p of programmes) {
+  const pf = tryJson(`programmes/${p.slug}.json`);
+  if (pf) {
+    const a = PA.analyse(pf);
+    page({
+      path: `/programmes/${p.slug}/analyse`, title: `${p.candidate} : analyse du programme, ce qui a changé et ce que ses élus ont voté`, h1: `${p.candidate} : le programme analysé`,
+      desc: `Le programme ${de(p.candidate)} analysé : ${a.counts.modified} mesures modifiées, ${a.counts.dropped} ${a.dropWord}, ${a.counts.new} nouvelles${a.counts.votes ? `, ${a.counts.votesAgainst} votes de ses élus contre la promesse sur ${a.counts.votes}` : ""}. PDF à télécharger.`,
+      trail: [["Accueil", "/"], ["Les programmes", "/programmes"], [p.candidate, `/programmes/${p.slug}`]],
+      lead: `<p><a href="/programmes/pdf/${p.slug}.pdf">Télécharger l’analyse en PDF</a></p>${PA.analysisHtml(a, String(pf.generatedAt ?? "").slice(0, 10) || new Date().toISOString().slice(0, 10)).replace(/<h1>[\s\S]*?<\/h1>/, "")}`, // the page has its own h1
+      group: "pages", priority: 0.6,
+    });
+  }
   page({
     path: `/programmes/${p.slug}`, title: `Le programme ${de(p.candidate)} pour 2027${p.programme ? ` : ${p.programme}` : ""}`, h1: `${p.candidate} : ${p.programme ?? "le programme"}`,
     desc: `Le programme ${de(p.candidate)} (${p.party ?? ""}) mesure par mesure : ce qu’il propose, ce que ça coûte selon le parti et selon les instituts, ce que dit le droit, et comment ses élus votent.`,

@@ -1,0 +1,107 @@
+{
+  "id": "2026-11-16-glucksmann-lci-debat",
+  "date": "2026-11-16",
+  "candidate": "glucksmann",
+  "appearance": {
+    "show": "Débat présidentiel aux Restos du Cœur",
+    "outlet": "TF1 / LCI",
+    "kind": "debat",
+    "url": "https://www.tf1.fr/lci"
+  },
+  "reviewed": false,
+  "checkedAt": "2026-12-13",
+  "claims": [
+    {
+      "quote": "Si je suis élu président de la République, en trois semaines, on loge ces 3.000 enfants qui dorment dans la rue.",
+      "topic": "logement",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Le baromètre Unicef France-FAS publié en août 2026 compte au moins 2 355 enfants restés sans hébergement après un appel au 115 la nuit du 18 août 2026 (+9 % en un an). Les associations jugent ce chiffre sous-estimé, mais aucun décompte public n'atteint 3 000.",
+        "en": "The Unicef France-FAS barometer published in August 2026 counts at least 2,355 children left without shelter after a call to 115 on the night of 18 August 2026 (+9% in a year). The charities say this is an undercount, but no public count reaches 3,000."
+      },
+      "sources": [
+        {
+          "title": "Baromètre « Enfants à la rue » 2026, synthèse",
+          "outlet": "Unicef France / Fédération des acteurs de la solidarité",
+          "url": "https://www.federationsolidarite.org/app/uploads/2026/08/SYNTHESE-Barometre-Enfants-a-la-rue-2026-BD.pdf"
+        },
+        {
+          "title": "Logement, associations, jeunesse... : ce qu'il faut retenir du débat présidentiel sur LCI",
+          "outlet": "LCP",
+          "url": "https://lcp.fr/actualites/logement-associations-jeunesse-ce-qu-il-faut-retenir-du-debat-presidentiel-sur-lci"
+        }
+      ],
+      "programme": {
+        "status": "nouveau",
+        "note": {
+          "fr": "Ni le texte de Place publique (2025) ni la première partie du programme 2027 (révolution écologique) ne contiennent d'engagement chiffré sur les enfants à la rue.",
+          "en": "Neither Place publique's 2025 text nor the first part of the 2027 program (ecological revolution) contains a pledge on children sleeping rough."
+        }
+      }
+    },
+    {
+      "quote": "Vous proposez le tri dans le logement social !",
+      "topic": "logement",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Marine Le Pen a proposé en septembre 2026 de réserver en priorité l'accès au logement social aux Français et d'abroger la loi SRU, qui impose des quotas de logements sociaux aux communes. « Tri » est un jugement ; les deux propositions visées sont exactes.",
+        "en": "In September 2026 Marine Le Pen proposed giving French nationals priority access to social housing and repealing the SRU law, which sets social-housing quotas for towns. “Sorting” is a judgement; the two proposals he refers to are accurately described."
+      },
+      "sources": [
+        {
+          "title": "Réserver les logements HLM aux Français : la proposition de Marine Le Pen provoque une levée de boucliers",
+          "outlet": "LCP",
+          "url": "https://lcp.fr/actualites/reserver-les-logements-hlm-aux-francais-la-proposition-de-marine-le-pen-provoque-une"
+        }
+      ]
+    },
+    {
+      "quote": "pass mobilité",
+      "topic": "ecologie",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Pendant le débat, il a proposé un « pass mobilité » à un euro par jour pour les moins de 25 ans. La mesure figure dans la première partie de son programme 2027, publiée en novembre 2026.",
+        "en": "During the debate he proposed a one-euro-a-day “mobility pass” for under-25s. The measure appears in the first part of his 2027 program, published in November 2026."
+      },
+      "sources": [
+        {
+          "title": "Logement, associations, jeunesse... : ce qu'il faut retenir du débat présidentiel sur LCI",
+          "outlet": "LCP",
+          "url": "https://lcp.fr/actualites/logement-associations-jeunesse-ce-qu-il-faut-retenir-du-debat-presidentiel-sur-lci"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "m13",
+        "note": {
+          "fr": "Programme 2027 (m13) : « un Pass Mobilité Durable Jeunes à 1 euro par jour pour les jeunes de moins de 25 ans ».",
+          "en": "2027 program (m13): “a Pass Mobilité Durable Jeunes at 1 euro a day for young people under 25”."
+        }
+      }
+    },
+    {
+      "quote": "les méga héritages, celui des 1% des héritiers les plus massifs",
+      "topic": "budget",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Il s'agit d'une proposition, pas d'un fait : taxer davantage les plus gros héritages (le 1 % des héritiers les mieux dotés). Elle ne peut être comparée qu'à son programme publié.",
+        "en": "This is a proposal, not a fact: taxing the largest inheritances (the best-endowed 1% of heirs) more heavily. It can only be compared with his published program."
+      },
+      "sources": [
+        {
+          "title": "Logement, associations, jeunesse... : ce qu'il faut retenir du débat présidentiel sur LCI",
+          "outlet": "LCP",
+          "url": "https://lcp.fr/actualites/logement-associations-jeunesse-ce-qu-il-faut-retenir-du-debat-presidentiel-sur-lci"
+        }
+      ],
+      "programme": {
+        "status": "nouveau",
+        "ref": "m15",
+        "note": {
+          "fr": "Le programme publié vise les « plus hauts patrimoines » (contribution exceptionnelle de 50 Md€, m15), pas les successions : la taxation des héritages n'y figure pas encore.",
+          "en": "The published program targets the “highest fortunes” (a €50bn exceptional levy, m15), not inheritances: taxing inheritances is not in it yet."
+        }
+      }
+    }
+  ]
+}

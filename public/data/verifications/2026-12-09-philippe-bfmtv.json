@@ -1,0 +1,103 @@
+{
+  "id": "2026-12-09-philippe-bfmtv",
+  "date": "2026-12-09",
+  "candidate": "philippe",
+  "appearance": {
+    "show": "Face-à-Face",
+    "outlet": "BFMTV / RMC",
+    "kind": "tv",
+    "url": "https://www.bfmtv.com/politique/elections/presidentielle/video-edouard-philippe-candidat-horizons-a-l-election-presidentielle-veut-modifier-la-constitution-pour-faciliter-la-tenue-de-question-aux-francais-chaque-annee_VN-202612090271.html"
+  },
+  "reviewed": false,
+  "checkedAt": "2026-12-13",
+  "claims": [
+    {
+      "quote": "On va reprendre la réforme de 2023 […] qui plaçait l'âge légal de départ et la retraite à 64 ans au lieu des 62 et 9 mois aujourd'hui",
+      "topic": "social",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "La réforme de 2023 porte l'âge légal à 64 ans pour les assurés nés à partir de 1969. Après sa suspension, Service-public indique 62 ans et 9 mois pour les assurés nés jusqu'au 31 mars 1965, l'âge qui s'applique aux départs actuels.",
+        "en": "The 2023 reform sets the legal age at 64 for people born from 1969. Since its suspension, Service-public gives 62 years and 9 months for people born up to 31 March 1965, the age that applies to people retiring now."
+      },
+      "sources": [
+        {
+          "title": "L'âge de départ à la retraite selon l'année de naissance",
+          "outlet": "Service-public.gouv.fr",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14043"
+        }
+      ]
+    },
+    {
+      "quote": "qu'en moins de 10 ans, nous soyons passés à 65 ans, pour l'âge légal de départ, et 45 annuités",
+      "topic": "social",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Il s'agit d'un engagement, qui ne peut pas être vérifié comme un fait. Il reprend mot pour mot l'objectif de son programme : 65 ans et 45 ans de cotisation « en moins de dix ans ».",
+        "en": "This is a pledge, so it cannot be checked as a fact. It restates his program's target word for word: 65 and 45 years of contributions \"in less than ten years\"."
+      },
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Retraites",
+          "outlet": "edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/retraites"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "m01",
+        "note": {
+          "fr": "Programme (m01) : « Porter progressivement l'âge de départ à 65 ans et la durée de cotisation à 45 ans, en moins de dix ans ».",
+          "en": "Program (m01): gradually raise the retirement age to 65 and the contribution period to 45 years, in less than ten years."
+        }
+      }
+    },
+    {
+      "quote": "[la France] est aujourd'hui le pays d'Europe qui tient le moins bien ses comptes",
+      "topic": "budget",
+      "verdict": "faux",
+      "explain": {
+        "fr": "Selon Eurostat, la France a en 2025 le 4e déficit de l'UE (5,1 % du PIB), après la Roumanie (7,8 %), la Pologne (7,2 %) et la Belgique (5,2 %). Elle a la 3e dette (115,7 %), après la Grèce et l'Italie. Elle est parmi les pires, mais pas la pire.",
+        "en": "Per Eurostat, France had the EU's 4th-largest deficit in 2025 (5.1% of GDP), after Romania (7.8%), Poland (7.2%) and Belgium (5.2%), and the 3rd-highest debt (115.7%), after Greece and Italy. Among the worst, not the worst."
+      },
+      "sources": [
+        {
+          "title": "Government finance statistics (données 2025, notification d'octobre 2026)",
+          "outlet": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Government_finance_statistics"
+        }
+      ]
+    },
+    {
+      "quote": "en baissant le déficit, en reprenant un certain nombre de règles sur le droit du travail",
+      "topic": "budget",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Sous son gouvernement (mai 2017 - juillet 2020), le déficit public passe de 3,4 % du PIB en 2017 à 2,3 % en 2018 et 2,4 % en 2019, selon Eurostat (données reprises sur ce site). Il bondit à 8,9 % en 2020 avec le Covid.",
+        "en": "Under his government (May 2017 - July 2020), the public deficit fell from 3.4% of GDP in 2017 to 2.3% in 2018 and 2.4% in 2019, per Eurostat (data used on this site). It jumped to 8.9% in 2020 with Covid."
+      },
+      "sources": [
+        {
+          "title": "Déficit et dette des administrations publiques (gov_10a_main)",
+          "outlet": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table?lang=fr"
+        }
+      ]
+    },
+    {
+      "quote": "en organisant une attractivité du territoire qui a permis des investissements et la baisse du chômage",
+      "topic": "travail",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Le chômage a baissé pendant qu'il était Premier ministre : 9,5 % au 2e trimestre 2017, 8,1 % au 4e trimestre 2019, son plus bas niveau depuis fin 2008 (Insee). Le lien de cause à effet avec sa politique n'est pas vérifié ici.",
+        "en": "Unemployment fell while he was Prime Minister: 9.5% in Q2 2017, 8.1% in Q4 2019, its lowest since late 2008 (Insee). Whether his policies caused it is not checked here."
+      },
+      "sources": [
+        {
+          "title": "Au quatrième trimestre 2019, le taux de chômage baisse à 8,1 %",
+          "outlet": "Insee",
+          "url": "https://insee.fr/fr/statistiques/4309346"
+        }
+      ]
+    }
+  ]
+}

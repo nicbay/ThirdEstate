@@ -94,6 +94,7 @@ const routes: [RegExp, (m: RegExpMatchArray) => Promise<void> | void][] = [
   [/^#\/histoire\/([\w-]+)$/, (m) => import("./views/history").then((v) => v.renderElection(app, m[1]))],
   [/^#\/fil$/, () => import("./views/feed").then((v) => v.renderFeed(app))],
   [/^#\/articles$/, () => import("./views/articles").then((v) => v.renderArticles(app))],
+  [/^#\/verifications(?:\/([a-z-]+))?$/, (m) => import("./views/verifications").then((v) => v.renderVerifications(app, m[1]))],
   [/^#\/articles\/([a-z0-9-]+)$/, (m) => import("./views/articles").then((v) => v.renderArticle(app, m[1]))],
   [/^#\/2027$/, () => import("./views/race").then((v) => v.renderRace(app))],
   [/^#\/2027\/voter$/, () => import("./views/vote").then((v) => v.renderVote(app))],
@@ -122,6 +123,7 @@ const routes: [RegExp, (m: RegExpMatchArray) => Promise<void> | void][] = [
   [/^#\/(budget|simulateur-foyer)$/, () => void (location.hash = "#/programmes/melenchon/simulateur")],
   [/^#\/programmes(?:\/theme\/([\w-]+))?$/, (m) => import("./views/programmes-hub").then((v) => v.renderProgrammesHub(app, m[1]))],
   [/^#\/programmes\/melenchon\/simulateur$/, () => import("./views/household").then((v) => v.renderHousehold(app))],
+  [/^#\/programmes\/([\w-]+)\/analyse$/, (m) => import("./views/programme-analysis").then((v) => v.renderProgrammeAnalysis(app, m[1]))],
   [/^#\/programmes\/([\w-]+)$/, (m) => import("./views/programme").then((v) => v.renderProgramme(app, m[1]))],
 ];
 
@@ -157,11 +159,12 @@ function sections(): Section[] {
   const SIM: [string, string] = ["Simuler", "Try it yourself"];
   return [
     {
-      key: "2027", icon: "ballot", short: ["2027", "2027"], href: "#/2027", match: /^#\/(2027|sondages|simulateur|fil|quiz|candidat|programmes|articles)/, fr: "Présidentielle 2027", en: "2027 election",
+      key: "2027", icon: "ballot", short: ["2027", "2027"], href: "#/2027", match: /^#\/(2027|sondages|simulateur|fil|quiz|candidat|programmes|articles|verifications)/, fr: "Présidentielle 2027", en: "2027 election",
       blurb: ["La présidentielle : qui est en tête, ce qu’ils proposent, comment voter.", "The presidential race: who leads, what they propose, how to vote."],
       children: [
         { group: RACE, hi: true, href: "#/2027", match: /^#\/(2027$|candidat)/, fr: "La course", en: "The race", desc: ["La prévision, les candidats, leurs fiches", "The forecast, the candidates, their profiles"] },
         { group: RACE, hi: true, href: "#/articles", match: /^#\/articles/, fr: "Articles", en: "Articles", desc: ["Ce qui s’est passé dans la campagne, et pourquoi cela compte", "What happened in the campaign, and why it matters"] },
+        { group: RACE, href: "#/verifications", match: /^#\/verifications/, fr: "Vérifié", en: "Fact-checks", desc: ["Ce que disent les candidats en matinale et en débat, vérifié", "What the candidates say on air, checked"] },
         { group: RACE, href: "#/sondages", match: /^#\/sondages$/, fr: "Sondages et marchés", en: "Polls and markets", desc: ["Chaque sondage, et ce que parient les marchés", "Every poll, and what the markets are betting"] },
         { group: RACE, href: "#/sondages/instituts", match: /^#\/sondages\/instituts/, fr: "Les instituts notés", en: "Pollsters graded", sub: ["Instituts", "Pollsters"], desc: ["De A+ à F, sur leurs sondages passés face aux résultats", "A+ to F, on their past polls against the results"] },
         { group: RACE, href: "#/sondages#point", match: NEVER, minor: true, fr: "Le point du jour", en: "Today’s brief", desc: ["Ce qui a bougé en 24 heures, et pourquoi peut-être", "What moved in 24 hours, and perhaps why"] },

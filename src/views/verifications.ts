@@ -1,0 +1,93 @@
+// Fact-checks (#/verifications, #/verifications/<candidate>): what the candidates said on the radio, on TV and in
+// debates, claim by claim, each with a verdict on a five-step scale, its source, and whether it matches their own
+// programme. Data: public/data/verifications/index.json and <id>.json, read live from GitHub (src/data.ts) so a new
+// check appears without a new deployment. Format and rules: docs/data-verifications.md.
+// Unreviewed checks ("reviewed": false) are shown on the beta site and local builds only, marked « à relire ».
+import "../styles/verifications.css";
+import { fetchJson } from "../data";
+import { L, getLang } from "../i18n";
+import { meta as metaOf } from "../lib/candidates";
+import { esc, safeUrl } from "../util";
+
+type T2 = { fr: string; en: string };
+type Verdict = "vrai" | "plutot-vrai" | "trompeur" | "faux" | "inverifiable" | "proposition";
+interface Claim {
+  t?: string; quote: string; topic: string; verdict: Verdict; explain: T2;
+  sources: { title: string; outlet: string; url: string }[];
+  programme?: { status: "conforme" | "contredit" | "nouveau"; ref?: string; note: T2 };
+}
+interface Check { id: string; date: string; candidate: string; appearance: { show: string; outlet: string; kind: string; url: string }; reviewed: boolean; claims: Claim[] }
+interface Summary { id: string; date: string; candidate: string; show: string; outlet: string; kind: string; reviewed: boolean; n: number; tally: Record<Verdict, number>; contradictions: number }
+
+export const VERDICT: Record<Verdict, { fr: string; en: string; cls: string }> = {
+  vrai: { fr: "Vrai", en: "True", cls: "v-true" },
+  "plutot-vrai": { fr: "Plutôt vrai", en: "Mostly true", cls: "v-mostly" },
+  trompeur: { fr: "Trompeur", en: "Misleading", cls: "v-mislead" },
+  faux: { fr: "Faux", en: "False", cls: "v-false" },
+  inverifiable: { fr: "Invérifiable", en: "Unverifiable", cls: "v-unknown" },
+  proposition: { fr: "Proposition", en: "Proposal", cls: "v-prop" },
+};
+const PROG = { conforme: ["Conforme à son programme", "Matches their programme"], contredit: ["Contredit son programme", "Contradicts their programme"], nouveau: ["Absent de son programme", "Not in their programme"] } as const;
+const KIND: Record<string, [string, string]> = { radio: ["Radio", "Radio"], tv: ["Télévision", "TV"], debat: ["Débat", "Debate"], presse: ["Presse", "Press"] };
+
+/** Unreviewed checks are for the editor: shown on beta and local builds, never in production. */
+const editorView = () => /^(beta\.|localhost|127\.0\.0\.1)/.test(location.hostname);
+const day = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(getLang() === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const tr = (x: T2) => L(x.fr, x.en);
+
+export async function renderVerifications(app: HTMLElement, who?: string) {
+  const [idx, cands] = await Promise.all([
+    fetchJson<{ checks: Summary[] }>("/data/verifications/index.json").catch(() => ({ checks: [] as Summary[] })),
+    fetchJson<{ candidates: { slug: string; name: string }[] }>("/data/candidates/index.json").catch(() => ({ candidates: [] })),
+  ]);
+  const nameOf = new Map(cands.candidates.map((c) => [c.slug, c.name]));
+  const meta = (slug: string) => metaOf(nameOf.get(slug) ?? slug);
+  const visible = idx.checks.filter((c) => c.reviewed || editorView());
+  const mine = who ? visible.filter((c) => c.candidate === who) : visible;
+  const files = await Promise.all(mine.slice(0, 40).map((c) => fetchJson<Check>(`/data/verifications/${c.id}.json`).catch(() => null)));
+  const checks = files.filter((x): x is Check => !!x);
+  const people = [...new Set(visible.map((c) => c.candidate))].sort((a, b) => meta(a).surname.localeCompare(meta(b).surname, "fr"));
+  const all = checks.flatMap((c) => c.claims);
+  const count = (v: Verdict) => all.filter((c) => c.verdict === v).length;
+  const contra = all.filter((c) => c.programme?.status === "contredit").length;
+
+  const claimHtml = (c: Claim) => {
+    const v = VERDICT[c.verdict];
+    return `<li class="vf-claim">
+      <p class="vf-verdict ${v.cls}">${esc(L(v.fr, v.en))}${c.t ? ` <span class="vf-t">${esc(c.t)}</span>` : ""}</p>
+      <blockquote class="vf-quote" lang="fr">« ${esc(c.quote)} »</blockquote>
+      <p class="vf-explain">${esc(tr(c.explain))}</p>
+      ${c.programme ? `<p class="vf-prog is-${c.programme.status}"><b>${esc(L(PROG[c.programme.status][0], PROG[c.programme.status][1]))}</b> · ${esc(tr(c.programme.note))}</p>` : ""}
+      <p class="vf-src">${L("Sources", "Sources")} : ${c.sources.map((s) => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.outlet)} · ${esc(s.title)}</a>`).join(" · ")}</p>
+    </li>`;
+  };
+  const checkHtml = (c: Check) => {
+    const m = meta(c.candidate);
+    return `<article class="vf-app" style="--c:${esc(m.color)}">
+      <header class="vf-head">
+        <p class="vf-kicker">${esc(L(...(KIND[c.appearance.kind] ?? ["", ""])))} · ${esc(day(c.date))}${c.reviewed ? "" : ` · <span class="vf-draft">${L("à relire", "draft")}</span>`}</p>
+        <h2><a href="#/candidat/${esc(c.candidate)}">${esc(m.name)}</a> · ${esc(c.appearance.show)} <span>(${esc(c.appearance.outlet)})</span></h2>
+        <a class="vf-replay" href="${esc(safeUrl(c.appearance.url))}" target="_blank" rel="noopener">${L("Revoir l’émission", "Watch the show")} ↗</a>
+      </header>
+      <ol class="vf-claims">${c.claims.map(claimHtml).join("")}</ol>
+    </article>`;
+  };
+
+  app.innerHTML = `
+    <section class="page vf-page">
+      <div class="page-head">
+        <p class="crumbs"><a href="#/2027">${L("Présidentielle 2027", "2027 presidential election")}</a></p>
+        <p class="eyebrow">${L("Vérifié", "Checked")}</p>
+        <h1>${who ? L(`Ce qu’a dit ${esc(meta(who).name)}, vérifié`, `What ${esc(meta(who).name)} said, checked`) : L("Ce que disent les candidats, vérifié", "What the candidates say, checked")}</h1>
+        <p class="dek">${L("Matinales, entretiens et débats : chaque affirmation factuelle des candidats, vérifiée avec sa source, et comparée à leur propre programme.", "Morning shows, interviews and debates: every factual claim by the candidates, checked with its source, and compared with their own programme.")}</p>
+      </div>
+      <nav class="vf-who" aria-label="${L("Candidat", "Candidate")}"><a href="#/verifications"${who ? "" : ' aria-current="page"'}>${L("Tous", "All")}</a>${people.map((p) => `<a href="#/verifications/${esc(p)}"${p === who ? ' aria-current="page"' : ""}>${esc(meta(p).surname)}</a>`).join("")}</nav>
+      ${all.length ? `<p class="vf-tally">${(Object.keys(VERDICT) as Verdict[]).map((v) => `<span class="vf-verdict ${VERDICT[v].cls}">${esc(L(VERDICT[v].fr, VERDICT[v].en))} <b>${count(v)}</b></span>`).join("")}${contra ? `<span class="vf-verdict v-contra">${L("Contredit son programme", "Contradicts programme")} <b>${contra}</b></span>` : ""}</p>
+        <p class="muted small">${L(`${all.length} affirmations dans ${checks.length} émissions. Un décompte compare des émissions différentes : il dit ce qui a été vérifié, pas qui dit vrai le plus souvent.`, `${all.length} claims in ${checks.length} shows. A count compares different shows: it says what was checked, not who is right most often.`)}</p>` : ""}
+      ${checks.length ? checks.map(checkHtml).join("") : `<p class="muted">${L("Aucune vérification publiée pour l’instant.", "No check published yet.")}</p>`}
+      <details class="card vf-method"><summary>${L("Méthode", "Method")}</summary><div class="prose">
+        <p>${L("Nous retenons les affirmations vérifiables (chiffres, dates, votes, ce que dit une loi ou un programme), citées mot pour mot d’après la rediffusion de l’émission ou un article qui la cite, avec un lien vers l’émission. Chacune reçoit l’une de cinq mentions : <b>Vrai</b> ; <b>Plutôt vrai</b> (juste sur le fond, un détail inexact) ; <b>Trompeur</b> (le chiffre existe mais l’affirmation donne une fausse impression : mauvaise comparaison, contexte manquant, période choisie) ; <b>Faux</b> (contredit par une source fiable) ; <b>Invérifiable</b> (aucune source publique fiable dans un sens ou dans l’autre). Une promesse n’est ni vraie ni fausse : elle est marquée <b>Proposition</b> et seulement comparée au programme du candidat. Nous ne jugeons pas les intentions.", "We keep checkable claims (figures, dates, votes, what a law or a programme says), quoted word for word from the show’s replay or an article quoting it, with a link to the show. Each gets one of five verdicts: <b>True</b>; <b>Mostly true</b> (right in substance, a detail off); <b>Misleading</b> (the figure exists but the claim gives a false impression: wrong comparison, missing context, chosen period); <b>False</b> (contradicted by a reliable source); <b>Unverifiable</b> (no reliable public source either way). A promise is neither true nor false: it is marked <b>Proposal</b> and only compared with the candidate’s programme. We do not judge intent.")}</p>
+        <p>${L("Les sources officielles passent en premier (Insee, Assemblée nationale, Légifrance, Eurostat, ministères), puis les données du site et la presse. Quand un candidat fait une proposition, nous la comparons à son propre programme : conforme, contraire ou absente. Toutes les émissions des candidats sont traitées de la même façon. Une erreur ? Écrivez à contact@thirdestate.fr : chaque correction est faite et datée.", "Official sources come first (INSEE, the Assembly, Légifrance, Eurostat, ministries), then the site’s data and the press. When a candidate makes a proposal, we compare it with their own programme: matching, contrary or absent. Every candidate’s shows are treated the same way. An error? Write to contact@thirdestate.fr: every correction is made and dated.")}</p>
+      </div></details>
+    </section>`;
+}

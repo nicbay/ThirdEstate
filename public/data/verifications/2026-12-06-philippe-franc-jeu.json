@@ -1,0 +1,52 @@
+{
+  "id": "2026-12-06-philippe-franc-jeu",
+  "date": "2026-12-06",
+  "candidate": "philippe",
+  "appearance": {
+    "show": "Franc-Jeu",
+    "outlet": "France 2 / France Inter",
+    "kind": "tv",
+    "url": "https://www.franceinfo.fr/replay-magazine/france-2/franc-jeu/franc-jeu-avec-edouard-philippe_8287325.html"
+  },
+  "reviewed": false,
+  "checkedAt": "2026-12-13",
+  "claims": [
+    {
+      "quote": "Le premier qui a évoqué un débat à quatre, c'est Gérard Larcher.",
+      "topic": "institutions",
+      "verdict": "inverifiable",
+      "explain": {
+        "fr": "Gérard Larcher a bien proposé des débats entre les quatre candidats lors du dîner du 30 novembre au Sénat, et Édouard Philippe s'y est dit favorable (Public Sénat). Aucune source publique ne permet d'établir qu'il a été le premier à en parler.",
+        "en": "Gérard Larcher did propose debates among the four candidates at the Senate dinner on 30 November, and Édouard Philippe said yes (Public Sénat). No public source shows whether he was the first to raise it."
+      },
+      "sources": [
+        { "title": "Primaire de la droite : Gérard Larcher ne parvient pas à mettre d'accord Édouard Philippe et David Lisnard (1er décembre 2026)", "outlet": "Public Sénat", "url": "https://www.publicsenat.fr/actualites/politique/primaire-de-la-droite-les-divergences-demeurent-gerard-larcher-ne-parvient-pas-a-mettre-daccord-edouard-philippe-et-david-lisnard" }
+      ]
+    },
+    {
+      "quote": "Vous avez des gens qui disent 'ça n'est pas important, brûlons la dette', c'est Monsieur Mélenchon.",
+      "topic": "budget",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "En août 2026, Jean-Luc Mélenchon a proposé d'aller à la Banque de France « prendre les titres de dette » et de les mettre au feu. Sa proposition vise la part détenue par la banque centrale (environ 18 % selon Euronews), pas toute la dette.",
+        "en": "In August 2026 Jean-Luc Mélenchon proposed going to the Banque de France to \"take the debt securities\" and put them on the fire. His proposal targets the share held by the central bank (about 18% per Euronews), not the whole debt."
+      },
+      "sources": [
+        { "title": "ECB chief Christine Lagarde rejects Mélenchon's debt cancellation proposal (11 septembre 2026)", "outlet": "Euronews", "url": "https://www.euronews.com/my-europe/2026/09/11/ecb-chief-christine-lagarde-rejects-melenchons-debt-cancellation-proposal" }
+      ]
+    },
+    {
+      "quote": "Nous sommes dans une situation financière qui n'est pas bonne.",
+      "topic": "budget",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Fin 2025, la dette publique atteint 115,7 % du PIB (3e de l'UE) et le déficit 5,1 % (4e de l'UE), selon Eurostat. La dette a encore monté à 119,1 % au 2e trimestre 2026 (données reprises sur ce site).",
+        "en": "At the end of 2025 public debt stood at 115.7% of GDP (3rd in the EU) and the deficit at 5.1% (4th in the EU), per Eurostat. Debt rose further to 119.1% in Q2 2026 (data used on this site)."
+      },
+      "sources": [
+        { "title": "Government finance statistics (données 2025)", "outlet": "Eurostat", "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Government_finance_statistics" },
+        { "title": "Dette publique trimestrielle (gov_10q_ggdebt)", "outlet": "Eurostat", "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10q_ggdebt/default/table?lang=fr" }
+      ]
+    }
+  ]
+}

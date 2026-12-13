@@ -1,0 +1,73 @@
+{
+  "id": "2026-12-12-attal-ici-cotentin",
+  "date": "2026-12-12",
+  "candidate": "attal",
+  "appearance": {
+    "show": "Entretien (déplacement dans la Manche, 10-11 décembre)",
+    "outlet": "ICI Cotentin (Radio France)",
+    "kind": "presse",
+    "url": "https://ici.fr/normandie/manche-50/granville/presidentielle-2027-pour-anticiper-aval-du-futur-il-faut-assumer-une-politique-d-exception-selon-gabriel-attal-7116906"
+  },
+  "reviewed": false,
+  "checkedAt": "2026-12-13",
+  "claims": [
+    {
+      "quote": "En cinq ans, ça a été reconstruit.",
+      "topic": "culture",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Notre-Dame de Paris, incendiée le 15 avril 2019, a rouvert les 7 et 8 décembre 2024, un peu plus de cinq ans après. Des travaux ont continué après la réouverture (chevet et sacristie en 2025, vitraux en 2026, abords), selon la Ville de Paris.",
+        "en": "Notre-Dame de Paris, which burned on 15 April 2019, reopened on 7-8 December 2024, a little over five years later. Work continued after the reopening (apse and sacristy in 2025, stained glass in 2026, surroundings), per the City of Paris."
+      },
+      "sources": [
+        { "title": "Cinq ans après, Notre-Dame de Paris rouvre ses portes", "outlet": "Ville de Paris", "url": "https://www.paris.fr/pages/cinq-ans-apres-notre-dame-de-paris-s-apprete-a-rouvrir-ses-portes-29209" }
+      ]
+    },
+    {
+      "quote": "C'est quand j'étais ministre de l'Education nationale qu'il y a eu la plus forte revalorisation des enseignants depuis 30 ans",
+      "topic": "education",
+      "verdict": "trompeur",
+      "explain": {
+        "fr": "La hausse est entrée en vigueur le 1er septembre 2023, quand il était ministre (depuis juillet 2023). Mais elle avait été annoncée et inscrite au budget 2023 dès novembre 2022 par son prédécesseur, Pap Ndiaye. Le rang « depuis 30 ans » n'est pas établi par une source publique.",
+        "en": "The raise took effect on 1 September 2023, while he was minister (from July 2023). But it had been announced and put in the 2023 budget in November 2022 by his predecessor, Pap Ndiaye. No public source ranks it \"the largest in 30 years\"."
+      },
+      "sources": [
+        { "title": "Réponse du gouvernement à la question écrite n° 7654 (7 novembre 2023)", "outlet": "Assemblée nationale", "url": "https://www.assemblee-nationale.fr/dyn/16/questions/QANR5L16QE7654" },
+        { "title": "Éducation : Pap Ndiaye défend un budget pour 2023 qui entérine la revalorisation des enseignants (9 novembre 2022)", "outlet": "Public Sénat", "url": "https://www.publicsenat.fr/actualites/politique/education-pap-ndiaye-presente-un-budget-pour-2023-en-hausse-qui-enterine-la" }
+      ]
+    },
+    {
+      "quote": "270 € nets par mois, en plus, pour quelqu'un qui gagne 2 200 € par mois.",
+      "topic": "travail",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "La CSG sur un salaire est de 9,2 % de 98,25 % du brut. Pour 2 200 € net (environ 2 800 € brut), elle fait environ 255 € par mois. Les 270 € correspondent au plafond annoncé sur son site, atteint vers 3 000 € brut.",
+        "en": "CSG on wages is 9.2% of 98.25% of gross pay. For €2,200 net (about €2,800 gross) it comes to about €255 a month. The €270 is the cap stated on his site, reached at about €3,000 gross."
+      },
+      "sources": [
+        { "title": "CSG et CRDS sur les revenus d'activité", "outlet": "Service-public.gouv.fr", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2971" },
+        { "title": "Droit au brut", "outlet": "attalpresident.fr", "url": "https://attalpresident.fr/programme/mesures/droit-au-brut" }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "m11",
+        "note": {
+          "fr": "Son site (« Droit au brut ») : supprimer la CSG sur les 3 000 premiers euros bruts, « jusqu'à 270 euros nets de plus par mois ». La fiche m11 de ce site (250 € au salaire médian, par des cotisations) date d'une version antérieure.",
+          "en": "His site (\"Droit au brut\"): remove CSG on the first €3,000 gross, \"up to €270 net more a month\". This site's m11 entry (€250 at the median wage, via contributions) reflects an earlier version."
+        }
+      }
+    },
+    {
+      "quote": "Malheureusement, elle a été bloquée par Edouard Philippe.",
+      "topic": "institutions",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Il parle de la primaire de la droite et du centre. Édouard Philippe s'y est opposé, notamment au dîner du 30 novembre au Sénat ; David Lisnard posait aussi ses conditions. Aucun accord n'a été trouvé (Public Sénat).",
+        "en": "He means the right-and-centre primary. Édouard Philippe opposed it, including at the 30 November Senate dinner; David Lisnard also set conditions. No agreement was reached (Public Sénat)."
+      },
+      "sources": [
+        { "title": "Primaire de la droite : Gérard Larcher ne parvient pas à mettre d'accord Édouard Philippe et David Lisnard (1er décembre 2026)", "outlet": "Public Sénat", "url": "https://www.publicsenat.fr/actualites/politique/primaire-de-la-droite-les-divergences-demeurent-gerard-larcher-ne-parvient-pas-a-mettre-daccord-edouard-philippe-et-david-lisnard" }
+      ]
+    }
+  ]
+}

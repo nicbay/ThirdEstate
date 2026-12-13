@@ -1,0 +1,103 @@
+{
+  "id": "2026-11-22-le-pen-franc-jeu",
+  "date": "2026-11-22",
+  "candidate": "le-pen",
+  "appearance": {
+    "show": "Franc-Jeu",
+    "outlet": "France 2 / France Inter",
+    "kind": "tv",
+    "url": "https://www.franceinfo.fr/replay-magazine/france-2/franc-jeu/franc-jeu-avec-marine-le-pen_8292911.html"
+  },
+  "reviewed": false,
+  "checkedAt": "2026-12-13",
+  "claims": [
+    {
+      "quote": "À compter là du 1er janvier 2028, ce sera 64 ans et 43 années de cotisations",
+      "topic": "social",
+      "verdict": "trompeur",
+      "explain": {
+        "fr": "La loi de financement de la Sécurité sociale pour 2026 suspend jusqu'en 2028 la hausse de l'âge légal prévue par la réforme de 2023. Selon Service-public, l'âge de 64 ans ne vaut qu'à partir de la génération 1969, qui l'atteint en 2033 : il ne s'appliquera pas dès le 1er janvier 2028.",
+        "en": "The 2026 social security financing act suspends until 2028 the rise in the legal retirement age set by the 2023 reform. According to Service-public, age 64 only applies from the 1969 cohort, which reaches it in 2033: it will not apply from 1 January 2028."
+      },
+      "sources": [
+        {
+          "title": "Retraite : suspension de la réforme de 2023 (27 février 2026)",
+          "outlet": "Service-public.fr",
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18825"
+        }
+      ]
+    },
+    {
+      "quote": "une femme perd 39 % de son revenu",
+      "topic": "social",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Le Conseil d'analyse économique (novembre 2024) estime que, dans les dix ans qui suivent la naissance de leur premier enfant, les femmes perdent 38 % de leurs revenus du travail par rapport à une situation sans enfant, et que le revenu des hommes n'est pas affecté.",
+        "en": "The Conseil d'analyse économique (November 2024) estimates that in the ten years after their first child, women lose 38% of their labour income compared with having no child, and that men's income is not affected."
+      },
+      "sources": [
+        {
+          "title": "Égalité hommes-femmes : une question d'équité, un impératif économique (Note n° 83, communiqué du 28 novembre 2024)",
+          "outlet": "Conseil d'analyse économique",
+          "url": "https://cae-eco.fr/static/pdf/communique-de-presse-n83-femmes-241128.pdf"
+        }
+      ]
+    },
+    {
+      "quote": "huit trimestres qui sont accordés, vous le savez, par enfant et par mère",
+      "topic": "social",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Au régime général, chaque enfant ouvre 8 trimestres : 4 au titre de la maternité, pour la mère, et 4 au titre de l'éducation. Pour les enfants nés depuis 2010, 2 des 4 trimestres d'éducation peuvent être attribués au père.",
+        "en": "In the general pension scheme, each child gives 8 quarters: 4 for maternity, to the mother, and 4 for upbringing. For children born since 2010, 2 of the 4 upbringing quarters can go to the father."
+      },
+      "sources": [
+        {
+          "title": "Comment les enfants sont-ils pris en compte pour la retraite du salarié ?",
+          "outlet": "Service-public.fr",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16336"
+        }
+      ]
+    },
+    {
+      "quote": "le fonds de réserve des retraites qui est de 25 milliards",
+      "topic": "social",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Le Fonds de réserve pour les retraites gérait 20,7 milliards d'euros d'actifs fin 2025 (20,4 milliards fin 2024). Le chiffre cité surestime ce montant d'environ 4 milliards.",
+        "en": "The pension reserve fund (FRR) held €20.7bn of assets at the end of 2025 (€20.4bn at the end of 2024). The figure quoted overstates this by about €4bn."
+      },
+      "sources": [
+        {
+          "title": "France's FRR reports 9.06% return for 2025; AUM rise to €20.7bn (31 mars 2026)",
+          "outlet": "European Pensions",
+          "url": "https://europeanpensions.net/ep/France-FRR-reports-9-06pc-return-for-2025-AUM-rise-to-20-7bn.php"
+        }
+      ]
+    },
+    {
+      "quote": "faire baisser la TVA de 20 à 5,5",
+      "topic": "economie",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Il s'agit d'une proposition : baisser la TVA sur l'électricité, le gaz, le fioul et les carburants de 20 à 5,5 %. Le droit européen autorise un taux réduit sur l'électricité et le gaz, pas sur l'essence et le gazole routier.",
+        "en": "This is a proposal: cutting VAT on electricity, gas, heating oil and fuel from 20% to 5.5%. EU law allows a reduced rate on electricity and gas, not on road petrol and diesel."
+      },
+      "sources": [
+        {
+          "title": "TVA sur l'énergie à 5,5 % : le débat Le Pen-Saubot (22 novembre 2026)",
+          "outlet": "L'EnerGeek",
+          "url": "https://lenergeek.com/2026/11/22/tva-energie-55-marine-le-pen-saubot-franc-jeu/"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "m07",
+        "note": {
+          "fr": "Conforme à m07 : « Baisser la TVA de 20 à 5,5 % pour les carburants, l'électricité, le gaz et le fioul domestique » (2022, 2024, repris en 2026).",
+          "en": "Matches m07: 'cut VAT from 20% to 5.5% on fuel, electricity, gas and heating oil' (2022, 2024, restated in 2026)."
+        }
+      }
+    }
+  ]
+}

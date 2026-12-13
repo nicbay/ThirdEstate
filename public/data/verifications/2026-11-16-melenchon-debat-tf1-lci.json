@@ -1,0 +1,135 @@
+{
+  "id": "2026-11-16-melenchon-debat-tf1-lci",
+  "date": "2026-11-16",
+  "candidate": "melenchon",
+  "appearance": {
+    "show": "Débat présidentiel aux Restos du cœur (« Quelle société pour demain ? »)",
+    "outlet": "TF1 / LCI",
+    "kind": "debat",
+    "url": "https://www.youtube.com/watch?v=omQ6RQwV_vo"
+  },
+  "reviewed": false,
+  "checkedAt": "2026-12-13",
+  "claims": [
+    {
+      "t": "2:26:16",
+      "quote": "Nous n'avons pas augmenté les cotisations sociales, quelles qu'elles soient, depuis 1990.",
+      "topic": "social",
+      "verdict": "faux",
+      "explain": {
+        "fr": "Les taux de cotisation vieillesse du régime général ont été relevés en 2004, 2006, 2012, chaque année de 2014 à 2017, puis en 2024 et 2026 (barème IPP). Le taux employeur de la CNRACL passe de 31,65 % en 2024 à 43,65 % en 2028 (décret n° 2025-86).",
+        "en": "Old-age contribution rates in the general scheme were raised in 2004, 2006, 2012, every year from 2014 to 2017, then in 2024 and 2026 (IPP tables). The CNRACL employer rate rises from 31.65% in 2024 to 43.65% in 2028 (decree 2025-86)."
+      },
+      "sources": [
+        {
+          "title": "Barèmes IPP — Cotisations de sécurité sociale du régime général, branche vieillesse (CNAV)",
+          "outlet": "Institut des politiques publiques",
+          "url": "https://baremes.ipp.eu/parameters/prelevements-sociaux/prelevements_sociaux.cotisations_securite_sociale_regime_general.cnav/table"
+        },
+        {
+          "title": "Hausse des cotisations retraite des collectivités : le décret est paru",
+          "outlet": "Banque des Territoires",
+          "url": "https://www.banquedesterritoires.fr/hausse-des-cotisations-retraite-des-collectivites-le-decret-est-paru"
+        }
+      ]
+    },
+    {
+      "t": "41:00",
+      "quote": "jusqu'à pratiquement trois fois le SMIC, les charges sont annulées",
+      "topic": "travail",
+      "verdict": "trompeur",
+      "explain": {
+        "fr": "Depuis 2026, la réduction générale dégressive unique s'applique bien jusqu'à 3 SMIC, mais elle est maximale au niveau du SMIC (environ 40 % du salaire brut) puis diminue jusqu'à s'annuler à 3 SMIC : les cotisations patronales ne sont pas annulées sur toute cette plage.",
+        "en": "Since 2026 the single degressive reduction does apply up to 3 times the minimum wage, but it is largest at the minimum wage (about 40% of gross pay) and then shrinks to zero at 3 times it: employer contributions are not cancelled across that range."
+      },
+      "sources": [
+        {
+          "title": "Réduction générale dégressive unique (RGDU) de cotisations patronales",
+          "outlet": "Service-public.fr (Entreprendre)",
+          "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F24542?profil=tout"
+        }
+      ]
+    },
+    {
+      "t": "2:28:58",
+      "quote": "Il y a 2 000 milliards à l'assurance vie.",
+      "topic": "economie",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Selon France Assureurs, l'encours de l'assurance vie atteignait 2 107 milliards d'euros fin 2025 et 2 168 milliards fin octobre 2026.",
+        "en": "According to France Assureurs, life insurance assets stood at €2,107bn at the end of 2025 and €2,168bn at the end of October 2026."
+      },
+      "sources": [
+        {
+          "title": "Assurance vie : encours de plus de 2 000 Md€ et collecte record (bilan 2025 de France Assureurs)",
+          "outlet": "Meilleurtaux Placement",
+          "url": "https://placement.meilleurtaux.com/assurance-vie/actualites/2026-janvier/assurance-vie-encours-2-000-mdeur-collecte-record.html"
+        },
+        {
+          "title": "L'assurance vie a connu un des meilleurs mois d'octobre de son histoire (26 novembre 2026)",
+          "outlet": "MoneyVox / AFP",
+          "url": "https://www.moneyvox.fr/assurance-vie/actualites/111436/assurance-vie-a-connu-un-des-meilleurs-mois-octobre-de-son-histoire"
+        }
+      ]
+    },
+    {
+      "t": "2:05:45",
+      "quote": "Nous sommes 18 % de l'économie du continent, pas 2 % comme les Grecs.",
+      "topic": "europe",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Selon les données Eurostat reprises par Euronews, la France pesait 15,9 % du PIB de l'UE en 2025 (18,4 % en 2005) et la Grèce 1,3 % (2 % en 2005). L'ordre de grandeur est juste, les parts citées sont celles d'il y a vingt ans.",
+        "en": "According to Eurostat data reported by Euronews, France made up 15.9% of EU GDP in 2025 (18.4% in 2005) and Greece 1.3% (2% in 2005). The order of magnitude is right; the shares quoted are those of twenty years ago."
+      },
+      "sources": [
+        {
+          "title": "Parts du PIB de l'UE : quels pays montent, quels pays reculent (27 août 2026)",
+          "outlet": "Euronews",
+          "url": "https://fr.euronews.com/2026/08/27/parts-du-pib-de-lue-quels-pays-montent-quels-pays-reculent"
+        }
+      ]
+    },
+    {
+      "t": "03:01",
+      "quote": "Maman solo, une sur trois est pauvre.",
+      "topic": "social",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Selon l'Insee, le taux de pauvreté des personnes vivant dans une famille monoparentale était de 34,0 % en 2024 (34,3 % en 2023), au seuil de 60 % du niveau de vie médian.",
+        "en": "According to Insee, the poverty rate of people living in single-parent families was 34.0% in 2024 (34.3% in 2023), at the 60%-of-median threshold."
+      },
+      "sources": [
+        {
+          "title": "Niveau de vie et pauvreté en 2024 (Insee Première n° 2117, 9 juillet 2026)",
+          "outlet": "Insee",
+          "url": "https://insee.fr/fr/statistiques/9019316"
+        }
+      ]
+    },
+    {
+      "t": "1:32:04",
+      "quote": "au-delà de 12 millions, nous prenons tout.",
+      "topic": "budget",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Il s'agit d'une proposition : un « héritage maximal » de 12 millions d'euros, au-delà duquel l'héritage serait entièrement taxé. Elle ne peut être vérifiée que par rapport au programme.",
+        "en": "This is a proposal: a 'maximum inheritance' of €12 million, above which an inheritance would be fully taxed. It can only be checked against the programme."
+      },
+      "sources": [
+        {
+          "title": "L'Avenir en commun 2027 — Partager les richesses : faire la révolution fiscale",
+          "outlet": "Mélenchon 2027",
+          "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2/#faire-la-revolution-fiscale"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "w27-5e0934",
+        "note": {
+          "fr": "Conforme à la mesure w27-5e0934 : « créer un héritage maximal de 12 millions d'euros » (déjà dans les éditions 2022 et 2025).",
+          "en": "Matches measure w27-5e0934: 'create a maximum inheritance of €12 million' (already in the 2022 and 2025 editions)."
+        }
+      }
+    }
+  ]
+}

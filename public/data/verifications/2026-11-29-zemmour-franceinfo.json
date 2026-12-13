@@ -1,0 +1,83 @@
+{
+  "id": "2026-11-29-zemmour-franceinfo",
+  "date": "2026-11-29",
+  "candidate": "zemmour",
+  "appearance": { "show": "Le Grand Enjeu", "outlet": "franceinfo (canal 16)", "kind": "tv", "url": "https://www.franceinfo.fr/replay-magazine/franceinfo/le-grand-enjeu/presidentielle-2027-eric-zemmour-se-dit-le-seul-a-vouloir-l-union-des-droites_8306058.html" },
+  "reviewed": false,
+  "checkedAt": "2026-12-13",
+  "claims": [
+    {
+      "quote": "il annonce 200 milliards d'euros de baisse de dépenses, mais il ne consacre que 40 milliards à la réduction du déficit",
+      "topic": "budget",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Il parle du plan de David Lisnard. Nouvelle Énergie annonce 200 Md€ d'économies « documentées » (objectif 300 Md€), dont 120 Md€ rendus en pouvoir d'achat, 40 Md€ en baisse des impôts de production et 40 Md€ pour la dette.",
+        "en": "He is describing David Lisnard's plan. Nouvelle Énergie announces €200bn of \"documented\" savings (target €300bn): €120bn returned as purchasing power, €40bn as lower production taxes and €40bn for the debt."
+      },
+      "sources": [
+        { "title": "Le programme de David Lisnard est-il chiffré ?", "outlet": "Nouvelle Énergie", "url": "https://www.unenouvelleenergie.fr/questions/le-programme-de-david-lisnard-est-il-chiffre/" }
+      ]
+    },
+    {
+      "quote": "ce qui fait 4 % de déficit par rapport au PIB, ce qui veut dire 700 ou 800 milliards de dette en plus en cinq ans",
+      "topic": "budget",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Le déficit était de 5,1 % du PIB en 2025 (Insee) ; 40 Md€ en moins le ramènerait vers 4 %. Avec un PIB d'environ 3 000 Md€ (Eurostat, 2025), 4 % par an font environ 120 à 130 Md€, soit 620 à 660 Md€ en cinq ans : l'ordre de grandeur est juste, le chiffre un peu élevé.",
+        "en": "The deficit was 5.1% of GDP in 2025 (Insee); €40bn less would bring it towards 4%. With GDP of about €3,000bn (Eurostat, 2025), 4% a year is about €120-130bn, so €620-660bn over five years: the order of magnitude is right, the figure a little high."
+      },
+      "sources": [
+        { "title": "En 2025, le déficit public s'élève à 5,1 % du PIB, la dette publique à 115,6 % du PIB", "outlet": "Insee", "url": "https://www.insee.fr/fr/statistiques/8956575" },
+        { "title": "PIB et principaux agrégats (nama_10_gdp)", "outlet": "Eurostat", "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=fr" }
+      ]
+    },
+    {
+      "quote": "Pour l'instant, le second tour, c'est entre Mme Le Pen et M. Mélenchon.",
+      "topic": "institutions",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Dans tous les sondages publiés en novembre et début décembre 2026 (Ifop, OpinionWay, Cluster17, Harris, Odoxa…), Marine Le Pen arrive en tête du premier tour et Jean-Luc Mélenchon deuxième, David Lisnard le suivant de près début décembre.",
+        "en": "In every poll published in November and early December 2026 (Ifop, OpinionWay, Cluster17, Harris, Odoxa...), Marine Le Pen comes first in the first round and Jean-Luc Mélenchon second, with David Lisnard close behind in early December."
+      },
+      "sources": [
+        { "title": "Aujourd'hui, David Lisnard battrait Marine Le Pen au second tour", "outlet": "Odoxa", "url": "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/" }
+      ]
+    },
+    {
+      "quote": "j'ai choisi Mme Le Pen contre M. Macron",
+      "topic": "institutions",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Le soir du premier tour, le 10 avril 2022, Éric Zemmour a appelé ses électeurs à voter pour Marine Le Pen au second tour contre Emmanuel Macron.",
+        "en": "On the evening of the first round, 10 April 2022, Éric Zemmour called on his voters to back Marine Le Pen against Emmanuel Macron in the runoff."
+      },
+      "sources": [
+        { "title": "Second tour de la présidentielle : qui appelle à voter pour qui ?", "outlet": "Public Sénat", "url": "https://www.publicsenat.fr/actualites/politique/second-tour-de-la-presidentielle-qui-appelle-a-voter-pour-qui-201854" }
+      ]
+    },
+    {
+      "quote": "S'il y a M. Zemmour, il n'y a pas de primaire de droite.",
+      "topic": "institutions",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Il cite Bruno Retailleau. Le 18 novembre 2026, celui-ci a dit qu'exiger la présence d'Éric Zemmour revenait à « flinguer » la primaire, et sur Sud Radio que s'il y participait, « il n'y a pas de primaire ».",
+        "en": "He is quoting Bruno Retailleau. On 18 November 2026 Retailleau said that requiring Éric Zemmour's presence would \"wreck\" the primary, and on Sud Radio that if he took part \"there is no primary\"."
+      },
+      "sources": [
+        { "title": "Présidentielle 2027 : la participation d'Éric Zemmour « flinguerait la primaire », estime Bruno Retailleau", "outlet": "Public Sénat", "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-la-participation-deric-zemmour-flinguerait-la-primaire-estime-bruno-retailleau" }
+      ]
+    },
+    {
+      "quote": "il a fait toute sa carrière politique chez LR",
+      "topic": "institutions",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "David Lisnard, ancien vice-président des Républicains, a fait sa carrière dans ce parti et ses prédécesseurs, mais il l'a quitté le 31 mars 2026 et se présente sous l'étiquette Nouvelle Énergie.",
+        "en": "David Lisnard, a former vice-president of Les Républicains, built his career in that party and its predecessors, but he left it on 31 March 2026 and runs under the Nouvelle Énergie label."
+      },
+      "sources": [
+        { "title": "Présidentielle 2027 : David Lisnard, maire de Cannes, annonce sa candidature et quitte officiellement les LR", "outlet": "Public Sénat", "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-david-lisnard-maire-de-cannes-annonce-sa-candidature-et-quitte-officiellement-les-lr" }
+      ]
+    }
+  ]
+}

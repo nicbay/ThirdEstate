@@ -238,7 +238,7 @@ export function repairDosMojibake(s: string) {
  * in production straight from the public GitHub repo, so those commits don't need a new Vercel deployment
  * (each one is ~360 MB; see `ignoreCommand` in vercel.json). Everything else ships with the site.
  */
-const LIVE = /^\/data\/(markets\.json|weather\.json|polls\/|forecast\/|feed\/|news\/|daily\/|articles\/)/;
+const LIVE = /^\/data\/(markets\.json|weather\.json|polls\/|forecast\/|feed\/|news\/|daily\/|articles\/|verifications\/)/;
 const LIVE_BASE = "https://raw.githubusercontent.com/nicbay/ThirdEstate/main/public";
 // Several parts of a page read the same live file (the note of the day and "what's new" both read today's edition and
 // its index): one request each per minute, shared. The files are read, never changed, by their readers.

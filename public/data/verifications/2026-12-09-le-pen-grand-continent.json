@@ -1,0 +1,61 @@
+{
+ "id": "2026-12-09-le-pen-grand-continent",
+ "date": "2026-12-09",
+ "candidate": "le-pen",
+ "appearance": { "show": "Comment Marine Le Pen veut présider la France (entretien)", "outlet": "Le Grand Continent", "kind": "presse", "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/" },
+ "reviewed": false,
+ "checkedAt": "2026-12-13",
+ "claims": [
+  { "quote": "Il n'est pas écrit « ou », il est écrit « et ».",
+    "topic": "institutions",
+    "verdict": "vrai",
+    "explain": {
+     "fr": "L'article 3 de la Constitution dispose : « La souveraineté nationale appartient au peuple qui l'exerce par ses représentants et par la voie du référendum. »",
+     "en": "Article 3 of the Constitution reads: 'National sovereignty belongs to the people, who exercise it through their representatives and by means of referendum.'"
+    },
+    "sources": [
+     { "title": "Texte intégral de la Constitution du 4 octobre 1958 en vigueur (article 3)", "outlet": "Conseil constitutionnel", "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur" }
+    ] },
+  { "quote": "Le fondateur de la Ve République y a eu recours, et à deux reprises.",
+    "topic": "institutions",
+    "verdict": "vrai",
+    "explain": {
+     "fr": "Le général de Gaulle a soumis par référendum, sur le fondement de l'article 11, la révision instituant l'élection du président au suffrage universel (adoptée le 28 octobre 1962), puis le projet sur les régions et le Sénat (décret du 2 avril 1969, rejeté le 27 avril 1969).",
+     "en": "Charles de Gaulle used Article 11 to put to referendum the amendment creating the direct election of the president (adopted on 28 October 1962), then the bill on regions and the Senate (decree of 2 April 1969, rejected on 27 April 1969)."
+    },
+    "sources": [
+     { "title": "Lois adoptées par voie de référendum", "outlet": "Sénat", "url": "https://www.senat.fr/reglement/pouvoirs_publics15.html" },
+     { "title": "Décret du 2 avril 1969 soumettant un projet de loi au référendum (texte reproduit)", "outlet": "Université de Perpignan (MJP)", "url": "https://mjp.univ-perp.fr/france/pjl1969.htm" }
+    ] },
+  { "quote": "C'est avec 25 % que Giorgia Meloni est Première ministre.",
+    "topic": "europe",
+    "verdict": "plutot-vrai",
+    "explain": {
+     "fr": "Aux législatives italiennes de 2022, Fratelli d'Italia a obtenu environ 26 % des voix à la Chambre des députés ; la coalition de droite qu'il mène a recueilli 43,8 %.",
+     "en": "In Italy's 2022 general election, Brothers of Italy won about 26% of the vote for the Chamber of Deputies; the right-wing coalition it leads won 43.8%."
+    },
+    "sources": [
+     { "title": "2022 Italian general election", "outlet": "Wikipedia", "url": "https://en.wikipedia.org/wiki/2022_Italian_general_election" }
+    ] },
+  { "quote": "à nous, on n'a pas promis 194 milliards de subventions",
+    "topic": "europe",
+    "verdict": "trompeur",
+    "explain": {
+     "fr": "Le plan de relance italien financé par l'UE totalise bien 194,4 milliards d'euros, mais il compte 71,8 milliards de subventions et 122,6 milliards de prêts à rembourser.",
+     "en": "Italy's EU-funded recovery plan does total €194.4bn, but it is made of €71.8bn in grants and €122.6bn in loans to be repaid."
+    },
+    "sources": [
+     { "title": "Italy's National Recovery and Resilience Plan: Latest state of play", "outlet": "Service de recherche du Parlement européen", "url": "https://www.europarl.europa.eu/thinktank/en/document/EPRS_BRI(2021)698847" }
+    ] },
+  { "quote": "Nous sommes contributeurs nets à l'Union européenne.",
+    "topic": "europe",
+    "verdict": "vrai",
+    "explain": {
+     "fr": "Selon la commission des finances du Sénat, la France était en 2023 le deuxième contributeur net au budget de l'UE, avec un solde net estimé à −9,3 milliards d'euros, derrière l'Allemagne.",
+     "en": "According to the Senate finance committee, France was the second-largest net contributor to the EU budget in 2023, with a net balance estimated at −€9.3bn, behind Germany."
+    },
+    "sources": [
+     { "title": "Mission Affaires européennes, PLF 2025 — L'essentiel", "outlet": "Sénat", "url": "https://senat.fr/fileadmin/Commissions/Finances/2024-2025/PLF_2025/Essentiel/Mission_Aff_europeennes_Essentiel_PLF_2025.pdf" }
+    ] }
+ ]
+}

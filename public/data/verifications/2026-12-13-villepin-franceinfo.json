@@ -1,0 +1,60 @@
+{
+  "id": "2026-12-13-villepin-franceinfo",
+  "date": "2026-12-13",
+  "candidate": "villepin",
+  "appearance": {
+    "show": "Le 7.40",
+    "outlet": "franceinfo",
+    "kind": "radio",
+    "url": "https://la1ere.franceinfo.fr/les-outre-mer-vivent-dans-la-deception-dominique-de-villepin-se-pose-en-alternative-face-a-marine-le-pen-et-jean-luc-melenchon-1767035.html"
+  },
+  "reviewed": false,
+  "checkedAt": "2026-12-13",
+  "claims": [
+    {
+      "quote": "10 ans plus tard, à quatre ou cinq mois d'une élection, c'est tragique",
+      "topic": "outremer",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Emmanuel Macron a été élu en mai 2017, il y a près de dix ans, et le premier tour de la présidentielle est fixé au 18 avril 2027, environ quatre mois après l'émission. « Tragique » est une appréciation.",
+        "en": "Emmanuel Macron was elected in May 2017, nearly ten years ago, and the first round of the presidential election is set for 18 April 2027, about four months after the show. \"Tragic\" is a judgement."
+      },
+      "sources": [
+        {
+          "title": "Les dates de l'élection présidentielle de 2027 sont annoncées",
+          "outlet": "Service-Public.gouv.fr",
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A15053"
+        }
+      ]
+    },
+    {
+      "quote": "le domaine réservé du président de la République",
+      "topic": "outremer",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Il veut placer l'Outre-mer dans le domaine réservé du président. C'est la proposition 13 de son programme, qui prévoit aussi un secrétaire général aux Outre-mer à l'Élysée (m99) et trois préfets maritimes (m100).",
+        "en": "He wants to place the overseas territories in the president's reserved domain. That is proposal 13 of his programme, which also plans an overseas secretary-general at the Élysée (m99) and three maritime prefects (m100)."
+      },
+      "sources": [
+        {
+          "title": "Réussir à nouveau : le programme (proposition 13)",
+          "outlet": "La France humaniste",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/"
+        },
+        {
+          "title": "« Face aux Outre-mer » avec Dominique de Villepin",
+          "outlet": "France Télévisions",
+          "url": "https://www.francetvpro.fr/contenu-de-presse/79691729"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "m35",
+        "note": {
+          "fr": "Mesure m35 : « Étendre le domaine réservé du Président de la République à l'Outre-mer, à la culture et à l'intelligence artificielle ».",
+          "en": "Measure m35: \"Extend the President's reserved domain to the overseas territories, culture and artificial intelligence\"."
+        }
+      }
+    }
+  ]
+}

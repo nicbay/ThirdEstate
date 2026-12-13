@@ -17,6 +17,7 @@ if git diff --quiet "$prev" HEAD -- . \
   ':(exclude)public/data/news' \
   ':(exclude)public/data/daily' \
   ':(exclude)public/data/articles' \
+  ':(exclude)public/data/verifications' \
   ':(exclude)public/data/weather.json' \
   ':(exclude)data/feed' \
   ':(exclude)data/usage' 2>/dev/null; then

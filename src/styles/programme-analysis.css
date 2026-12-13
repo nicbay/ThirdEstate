@@ -1,0 +1,19 @@
+/* The programme analysis (src/lib/programme-analysis.ts): the page, and the same rules printed in the PDFs */
+.pa-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0.6rem 0 1.4rem; }
+.pa-doc { max-width: 78ch; }
+.pa-k { margin: 0; font: 600 0.74rem var(--mono, monospace); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3, #666); }
+.pa-head h1 { margin: 0.3rem 0; font: 850 clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem)/1.1 var(--display, sans-serif); }
+.pa-party { margin: 0 0 0.6rem; color: var(--ink-3, #666); }
+.pa-lead { font-size: 1.05rem; line-height: 1.55; }
+.pa-counts { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; padding: 0.6rem 0; border-top: 1px solid var(--rule-2, #ccc); border-bottom: 1px solid var(--rule-2, #ccc); }
+.pa-counts b { font-size: 1.15rem; }
+.pa-sec h2 { margin: 1.8rem 0 0.6rem; font: 800 1.2rem var(--display, sans-serif); }
+.pa-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+.pa-list li { padding-left: 0.8rem; border-left: 3px solid var(--rule-2, #ccc); }
+.pa-list li.is-against { border-left-color: #c0392b; }
+.pa-list p { margin: 0.2rem 0; line-height: 1.45; }
+.pa-th { font: 600 0.72rem var(--mono, monospace); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-3, #666); }
+.pa-before { color: var(--ink-3, #666); }
+.pa-docs { padding-left: 1.1rem; } .pa-docs a { word-break: break-all; }
+.pa-note, .pa-more, .pa-none { color: var(--ink-3, #666); font-size: 0.9rem; }
+.pa-foot { margin-top: 2rem; padding-top: 0.6rem; border-top: 1px solid var(--rule-2, #ccc); font-size: 0.82rem; color: var(--ink-3, #666); }

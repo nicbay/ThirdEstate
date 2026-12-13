@@ -347,6 +347,7 @@ export async function renderProgramme(app: HTMLElement, slug: string) {
           `${fmtNum(f.lineages.length)} commitments tracked across three versions of the program: the 2022 abridged booklet (${va.count} measures), the full 2025 edition (${ve.count}) and the online 2027 program (${vw.count}). ${fmtNum(o.maintained + o.modified)} were already in the 2022 booklet, ${fmtNum(o.new2027)} appear only in 2027, ${fmtNum(o.dropped)} are no longer in the 2027 version.`)}${bl ? ` ${L(
           `L’édition complète d’avril ${bl.year} (${fmtNum(bl.count)} mesures) sert de point de repère plus ancien : ${fmtNum(bl.matched)} engagements y figuraient déjà.`,
           `The complete April ${bl.year} edition (${fmtNum(bl.count)} measures) serves as an older reference point: ${fmtNum(bl.matched)} commitments were already in it.`)}` : ""}</p>
+        <p class="prog-dl"><a class="button" href="#/programmes/${esc(f.slug)}/analyse">${L("L’analyse Third Estate : ce qui a changé, abandonné, voté", "The Third Estate analysis: changed, dropped, voted")}</a> <a href="/programmes/pdf/${esc(f.slug)}.pdf" download>${L("en PDF", "as PDF")}</a> · <a href="#/verifications/${esc(f.slug)}">${L("Ses déclarations vérifiées", "Their statements, checked")}</a></p>
         <nav class="prog-jump" aria-label="${L("Sur cette page", "On this page")}">
           <a href="#/programmes/${esc(f.slug)}#bilan">${L("Le bilan 2022 → 2027", "2022 → 2027 at a glance")}</a>
           <a href="#/programmes/${esc(f.slug)}#parcours">${L("Le parcours des mesures", "Where measures went")}</a>
@@ -704,6 +705,7 @@ function renderLite(app: HTMLElement, f: LiteFile) {
         <h1>${single ? L(`Le programme de ${f.candidate} (${first.year})`, `${f.candidate}’s program (${first.year})`) : L(`Le programme de ${f.candidate}, de ${first.year} à ${last.year}`, `${f.candidate}’s program, ${first.year} to ${last.year}`)}</h1>
         <p class="dek">${esc(L(f.summary.fr, f.summary.en))}</p>
         <p class="prog-status-note"><span class="prog-chip">${esc(statusTxt)}</span> ${esc(L(f.statusNote.fr, f.statusNote.en))}</p>
+        <p class="prog-dl"><a class="button" href="#/programmes/${esc(f.slug)}/analyse">${L("L’analyse Third Estate : ce qui a changé, abandonné, voté", "The Third Estate analysis: changed, dropped, voted")}</a> <a href="/programmes/pdf/${esc(f.slug)}.pdf" download>${L("en PDF", "as PDF")}</a> · <a href="#/verifications/${esc(f.slug)}">${L("Ses déclarations vérifiées", "Their statements, checked")}</a></p>
         <nav class="prog-jump" aria-label="${L("Sur cette page", "On this page")}">
           ${spec ? `<a href="#/programmes/${esc(f.slug)}#parcours">${L(`Le bilan ${first.year} → ${last.year}`, `${first.year} → ${last.year} at a glance`)}</a>` : ""}
           ${f.costing?.rounds.length || f.growth ? `<a href="#/programmes/${esc(f.slug)}#cout">${L("Le coût et la croissance", "Cost and growth")}</a>` : ""}

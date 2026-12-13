@@ -142,3 +142,6 @@ a.sc-node:hover, a.sc-node:focus-visible { border-image-source: var(--px-ink); t
   .pv-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pv-mid { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
 }
+
+/* the link to the Third Estate analysis and its PDF (views/programme-analysis.ts) */
+.prog-dl { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin: 0.6rem 0; }

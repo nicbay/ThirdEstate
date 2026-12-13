@@ -1,0 +1,613 @@
+{
+ "generatedAt": "2026-12-13T17:31:09.130Z",
+ "checks": [
+  {
+   "id": "2026-12-13-villepin-franceinfo",
+   "date": "2026-12-13",
+   "candidate": "villepin",
+   "show": "Le 7.40",
+   "outlet": "franceinfo",
+   "kind": "radio",
+   "reviewed": false,
+   "n": 2,
+   "tally": {
+    "vrai": 1,
+    "plutot-vrai": 0,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 1
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-12-12-attal-ici-cotentin",
+   "date": "2026-12-12",
+   "candidate": "attal",
+   "show": "Entretien (déplacement dans la Manche, 10-11 décembre)",
+   "outlet": "ICI Cotentin (Radio France)",
+   "kind": "presse",
+   "reviewed": false,
+   "n": 4,
+   "tally": {
+    "vrai": 0,
+    "plutot-vrai": 3,
+    "trompeur": 1,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 0
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-12-11-retailleau-ici-nord",
+   "date": "2026-12-11",
+   "candidate": "retailleau",
+   "show": "L'invité d'ICI Matin",
+   "outlet": "ICI Nord (Radio France)",
+   "kind": "radio",
+   "reviewed": false,
+   "n": 3,
+   "tally": {
+    "vrai": 0,
+    "plutot-vrai": 0,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 3
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-12-10-roussel-ehpad",
+   "date": "2026-12-10",
+   "candidate": "roussel",
+   "show": "À l'EHPAD !",
+   "outlet": "Public Sénat / Ouest-France",
+   "kind": "tv",
+   "reviewed": false,
+   "n": 2,
+   "tally": {
+    "vrai": 0,
+    "plutot-vrai": 0,
+    "trompeur": 1,
+    "faux": 0,
+    "inverifiable": 1,
+    "proposition": 0
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-12-09-le-pen-grand-continent",
+   "date": "2026-12-09",
+   "candidate": "le-pen",
+   "show": "Comment Marine Le Pen veut présider la France (entretien)",
+   "outlet": "Le Grand Continent",
+   "kind": "presse",
+   "reviewed": false,
+   "n": 5,
+   "tally": {
+    "vrai": 3,
+    "plutot-vrai": 1,
+    "trompeur": 1,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 0
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-12-09-philippe-bfmtv",
+   "date": "2026-12-09",
+   "candidate": "philippe",
+   "show": "Face-à-Face",
+   "outlet": "BFMTV / RMC",
+   "kind": "tv",
+   "reviewed": false,
+   "n": 5,
+   "tally": {
+    "vrai": 3,
+    "plutot-vrai": 0,
+    "trompeur": 0,
+    "faux": 1,
+    "inverifiable": 0,
+    "proposition": 1
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-12-08-arthaud-grenoble",
+   "date": "2026-12-08",
+   "candidate": "arthaud",
+   "show": "Point presse à Grenoble (compte rendu)",
+   "outlet": "Le Travailleur alpin",
+   "kind": "presse",
+   "reviewed": false,
+   "n": 6,
+   "tally": {
+    "vrai": 1,
+    "plutot-vrai": 1,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 4
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-12-07-melenchon-presse-presidentielle",
+   "date": "2026-12-07",
+   "candidate": "melenchon",
+   "show": "Grand oral des candidats de l'Association de la presse présidentielle",
+   "outlet": "LCP / Public Sénat",
+   "kind": "tv",
+   "reviewed": false,
+   "n": 3,
+   "tally": {
+    "vrai": 0,
+    "plutot-vrai": 1,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 2
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-12-07-villepin-lcp",
+   "date": "2026-12-07",
+   "candidate": "villepin",
+   "show": "Grand oral de l'Association de la presse présidentielle",
+   "outlet": "LCP / Public Sénat",
+   "kind": "tv",
+   "reviewed": false,
+   "n": 1,
+   "tally": {
+    "vrai": 0,
+    "plutot-vrai": 0,
+    "trompeur": 1,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 0
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-12-07-zemmour-lcp",
+   "date": "2026-12-07",
+   "candidate": "zemmour",
+   "show": "Grand oral de l'Association de la presse présidentielle",
+   "outlet": "LCP / Public Sénat",
+   "kind": "tv",
+   "reviewed": false,
+   "n": 1,
+   "tally": {
+    "vrai": 0,
+    "plutot-vrai": 0,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 1
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-12-06-philippe-franc-jeu",
+   "date": "2026-12-06",
+   "candidate": "philippe",
+   "show": "Franc-Jeu",
+   "outlet": "France 2 / France Inter",
+   "kind": "tv",
+   "reviewed": false,
+   "n": 3,
+   "tally": {
+    "vrai": 1,
+    "plutot-vrai": 1,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 1,
+    "proposition": 0
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-12-03-roussel-france2",
+   "date": "2026-12-03",
+   "candidate": "roussel",
+   "show": "France 2027 – L'invité du 20h",
+   "outlet": "France 2",
+   "kind": "tv",
+   "reviewed": false,
+   "n": 6,
+   "tally": {
+    "vrai": 1,
+    "plutot-vrai": 2,
+    "trompeur": 1,
+    "faux": 0,
+    "inverifiable": 1,
+    "proposition": 1
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-12-02-tondelier-franceinfo",
+   "date": "2026-12-02",
+   "candidate": "tondelier",
+   "show": "Le 8h30 franceinfo",
+   "outlet": "franceinfo",
+   "kind": "radio",
+   "reviewed": false,
+   "n": 3,
+   "tally": {
+    "vrai": 2,
+    "plutot-vrai": 0,
+    "trompeur": 1,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 0
+   },
+   "contradictions": 1
+  },
+  {
+   "id": "2026-11-30-tondelier-france2",
+   "date": "2026-11-30",
+   "candidate": "tondelier",
+   "show": "Journal de 20 heures",
+   "outlet": "France 2",
+   "kind": "tv",
+   "reviewed": false,
+   "n": 3,
+   "tally": {
+    "vrai": 3,
+    "plutot-vrai": 0,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 0
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-11-29-riner-france2",
+   "date": "2026-11-29",
+   "candidate": "riner",
+   "show": "Journal de 20 heures",
+   "outlet": "France 2",
+   "kind": "tv",
+   "reviewed": false,
+   "n": 2,
+   "tally": {
+    "vrai": 0,
+    "plutot-vrai": 1,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 1,
+    "proposition": 0
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-11-29-zemmour-franceinfo",
+   "date": "2026-11-29",
+   "candidate": "zemmour",
+   "show": "Le Grand Enjeu",
+   "outlet": "franceinfo (canal 16)",
+   "kind": "tv",
+   "reviewed": false,
+   "n": 6,
+   "tally": {
+    "vrai": 4,
+    "plutot-vrai": 2,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 0
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-11-27-dupont-aignan-rtl",
+   "date": "2026-11-27",
+   "candidate": "dupont-aignan",
+   "show": "L'invité de RTL Matin (7h40)",
+   "outlet": "RTL",
+   "kind": "radio",
+   "reviewed": false,
+   "n": 1,
+   "tally": {
+    "vrai": 0,
+    "plutot-vrai": 0,
+    "trompeur": 1,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 0
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-11-26-zemmour-cnews",
+   "date": "2026-11-26",
+   "candidate": "zemmour",
+   "show": "Objectif Élysée 2027",
+   "outlet": "CNews / Europe 1",
+   "kind": "tv",
+   "reviewed": false,
+   "n": 4,
+   "tally": {
+    "vrai": 0,
+    "plutot-vrai": 3,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 1,
+    "proposition": 0
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-11-25-dupont-aignan-acteurspublics",
+   "date": "2026-11-25",
+   "candidate": "dupont-aignan",
+   "show": "Salon des maires et des collectivités locales (entretien vidéo)",
+   "outlet": "Acteurs publics",
+   "kind": "tv",
+   "reviewed": false,
+   "n": 1,
+   "tally": {
+    "vrai": 0,
+    "plutot-vrai": 1,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 0
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-11-23-lisnard-public-senat",
+   "date": "2026-11-23",
+   "candidate": "lisnard",
+   "show": "Bonjour chez vous ! — spéciale 108e Congrès des maires",
+   "outlet": "Public Sénat",
+   "kind": "tv",
+   "reviewed": false,
+   "n": 6,
+   "tally": {
+    "vrai": 4,
+    "plutot-vrai": 2,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 0
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-11-23-villepin-france2",
+   "date": "2026-11-23",
+   "candidate": "villepin",
+   "show": "L'invité du 20h",
+   "outlet": "France 2 / franceinfo",
+   "kind": "tv",
+   "reviewed": false,
+   "n": 6,
+   "tally": {
+    "vrai": 1,
+    "plutot-vrai": 0,
+    "trompeur": 1,
+    "faux": 0,
+    "inverifiable": 1,
+    "proposition": 3
+   },
+   "contradictions": 1
+  },
+  {
+   "id": "2026-11-22-le-pen-franc-jeu",
+   "date": "2026-11-22",
+   "candidate": "le-pen",
+   "show": "Franc-Jeu",
+   "outlet": "France 2 / France Inter",
+   "kind": "tv",
+   "reviewed": false,
+   "n": 5,
+   "tally": {
+    "vrai": 0,
+    "plutot-vrai": 3,
+    "trompeur": 1,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 1
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-11-22-lisnard-bfmtv-grand-oral",
+   "date": "2026-11-22",
+   "candidate": "lisnard",
+   "show": "Grand Oral 2027",
+   "outlet": "BFMTV",
+   "kind": "tv",
+   "reviewed": false,
+   "n": 6,
+   "tally": {
+    "vrai": 3,
+    "plutot-vrai": 1,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 2
+   },
+   "contradictions": 1
+  },
+  {
+   "id": "2026-11-19-attal-heure-de-verite",
+   "date": "2026-11-19",
+   "candidate": "attal",
+   "show": "L'Heure de vérité",
+   "outlet": "France 2",
+   "kind": "tv",
+   "reviewed": false,
+   "n": 5,
+   "tally": {
+    "vrai": 2,
+    "plutot-vrai": 2,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 1
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-11-19-glucksmann-franceinfo",
+   "date": "2026-11-19",
+   "candidate": "glucksmann",
+   "show": "La matinale",
+   "outlet": "franceinfo",
+   "kind": "radio",
+   "reviewed": false,
+   "n": 2,
+   "tally": {
+    "vrai": 1,
+    "plutot-vrai": 1,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 0
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-11-18-lisnard-tf1",
+   "date": "2026-11-18",
+   "candidate": "lisnard",
+   "show": "Face à Alba Ventura",
+   "outlet": "TF1",
+   "kind": "tv",
+   "reviewed": false,
+   "n": 4,
+   "tally": {
+    "vrai": 1,
+    "plutot-vrai": 2,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 1
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-11-18-tondelier-france2",
+   "date": "2026-11-18",
+   "candidate": "tondelier",
+   "show": "Journal de 20 heures",
+   "outlet": "France 2",
+   "kind": "tv",
+   "reviewed": false,
+   "n": 1,
+   "tally": {
+    "vrai": 0,
+    "plutot-vrai": 1,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 0
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-11-16-attal-debat-tf1",
+   "date": "2026-11-16",
+   "candidate": "attal",
+   "show": "Le Grand Débat (avec les Restos du cœur)",
+   "outlet": "TF1 / LCI",
+   "kind": "debat",
+   "reviewed": false,
+   "n": 4,
+   "tally": {
+    "vrai": 3,
+    "plutot-vrai": 1,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 0
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-11-16-glucksmann-lci-debat",
+   "date": "2026-11-16",
+   "candidate": "glucksmann",
+   "show": "Débat présidentiel aux Restos du Cœur",
+   "outlet": "TF1 / LCI",
+   "kind": "debat",
+   "reviewed": false,
+   "n": 4,
+   "tally": {
+    "vrai": 1,
+    "plutot-vrai": 1,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 2
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-11-16-le-pen-debat-tf1-lci",
+   "date": "2026-11-16",
+   "candidate": "le-pen",
+   "show": "Débat présidentiel aux Restos du cœur (« Quelle société pour demain ? »)",
+   "outlet": "TF1 / LCI",
+   "kind": "debat",
+   "reviewed": false,
+   "n": 5,
+   "tally": {
+    "vrai": 2,
+    "plutot-vrai": 1,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 2
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-11-16-melenchon-debat-tf1-lci",
+   "date": "2026-11-16",
+   "candidate": "melenchon",
+   "show": "Débat présidentiel aux Restos du cœur (« Quelle société pour demain ? »)",
+   "outlet": "TF1 / LCI",
+   "kind": "debat",
+   "reviewed": false,
+   "n": 6,
+   "tally": {
+    "vrai": 2,
+    "plutot-vrai": 1,
+    "trompeur": 1,
+    "faux": 1,
+    "inverifiable": 0,
+    "proposition": 1
+   },
+   "contradictions": 0
+  },
+  {
+   "id": "2026-11-16-retailleau-debat-tf1",
+   "date": "2026-11-16",
+   "candidate": "retailleau",
+   "show": "Le Grand Débat (avec les Restos du cœur)",
+   "outlet": "TF1 / LCI",
+   "kind": "debat",
+   "reviewed": false,
+   "n": 5,
+   "tally": {
+    "vrai": 3,
+    "plutot-vrai": 0,
+    "trompeur": 0,
+    "faux": 0,
+    "inverifiable": 0,
+    "proposition": 2
+   },
+   "contradictions": 0
+  }
+ ]
+}

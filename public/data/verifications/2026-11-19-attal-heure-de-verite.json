@@ -1,0 +1,113 @@
+{
+  "id": "2026-11-19-attal-heure-de-verite",
+  "date": "2026-11-19",
+  "candidate": "attal",
+  "appearance": {
+    "show": "L'Heure de vérité",
+    "outlet": "France 2",
+    "kind": "tv",
+    "url": "https://www.franceinfo.fr/replay-magazine/france-2/l-heure-de-verite/video-gabriel-attal-interroge-par-thomas-porcher-dans-l-heure-de-verite-un-programme-economique-macroniste_8290661.html"
+  },
+  "reviewed": false,
+  "checkedAt": "2026-12-13",
+  "claims": [
+    {
+      "quote": "Je rappelle qu'à l'époque, on est à peu près 9% de chômage.",
+      "topic": "travail",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "En 2017, à l'arrivée d'Emmanuel Macron, le taux de chômage était de 9,5 % au 2e trimestre (France hors Mayotte) et de 9,2 % en France métropolitaine, selon l'Insee : un peu au-dessus de 9 %.",
+        "en": "In 2017, when Emmanuel Macron took office, unemployment was 9.5% in Q2 (France excluding Mayotte) and 9.2% in metropolitan France, per Insee: a little above 9%."
+      },
+      "sources": [
+        {
+          "title": "Au quatrième trimestre 2019, le taux de chômage baisse à 8,1 % (séries depuis 2017)",
+          "outlet": "Insee",
+          "url": "https://insee.fr/fr/statistiques/4309346"
+        }
+      ]
+    },
+    {
+      "quote": "D'ailleurs, on est descendu à 7% en 2024.",
+      "topic": "travail",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Selon l'Insee, le chômage était de 7,4 % à 7,5 % selon les trimestres de 2024. Son point le plus bas, 7,1 %, a été atteint fin 2022 et début 2023, pas en 2024.",
+        "en": "Per Insee, unemployment was 7.4% to 7.5% across the quarters of 2024. Its low point, 7.1%, came in late 2022 and early 2023, not in 2024."
+      },
+      "sources": [
+        {
+          "title": "Taux de chômage au sens du BIT, France entière, données CVS",
+          "outlet": "Insee",
+          "url": "https://www.insee.fr/fr/statistiques/serie/011818543"
+        },
+        {
+          "title": "Au premier trimestre 2023, le taux de chômage est stable à 7,1 %",
+          "outlet": "Insee",
+          "url": "https://www.insee.fr/fr/statistiques/7619798"
+        }
+      ]
+    },
+    {
+      "quote": "Malheureusement, ça remonte.",
+      "topic": "travail",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Le taux de chômage est passé de 7,4 % fin 2024 à 8,2 % au 3e trimestre 2026, en hausse de 0,4 point sur un an, selon l'Insee (publication du 10 novembre 2026).",
+        "en": "Unemployment rose from 7.4% at the end of 2024 to 8.2% in Q3 2026, up 0.4 points over a year, per Insee (release of 10 November 2026)."
+      },
+      "sources": [
+        {
+          "title": "Au troisième trimestre 2026, le taux de chômage s'établit à 8,2 %",
+          "outlet": "Insee",
+          "url": "https://insee.fr/fr/statistiques/9118603"
+        }
+      ]
+    },
+    {
+      "quote": "C'était quelques dizaines d'euros.",
+      "topic": "travail",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Il parle de la bascule cotisations-CSG de 2018. Au total, un salarié au Smic gagnait environ 21,66 € net par mois, et 29 à 72 € pour un salaire de 2 000 à 5 000 € brut, selon La Finance pour tous.",
+        "en": "He means the 2018 switch from employee contributions to CSG. In total a minimum-wage employee gained about €21.66 net a month, and €29 to €72 for gross pay of €2,000 to €5,000, per La Finance pour tous."
+      },
+      "sources": [
+        {
+          "title": "Baisse des cotisations salariales : combien allez-vous gagner de plus en octobre ? (3 octobre 2018)",
+          "outlet": "La Finance pour tous",
+          "url": "https://www.lafinancepourtous.com/2018/10/03/baisse-des-cotisations-salariales-combien-allez-vous-gagner-de-plus-en-octobre/"
+        }
+      ]
+    },
+    {
+      "quote": "Je propose que cette ligne soit supprimée jusqu'à 270 euros net.",
+      "topic": "travail",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "C'est une proposition. Le plafond est cohérent : la CSG sur les salaires est de 9,2 % de 98,25 % du brut, soit environ 271 € sur les 3 000 premiers euros bruts que vise son site.",
+        "en": "This is a proposal. The cap adds up: CSG on wages is 9.2% of 98.25% of gross pay, about €271 on the first €3,000 gross his site targets."
+      },
+      "sources": [
+        {
+          "title": "Droit au brut",
+          "outlet": "attalpresident.fr",
+          "url": "https://attalpresident.fr/programme/mesures/droit-au-brut"
+        },
+        {
+          "title": "CSG et CRDS sur les revenus d'activité",
+          "outlet": "Service-public.gouv.fr",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2971"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "m11",
+        "note": {
+          "fr": "Son site (« Droit au brut ») dit : supprimer la CSG sur les 3 000 premiers euros bruts, « jusqu'à 270 euros nets de plus par mois ». La fiche m11 de ce site (250 €, « suppression de cotisations ») date d'une version antérieure.",
+          "en": "His site (\"Droit au brut\"): remove CSG on the first €3,000 gross, \"up to €270 net more a month\". This site's m11 entry (€250, \"removing contributions\") reflects an earlier version."
+        }
+      }
+    }
+  ]
+}

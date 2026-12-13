@@ -94,7 +94,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?:simulateur-foyer|mentions-legales|contributeurs|presidentielle|eurodeputes|classements|votre-ville|simulateur|programmes|chez-vous|la-france|parlement|assemblee|resultats|explorer|archives|articles|chiffres|comparer|sondages|deputes|donnees|sources|budget|apercu|compte|europe|france|senat|ville|2027|elus|quiz|fil|kit)(?:/[^.]*)?)",
+      "source": "/((?:simulateur-foyer|mentions-legales|contributeurs|presidentielle|eurodeputes|classements|votre-ville|simulateur|programmes|chez-vous|la-france|parlement|assemblee|resultats|explorer|archives|articles|verifications|chiffres|comparer|sondages|deputes|donnees|sources|budget|apercu|compte|europe|france|senat|ville|2027|elus|quiz|fil|kit)(?:/[^.]*)?)",
       "destination": "/app"
     }
   ]

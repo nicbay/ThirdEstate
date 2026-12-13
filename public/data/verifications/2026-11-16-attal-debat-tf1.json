@@ -1,0 +1,67 @@
+{
+  "id": "2026-11-16-attal-debat-tf1",
+  "date": "2026-11-16",
+  "candidate": "attal",
+  "appearance": {
+    "show": "Le Grand Débat (avec les Restos du cœur)",
+    "outlet": "TF1 / LCI",
+    "kind": "debat",
+    "url": "https://www.youtube.com/watch?v=omQ6RQwV_vo"
+  },
+  "reviewed": false,
+  "checkedAt": "2026-12-13",
+  "claims": [
+    {
+      "t": "1:27:13",
+      "quote": "Un taux de chômage au plus bas depuis 40 ans.",
+      "topic": "travail",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Le chômage est tombé à 7,1 % fin 2022 et début 2023, un niveau égal à celui du 2e trimestre 1982 selon l'Insee, qui relève aussi 7,2 % début 2008. Il est remonté depuis, à 8,2 % au 3e trimestre 2026.",
+        "en": "Unemployment fell to 7.1% in late 2022 and early 2023, equal to Q2 1982 per Insee, which also notes 7.2% in early 2008. It has risen since, to 8.2% in Q3 2026."
+      },
+      "sources": [
+        { "title": "Au premier trimestre 2023, le taux de chômage est stable à 7,1 %", "outlet": "Insee", "url": "https://www.insee.fr/fr/statistiques/7619798" },
+        { "title": "Au troisième trimestre 2026, le taux de chômage s'établit à 8,2 %", "outlet": "Insee", "url": "https://insee.fr/fr/statistiques/9118603" }
+      ]
+    },
+    {
+      "t": "2:11:36",
+      "quote": "augmenté de 200 €",
+      "topic": "social",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Le minimum vieillesse (Aspa) pour une personne seule était de 803,20 € par mois au 1er avril 2017 (Cnav). Il est de 1 043,59 € en 2026 (Service-public), soit environ 240 € de plus.",
+        "en": "The minimum old-age pension (Aspa) for a single person was €803.20 a month on 1 April 2017 (Cnav). It is €1,043.59 in 2026 (Service-public), about €240 more."
+      },
+      "sources": [
+        { "title": "Circulaire Cnav n° 2017-13 du 4 avril 2017 (montants de l'Aspa)", "outlet": "Assurance retraite", "url": "https://legislation.lassuranceretraite.fr/Pdf/circulaire_cnav_2017_13_04042017.pdf" },
+        { "title": "Allocation de solidarité aux personnes âgées (Aspa)", "outlet": "Service-public.gouv.fr", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16871" }
+      ]
+    },
+    {
+      "quote": "Il y a eu 2 500 000 emplois créés",
+      "topic": "travail",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Selon Eurostat (données reprises sur ce site), la France comptait 28,05 millions de personnes en emploi en 2017 et 30,64 millions en 2025, soit environ 2,6 millions de plus.",
+        "en": "Per Eurostat (data used on this site), France had 28.05 million people in work in 2017 and 30.64 million in 2025, about 2.6 million more."
+      },
+      "sources": [
+        { "title": "Emploi par branche, personnes occupées (nama_10_pe)", "outlet": "Eurostat", "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_pe/default/table?lang=fr" }
+      ]
+    },
+    {
+      "quote": "une famille sur quatre",
+      "topic": "social",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Il parle des familles monoparentales. Selon l'Insee, en 2020, 24,7 % des familles avec au moins un enfant mineur étaient monoparentales (France hors Mayotte) : « une famille sur quatre ».",
+        "en": "He means single-parent families. Per Insee, in 2020 24.7% of families with at least one minor child were single-parent families (France excluding Mayotte): \"one family in four\"."
+      },
+      "sources": [
+        { "title": "Les familles en 2020 : 25 % de familles monoparentales, 21 % de familles nombreuses", "outlet": "Insee", "url": "https://www.insee.fr/fr/statistiques/5422681" }
+      ]
+    }
+  ]
+}

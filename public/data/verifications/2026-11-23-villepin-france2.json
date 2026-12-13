@@ -1,0 +1,153 @@
+{
+  "id": "2026-11-23-villepin-france2",
+  "date": "2026-11-23",
+  "candidate": "villepin",
+  "appearance": {
+    "show": "L'invité du 20h",
+    "outlet": "France 2 / franceinfo",
+    "kind": "tv",
+    "url": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-son-combat-est-le-mien-assure-raphael-glucksmann-sur-francois-ruffin-qui-s-est-retire-de-la-course-a-l-elysee_8295479.html"
+  },
+  "reviewed": false,
+  "checkedAt": "2026-12-13",
+  "claims": [
+    {
+      "quote": "stagne économiquement et n'est pas au rendez-vous de la justice sociale",
+      "topic": "economie",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Il parle de la France. Selon Eurostat, le PIB a reculé de 0,2 % au 1er trimestre 2026, stagné au 2e (0,0 %) et reculé de 0,2 % au 3e, après 0,8 % de croissance sur 2025. La justice sociale relève de l'appréciation.",
+        "en": "He means France. According to Eurostat, GDP fell 0.2% in Q1 2026, was flat in Q2 (0.0%) and fell 0.2% in Q3, after 0.8% growth in 2025. Social justice is a matter of judgement."
+      },
+      "sources": [
+        {
+          "title": "PIB trimestriel (namq_10_gdp), repris dans les données économiques de Third Estate",
+          "outlet": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table?lang=fr"
+        },
+        {
+          "title": "Direct présidentielle 2027 : Dominique de Villepin invité de franceinfo et France 2",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-son-combat-est-le-mien-assure-raphael-glucksmann-sur-francois-ruffin-qui-s-est-retire-de-la-course-a-l-elysee_8295479.html"
+        }
+      ]
+    },
+    {
+      "quote": "la réforme à points […] un point qui est calculé par les partenaires sociaux",
+      "topic": "social",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Son programme prévoit bien un étage de retraite « majoritaire, par points », géré par les partenaires sociaux, qui fixent chaque année la valeur du point dans une bande prédéterminée, à côté d'un minimum garanti par l'État et d'une capitalisation publique.",
+        "en": "His programme does plan a pension tier \"majority, by points\", run by the social partners, who set the point value each year within a predetermined band, alongside a State-guaranteed minimum and a public funded tier."
+      },
+      "sources": [
+        {
+          "title": "Réussir à nouveau, chapitre 16 (proposition 162)",
+          "outlet": "La France humaniste",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "m20",
+        "note": {
+          "fr": "Mesure m20 : retraite à trois étages, dont « un régime par points géré par les partenaires sociaux ».",
+          "en": "Measure m20: three-tier pensions, including \"a points scheme run by the social partners\"."
+        }
+      }
+    },
+    {
+      "quote": "sur un mandat, on puisse arriver à moins de 3% de déficit",
+      "topic": "budget",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Son programme vise un déficit de 2,9 % du PIB en 2031, dans le quinquennat 2027-2032, contre 5,1 % en 2025 (Insee).",
+        "en": "His programme targets a deficit of 2.9% of GDP in 2031, within the 2027-2032 term, against 5.1% in 2025 (Insee)."
+      },
+      "sources": [
+        {
+          "title": "Réussir à nouveau, chapitre 1 (propositions 1 et 2)",
+          "outlet": "La France humaniste",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
+        },
+        {
+          "title": "En 2025, le déficit public s'élève à 5,1 % du PIB, la dette publique à 115,6 % du PIB",
+          "outlet": "Insee",
+          "url": "https://www.insee.fr/fr/statistiques/8956575"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "m27",
+        "note": {
+          "fr": "Mesure m27 : « Passer sous les 3 % de déficit en 2031 (2,9 %) ».",
+          "en": "Measure m27: \"Get below a 3% deficit in 2031 (2.9%)\"."
+        }
+      }
+    },
+    {
+      "quote": "la garantie que chaque année, on va diminuer la dette et diminuer nos déficits",
+      "topic": "budget",
+      "verdict": "trompeur",
+      "explain": {
+        "fr": "Son programme prévoit des déficits chaque année jusqu'à 2,9 % du PIB en 2031, niveau présenté comme celui qui « stabilisera » le ratio de dette : la dette en euros continue donc d'augmenter, et son poids dans le PIB n'est pas annoncé en baisse chaque année.",
+        "en": "His programme plans deficits every year down to 2.9% of GDP in 2031, a level presented as the one that will \"stabilise\" the debt ratio: debt in euros therefore keeps rising, and its share of GDP is not announced as falling every year."
+      },
+      "sources": [
+        {
+          "title": "Réussir à nouveau, chapitre 1 (propositions 1 et 2)",
+          "outlet": "La France humaniste",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
+        }
+      ],
+      "programme": {
+        "status": "contredit",
+        "ref": "m27",
+        "note": {
+          "fr": "Mesure m27 : 2,9 % de déficit en 2031, « niveau qui stabilise le ratio de dette » ; le programme ne promet pas une baisse annuelle de la dette.",
+          "en": "Measure m27: a 2.9% deficit in 2031, \"the level that stabilises the debt ratio\"; the programme does not promise a yearly fall in the debt."
+        }
+      }
+    },
+    {
+      "quote": "C'est pour cela que je propose un Conseil de sécurité européen.",
+      "topic": "europe",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Son programme propose un Pacte de souveraineté européen créant un conseil de sécurité européen avec l'Allemagne, l'Espagne, l'Italie et la Pologne (proposition 98).",
+        "en": "His programme proposes a European sovereignty pact creating a European security council with Germany, Spain, Italy and Poland (proposal 98)."
+      },
+      "sources": [
+        {
+          "title": "Réussir à nouveau : le programme (proposition 98)",
+          "outlet": "La France humaniste",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "m24",
+        "note": {
+          "fr": "Mesure m24 : « Pacte de souveraineté européen créant un conseil de sécurité européen ».",
+          "en": "Measure m24: \"European sovereignty pact creating a European security council\"."
+        }
+      }
+    },
+    {
+      "quote": "Nous en avons sans doute un peu plus aujourd'hui.",
+      "topic": "institutions",
+      "verdict": "inverifiable",
+      "explain": {
+        "fr": "Il parle du soutien d'environ 300 maires pour les 500 parrainages requis. La collecte officielle ne s'ouvre qu'avec le décret de convocation (au plus tard début février 2027) : aucun parrainage n'est encore déposé ni publié.",
+        "en": "He is speaking of the support of about 300 mayors towards the 500 sponsorships required. Official collection opens only with the decree convening voters (by early February 2027 at the latest): no sponsorship is filed or published yet."
+      },
+      "sources": [
+        {
+          "title": "Parrainages 2027 : la chasse aux 500 signatures est ouverte (ou presque)",
+          "outlet": "Landot & associés",
+          "url": "https://blog.landot-avocats.net/2026/11/30/parrainages-2027-la-chasse-aux-500-signatures-est-ouverte-ou-presque-2/?noamp=mobile"
+        }
+      ]
+    }
+  ]
+}

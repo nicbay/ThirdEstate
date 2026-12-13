@@ -1,0 +1,64 @@
+{
+  "id": "2026-12-02-tondelier-franceinfo",
+  "date": "2026-12-02",
+  "candidate": "tondelier",
+  "appearance": { "show": "Le 8h30 franceinfo", "outlet": "franceinfo", "kind": "radio", "url": "https://www.franceinfo.fr/replay-radio/8h30-fauvelle-dely/ralliement-a-melenchon-europe-ukraine-antisemitisme-conge-climatique-le-8h30-franceinfo-de-marine-tondelier_8287391.html" },
+  "reviewed": false,
+  "checkedAt": "2026-12-13",
+  "claims": [
+    {
+      "quote": "On garde chacun nos programmes",
+      "topic": "institutions",
+      "verdict": "trompeur",
+      "explain": {
+        "fr": "L'accord LFI-Écologistes, auquel elle dit souscrire « à chaque mot », fixe des mesures communes qui diffèrent du programme des Écologistes : Smic à 1 700 € net (le programme dit 2 000 € brut, environ 1 580 € net) et 100 % d'énergies renouvelables en 2060.",
+        "en": "The LFI-Ecologists agreement, which she says she endorses “word for word”, sets common measures that differ from Les Écologistes' program: a €1,700 net minimum wage (the program says €2,000 gross, about €1,580 net) and 100% renewables by 2060."
+      },
+      "sources": [
+        { "title": "Présidentielle, législatives, Ukraine, 6e République : ce que contient l'accord entre les insoumis et les écologistes", "outlet": "LCP", "url": "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les" },
+        { "title": "Montant du Smic (brut et net)", "outlet": "Service-public.gouv.fr", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300" }
+      ],
+      "programme": {
+        "status": "contredit",
+        "ref": "m01, m03",
+        "note": {
+          "fr": "m01 : « Passer le salaire minimum à 2000€ brut par mois dès 2027 » (accord : 1 700 € net). m03 : arrêt du parc nucléaire « étalée sur une vingtaine d'années » (accord : 100 % renouvelable en 2060).",
+          "en": "m01: “raise the minimum wage to €2,000 gross a month from 2027” (agreement: €1,700 net). m03: nuclear fleet shut down “over about twenty years” (agreement: 100% renewable by 2060)."
+        }
+      }
+    },
+    {
+      "quote": "sur les sujets moins évidents de convergence, l'Europe, l'Ukraine, l'Otan, Taiwan, la Chine […] on a réussi à se mettre d'accord",
+      "topic": "international",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Le texte de l'accord comporte des engagements communs sur l'Europe (réorienter les politiques européennes), l'Ukraine (aide financière et armes) et l'Otan (sortie graduelle, d'abord du commandement intégré, après un vote de l'Assemblée).",
+        "en": "The agreement contains joint commitments on Europe (redirecting EU policies), Ukraine (financial aid and arms) and NATO (gradual exit, first from the integrated command, after a vote of the Assembly)."
+      },
+      "sources": [
+        { "title": "Présidentielle, législatives, Ukraine, 6e République : ce que contient l'accord entre les insoumis et les écologistes", "outlet": "LCP", "url": "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les" }
+      ],
+      "programme": {
+        "status": "nouveau",
+        "ref": "m15",
+        "note": {
+          "fr": "Le programme des Écologistes (m15) prévoit un « commandement militaire intégré européen » et le soutien militaire à l'Ukraine ; il ne prévoit pas de sortie de l'Otan, que l'accord ajoute.",
+          "en": "Les Écologistes' program (m15) calls for an “integrated European military command” and military support for Ukraine; it does not plan to leave NATO, which the agreement adds."
+        }
+      }
+    },
+    {
+      "quote": "pour la première fois depuis 15 ans, on peut avoir un candidat de gauche.",
+      "topic": "institutions",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Elle parle du second tour : le dernier candidat de gauche qualifié est François Hollande, en 2012. En 2017 et 2022, le second tour a opposé Emmanuel Macron et Marine Le Pen.",
+        "en": "She means the second round: the last left-wing candidate to qualify was François Hollande, in 2012. In 2017 and 2022 the runoff was between Emmanuel Macron and Marine Le Pen."
+      },
+      "sources": [
+        { "title": "Décision n° 2012-154 PDR, résultats de l'élection présidentielle (second tour)", "outlet": "Conseil constitutionnel", "url": "https://www.conseil-constitutionnel.fr/decision/2012/2012154PDR.htm" },
+        { "title": "Décision n° 2022-197 PDR, résultats de l'élection présidentielle (second tour)", "outlet": "Conseil constitutionnel", "url": "https://www.conseil-constitutionnel.fr/decision/2022/2022197PDR.htm" }
+      ]
+    }
+  ]
+}
