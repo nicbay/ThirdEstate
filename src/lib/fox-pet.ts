@@ -14,7 +14,8 @@
 //   called away), so a plan simply stops; the physics then hands control back by starting a fresh `life()`.
 // - Frame budget: one requestAnimationFrame loop, running only while the fox is on screen or moving; every frame
 //   reads first (its box's rect, scroll), then writes transforms. Background tabs pause it (rAF stops).
-// - Under reduced motion the fox only sits on the note of the day and blinks.
+// - Calm (CALM, the default) the fox only sits on the note of the day and blinks now and then; under reduced motion it
+//   does not blink either.
 import sprites from "./fox-sprites.json";
 import "../styles/fox.css";
 import { L } from "../i18n";
@@ -63,12 +64,16 @@ const getLayer = () => {
   return layer;
 };
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** The calm homepage (DESIGN.md, motion): the fox sits on the note of the day and blinks now and then; it no longer
+ *  roams, hops or drops by other pages. Set to false to let it wander again. */
+const CALM = true;
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 
 type Opts = { home?: Element; visitor?: boolean };
 
 function createFox(opts: Opts) {
-  const reduced = reducedMotion();
+  const still = reducedMotion();
+  const reduced = CALM || still;
   const lay = getLayer();
   const el = document.createElement("button");
   el.type = "button";
@@ -376,7 +381,7 @@ function createFox(opts: Opts) {
     const k = Math.floor((now - t0) / 240);
     switch (act) {
       case "sit": case "look": {
-        if (reduced) return Math.floor(now / 250) % 18 === 0 ? "blink" : "sitA";
+        if (reduced) return !still && Math.floor(now / 250) % 18 === 0 ? "blink" : "sitA"; // no blink at all under reduced motion
         // the tail rests on the ground and now and then sweeps up and back: twice through six poses every few
         // seconds when sitting, without pause while something holds its attention
         const per = act === "look" ? 840 : 4200, ph = (now - t0 + 1800) % per;
@@ -623,7 +628,7 @@ export function foxLeave() { current?.destroy(); }
 
 /** After another page has rendered: one page view in four, the fox drops by, unless it was thrown out lately. */
 export function foxVisit() {
-  if (current || reducedMotion()) return;
+  if (CALM || current || reducedMotion()) return;
   const mem = readMem();
   if (Date.now() - mem.at < 45000 * Math.min(4, mem.n)) return; // still sulking
   if (Math.random() >= 0.25) return;

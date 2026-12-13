@@ -361,3 +361,22 @@ a.qz-alt { text-decoration: none; }
   .qz-in-fwd, .qz-match, .qz-match-ph .qz-ph, .qz-row, .qz-bar i, .qz-spec.is-on .qz-face, .qz-spec.is-on .qz-you .fox { animation: none !important; }
   .qz-you, .qz-dot { transition: none; }
 }
+
+/* why this answer: optional reason chips after agreeing or disagreeing, and the concern list (src/views/quiz.ts, WHY) */
+.qz-why { margin: 0.2rem 0 0.9rem; padding: 0.75rem 0.85rem; border: 1px dashed var(--rule-2); background: var(--panel); display: grid; gap: 0.6rem; }
+.qz-why[hidden] { display: none; }
+.qz-why-k { margin: 0; font: 600 0.74rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-2); }
+.qz-why-k span { display: block; margin-top: 0.15rem; font: 400 0.8rem/1.4 var(--text); text-transform: none; letter-spacing: 0; color: var(--ink-3); }
+.qz-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.qz-chip { min-height: 36px; padding: 0 0.75rem; font: 600 0.84rem var(--text); border: 1px solid var(--rule-2); background: var(--paper); color: var(--ink); cursor: pointer; }
+.qz-chip:hover { border-color: var(--ink); }
+.qz-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.qz-next { justify-self: start; display: inline-flex; align-items: center; gap: 0.45rem; min-height: 40px; padding: 0 0.9rem; font: 700 0.88rem var(--text); border: 0; background: var(--ink); color: var(--paper); cursor: pointer; }
+.qz-next kbd { opacity: 0.7; }
+.qz-flagq { min-height: 44px; font: 500 0.8rem var(--text); color: var(--ink-3); }
+/* results: why this score, your MP, keep your result */
+.qz-whyscore ul { margin: 0.2rem 0 0.6rem; padding-left: 1.1rem; font-size: 0.9rem; }
+.qz-whyscore small, .qz-vs small { color: var(--ink-3); font-weight: 500; }
+.qz-mymp { margin: 0 0 1rem; padding: 0.8rem 0.9rem; border: 1px solid var(--rule-2); background: var(--panel); }
+.qz-mymp > p { margin: 0.2rem 0; }
+.qz-keep { margin: 1rem 0; }

@@ -7,11 +7,12 @@
 // Political opinions are sensitive personal data: the events say *that* something happened, never *what*.
 export type EventName =
   | "primary_cta_click" | "town_search_started" | "town_selected" | "forecast_opened"
-  | "scenario_saved" | "quiz_started" | "quiz_completed" | "share_clicked" | "source_opened" | "language_changed";
+  | "scenario_saved" | "quiz_started" | "quiz_completed" | "share_clicked" | "source_opened" | "language_changed"
+  | "quiz_concern";
 
-/** The only properties each event may carry, and the only values each may take. */
-const ALLOWED: Record<EventName, Record<string, readonly string[]>> = {
-  primary_cta_click: { action: ["race", "quiz", "town", "my_mp", "assembly", "how_to_vote", "history", "second_round"] },
+/** The only properties each event may carry, and the only values each may take (a list, or a pattern). */
+const ALLOWED: Record<EventName, Record<string, readonly string[] | RegExp>> = {
+  primary_cta_click: { action: ["race", "quiz", "town", "my_mp", "assembly", "how_to_vote", "history", "second_round", "daily_note", "quiz_teaser"] },
   town_search_started: { where: ["home", "explorer", "compare", "other"] },
   town_selected: { where: ["home", "explorer", "compare", "other"] },
   forecast_opened: {},
@@ -21,6 +22,9 @@ const ALLOWED: Record<EventName, Record<string, readonly string[]>> = {
   share_clicked: { page: ["quiz", "simulator", "compare", "other"] },
   source_opened: {},
   language_changed: { to: ["fr", "en"] },
+  // a reader found fault with a quiz question: which question and what kind of fault, never their answer (it feeds
+  // the editors' review list of questions to reword)
+  quiz_concern: { q: /^[vm][a-z0-9-]{1,60}$/, why: ["orientee", "contexte", "deux", "connais"] },
 };
 
 type Va = (kind: "event", e: { name: string; data?: Record<string, string> }) => void;
@@ -33,7 +37,7 @@ export function eventPayload(name: EventName, props: Record<string, unknown> = {
   const data: Record<string, string> = {};
   for (const [k, allowed] of Object.entries(rules)) {
     const v = props[k];
-    if (typeof v === "string" && allowed.includes(v)) data[k] = v;
+    if (typeof v === "string" && (allowed instanceof RegExp ? allowed.test(v) : allowed.includes(v))) data[k] = v;
   }
   return Object.keys(data).length ? { name, data } : { name };
 }

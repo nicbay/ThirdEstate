@@ -11,7 +11,9 @@
 // Data: public/data/an/quiz.json (scripts/build-quiz.mjs, which documents how the pool is chosen).
 // Answers never leave the browser: everything is computed here, an unfinished run is kept in sessionStorage (this
 // tab only), and the share link carries the answers in the URL hash (#/quiz/<code>), which browsers do not send.
-import { setQuizResult } from "../lib/profile";
+import { getMyMp, setQuizResult, signedInUser } from "../lib/profile";
+import { cloudEnabled } from "../lib/cloud";
+import { bindSignup, signupHtml } from "./account";
 import "../styles/quiz.css";
 import { toast } from "../lib/toast";
 import { fetchJson, loadPolls } from "../data";
@@ -37,7 +39,8 @@ interface QuizData {
   questions: QuizQuestion[]; measures: QuizMeasure[]; candidates: QuizCand[];
   themes: { id: string; fr: string; en: string }[]; groups: Record<string, QuizGroup>; mps: QuizMp[];
 }
-interface Ans { p: Pos; w: boolean }
+/** An answer: the position ("X": none, only a concern with the question), "very important", and why (WHY ids). */
+interface Ans { p: Pos | "X"; w: boolean; r?: string }
 type Answers = Map<string, Ans>;
 
 /** "This matters a lot to me" doubles a question. */
@@ -54,6 +57,37 @@ const MIN_COMPARED = 3;
 /** Weight of a neutral (½) pseudo-answer added to every score, so few shared questions pull the score towards 50 %. */
 const PRIOR = 1;
 const VAL: Record<Pos, number> = { P: 1, A: 0, C: -1 };
+
+// ---------- why: a reason for an answer, or a concern with the question ----------
+// After agreeing or disagreeing the reader may say why, in one tap; or flag a problem with the question itself.
+// A reason of principle or of values counts in full; a reason about the terms (the cost, the timing, the method, for
+// lack of better) halves the answer's strength; a question flagged as loaded, lacking context or mixing two
+// subjects leaves the score; "I don't know enough" halves its weight. The order is the share code's: append only.
+type Eff = "full" | "half" | "out" | "unsure";
+interface Why { id: string; eff: Eff; agree?: [string, string]; disagree?: [string, string]; concern?: [string, string] }
+const WHY: Why[] = [
+  { id: "principe", eff: "full", agree: ["Sur le principe", "On principle"], disagree: ["Sur le principe", "On principle"] },
+  { id: "efficacite", eff: "full", agree: ["Pour l’efficacité", "Because it works"] },
+  { id: "justice", eff: "full", agree: ["Pour la justice", "For fairness"] },
+  { id: "cout", eff: "half", agree: ["À condition d’en voir le coût", "Provided the cost is shown"], disagree: ["Pas à ce coût", "Not at this cost"] },
+  { id: "tard", eff: "half", agree: ["Mais pas tout de suite", "But not right away"], disagree: ["Pas maintenant", "Not now"] },
+  { id: "faute", eff: "half", agree: ["Faute de mieux", "For lack of better"] },
+  { id: "methode", eff: "half", disagree: ["Pas comme ça", "Not this way"] },
+  { id: "inefficace", eff: "full", disagree: ["Ça ne marchera pas", "It won’t work"] },
+  { id: "etat", eff: "full", disagree: ["Ce n’est pas à l’État de le faire", "Not the State’s job"] },
+  { id: "orientee", eff: "out", concern: ["La question est orientée", "The question is loaded"] },
+  { id: "contexte", eff: "out", concern: ["Il manque du contexte", "Context is missing"] },
+  { id: "deux", eff: "out", concern: ["Elle mélange deux sujets", "It mixes two issues"] },
+  { id: "connais", eff: "unsure", concern: ["Je ne connais pas assez le sujet", "I don’t know the topic well enough"] },
+];
+const whyOf = (id?: string) => (id ? WHY.find((x) => x.id === id) : undefined);
+/** How much an answer weighs: 0 when it has no position or the question was flagged, ½ when the reader doesn't know
+ *  the subject well enough, doubled when marked very important. */
+const weightOf = (x: Ans) => (x.p === "X" || whyOf(x.r)?.eff === "out" ? 0 : (whyOf(x.r)?.eff === "unsure" ? 0.5 : 1) * (x.w ? IMPORTANT : 1));
+/** An answer's strength: ½ when it is qualified (agree but not at this cost, disagree with the method…). */
+const strength = (x: Ans) => (whyOf(x.r)?.eff === "half" ? 0.5 : 1);
+const uVal = (x: Ans) => (x.p === "X" ? 0 : VAL[x.p] * strength(x));
+const whyLabel = (x: Ans) => { const w = whyOf(x.r); const t = (w && (x.p === "P" ? w.agree : x.p === "C" ? w.disagree : undefined)) ?? w?.concern; return t ? L(t[0], t[1]) : ""; };
 
 let dataP: Promise<QuizData> | null = null;
 const loadQuiz = () => (dataP ??= fetchJson<QuizData>("/data/an/quiz.json"));
@@ -72,7 +106,7 @@ function saveRun(d: QuizData) {
   try {
     const s = st;
     if (!s || !s.started || s.step >= s.ts.length) sessionStorage.removeItem(STORE);
-    else sessionStorage.setItem(STORE, JSON.stringify({ rev: d.rev, mode: s.mode, step: s.step, ts: s.ts, all: s.all, a: [...s.a].map(([k, v]) => [k, v.p, v.w]) }));
+    else sessionStorage.setItem(STORE, JSON.stringify({ rev: d.rev, mode: s.mode, step: s.step, ts: s.ts, all: s.all, a: [...s.a].map(([k, v]) => [k, v.p, v.w, v.r ?? null]) }));
   } catch { /* private mode: the run simply does not survive a reload */ }
 }
 function savedRun(d: QuizData): Run | null {
@@ -81,20 +115,42 @@ function savedRun(d: QuizData): Run | null {
     const ok = (t: unknown): t is string => typeof t === "string" && /^[vm]\d+$/.test(t) && Number(t.slice(1)) < (t[0] === "v" ? d.questions.length : d.measures.length);
     if (!x || x.rev !== d.rev || !Array.isArray(x.ts) || !Array.isArray(x.all) || ![...x.ts, ...x.all].every(ok) || !(x.step >= 0 && x.step < x.ts.length)) return null;
     const a: Answers = new Map();
-    for (const [k, p, w] of x.a ?? []) if (ok(k) && (p === "P" || p === "C" || (p === "A" && k[0] === "v"))) a.set(k, { p, w: !!w });
+    for (const [k, p, w, r] of x.a ?? []) if (ok(k) && (p === "P" || p === "C" || p === "X" || (p === "A" && k[0] === "v"))) a.set(k, { p, w: !!w, ...(whyOf(r) ? { r } : {}) });
     return { mode: x.mode === "l" ? "l" : "s", step: x.step, a, started: true, ts: x.ts, all: x.all };
   } catch { return null; }
 }
 
-// ---------- share code: <version>-<stamp of the pool>-<three characters per question of the run> ----------
-// two base-36 characters for the question (votes first, then measures), then one digit for the answer:
-// 0 skipped, 1 for / agree, 2 against / disagree, 3 abstain, +4 when marked important
+// ---------- share code ----------
+// Version 2, "<mode>v2-<entry>__<entry>…": an entry is a question's own id ("v<vote id>" or "m<candidate>-<measure
+// id>"), "_", one digit for the answer (0 skipped, 1 for / agree, 2 against / disagree, 3 abstain, +4 when marked
+// important) and, when the reader said why, one base-36 character (1 + its place in WHY). Ids don't move when the
+// pool of questions changes, so a link keeps working: a question since removed is simply left out.
+// Version 1, "<mode>-<stamp of the pool>-<three characters per question>", is still read while the pool is the same.
 const POS: (Pos | null)[] = [null, "P", "C", "A"];
+const idOf = (d: QuizData, t: string) => { const k = Number(t.slice(1)); if (t[0] === "v") return `v${d.questions[k].id}`; const m = d.measures[k]; return `m${m.slug}-${m.id}`; };
 function encode(d: QuizData, m: Mode, all: string[], a: Answers) {
-  const n = (t: string) => (t[0] === "v" ? 0 : d.questions.length) + Number(t.slice(1));
-  return `${m}-${d.rev}-${all.map((t) => { const x = a.get(t); return n(t).toString(36).padStart(2, "0") + (x ? POS.indexOf(x.p) + (x.w ? 4 : 0) : 0); }).join("")}`;
+  return `${m}v2-${all.map((t) => {
+    const x = a.get(t), w = whyOf(x?.r);
+    return `${idOf(d, t)}_${x ? (x.p === "X" ? 0 : POS.indexOf(x.p)) + (x.w ? 4 : 0) : 0}${w ? (WHY.indexOf(w) + 1).toString(36) : ""}`;
+  }).join("__")}`;
 }
 function decode(code: string, d: QuizData): { mode: Mode; all: string[]; a: Answers } | null {
+  const v2 = /^([sl])v2-([\w-]+)$/.exec(code);
+  if (v2) {
+    const byId = new Map<string, string>();
+    d.questions.forEach((_, k) => byId.set(idOf(d, `v${k}`), `v${k}`));
+    d.measures.forEach((_, k) => byId.set(idOf(d, `m${k}`), `m${k}`));
+    const all: string[] = [], a: Answers = new Map();
+    for (const e of v2[2].split("__")) {
+      const cut = e.lastIndexOf("_"), key = byId.get(e.slice(0, cut)), c = e.slice(cut + 1);
+      if (!key || all.includes(key) || !/^[0-7][0-9a-z]?$/.test(c)) continue;
+      all.push(key);
+      const x = Number(c[0]), p = POS[x % 4], why = c[1] ? WHY[parseInt(c[1], 36) - 1] : undefined;
+      if (p && !(key[0] === "m" && p === "A")) a.set(key, { p, w: x >= 4, ...(why ? { r: why.id } : {}) });
+      else if (!p && why?.concern) a.set(key, { p: "X", w: false, r: why.id });
+    }
+    return all.length ? { mode: v2[1] as Mode, all, a } : null;
+  }
   const m = /^([sl])-([0-9a-z]+)-((?:[0-9a-z]{2}[0-7])+)$/.exec(code);
   if (!m || m[2] !== d.rev) return null;
   const all: string[] = [], a: Answers = new Map(), nV = d.questions.length;
@@ -119,7 +175,7 @@ function question(d: QuizData, key: string): Q {
 }
 
 // ---------- scoring ----------
-interface Item { q: Q; u: Pos; agree: number; w: number; important: boolean; theirs: string }
+interface Item { q: Q; u: Pos; agree: number; w: number; important: boolean; theirs: string; why: string }
 interface CandScore { c: QuizCand; s: number | null; n: number; same: number; items: Item[] }
 /** A candidate's position on a vote: the lines of the group(s) standing for them (see `groups` in the candidate file). */
 function lines(d: QuizData, c: QuizCand, k: number): Pos[] {
@@ -133,15 +189,18 @@ function lines(d: QuizData, c: QuizCand, k: number): Pos[] {
 function scoreCand(d: QuizData, c: QuizCand, a: Answers, own: number): CandScore {
   const items: Item[] = [];
   for (const [key, ans] of a) {
-    const q = question(d, key);
-    const imp = ans.w ? IMPORTANT : 1;
+    const imp = weightOf(ans);
+    if (!imp || ans.p === "X") continue; // no position, or a question the reader flagged: out of the score
+    const q = question(d, key), u = ans.p, why = whyLabel(ans);
     if (q.kind === "v") {
       const ls = lines(d, c, q.k);
       if (!ls.length) continue;
-      const agree = ls.reduce((s, l) => s + 1 - Math.abs(VAL[ans.p] - VAL[l]) / 2, 0) / ls.length;
-      items.push({ q, u: ans.p, agree, w: imp, important: ans.w, theirs: [...new Set(ls)].join("/") });
+      // a qualified answer stands halfway between the position and abstaining
+      const agree = ls.reduce((s, l) => s + 1 - Math.abs(uVal(ans) - VAL[l]) / 2, 0) / ls.length;
+      items.push({ q, u, agree, w: imp, important: ans.w, theirs: [...new Set(ls)].join("/"), why });
     } else if (q.measure!.slug === c.slug) {
-      items.push({ q, u: ans.p, agree: ans.p === "P" ? 1 : 0, w: imp * own, important: ans.w, theirs: "P" });
+      const k = strength(ans) / 2;
+      items.push({ q, u, agree: u === "P" ? 0.5 + k : 0.5 - k, w: imp * own, important: ans.w, theirs: "P", why });
     }
   }
   const sw = items.reduce((s, i) => s + i.w, 0), sa = items.reduce((s, i) => s + i.w * i.agree, 0);
@@ -153,8 +212,9 @@ function scoreVotes(pos: string, d: QuizData, a: Answers) {
     if (key[0] !== "v") continue;
     const m = pos[Number(key.slice(1))] as Pos | "-";
     if (m !== "P" && m !== "C" && m !== "A") continue;
-    const w = ans.w ? IMPORTANT : 1;
-    sw += w; sa += w * (1 - Math.abs(VAL[ans.p] - VAL[m]) / 2); n++;
+    const w = weightOf(ans);
+    if (!w) continue;
+    sw += w; sa += w * (1 - Math.abs(uVal(ans) - VAL[m]) / 2); n++;
   }
   return n ? { s: (sa + PRIOR / 2) / (sw + PRIOR), n } : null;
 }
@@ -169,9 +229,11 @@ function placements(d: QuizData, order: QuizCand[], a: Answers): Placed[] {
   const xOf = new Map(order.map((c, i) => [c.slug, i / (order.length - 1)]));
   const out: Placed[] = [];
   for (const [key, ans] of a) {
-    const q = question(d, key), w = ans.w ? IMPORTANT : 1;
+    // a qualified answer moves the reader half as far; a flagged question not at all
+    const q = question(d, key), w = weightOf(ans) * strength(ans);
+    if (!w) continue;
     if (q.kind === "m") { if (ans.p === "P") out.push({ theme: q.theme, x: xOf.get(q.measure!.slug)!, w }); continue; }
-    if (ans.p === "A") continue;
+    if (ans.p === "A" || ans.p === "X") continue;
     let forW = 0, forX = 0, agW = 0, agX = 0;
     for (const c of order) {
       const ls = lines(d, c, q.k);
@@ -304,8 +366,10 @@ function scoreAbroad(f: AbroadFigure, a: Answers) {
   for (const [key, ans] of a) {
     const t = f.s[key];
     if (!t) continue;
-    const w = ans.w ? IMPORTANT : 1;
-    sw += w; sa += w * (ans.p === "A" ? 0.5 : ans.p === t ? 1 : 0); n++;
+    const w = weightOf(ans);
+    if (!w) continue;
+    const k = strength(ans) / 2;
+    sw += w; sa += w * (ans.p === "A" ? 0.5 : ans.p === t ? 0.5 + k : 0.5 - k); n++;
   }
   return n >= MIN_ABROAD ? { s: (sa + PRIOR / 2) / (sw + PRIOR), n } : null;
 }
@@ -426,7 +490,7 @@ function draw(stage: HTMLElement, d: QuizData, dir: 1 | -1) {
       <div class="qz-stage"></div>
       <div class="qz-under">
         <button type="button" class="qz-now" hidden>${L("Voir mes résultats maintenant", "See my results now")} <i aria-hidden="true">→</i></button>
-        <p class="qz-keys muted small">${L("Clavier : 1, 2, 3 pour répondre, I pour « important », 0 pour passer, ← pour revenir.", "Keyboard: 1, 2, 3 to answer, I for “important”, 0 to skip, ← to go back.")}</p>
+        <p class="qz-keys muted small">${L("Clavier : 1, 2, 3 pour répondre, Entrée pour continuer, I pour « important », 0 pour passer, ← pour revenir.", "Keyboard: 1, 2, 3 to answer, Enter to go on, I for “important”, 0 to skip, ← to go back.")}</p>
       </div>
     </div>${intro ? introBelow(d) : ""}`;
     run = stage.querySelector<HTMLElement>(".qz-run")!;
@@ -463,9 +527,11 @@ function draw(stage: HTMLElement, d: QuizData, dir: 1 | -1) {
         ${isVote ? opt("P", 1, L("Pour", "For"), "✓") + opt("C", 2, L("Contre", "Against"), "✕") + opt("A", 3, L("Abstention", "Abstain"), "–")
           : opt("P", 1, L("D’accord", "Agree"), "✓") + opt("C", 2, L("Pas d’accord", "Disagree"), "✕")}
       </div>
+      <div class="qz-why" hidden></div>
       <div class="qz-foot">
         <button type="button" class="qz-weight" aria-pressed="false"><span aria-hidden="true">★</span> ${L("C’est très important pour moi", "This matters a lot to me")} <kbd aria-hidden="true">I</kbd></button>
         <button type="button" class="qz-skip">${L("Sans avis · passer", "No opinion · skip")} <kbd aria-hidden="true">0</kbd></button>
+        <button type="button" class="qz-flagq linkish">${L("Un problème avec cette question ?", "A problem with this question?")}</button>
       </div>`;
 
   // the "important" toggle applies to the answer about to be given, or to the one already there
@@ -476,12 +542,49 @@ function draw(stage: HTMLElement, d: QuizData, dir: 1 | -1) {
   let busy = false;
   // a short beat on the picked answer, so the choice is seen before the next question slides in
   const next = (wait: number) => { busy = true; setTimeout(() => go(stage, d, 1), reduced() ? 60 : wait); };
+  // after agreeing or disagreeing: why, in one optional tap (it changes how much the answer counts), then on
+  const whyBox = card.querySelector<HTMLElement>(".qz-why")!;
+  const chips = (list: Why[], side: "agree" | "disagree" | "concern", cur?: string) => list.map((w) => { const t = w[side]!; return `<button type="button" class="qz-chip" data-why="${w.id}" aria-pressed="${cur === w.id}">${esc(L(t[0], t[1]))}</button>`; }).join("");
+  const showWhy = (p: Pos) => {
+    const side = p === "P" ? "agree" : "disagree";
+    whyBox.hidden = false;
+    whyBox.innerHTML = `<p class="qz-why-k">${L("Pourquoi cette réponse ?", "Why this answer?")} <span>${L("Facultatif : une précision sur le coût, le calendrier ou la méthode compte pour moitié.", "Optional: a reservation about the cost, the timing or the method counts for half.")}</span></p>
+      <div class="qz-chips" role="group" aria-label="${L("Pourquoi cette réponse", "Why this answer")}">${chips(WHY.filter((w) => w[side]), side, s.a.get(q.key)?.r)}</div>
+      <button type="button" class="qz-next">${L("Question suivante", "Next question")} <i aria-hidden="true">→</i> <kbd aria-hidden="true">↵</kbd></button>`;
+    whyBox.querySelectorAll<HTMLButtonElement>(".qz-chip").forEach((b) => b.addEventListener("click", () => {
+      const cur = s.a.get(q.key);
+      if (!cur || busy) return;
+      cur.r = cur.r === b.dataset.why ? undefined : b.dataset.why;
+      whyBox.querySelectorAll(".qz-chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b && !!cur.r)));
+      if (cur.r) next(260);
+    }));
+    whyBox.querySelector(".qz-next")!.addEventListener("click", () => { if (!busy) next(0); });
+  };
+  // a problem with the question itself: it leaves the score (or counts for half when the reader doesn't know the
+  // subject well enough), and the editors get an anonymous count of which question and what kind of problem
+  const showConcern = () => {
+    whyBox.hidden = false;
+    whyBox.innerHTML = `<p class="qz-why-k">${L("Qu’est-ce qui ne va pas ?", "What is wrong with it?")} <span>${L("La question sortira de votre calcul. Nous relisons les questions signalées.", "The question leaves your score. We review flagged questions.")}</span></p>
+      <div class="qz-chips" role="group" aria-label="${L("Le problème", "The problem")}">${chips(WHY.filter((w) => w.concern), "concern", s.a.get(q.key)?.r)}</div>`;
+    whyBox.querySelectorAll<HTMLButtonElement>(".qz-chip").forEach((b) => b.addEventListener("click", () => {
+      if (busy) return;
+      const cur = s.a.get(q.key), r = b.dataset.why!;
+      s.a.set(q.key, cur && r === "connais" && cur.p !== "X" ? { ...cur, r } : { p: cur && r === "connais" ? cur.p : "X", w: false, r });
+      whyBox.querySelectorAll(".qz-chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      track("quiz_concern", { q: idOf(d, q.key).toLowerCase(), why: r });
+      next(320);
+    }));
+  };
   const pick = (p: Pos) => {
     if (busy || (!isVote && p === "A")) return;
-    s.a.set(q.key, { p, w: !!s.w });
+    const old = s.a.get(q.key);
+    s.a.set(q.key, { p, w: !!s.w, ...(old?.p === p && old.r ? { r: old.r } : {}) });
     card.querySelectorAll<HTMLElement>(".qz-ans").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.a === p)));
-    next(220);
+    if (p === "A") { whyBox.hidden = true; next(220); return; }
+    showWhy(p);
   };
+  if (ans && (ans.p === "P" || ans.p === "C")) showWhy(ans.p);
+  card.querySelector(".qz-flagq")!.addEventListener("click", showConcern);
   const skip = () => { if (busy) return; s.a.delete(q.key); next(80); };
   card.querySelectorAll<HTMLButtonElement>(".qz-ans").forEach((b) => b.addEventListener("click", () => pick(b.dataset.a as Pos)));
   wb.addEventListener("click", toggleW);
@@ -491,7 +594,8 @@ function draw(stage: HTMLElement, d: QuizData, dir: 1 | -1) {
     if (e.key === "1") pick("P");
     else if (e.key === "2") pick("C");
     else if (e.key === "3") pick("A");
-    else if (e.key === "0" || e.key === "ArrowRight") skip();
+    else if (e.key === "0") skip();
+    else if ((e.key === "Enter" && !(e.target as HTMLElement | null)?.closest?.("button, a")) || e.key === "ArrowRight") { if (s.a.has(q.key)) next(0); else skip(); }
     else if (e.key === "i" || e.key === "I" || e.key === "*") toggleW();
     else if (e.key === "ArrowLeft" && s.step > 0) go(stage, d, -1);
     else return;
@@ -631,6 +735,8 @@ function results(stage: HTMLElement, d: QuizData) {
   const top = ranked[0];
   const ties = top ? ranked.filter((r) => Math.abs(r.s - top.s) < 0.005) : [];
   const nImportant = [...a.values()].filter((x) => x.w).length;
+  const nQualified = [...a.values()].filter((x) => x.p !== "X" && whyOf(x.r)?.eff === "half").length;
+  const nContested = [...a.values()].filter((x) => x.p === "X" || whyOf(x.r)?.eff === "out").length;
   const code = encode(d, s.mode, ts, a);
   // express: the complete version keeps these answers and asks only what it still needs
   const more = long ? [] : drawRun(d, "l", [...a.keys()]);
@@ -640,14 +746,22 @@ function results(stage: HTMLElement, d: QuizData) {
   const itemLi = (c: QuizCand, i: Item) => `<li>
       <p>${i.important ? `<span class="qz-star" title="${L("Important pour vous", "Important to you")}">★</span> ` : ""}${esc(i.q.q)}</p>
       ${i.q.kind === "m" ? `<p class="qz-quote" lang="fr">« ${esc(i.q.measure!.text.length > 240 ? `${i.q.measure!.text.slice(0, 240)}…` : i.q.measure!.text)} »</p>` : ""}
-      <p class="qz-vs"><span class="qz-pos qz-pos-${i.u}">${L("Vous", "You")}${colon()}${posWord(i.q, i.u)}</span>${i.q.kind === "v" ? `<span class="qz-pos qz-pos-${i.theirs.length === 1 ? i.theirs : "X"}">${esc(c.groups.join(" + "))}${colon()}${posWord(i.q, i.theirs)}</span>` : `<span class="qz-pos qz-pos-own">${L("Sa mesure", "Their measure")}</span>`}
+      <p class="qz-vs"><span class="qz-pos qz-pos-${i.u}">${L("Vous", "You")}${colon()}${posWord(i.q, i.u)}${i.why ? ` <small>(${esc(i.why.toLowerCase())})</small>` : ""}</span>${i.q.kind === "v" ? `<span class="qz-pos qz-pos-${i.theirs.length === 1 ? i.theirs : "X"}">${esc(c.groups.join(" + "))}${colon()}${posWord(i.q, i.theirs)}</span>` : `<span class="qz-pos qz-pos-own">${L("Sa mesure", "Their measure")}</span>`}
       ${i.q.kind === "m" ? `<a class="small" href="#/programmes/${esc(c.slug)}#m-${esc(i.q.measure!.id)}">${L("La mesure dans son programme", "The measure in their program")} →</a>` : `<a class="small" href="https://www.assemblee-nationale.fr/dyn/17/scrutins/${i.q.vote!.n}" target="_blank" rel="noopener">${L(`Scrutin n° ${i.q.vote!.n}`, `Vote no. ${i.q.vote!.n}`)} ↗</a>`}</p></li>`;
   const own = (x: Item, y: Item) => Number(y.q.kind === "m") - Number(x.q.kind === "m") || Number(y.important) - Number(x.important);
   const list = (c: QuizCand, items: Item[], max = 6) => `<ul class="qz-items">${items.slice(0, max).map((i) => itemLi(c, i)).join("")}</ul>${items.length > max ? `<p class="muted small">${L(`et ${items.length - max} autres`, `and ${items.length - max} more`)}</p>` : ""}`;
   const detail = (r: CandScore, isTop: boolean) => {
-    const against = r.items.filter((i) => i.agree === 0).sort(own), breakers = against.filter((i) => i.important), other = against.filter((i) => !i.important);
-    const withThem = r.items.filter((i) => i.agree === 1).sort(own);
+    const against = r.items.filter((i) => i.agree < 0.5).sort(own), breakers = against.filter((i) => i.important), other = against.filter((i) => !i.important);
+    const withThem = r.items.filter((i) => i.agree > 0.5).sort(own);
     const blocks: string[] = [];
+    // why this score: the answers that weigh most for and against this candidate
+    const pull = (i: Item) => i.w * (i.agree - 0.5);
+    const up = [...r.items].filter((i) => pull(i) > 0).sort((x, y) => pull(y) - pull(x)).slice(0, 3);
+    const down = [...r.items].filter((i) => pull(i) < 0).sort((x, y) => pull(x) - pull(y)).slice(0, 3);
+    const why = (xs: Item[]) => `<ul>${xs.map((i) => `<li>${i.important ? "★ " : ""}${esc(i.q.q)}${i.why ? ` <small>(${esc(i.why.toLowerCase())})</small>` : ""}</li>`).join("")}</ul>`;
+    if (up.length || down.length) blocks.push(`<div class="qz-block qz-whyscore"><h4>${L("Pourquoi ce score", "Why this score")}</h4>
+      ${up.length ? `<p class="qz-why-k">${L("Ce qui vous rapproche le plus", "What brings you closest")}</p>${why(up)}` : ""}
+      ${down.length ? `<p class="qz-why-k">${L("Ce qui vous éloigne le plus", "What sets you furthest apart")}</p>${why(down)}` : ""}</div>`);
     if (isTop) {
       blocks.push(`<div class="qz-block is-diff"><h4>${L("Là où vous divergez encore", "Where you still differ")} <b>${against.length}</b></h4>${against.length ? list(r.c, against) : `<p class="muted small">${L("Aucun désaccord sur les questions comparables.", "No disagreement on the comparable questions.")}</p>`}</div>`);
       blocks.push(`<div class="qz-block is-ok"><h4>${L("Ce que vous partagez", "What you share")} <b>${withThem.length}</b></h4>${list(r.c, withThem, 4)}</div>`);
@@ -715,7 +829,7 @@ function results(stage: HTMLElement, d: QuizData) {
     </section>`;
 
   // ----- who proposed what -----
-  const reveal = ts.filter((t) => t[0] === "m" && a.has(t)).map((t) => { const q = question(d, t), c = d.candidates.find((k) => k.slug === q.measure!.slug)!; return { q, c, u: a.get(t)! }; });
+  const reveal = ts.filter((t) => t[0] === "m" && a.has(t) && a.get(t)!.p !== "X").map((t) => { const q = question(d, t), c = d.candidates.find((k) => k.slug === q.measure!.slug)!; return { q, c, u: a.get(t)! }; });
 
   // ----- MPs and groups (votes only) -----
   const nVotes = [...a.keys()].filter((k) => k[0] === "v").length;
@@ -723,6 +837,14 @@ function results(stage: HTMLElement, d: QuizData) {
   const mps = d.mps.map((m) => ({ m, sc: scoreVotes(m[4], d, a) })).filter((r): r is { m: QuizMp; sc: { s: number; n: number } } => !!r.sc && r.sc.n >= minMp).sort((p, q) => q.sc.s - p.sc.s || q.sc.n - p.sc.n);
   const groups = Object.entries(d.groups).filter(([g]) => g !== "NI").map(([g, v]) => ({ g, v, sc: scoreVotes(v.line, d, a) })).filter((r): r is { g: string; v: QuizGroup; sc: { s: number; n: number } } => !!r.sc).sort((p, q) => q.sc.s - p.sc.s);
   const gcol = (g: string) => safeColor(d.groups[g]?.couleur, "#8d949a");
+  // the reader's own MP (their town, claimed on the site): their agreement, and the votes where they differ
+  const myMp = getMyMp(), mine = myMp ? d.mps.find((m) => m[0] === myMp.id) : undefined;
+  const mineSc = mine ? scoreVotes(mine[4], d, a) : null;
+  const mineDiff = mine ? [...a].filter(([k, x]) => k[0] === "v" && weightOf(x) > 0 && x.p !== "X" && x.p !== "A").map(([k, x]) => ({ q: question(d, k), u: x.p as Pos, m: mine[4][Number(k.slice(1))] })).filter((r) => (r.m === "P" || r.m === "C") && r.m !== r.u) : [];
+  const mineHtml = mine ? `<div class="qz-mymp"><p class="qz-why-k">${L("Votre député", "Your MP")}</p>
+      <p><a href="#/depute/${esc(mine[0])}"><b>${esc(mine[1])}</b></a> <span class="chip" style="--c:${gcol(mine[2])}">${esc(mine[2])}</span> ${mineSc ? `<b>${pctS(mineSc.s)}</b> <span class="muted small">${L(`d’accord, sur ${mineSc.n} vote${mineSc.n > 1 ? "s" : ""}`, `agreement, on ${mineSc.n} vote${mineSc.n > 1 ? "s" : ""}`)}</span>` : `<span class="muted small">${L("n’a pas voté sur assez de ces scrutins pour être comparé.", "did not vote on enough of these to be compared.")}</span>`}</p>
+      ${mineDiff.length ? `<p class="small">${L("Là où vous divergez :", "Where you differ:")}</p><ul class="qz-items">${mineDiff.slice(0, 5).map((r) => `<li><p>${esc(r.q.q)}</p><p class="qz-vs"><span class="qz-pos qz-pos-${r.u}">${L("Vous", "You")}${colon()}${posWord(r.q, r.u)}</span><span class="qz-pos qz-pos-${r.m}">${esc(mine[1])}${colon()}${posWord(r.q, r.m)}</span></p></li>`).join("")}</ul>` : ""}</div>`
+    : `<p class="small muted">${L("Votre député n’apparaît pas ici : ", "Your MP isn’t shown here: ")}<a href="#/explorer">${L("indiquez votre commune", "set your town")}</a>${L(" pour le comparer à vos réponses.", " to compare them with your answers.")}</p>`;
 
   // a results link someone shared shows their answers: only a run played here becomes the reader's own result
   if (!s.shared) setQuizResult({ code, top: top ? { slug: top.c.slug, name: top.c.name, score: top.s } : null, n: nAns });
@@ -734,7 +856,7 @@ function results(stage: HTMLElement, d: QuizData) {
         <div>
           <h2>${ties.slice(0, 3).map((r) => `<a href="#/candidat/${esc(r.c.slug)}">${esc(r.c.name)}</a>`).join(`<span>${L(" et ", " and ")}</span>`)}</h2>
           <p class="qz-big"><span data-count="${Math.round(100 * top.s)}" data-suffix="${L(" %", "%")}">${pctS(top.s)}</span> <small>${L("d’accord, en tenant compte de ce qui compte pour vous", "agreement, weighted by what matters to you")}</small></p>
-          <p class="qz-match-n">${L(`Calculé sur ${top.n} questions comparables, parmi vos ${nAns} réponses.`, `Based on ${top.n} comparable questions, out of your ${nAns} answers.`)}${ties.length > 1 ? ` ${long ? L("Vos réponses ne les départagent pas.", "Your answers do not separate them.") : L("Ces questions ne les départagent pas : la version complète, qui pose deux mesures de chacun, peut le faire.", "These questions do not separate them: the complete version, which asks two measures from each, can.")}` : ""}</p>
+          <p class="qz-match-n">${L(`Calculé sur ${top.n} questions comparables, parmi vos ${nAns} réponses.`, `Based on ${top.n} comparable questions, out of your ${nAns} answers.`)}${nQualified ? ` ${L(`${nQualified} réponse${nQualified > 1 ? "s" : ""} nuancée${nQualified > 1 ? "s" : ""} (coût, calendrier, méthode) compte${nQualified > 1 ? "nt" : ""} pour moitié.`, `${nQualified} qualified answer${nQualified > 1 ? "s" : ""} (cost, timing, method) count${nQualified > 1 ? "" : "s"} for half.`)}` : ""}${nContested ? ` ${L(`${nContested} question${nContested > 1 ? "s" : ""} contestée${nContested > 1 ? "s" : ""}, sortie${nContested > 1 ? "s" : ""} du calcul.`, `${nContested} contested question${nContested > 1 ? "s" : ""}, left out of the score.`)}` : ""}${ties.length > 1 ? ` ${long ? L("Vos réponses ne les départagent pas.", "Your answers do not separate them.") : L("Ces questions ne les départagent pas : la version complète, qui pose deux mesures de chacun, peut le faire.", "These questions do not separate them: the complete version, which asks two measures from each, can.")}` : ""}</p>
           ${long ? "" : `<p class="qz-match-n">${L(`Version express : un premier aperçu. ${ts.length} questions classent moins sûrement que ${LONG_V + PER_CAND * d.candidates.length}.`, `Express version: a first look. ${ts.length} questions rank less reliably than ${LONG_V + PER_CAND * d.candidates.length}.`)}</p>`}
         </div>
       </div>
@@ -743,12 +865,14 @@ function results(stage: HTMLElement, d: QuizData) {
 
     <div class="qz-actions">
       ${long ? "" : `<button type="button" class="qz-cta" id="qz-longer">${L(`Affiner avec la version complète : ${moreAsk.length} questions de plus`, `Sharpen it with the complete version: ${moreAsk.length} more questions`)} <i aria-hidden="true">→</i></button>`}
-      ${top && ties.length === 1 ? `<button type="button" class="qz-btn" data-my-cand="${esc(top.c.slug)}" data-name="${esc(top.c.name)}">${L(`Suivre ${esc(top.c.name)}`, `Follow ${esc(top.c.name)}`)}</button>` : ""}
-      <a class="qz-btn" href="#/compte">${L("Mon profil citoyen", "My civic profile")} →</a>
+      ${s.shared || !cloudEnabled() || signedInUser() ? `<a class="qz-btn" href="#/compte">${L("Mon profil citoyen", "My civic profile")} →</a>` : ""}
+      ${ranked.length > 1 ? `<button type="button" class="qz-btn" id="qz-top3">${L(`Comparer les ${Math.min(3, ranked.length)} plus proches`, `Compare the ${Math.min(3, ranked.length)} closest`)}</button>` : ""}
       <button type="button" class="qz-btn" id="qz-share">${L("Copier le lien de mes résultats", "Copy a link to my results")}</button>
       <button type="button" class="qz-btn" id="qz-restart">${L("Recommencer", "Start again")}</button>
       <span class="qz-copied muted small" role="status"></span>
     </div>
+
+    ${!s.shared && cloudEnabled() && !signedInUser() ? `<section class="card ac-signup qz-keep" aria-labelledby="ac-s-h">${signupHtml(true)}</section>` : ""}
 
     ${axis}
 
@@ -782,6 +906,7 @@ function results(stage: HTMLElement, d: QuizData) {
 
     <section class="card">
       <header class="card-head"><h2>${L("À l’Assemblée : vos députés et groupes les plus proches", "In the Assembly: your closest MPs and groups")}</h2><span class="muted small">${L(`sur vos ${nVotes} réponses à des votes`, `on your ${nVotes} answers to votes`)}</span></header>
+      ${mineHtml}
       ${mps.length ? `<ol class="quiz-rank">${mps.slice(0, 5).map((r, i) => `<li><span class="quiz-rk">${i + 1}</span>
         <img src="${photoUrl(r.m[0])}" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-broken />
         <span class="quiz-who"><a href="#/depute/${esc(r.m[0])}">${esc(r.m[1])}</a> <span class="chip" style="--c:${gcol(r.m[2])}">${esc(r.m[2])}</span></span>
@@ -820,6 +945,13 @@ function results(stage: HTMLElement, d: QuizData) {
       : `<p class="muted small">${L("Trop peu de vos réponses portent sur des questions comparables à l’étranger. La version complète en pose davantage.", "Too few of your answers are on questions that compare abroad. The complete version asks more of them.")}</p>`;
   }));
   stage.querySelector("#qz-restart")!.addEventListener("click", () => begin(stage, d, freshRun(d)));
+  bindSignup(stage);
+  // the closest three, opened side by side in the ranking
+  stage.querySelector("#qz-top3")?.addEventListener("click", () => {
+    const rows = [...stage.querySelectorAll<HTMLDetailsElement>(".qz-rank > li > details")];
+    rows.forEach((el, i) => { el.open = i < 3; });
+    stage.querySelector("#quiz-cands")?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+  });
   // keep the answers already given: this run only asks what the complete version still needs
   stage.querySelector("#qz-longer")?.addEventListener("click", () => begin(stage, d, { mode: "l", step: 0, a, started: true, ts: moreAsk, all: more }));
   stage.querySelector("#qz-share")!.addEventListener("click", async () => {

@@ -57,6 +57,18 @@ export async function mountDayMap(fig: HTMLElement) {
   const key = fig.querySelector<HTMLElement>(".hday-map-key");
   const ctx = canvas?.getContext("2d");
   if (!stage || !canvas || !list || !key || !ctx) return;
+  // France drawn at once, still, while the agenda loads (no empty box)
+  const sketch = () => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    const px = Math.max(2, Math.min(4, Math.floor(Math.min(w / AW, h / AH))));
+    canvas.width = AW; canvas.height = AH;
+    canvas.style.width = `${AW * px}px`; canvas.style.height = `${AH * px}px`;
+    canvas.style.left = `${(w - AW * px) / 2}px`; canvas.style.top = `${(h - AH * px) / 2}px`;
+    ctx.fillStyle = NIGHT; ctx.fillRect(0, 0, AW, AH);
+    for (let j = 0; j < mask.H; j++) for (let i = 0; i < mask.W; i++) if (mask.rows[j][i] === "1") { ctx.fillStyle = (i + j) % 2 ? "#1d2445" : "#222a50"; ctx.fillRect(i + OX, j + OY, 1, 1); }
+  };
+  sketch();
   const day = parisDay();
   let agenda = await fetchJson<Agenda>(`/data/daily/agenda/${day}.json`).catch(() => null);
   // today's agenda not out yet (or not checked): the latest checked one of the last three days lends its coming trips,
@@ -128,7 +140,7 @@ export async function mountDayMap(fig: HTMLElement) {
       : `<li class="hday-map-none">${none}</li>`;
     if (lent) list.insertAdjacentHTML("afterbegin", `<li class="hday-map-none">${esc(L(`L’agenda du jour paraît vers 7 h ; en attendant, celui du ${new Date(`${lent}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" })}.`, `Today’s agenda comes out around 7 a.m.; meanwhile, the one from ${new Date(`${lent}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })}.`))}</li>`);
     key.innerHTML = mode === "today"
-      ? `<span><i class="is-trip" aria-hidden="true"></i>${L("clignotant : en déplacement", "blinking: on a trip")}</span><span><i class="is-event" aria-hidden="true"></i>${L("fixe : rendez-vous connu", "solid: known event")}</span>`
+      ? `<span><i class="is-trip" aria-hidden="true"></i>${L("point : en déplacement", "dot: on a trip")}</span><span><i class="is-event" aria-hidden="true"></i>${L("carré jaune : rendez-vous connu", "yellow square: known event")}</span>`
       : `<span><i class="is-next" aria-hidden="true"></i>${L("contour : annoncé dans les 7 jours", "outline: announced for the next 7 days")}</span>`;
     // the candidates' names beside their dots; events are named in the list only
     labels.forEach(({ s }) => s.remove());
@@ -171,7 +183,7 @@ export async function mountDayMap(fig: HTMLElement) {
 
   const land = (i: number, j: number) => j >= 0 && j < mask.H && i >= 0 && i < mask.W && mask.rows[j][i] === "1";
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let cur = 0, hold = -1, t0 = 0, raf = 0;
+  let cur = 0, hold = -1, t0 = 0, raf = 0, done = false, seen = true;
   const paint = (t: number) => {
     ctx.fillStyle = NIGHT; ctx.fillRect(0, 0, AW, AH);
     for (let j = 0; j < mask.H; j++) for (let i = 0; i < mask.W; i++) {
@@ -191,22 +203,22 @@ export async function mountDayMap(fig: HTMLElement) {
       if (kind === "event") { ctx.fillStyle = EVENT; ctx.fillRect(X - 1, Y - 1, 3, 3); ctx.fillStyle = NIGHT; ctx.fillRect(X, Y, 1, 1); return; }
       const c = colour(l);
       if (kind === "next") { ctx.fillStyle = c; ctx.fillRect(X - 1, Y - 1, 3, 1); ctx.fillRect(X - 1, Y + 1, 3, 1); ctx.fillRect(X - 1, Y, 1, 1); ctx.fillRect(X + 1, Y, 1, 1); return; }
-      // a ring grows out of the dot, one pixel at a time, and fades
-      const ph = (t / 1000 + k * 0.37) % 1.6;
-      if (!still && ph < 1) {
-        const r = 2 + Math.floor(ph * 5);
+      ctx.fillStyle = c; ctx.fillRect(X - 1, Y - 1, 3, 3);
+      ctx.fillStyle = "#fff"; ctx.fillRect(X, Y, 1, 1);
+    });
+    // the place being shown: four still ticks around it, and one slow ring that grows out of it (every 2 s), the
+    // hero's only motion; none once the tour is over or under reduced motion
+    const it = items[cur];
+    if (it) {
+      const [X, Y] = it.p!;
+      const ph = (t / 2000) % 1;
+      if (!still && !done) {
+        const r = 2 + Math.floor(ph * 4), c = it.kind === "event" ? EVENT : colour(it.l);
         ctx.globalAlpha = 1 - ph; ctx.fillStyle = c;
         ctx.fillRect(X - r, Y - r, 2 * r + 1, 1); ctx.fillRect(X - r, Y + r, 2 * r + 1, 1); ctx.fillRect(X - r, Y - r, 1, 2 * r + 1); ctx.fillRect(X + r, Y - r, 1, 2 * r + 1);
         ctx.globalAlpha = 1;
       }
-      const on = still || Math.floor(t / 420 + k) % 2 === 0;
-      ctx.fillStyle = on ? c : "rgba(255,255,255,0.35)"; ctx.fillRect(X - 1, Y - 1, 3, 3);
-      if (on) { ctx.fillStyle = "#fff"; ctx.fillRect(X, Y, 1, 1); }
-    });
-    // the cursor: four ticks around the current line's place
-    const it = items[cur];
-    if (it && (still || Math.floor(t / 250) % 2 === 0)) {
-      const [X, Y] = it.p!; ctx.fillStyle = "#fff";
+      ctx.fillStyle = "#fff";
       ctx.fillRect(X - 5, Y, 2, 1); ctx.fillRect(X + 4, Y, 2, 1); ctx.fillRect(X, Y - 5, 1, 2); ctx.fillRect(X, Y + 4, 1, 2);
     }
   };
@@ -221,20 +233,29 @@ export async function mountDayMap(fig: HTMLElement) {
     const x = left + (it.p![0] + 7) * PX, y = top + (it.p![1] + 4) * PX;
     tip.style.transform = `translate(${Math.round(Math.max(4, Math.min(x, w - tip.offsetWidth - 4)))}px, ${Math.round(Math.min(y, h - 28))}px)`;
   };
+  // one tour of the day's places, 3.2 s each, then the map rests on the first; paused off screen
   const frame = (t: number) => {
+    raf = 0;
     if (!document.body.contains(fig)) return;
     if (!t0) t0 = t;
-    if (hold < 0 && items.length > 1) { const i = Math.floor((t - t0) / 3200) % items.length; if (i !== cur) show(i); }
+    const step = Math.floor((t - t0) / 3200);
+    if (hold < 0 && !done) {
+      if (step >= Math.max(1, items.length)) { done = true; show(0); }
+      else if (items.length > 1 && step !== cur) show(step);
+    }
     paint(t - t0);
-    if (!still) raf = requestAnimationFrame(frame);
+    if (!still && !done && seen) raf = requestAnimationFrame(frame);
   };
+  const io = new IntersectionObserver((es) => { seen = es.some((e) => e.isIntersecting); if (seen && !raf && !still && !done) raf = requestAnimationFrame(frame); });
+  io.observe(stage);
 
   // the two views: today, the next days
   const tabs = [...fig.querySelectorAll<HTMLButtonElement>("[data-view]")];
   const setMode = (m: "today" | "next") => {
     mode = m;
     tabs.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === m)));
-    build(); size(); t0 = 0; hold = -1; show(0);
+    build(); size(); t0 = 0; hold = -1; done = false; show(0);
+    if (!still && !raf) raf = requestAnimationFrame(frame);
     if (still) paint(0);
   };
   tabs.forEach((b) => b.addEventListener("click", () => setMode(b.dataset.view === "next" ? "next" : "today")));
@@ -242,12 +263,12 @@ export async function mountDayMap(fig: HTMLElement) {
   build();
   if (!size()) return;
   if (ok && !items.length && (agenda?.upcoming?.length ?? 0) > 0) setMode("next"); else show(0);
-  if (still) paint(0); else raf = requestAnimationFrame(frame);
+  if (still) paint(0); else if (!raf) raf = requestAnimationFrame(frame);
   // pointing at a line (or focusing it) holds the cursor there
-  const pin = (e: Event) => { const li = (e.target as Element).closest<HTMLElement>("li[data-i]"); if (!li) return; hold = Number(li.dataset.i); show(hold); if (still) paint(0); };
+  const pin = (e: Event) => { const li = (e.target as Element).closest<HTMLElement>("li[data-i]"); if (!li) return; hold = Number(li.dataset.i); show(hold); if (still || done || !raf) paint(0); };
   list.addEventListener("mouseover", pin); list.addEventListener("focusin", pin);
   list.addEventListener("mouseleave", () => { hold = -1; });
   list.addEventListener("focusout", () => { hold = -1; });
-  const ro = new ResizeObserver(() => { if (!document.body.contains(fig)) { cancelAnimationFrame(raf); return ro.disconnect(); } if (size()) { show(cur); if (still) paint(0); } });
+  const ro = new ResizeObserver(() => { if (!document.body.contains(fig)) { cancelAnimationFrame(raf); io.disconnect(); return ro.disconnect(); } if (size()) { show(cur); if (still || done || !raf) paint(0); } });
   ro.observe(stage);
 }

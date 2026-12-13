@@ -21,6 +21,7 @@ import { mountOcean } from "../lib/ocean";
 import { mountEdition } from "./edition";
 import { mountDayUpdates } from "./day-updates";
 import { mountFox } from "../lib/fox-pet";
+import { track } from "../lib/track";
 
 export async function renderHome(app: HTMLElement) {
   const home = getHome();
@@ -29,23 +30,27 @@ export async function renderHome(app: HTMLElement) {
       <section class="hero-x hday" aria-labelledby="hday-title">
         ${heroHead()}
         <div class="hday-chart">
-          <section id="day-updates" class="ed ed-updates" aria-label="${L("Du nouveau aujourd’hui", "What’s new today")}"></section>
-          ${townLine()}
-          <div class="ed-wrap"><div class="ed-perch"></div>
-          <section id="edition" class="ed" aria-label="${L("L’édition du jour", "The day’s edition")}"></section></div>
-          <p class="ed-follow">${L("Une nouvelle note chaque matin vers 7 h", "A new note every morning around 7 a.m.")} · <a href="#/articles">${L("Les articles", "The articles")}</a> · <a href="/articles/feed.xml">${L("Flux RSS", "RSS feed")}</a></p>
+          <h2 class="hday-chapter">${L("Comprendre la course", "Understand the race")}</h2>
           <section class="ed ed-pollbox" aria-labelledby="ed-pollbox-k" aria-busy="true">
             <div class="ed-nav"><span></span><p class="ed-k" id="ed-pollbox-k"><b>${L("Les sondages", "The polls")}</b><span id="pollbox-date"></span></p><span></span></div>
             <div id="trend" class="reveal is-waiting"><p class="hday-small hday-wait">${L("Chargement des sondages…", "Loading the polls…")}</p></div>
             <div id="hq-num"></div>
             <div id="hq-foot" class="hday-small"></div>
           </section>
+          <section class="ed ed-teaser" id="quiz-teaser" aria-labelledby="qt-k"><p class="hday-small hday-wait" id="qt-k">${L("Le quiz en une question…", "The quiz in one question…")}</p></section>
+          <section id="day-updates" class="ed ed-updates" aria-label="${L("Du nouveau aujourd’hui", "What’s new today")}"></section>
+          <div class="ed-wrap"><div class="ed-perch"></div>
+          <section id="edition" class="ed" aria-label="${L("L’édition du jour", "The day’s edition")}"></section></div>
+          <p class="ed-follow">${L("Une nouvelle note chaque matin vers 7 h", "A new note every morning around 7 a.m.")} · <a href="#/articles">${L("Les articles", "The articles")}</a> · <a href="/articles/feed.xml">${L("Flux RSS", "RSS feed")}</a></p>
+          <h2 class="hday-chapter">${L("Vous et vos élus", "You and your representatives")}</h2>
+          ${townLine()}
         </div>
         <div class="px-edge" aria-hidden="true"></div>
       </section>
 
       <div id="mine"></div>
 
+      <h2 class="hday-chapter is-paper">${L("L’histoire et les données", "History and data")}</h2>
       <div class="hw-row" id="hw-row"></div>
       <div id="home-debt"></div>
     </section>`;
@@ -62,10 +67,27 @@ export async function renderHome(app: HTMLElement) {
   // the polls next; the town's drawing, the maps and the debt strip only when the reader comes near them (they sit
   // lower down, and the maps' outlines and the shift data are the page's heaviest files)
   void drawPolls(app);
+  whenNear(app.querySelector("#quiz-teaser"), () => void drawTeaser(app.querySelector<HTMLElement>("#quiz-teaser")!));
   const alive = () => document.body.contains(app.querySelector(".hday"));
   whenNear(app.querySelector("#town-strip"), () => { if (alive()) void drawTown(app); });
   whenNear(app.querySelector("#hw-row"), () => { if (alive()) void drawWidgets(app); });
   whenNear(app.querySelector("#home-debt"), () => { if (alive()) void import("./economy").then((m) => m.mountDebtStrip(app.querySelector<HTMLElement>("#home-debt")!)).catch(() => {}); });
+}
+
+/** The quiz in one question: a real Assembly vote, a different one each day (rotating across subjects, so no camp is
+ *  favoured), and the way in. No candidate is named before the reader has answered. */
+async function drawTeaser(box: HTMLElement) {
+  type Qz = { questions: { id: string; n: number; d: string; theme: string; hook: boolean; fr: { q: string; c: string }; en: { q: string; c: string } }[] };
+  const d = await fetchJson<Qz>("/data/an/quiz.json").catch(() => null);
+  const pool = d?.questions.filter((q) => q.hook) ?? [];
+  if (!pool.length || !document.body.contains(box)) { box.remove(); return; }
+  const q = pool[Math.floor(Date.now() / 86400000) % pool.length];
+  box.innerHTML = `<div class="ed-nav"><span></span><p class="ed-k" id="qt-k"><b>${L("Le quiz en une question", "The quiz in one question")}</b><span>${L("vote réel de l’Assemblée", "a real Assembly vote")}</span></p><span></span></div>
+    <p class="qt-q">${esc(L(q.fr.q, q.en.q))}</p>
+    <p class="hday-small">${esc(L(q.fr.c, q.en.c))}</p>
+    <p class="qt-go"><a class="qt-cta" href="#/quiz" data-cta="quiz_teaser">${L("Pour ou contre ? Répondre dans le quiz · 3 min", "For or against? Answer in the quiz · 3 min")} <span aria-hidden="true">→</span></a></p>
+    <p class="hday-small">${L("Une douzaine de questions tirées de votes réels et des programmes, puis le candidat le plus proche de vos réponses. Sans compte ; vos réponses restent dans ce navigateur.", "A dozen questions from real votes and the programmes, then the candidate closest to your answers. No account; your answers stay in this browser.")}</p>`;
+  box.querySelector(".qt-cta")?.addEventListener("click", () => track("primary_cta_click", { action: "quiz_teaser" }));
 }
 
 /** Runs `go` once `el` comes within a screen of the viewport (at once without IntersectionObserver). */

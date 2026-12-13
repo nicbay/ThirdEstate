@@ -2,8 +2,9 @@
 // (8,314 × 8,314 ≈ 69.1 million cells) and drawn by a fragment shader, so nothing is stored: every cell's colour comes
 // from a hash of its position, and the screen shows a window onto it with the true proportion (about 71 % in colour).
 // Registered voters take the flag's three colours; everyone else (minors, foreign residents, adults not on the rolls)
-// is grey. Nothing moves across the screen: slow swells of light pass over the grid, each pixel barely breathes (every one keeps its dark separator), and now and then one fades to
-// blue and back. The ocean fades out toward the bottom of the band and around the chart (no pixels behind it).
+// is grey. It is drawn as one still frame: the shader can make swells of light pass and pixels breathe (its time
+// uniform), but the hero keeps a single motion, the map of the day, so time stays at 0. The ocean fades out toward
+// the bottom of the band and around the chart (no pixels behind it).
 // One pixel glows bright white: the reader. Over it (pointer, focus or tap) the pixels around it are pushed aside to make room,
 // crowd an uneven edge and keep pressing back, and "your vote matters" appears in the space. Touch screens
 // only get the glow. Still frame under reduced motion (the circle opens without the slide), paused off
@@ -172,7 +173,6 @@ export function mountOcean(host: HTMLElement) {
   let dpr = 1, meX = 0, meY = 0, R = 120, raf = 0, visible = true, pinned = false, hover = false;
   let open = 0, openTarget = 0;
   let mask = [0, 0, 0, 0], mask2 = [-9, -9, -9, -9];
-  const t0 = performance.now();
 
   let last = performance.now();
   const frame = (now: number) => {
@@ -182,7 +182,7 @@ export function mountOcean(host: HTMLElement) {
     // ease in and out: the pixels start gently, slide, and settle
     const e = open < 0.5 ? 4 * open ** 3 : 1 - (-2 * open + 2) ** 3 / 2;
     gl.uniform2f(U.res, canvas.width, canvas.height);
-    gl.uniform1f(U.t, reduced ? 0 : (now - t0) / 1000);
+    gl.uniform1f(U.t, 0); // still: no swells, no breathing (DESIGN.md, motion: one motion per screen, and it carries data)
     gl.uniform1f(U.cell, cellPx);
     gl.uniform1f(U.gap, gapPx);
     gl.uniform1f(U.dpr, dpr);
@@ -196,13 +196,13 @@ export function mountOcean(host: HTMLElement) {
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
-  // the loop runs while there is something to animate: always (flicker), or under reduced motion only while the circle eases
+  // the grid is a still frame: the loop runs only while the reader's circle opens or closes
   const settling = () => open !== openTarget;
   const loop = (now: number) => {
     raf = 0;
     if (!visible || document.hidden || !document.body.contains(host)) return;
     frame(now);
-    if (!reduced || settling()) raf = requestAnimationFrame(loop);
+    if (settling()) raf = requestAnimationFrame(loop);
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
 

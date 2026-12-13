@@ -13,7 +13,6 @@ import { colon, pct, signed } from "../lib/format";
 import { rewind } from "../lib/map";
 import { esc } from "../util";
 import { bindSearch, searchBox } from "./explore";
-import bourbonUrl from "../art/doors/bourbon.png?url";
 import boothUrl from "../art/doors/booth.png?url";
 import envelopeUrl from "../art/doors/icon-envelope.png?url";
 import urneUrl from "../art/doors/icon-urne.png?url";
@@ -54,7 +53,6 @@ function mineHtml(home: Home | null, mp: MyMp | null) {
 
 /** Four doors into the rest of the site, under the headline and the town (the homepage mockup's four boxes). */
 const NEXT: { href: string; cta: string; art: string; w: number; h: number; fr: [string, string]; en: [string, string] }[] = [
-  { href: "#/assemblee", cta: "assembly", art: bourbonUrl, w: 105, h: 72, fr: ["Les 577 députés et leurs votes", "La carte, les groupes, chaque scrutin"], en: ["The 577 MPs and their votes", "The map, the groups, every vote"] },
   { href: "#/2027/voter", cta: "how_to_vote", art: boothUrl, w: 79, h: 66, fr: ["Comment voter en 2027", "S’inscrire, la procuration, son bureau"], en: ["How to vote in 2027", "Registering, proxies, your polling station"] },
   { href: "#/resultats/bascules", cta: "history", art: envelopeUrl, w: 65, h: 50, fr: ["Chaque élection depuis 1848", "Résultats, cartes, où la France a basculé"], en: ["Every election since 1848", "Results, maps, where France swung"] },
   { href: "#/simulateur", cta: "second_round", art: urneUrl, w: 60, h: 64, fr: ["Votre second tour", "Le simulateur des reports de voix"], en: ["Your second round", "The vote transfer simulator"] },
@@ -68,13 +66,14 @@ export function heroHead() {
   return `<div class="hday-top">
     <div class="hday-intro">
       <div class="hday-titlerow">
-        <h1 id="hday-title">${L("La politique française, chiffres à l’appui.", "French politics, backed by evidence.")}</h1>
+        <h1 id="hday-title">${L("Avant de voter en 2027, vérifiez par vous-même.", "Before you vote in 2027, check for yourself.")}</h1>
         <p class="hday-count"><b>${daysToGo}</b><span>${L(daysToGo > 1 ? "jours avant le premier tour" : "jour avant le premier tour", daysToGo === 1 ? "day to the first round" : "days to the first round")}</span><time datetime="${ELECTION_DAY}">${fmtDate(ELECTION_DAY)}</time></p>
       </div>
-      <p class="hday-dek">${L("Sondages, prévisions, programmes, votes des élus et données de votre commune. Chaque chiffre sourcé, chaque méthode expliquée.", "Polls, forecasts, party platforms, parliamentary votes and data about your town. Every figure sourced, every method explained.")}</p>
+      <p class="hday-dek">${L("Qui est en tête, ce que proposent les candidats et ce que ça coûte, comment votre député a voté. Sources publiques, méthode publiée.", "Who leads, what the candidates propose and what it costs, how your MP voted. Public sources, published method.")}</p>
       <nav class="hday-doors" aria-label="${L("Par où commencer", "Where to start")}">
-        <a href="#/2027" data-cta="race">${L("Suivre la présidentielle 2027", "Follow the 2027 election")}</a><a class="hday-quiz" href="#/quiz" data-cta="quiz">${L("Faire le quiz · 3 min", "Take the quiz · 3 min")}</a>
+        <a class="hday-quiz" href="#/quiz" data-cta="quiz">${L("Faire le quiz · 3 min", "Take the quiz · 3 min")}</a><a class="hday-race" href="#/2027" data-cta="race">${L("Voir la course 2027", "See the 2027 race")} <span aria-hidden="true">→</span></a>
       </nav>
+      <p class="hday-quiz-why">${L("De quel candidat êtes-vous le plus proche ? 3 min · sans compte · vos réponses restent dans ce navigateur", "Which candidate are you closest to? 3 min · no account · your answers stay in this browser")}</p>
       <p class="hday-trust"><a href="#/sources">${L("Sources publiques et méthode", "Public sources and method")}</a><span id="hday-fresh"></span></p>
       <p class="hday-daily"><button type="button" class="linkish" data-go="edition" data-cta="daily_note">${L("Chaque matin vers 7 h : la note du jour et l’agenda des candidats", "Every morning around 7 a.m.: the note of the day and the candidates’ agenda")} <span aria-hidden="true">↓</span></button></p>
     </div>
@@ -82,7 +81,7 @@ export function heroHead() {
       <figcaption class="hday-map-head"><span id="hday-map-k">${L("Où sont les candidats", "Where the candidates are")}</span><span class="hday-map-views" role="group" aria-label="${L("Période", "Period")}"><button type="button" data-view="today" aria-pressed="true">${L("Aujourd’hui", "Today")} <time datetime="${today()}">${new Date().toLocaleDateString(L("fr-FR", "en-GB"), { day: "numeric", month: "short", timeZone: "Europe/Paris" })}</time></button><button type="button" data-view="next" aria-pressed="false">${L("Prochains jours", "Next days")}</button></span></figcaption>
       <div class="hday-map-stage"><canvas aria-hidden="true"></canvas></div>
       <ol class="hday-map-list" aria-label="${L("Déplacements et rendez-vous du jour", "Today’s trips and events")}"><li class="hday-map-none">${L("Chargement de l’agenda…", "Loading the agenda…")}</li></ol>
-      <p class="hday-map-key"><span><i class="is-trip" aria-hidden="true"></i>${L("clignotant : en déplacement", "blinking: on a trip")}</span><span><i class="is-event" aria-hidden="true"></i>${L("fixe : rendez-vous connu", "solid: known event")}</span></p>
+      <p class="hday-map-key"><span><i class="is-trip" aria-hidden="true"></i>${L("point : en déplacement", "dot: on a trip")}</span><span><i class="is-event" aria-hidden="true"></i>${L("carré jaune : rendez-vous connu", "yellow square: known event")}</span></p>
     </figure>
   </div>
   <nav class="hday-next" aria-label="${L("Ailleurs sur Third Estate", "Elsewhere on Third Estate")}">${NEXT.map((d) => `<a href="${d.href}" data-cta="${d.cta}"><span class="hday-next-art"><img src="${d.art}" alt="" width="${d.w}" height="${d.h}" decoding="async"/></span><span class="hday-next-text"><b>${L(d.fr[0], d.en[0])}</b><span>${L(d.fr[1], d.en[1])}</span></span></a>`).join("")}</nav>`;

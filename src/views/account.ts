@@ -1,5 +1,5 @@
 // /compte — the reader's civic profile, as a short quest: seven things to do on the site, each worth points,
-// five ranks from the balcony to the Assembly. Creating an account is the last step: it keeps the progress on every
+// five ranks from the balcony to the Assembly. Creating an account is the second step: it keeps the progress on every
 // device. Signed in, the same page is the reader's own space (their town, MP, candidate, quiz) and holds the
 // account settings: political-data consent, export, sign-out, deletion.
 import "../styles/account.css";
@@ -32,12 +32,12 @@ async function quests(): Promise<Quest[]> {
   const scenarios = await listScenarios().catch(() => []);
   return [
     { id: "town", icon: "home", xp: 15, done: !!home?.code, title: ["Votre commune", "Your town"], done_: [home?.commune ?? "", home?.commune ?? ""], todo: ["Dites où vous habitez : maire, conseil, écoles, sécurité.", "Say where you live: mayor, council, schools, safety."], href: home?.code ? `#/ville/${home.code}` : "#/explorer" },
+    { id: "account", icon: "shield", xp: 20, done: !!signedInUser(), title: ["Votre compte", "Your account"], done_: [signedInUser()?.email ?? "", signedInUser()?.email ?? ""], todo: ["Gardez votre commune, votre quiz et vos scénarios sur tous vos appareils.", "Keep your town, your quiz and your scenarios on every device."], href: "#signup" },
     { id: "mp", icon: "parliament", xp: 10, done: !!mp, title: ["Votre député", "Your MP"], done_: [mp?.name ?? "", mp?.name ?? ""], todo: ["Découvrez qui vous représente, et comment il ou elle vote.", "Find out who represents you, and how they vote."], href: mp ? `#/depute/${mp.id}` : home?.code ? `#/ville/${home.code}` : "#/assemblee/deputes" },
     { id: "quiz", icon: "ballot", xp: 20, done: !!quiz, title: ["Le quiz", "The quiz"], done_: quiz?.top ? [`Plus proche : ${quiz.top.name}, ${Math.round(100 * quiz.top.score)} %`, `Closest: ${quiz.top.name}, ${Math.round(100 * quiz.top.score)}%`] : ["Fait", "Done"], todo: ["Quel candidat vous ressemble ? Une vingtaine de questions.", "Which candidate is closest to you? About twenty questions."], href: quiz ? `#/quiz/${quiz.code}` : "#/quiz" },
     { id: "cand", icon: "star", xp: 15, done: !!cand, title: ["Un candidat à suivre", "A candidate to follow"], done_: [cand?.name ?? "", cand?.name ?? ""], todo: ["Choisissez qui suivre : ses sondages et son programme en un coup d’œil.", "Pick someone to follow: their polls and program at a glance."], href: cand ? `#/candidat/${cand.slug}` : "#/2027" },
     { id: "sim", icon: "chart", xp: 10, done: scenarios.length > 0, title: ["Votre second tour", "Your runoff"], done_: [`${scenarios.length} scénario${scenarios.length > 1 ? "s" : ""}`, `${scenarios.length} scenario${scenarios.length > 1 ? "s" : ""}`], todo: ["Composez un second tour et enregistrez-le.", "Build a runoff and save it."], href: "#/simulateur" },
     { id: "budget", icon: "coin", xp: 10, done: !!getHousehold(), title: ["Votre budget", "Your budget"], done_: ["Calculé", "Worked out"], todo: ["Ce qu’un programme changerait pour votre foyer.", "What a program would change for your household."], href: "#/programmes/melenchon/simulateur" },
-    { id: "account", icon: "shield", xp: 20, done: !!signedInUser(), title: ["Votre compte", "Your account"], done_: [signedInUser()?.email ?? "", signedInUser()?.email ?? ""], todo: ["Gardez tout cela sur tous vos appareils.", "Keep all of this on every device."], href: "#signup" },
   ];
 }
 
@@ -106,11 +106,13 @@ export async function renderAccount(app: HTMLElement) {
 let offProfile: (() => void) | null = null;
 let redraw = 0;
 
-function signupHtml() {
+/** The sign-up form: on the account page, or under a quiz result (`quiz`), where it offers to keep the result. */
+export function signupHtml(quiz = false) {
   if (!cloudEnabled()) return `<h2 id="ac-s-h">${L("Les comptes arrivent", "Accounts are coming")}</h2><p class="muted">${L("La création de compte n’est pas disponible pour le moment. Votre progression reste gardée dans ce navigateur.", "Accounts are not available right now. Your progress stays in this browser.")}</p>`;
   return `
-    <h2 id="ac-s-h">${L("Dernière étape : gardez votre progression", "Last step: keep your progress")} <span class="ac-xp-tag">+20</span></h2>
+    <h2 id="ac-s-h">${quiz ? L("Gardez votre résultat et voyez s’il change au fil de la campagne", "Keep your result and see how it changes over the campaign") : L("Retrouvez votre suivi sur tous vos appareils", "Get your tracking back on every device")}</h2>
     <ul class="ac-perks">
+      ${quiz ? `<li>${pixelIcon("ballot", 12)} ${L("Chaque quiz gardé : refaites-le dans un mois et voyez ce qui a bougé.", "Every run kept: take it again in a month and see what moved.")}</li>` : ""}
       <li>${pixelIcon("globe", 12)} ${L("Retrouvez votre commune, votre député et vos scénarios sur tous vos appareils.", "Find your town, your MP and your scenarios on every device.")}</li>
       <li>${pixelIcon("shield", 12)} ${L("Pas de mot de passe : un lien de connexion par courriel.", "No password: a sign-in link by email.")}</li>
       <li>${pixelIcon("cross", 12)} ${L("Votre adresse n’est jamais transmise à un tiers. Supprimable en un clic.", "Your address is never passed to anyone else. Can be deleted in one click.")}</li>
@@ -120,7 +122,8 @@ function signupHtml() {
       <div class="ac-row"><input id="ac-email" type="email" autocomplete="email" required placeholder="${L("vous@exemple.fr", "you@example.com")}" />
         <button type="submit" class="button">${L("Recevoir mon lien", "Send my link")}</button></div>
       <label class="ac-check-row"><input type="checkbox" id="ac-terms" required /> <span>${L("J’accepte que Third Estate garde mon adresse et mon profil (commune, budget, scénarios) pour me les rendre sur mes appareils.", "I agree that Third Estate keeps my address and profile (town, budget, scenarios) to give them back to me on my devices.")} <a href="#/mentions-legales#donnees">${L("Ce que cela couvre", "What this covers")}</a></span></label>
-      <label class="ac-check-row"><input type="checkbox" id="ac-political" /> <span>${L("Facultatif : garder aussi le candidat que je suis et mon résultat au quiz. Ce sont des opinions politiques ; sans cette case, ils restent seulement dans ce navigateur. Vous pourrez changer d’avis à tout moment.", "Optional: also keep the candidate I follow and my quiz result. These are political opinions; without this box they stay in this browser only. You can change your mind at any time.")}</span></label>
+      <label class="ac-check-row"><input type="checkbox" id="ac-political" /> <span>${L("Facultatif : j’accepte que Third Estate garde aussi mon résultat au quiz et le candidat que je suis, qui peuvent révéler mes opinions politiques. Sans cette case, ils restent seulement dans ce navigateur. Retirable à tout moment.", "Optional: I agree that Third Estate also keeps my quiz result and the candidate I follow, which may reveal my political opinions. Without this box they stay in this browser only. Can be withdrawn at any time.")}</span></label>
+      ${quiz ? `<p class="small muted">${L("Le compte n’est pas nécessaire : votre résultat reste dans ce navigateur et dans le lien à copier.", "No account needed: your result stays in this browser and in the link to copy.")}</p>` : ""}
       <p class="ac-msg small" role="status"></p>
     </form>`;
 }
@@ -141,7 +144,14 @@ function signedInHtml() {
 }
 
 function bind(app: HTMLElement) {
-  const form = app.querySelector<HTMLFormElement>(".ac-form");
+  bindSignup(app);
+  app.querySelector<HTMLInputElement>("#ac-pol-toggle")?.addEventListener("change", (e) => void setPoliticalConsent((e.target as HTMLInputElement).checked));
+  bindActions(app);
+}
+
+/** Wires the sign-up form under `root` (the account page, or a quiz result). */
+export function bindSignup(root: HTMLElement) {
+  const form = root.querySelector<HTMLFormElement>(".ac-form");
   form?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const email = form.querySelector<HTMLInputElement>("#ac-email")!.value.trim();
@@ -153,13 +163,15 @@ function bind(app: HTMLElement) {
     msg.textContent = L("Envoi…", "Sending…");
     try {
       await sendSignupLink(email, form.querySelector<HTMLInputElement>("#ac-political")!.checked);
-      form.outerHTML = `<div class="ac-sent">${foxSvg(48, false)}<div><p><b>${L("Lien envoyé.", "Link sent.")}</b> ${L(`Ouvrez le courriel envoyé à ${esc(email)} et cliquez sur le lien, de préférence sur cet appareil : vos ${"20"} points vous y attendent.`, `Open the email sent to ${esc(email)} and click the link, ideally on this device: your 20 points are waiting.`)}</p><p class="small muted">${L("Rien reçu ? Regardez dans les indésirables, ou réessayez dans une minute.", "Nothing yet? Check your spam folder, or try again in a minute.")}</p></div></div>`;
+      form.outerHTML = `<div class="ac-sent">${foxSvg(48, false)}<div><p><b>${L("Lien envoyé.", "Link sent.")}</b> ${L(`Ouvrez le courriel envoyé à ${esc(email)} et cliquez sur le lien, de préférence sur cet appareil.`, `Open the email sent to ${esc(email)} and click the link, ideally on this device.`)}</p><p class="small muted">${L("Rien reçu ? Regardez dans les indésirables, ou réessayez dans une minute.", "Nothing yet? Check your spam folder, or try again in a minute.")}</p></div></div>`;
     } catch (err) {
       btn.disabled = false;
       msg.textContent = /rate|limit|security purposes/i.test(String((err as Error).message)) ? L("Trop de demandes : réessayez dans quelques minutes.", "Too many requests: try again in a few minutes.") : L("L’envoi a échoué. Réessayez dans un instant.", "Sending failed. Try again in a moment.");
     }
   });
-  app.querySelector<HTMLInputElement>("#ac-pol-toggle")?.addEventListener("change", (e) => void setPoliticalConsent((e.target as HTMLInputElement).checked));
+}
+
+function bindActions(app: HTMLElement) {
   app.querySelectorAll<HTMLButtonElement>("[data-ac]").forEach((b) => b.addEventListener("click", async () => {
     const act = b.dataset.ac;
     if (act === "signout") { await signOut(); toast(L("Déconnecté. Vos données restent dans ce navigateur.", "Signed out. Your data stays in this browser.")); }

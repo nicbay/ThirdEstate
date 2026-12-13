@@ -157,7 +157,7 @@ function sections(): Section[] {
   const SIM: [string, string] = ["Simuler", "Try it yourself"];
   return [
     {
-      key: "2027", icon: "ballot", short: ["2027", "2027"], href: "#/2027", match: /^#\/(2027|sondages|simulateur|fil|quiz|candidat|programmes|articles)/, fr: "2027", en: "2027",
+      key: "2027", icon: "ballot", short: ["2027", "2027"], href: "#/2027", match: /^#\/(2027|sondages|simulateur|fil|quiz|candidat|programmes|articles)/, fr: "Présidentielle 2027", en: "2027 election",
       blurb: ["La présidentielle : qui est en tête, ce qu’ils proposent, comment voter.", "The presidential race: who leads, what they propose, how to vote."],
       children: [
         { group: RACE, hi: true, href: "#/2027", match: /^#\/(2027$|candidat)/, fr: "La course", en: "The race", desc: ["La prévision, les candidats, leurs fiches", "The forecast, the candidates, their profiles"] },
@@ -180,7 +180,7 @@ function sections(): Section[] {
       ],
     },
     {
-      key: "chez-vous", icon: "home", short: ["Chez vous", "Your town"], href: mine, match: /^#\/(explorer|ville|comparer|classements)/, fr: "Chez vous", en: "Your town",
+      key: "chez-vous", icon: "home", short: ["Ma commune", "My town"], href: mine, match: /^#\/(explorer|ville|comparer|classements)/, fr: "Ma commune", en: "My town",
       blurb: ["Votre commune, votre député, et comment elle se compare.", "Your town, your MP, and how it compares."],
       children: [
         ...(home?.code ? [{ hi: true, href: mine, match: new RegExp(`^#\\/ville\\/${home.code}$`), fr: "Ma commune", en: "My town", note: home.commune ?? home.code }] : []),
@@ -191,7 +191,7 @@ function sections(): Section[] {
       ],
     },
     {
-      key: "elus", icon: "parliament", short: ["Élus", "Officials"], href: "#/elus", match: /^#\/(assemblee|elus|circo|depute|senat|senateur|europe|eurodepute)/, fr: "Élus", en: "Elected officials",
+      key: "elus", icon: "parliament", short: ["Élus", "Officials"], href: "#/elus", match: /^#\/(assemblee|elus|circo|depute|senat|senateur|europe|eurodepute)/, fr: "Les élus", en: "Elected officials",
       blurb: ["Députés, sénateurs, eurodéputés : leurs votes et leurs mots.", "MPs, senators, MEPs: how they vote and what they say."],
       children: [
         { hi: true, href: "#/assemblee", match: /^#\/(assemblee(\/(\w{2,3}|composition|loyaute|themes))?$|circo\/)/, fr: "Les députés", en: "The MPs", desc: ["La carte, qui ils sont, comment ils votent, ce qu’ils disent", "The map, who they are, how they vote, what they say"] },
@@ -202,7 +202,7 @@ function sections(): Section[] {
       ],
     },
     {
-      key: "archives", icon: "archive", short: ["Données", "Data"], href: "#/resultats", match: /^#\/(resultats|histoire|presidentielle|chiffres)/, fr: "Données et archives", en: "Data & archives",
+      key: "archives", icon: "archive", short: ["Résultats", "Results"], href: "#/resultats", match: /^#\/(resultats|histoire|presidentielle|chiffres)/, fr: "Résultats et histoire", en: "Results & history",
       blurb: ["Chaque élection depuis 1848, et le pays en chiffres.", "Every election since 1848, and the country in numbers."],
       children: [
         { hi: true, href: "#/resultats", match: /^#\/(resultats(\/presidentielles)?$|histoire)/, fr: "Toutes les élections depuis 1848", en: "Every election since 1848", desc: ["Résultats, cartes, annonces filmées", "Results, maps, filmed announcements"] },

@@ -194,11 +194,8 @@
 .ed-week text { font: 700 10px var(--text); }
 .ed-week polyline { stroke-dasharray: 1; stroke-dashoffset: 0; }
 .ed.is-in .ed-week polyline { animation: ed-draw 1.1s ease-out backwards; }
-.ed.is-in .ed-card { animation: ed-rise 0.45s ease-out backwards; }
-.ed.is-in .ed-card:nth-child(2) { animation-delay: 0.08s; } .ed.is-in .ed-card:nth-child(3) { animation-delay: 0.16s; } .ed.is-in .ed-card:nth-child(4) { animation-delay: 0.24s; }
-.ed.is-in .ed-why ol > li { animation: ed-rise 0.45s ease-out backwards; animation-delay: 0.3s; }
+/* no per-section entrance (DESIGN.md, motion): the note's cards are simply there; only its week line draws in */
 @keyframes ed-draw { from { stroke-dashoffset: 1; } }
-@keyframes ed-rise { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .ed.is-in * { animation: none !important; } }
 @media (max-width: 760px) { .ed-body { grid-template-columns: 1fr; } .ed-k { font-size: 0.68rem; } }
 
@@ -222,10 +219,11 @@
 .ed-wk-go span { display: block; margin-top: 0.3rem; }
 .ed-wk-go:hover span, .ed-wk-go:focus-visible span { color: var(--ink); text-decoration: underline; }
 
-/* the quiz, beside the forecast, in the flag's red */
-/* the quiz is the third way in: outlined, not a second filled button competing with the race */
-.hday-doors a.hday-quiz { background: transparent; border-color: var(--split-red); color: var(--night-text); }
-.hday-doors a.hday-quiz:hover, .hday-doors a.hday-quiz:focus-visible { border-color: var(--night-text); }
+/* the quiz is the way in: the hero's one filled button; the race is a text link beside it */
+.hday-doors { align-items: center; }
+.hday-doors a.hday-race { border: 0; padding: 0.5rem 0.2rem; text-decoration: underline; text-underline-offset: 4px; color: var(--night-text); background: none; }
+.hday-doors a.hday-race:hover, .hday-doors a.hday-race:focus-visible { text-decoration-thickness: 2px; }
+.hday-quiz-why { margin: 0.5rem 0 0; font: 500 0.78rem/1.4 var(--mono); color: var(--night-text-2); max-width: 46ch; }
 /* the note of the day, boxed so it reads as its own piece */
 .hday-chart .ed { padding: 1.1rem 1.2rem calc(1.2rem + var(--box-bar-h)); margin-bottom: 1.2rem; } /* the box: overhaul.css */
 @media (max-width: 640px) { .hday-chart .ed { padding: 0.9rem 0.8rem calc(1rem + var(--box-bar-h)); } }
@@ -321,9 +319,7 @@
 .hday-map i.is-event { background: #f2c14e; }
 .hday-map-key { margin: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font: 500 0.7rem var(--mono); color: var(--night-text-3); }
 .hday-map-key i { margin-right: 0.4rem; vertical-align: -1px; }
-.hday-map-key i.is-trip { background: var(--night-text); animation: hday-blink 0.84s steps(2, end) infinite; }
-@keyframes hday-blink { 50% { opacity: 0.25; } }
-@media (prefers-reduced-motion: reduce) { .hday-map-key i.is-trip { animation: none; } }
+.hday-map-key i.is-trip { background: var(--night-text); }
 .hday-map.is-empty .hday-map-stage { display: none; }
 @media (max-width: 860px) { .hday-map-stage { height: 250px; } }
 @media (max-width: 520px) { .hday-map-head { flex-wrap: wrap; } .hday-map-tip { font-size: 0.7rem; max-width: calc(100% - 8px); overflow: hidden; text-overflow: ellipsis; } }
@@ -351,7 +347,7 @@
 /* four doors into the rest of the site, on one line under the opening (two by two on a tablet and on a phone, where
    only their titles show): the site's box, each with its pixel drawing on the paper it was drawn on. Like the note of the day, white
    paper in the light theme, the band's own ground in the dark one. */
-.hday-next { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin: 0 0 1.4rem; }
+.hday-next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 0 0 1.4rem; }
 .hday-next a { --box-line: var(--night-rule-2, #3a3f5a); --box-bg: color-mix(in srgb, var(--night-2) 88%, transparent); display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 0.85rem; padding: 0.5rem 0.8rem calc(0.5rem + var(--box-bar-h)) 0.5rem; color: var(--night-text); text-decoration: none;
   border: 1px solid var(--box-line); border-bottom: 0; background: var(--box-bar) left bottom / 100% var(--box-bar-h) no-repeat border-box, var(--box-bg); transition: background-size 0.15s var(--ease), border-color 0.15s; }
 .hday-next a:hover, .hday-next a:focus-visible { --box-bar-h: 7px; border-color: var(--night-text-3); }
@@ -368,7 +364,7 @@
   :root:not([data-theme]) .hday-next a { --box-line: #cfcabb; --box-bg: #fff; color: #0d0f1a; }
   :root:not([data-theme]) .hday-next-text > span { color: #474c56; }
 }
-@media (max-width: 1100px) { .hday-next { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .hday-next { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .hday-next { gap: 0.5rem; } .hday-next a { grid-template-columns: 1fr; align-content: start; gap: 0.45rem; padding: 0.45rem 0.45rem calc(0.6rem + var(--box-bar-h)); } .hday-next-art { height: 76px; } .hday-next b { font-size: 0.92rem; } .hday-next-text > span { display: none; } }
 
 /* widget: readers this week, the count as the headline */
@@ -402,7 +398,6 @@
 .ed-why > summary { cursor: pointer; font: 600 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-2); padding: 0.2rem 0; }
 .ed-why > summary:hover { color: var(--ink); }
 .ed-why[open] > summary { margin-bottom: 0.6rem; }
-.ed.is-in .ed-col li { animation: ed-rise 0.45s ease-out backwards; animation-delay: 0.2s; }
 @media (max-width: 640px) { .ed-days { grid-template-columns: 1fr; } .ed-surprise { grid-template-columns: 1fr; } }
 
 /* the note of the day as a ledger (src/views/edition.ts): labelled lines on the left, one table of polls and odds
@@ -454,7 +449,6 @@
 .ed-city a:hover, .ed-city a:focus-visible { text-decoration: underline; }
 .ed-city-name { font: 700 1.02rem var(--display); }
 .ed .ed-by { margin: 0; }
-.ed.is-in .lg-row { animation: ed-rise 0.45s ease-out backwards; }
 
 /* the debt since the reader arrived (views/economy.ts, mountDebtStrip): one box across the two widgets, the whole
    of it a link to the debt page */
@@ -616,7 +610,15 @@
 /* under the note of the day: how to come back to it */
 .ed-follow { margin: -0.6rem 0 1.4rem; font: 500 0.76rem/1.5 var(--mono); color: var(--night-text-3); }
 .ed-follow a { color: var(--night-text-2); display: inline-flex; align-items: center; min-height: 24px; }
-/* on the homepage the hero's "Suivre la présidentielle 2027" is the one filled button: the header's quiz steps back to
-   an outline there (it stays filled on every other page) */
-body:has(.page.home) .quiz-cta { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
-body:has(.page.home) .quiz-cta:hover { box-shadow: inset 0 0 0 2px currentColor, 3px 3px 0 0 var(--split-blue); }
+/* on the homepage the hero's quiz is the one filled button: the header's quiz button stays out there (it is on every
+   other page) */
+body:has(.page.home) .quiz-cta { display: none; }
+/* the homepage in three chapters: the race, you and your representatives, history and data */
+.hday-chapter { margin: 1.6rem 0 0.8rem; font: 600 0.78rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--night-text-2); }
+.hday-chapter:first-child { margin-top: 0.4rem; }
+.hday-chapter.is-paper { color: var(--ink-3); margin: 2.4rem 0 1rem; }
+/* the quiz in one question */
+.ed-teaser .qt-q { margin: 0; font: 800 clamp(1.15rem, 1rem + 0.6vw, 1.5rem)/1.2 var(--display); font-stretch: 85%; color: var(--ink); max-width: 46ch; }
+.ed-teaser .qt-go { margin: 0.2rem 0 0; }
+.ed-teaser .qt-cta { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; background: var(--ink); color: var(--paper); font: 700 0.92rem var(--text); text-decoration: none; }
+.ed-teaser .qt-cta:hover, .ed-teaser .qt-cta:focus-visible { background: var(--accent, var(--split-red)); }

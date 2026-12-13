@@ -128,6 +128,11 @@ same criteria for everyone.
    loads; pages cross over under a still masthead (View Transitions); figures count up, hemicycles fill group by
    group and word clouds fall into place the first time they come into view. Nothing waits hidden for an
    observer: content is complete at rest, and moments start only on screen, in under ~400 ms.
+   **One motion per screen, and it carries data.** On the homepage hero that motion is the map of the day: one slow
+   ring (every 2 s) around the place being shown, one tour of the day's places, then it rests. No ambient loops:
+   the pixel ocean behind the hero (`src/lib/ocean.ts`) is one still frame, and only the reader's circle opens on
+   hover; the fox (`src/lib/fox-pet.ts`) sits on the note of the day and blinks now and then (`CALM`). Loops pause
+   off screen; nothing blinks faster than once a second; under reduced motion nothing moves or blinks at all.
 6. **Phone first for data.** Charts switch to a narrower canvas below 640px so labels stay legible; maps
    size arrowheads in screen pixels; wide tables scroll inside their own box; tab rows scroll sideways.
    Nothing makes the page scroll horizontally at 375px.
