@@ -240,7 +240,19 @@ export function repairDosMojibake(s: string) {
  */
 const LIVE = /^\/data\/(markets\.json|weather\.json|polls\/|forecast\/|feed\/|news\/|daily\/|articles\/)/;
 const LIVE_BASE = "https://raw.githubusercontent.com/nicbay/ThirdEstate/main/public";
-export async function fetchJson<T>(url: string): Promise<T> {
+// Several parts of a page read the same live file (the note of the day and "what's new" both read today's edition and
+// its index): one request each per minute, shared. The files are read, never changed, by their readers.
+const liveInFlight = new Map<string, { at: number; p: Promise<unknown> }>();
+export function fetchJson<T>(url: string): Promise<T> {
+  if (!LIVE.test(url)) return fetchJsonOnce<T>(url);
+  const hit = liveInFlight.get(url);
+  if (hit && Date.now() - hit.at < 60000) return hit.p as Promise<T>;
+  const p = fetchJsonOnce<T>(url);
+  liveInFlight.set(url, { at: Date.now(), p });
+  p.catch(() => liveInFlight.delete(url));
+  return p;
+}
+async function fetchJsonOnce<T>(url: string): Promise<T> {
   if (import.meta.env.PROD && LIVE.test(url)) {
     try {
       const live = await fetch(`${LIVE_BASE}${url}`, { cache: "no-cache" });

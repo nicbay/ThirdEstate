@@ -77,7 +77,7 @@ Component behaviour follows the Astryx design system's specs (read through its M
   (Assemblée: the picked department) rises from the bottom over the map: peek / half / near-full snap points, slow
   drags settle on the nearest, flicks go to the next, Escape folds to the peek, the grab bar is a button. Steps, not
   springs; none under reduced motion. Desktop keeps the docked panel.
-- **Dark theme.** Follows the system; the masthead sun/moon button overrides it (`localStorage` `te-theme`, applied
+- **Dark theme.** Light is the default, whatever the system says; the masthead sun/moon button switches (`localStorage` `te-theme`, applied
   before paint by `public/theme-boot.js`). Only the paper side flips; night bands stay night. Party colours stay data,
   with one exception: RN's navy `#1c2c6c` lifts to `#6a78e0` so it stays legible on dark paper.
 - The sheet also carries the picked department on the **presidential results map** (`presidential.ts`, unpicking folds

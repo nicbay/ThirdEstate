@@ -58,7 +58,20 @@ export async function mountDayMap(fig: HTMLElement) {
   const ctx = canvas?.getContext("2d");
   if (!stage || !canvas || !list || !key || !ctx) return;
   const day = parisDay();
-  const agenda = await fetchJson<Agenda>(`/data/daily/agenda/${day}.json`).catch(() => null);
+  let agenda = await fetchJson<Agenda>(`/data/daily/agenda/${day}.json`).catch(() => null);
+  // today's agenda not out yet (or not checked): the latest checked one of the last three days lends its coming trips,
+  // those still ahead, so the map is never an empty France; its own day's lines are not today's and stay out
+  let lent: string | null = null;
+  if (!agenda?.checked) {
+    for (let back = 1; back <= 3 && !lent; back++) {
+      const d = new Date(Date.parse(`${day}T12:00:00Z`) - back * 86400000).toISOString().slice(0, 10);
+      const older = await fetchJson<Agenda>(`/data/daily/agenda/${d}.json`).catch(() => null);
+      if (!older?.checked) continue;
+      const ahead = (older.upcoming ?? []).filter((l) => (l.date ?? "") >= day);
+      agenda = { date: older.date, checked: true, trips: ahead.filter((l) => l.date === day), events: [], upcoming: ahead.filter((l) => l.date !== day) };
+      lent = older.date;
+    }
+  }
   if (!document.body.contains(fig)) return;
   const ok = !!agenda?.checked;
   const fr = getLang() === "fr";
@@ -113,6 +126,7 @@ export async function mountDayMap(fig: HTMLElement) {
         return `<li${i >= 0 ? ` data-i="${i}" tabindex="0"` : ""} style="--c:${esc(c)}"><i class="is-${kind}" aria-hidden="true"></i><span class="hday-map-what">${kind === "next" ? `<span class="hday-map-day">${esc(dayName(l.date!))}</span> ` : ""}${kind !== "event" ? `<b>${esc(meta(l.name!).surname)}</b> · ` : ""}${esc(placeOf(l))}${l.time ? ` · ${esc(when(l.time))}` : ""} — ${esc(L(l.fr, l.en))}</span> <a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">${esc(l.outlet)}</a></li>`;
       }).join("")
       : `<li class="hday-map-none">${none}</li>`;
+    if (lent) list.insertAdjacentHTML("afterbegin", `<li class="hday-map-none">${esc(L(`L’agenda du jour paraît vers 7 h ; en attendant, celui du ${new Date(`${lent}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" })}.`, `Today’s agenda comes out around 7 a.m.; meanwhile, the one from ${new Date(`${lent}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })}.`))}</li>`);
     key.innerHTML = mode === "today"
       ? `<span><i class="is-trip" aria-hidden="true"></i>${L("clignotant : en déplacement", "blinking: on a trip")}</span><span><i class="is-event" aria-hidden="true"></i>${L("fixe : rendez-vous connu", "solid: known event")}</span>`
       : `<span><i class="is-next" aria-hidden="true"></i>${L("contour : annoncé dans les 7 jours", "outline: announced for the next 7 days")}</span>`;
@@ -147,7 +161,8 @@ export async function mountDayMap(fig: HTMLElement) {
       let lx = left + (X + 3) * PX, ly = top + (Y - 3) * PX;
       const lw = s.offsetWidth;
       if (lx + lw > w) lx = left + (X - 3) * PX - lw;
-      while (placed.some((q) => Math.abs(q.y - ly) < 14 && lx < q.x + q.w && q.x < lx + lw)) ly += 14;
+      const lh = (s.offsetHeight || 12) + 3;
+      while (placed.some((q) => Math.abs(q.y - ly) < lh && lx < q.x + q.w + 4 && q.x < lx + lw + 4)) ly += lh;
       placed.push({ x: lx, y: ly, w: lw });
       s.style.transform = `translate(${Math.round(lx)}px, ${Math.round(ly)}px)`;
     }

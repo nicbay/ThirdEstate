@@ -40,20 +40,19 @@ export async function mountDayUpdates(box: HTMLElement) {
     ? newProgs.map((u) => `<a href="#/programmes/${esc(u.slug)}"><b>${esc(u.candidate)}</b></a>${L(" : ", ": ")}${esc(L(u.fr, u.en))} <span class="du-d">${esc(short(u.date))}</span>${u.url ? ` <a class="du-src" href="${esc(safeUrl(u.url))}" target="_blank" rel="noopener">${L("source", "source")}</a>` : ""}`).join("<br>")
     : `${L("Rien de nouveau cette semaine", "Nothing new this week")} · <a href="#/programmes">${L("Les programmes", "The programs")}</a>`;
 
-  // ---- the day's events: the main French story, and the surprise of the day when there is one
+  // ---- the day's surprise, when there is one (the main French story is already the note of the day's headline, just
+  // below: not said twice)
   const ev: string[] = [];
-  const fra = ed?.ledger?.france;
-  if (fra?.title) ev.push(fra.link ? `<a href="${esc(safeUrl(fra.link))}" target="_blank" rel="noopener">${esc(fra.title)}</a>` : esc(fra.title));
   const s = ed?.insight?.surprise;
   if (s) ev.push(esc(L(s.fr, s.en)));
   const evHtml = ev.length ? ev.join("<br>") : L("Rien de marquant pour l’instant", "Nothing major so far");
 
-  const row = (k: string, on: boolean, html: string) => `<li class="${on ? "is-new" : ""}"><span class="du-k">${k}</span><span class="du-v">${html}</span></li>`;
+  // only the rows with something new: a box that opens on "nothing new" tells a first-time reader the site is quiet.
+  // Nothing new at all: the box stays out, and the note of the day leads.
+  const row = (k: string, on: boolean, html: string) => (on ? `<li class="is-new"><span class="du-k">${k}</span><span class="du-v">${html}</span></li>` : "");
+  const rows = row(L("Sondages", "Polls"), fresh.length > 0, pollsHtml) + row(L("Programmes", "Programs"), newProgs.length > 0, progHtml) + row(L("La surprise du jour", "Today’s surprise"), ev.length > 0, evHtml);
+  if (!rows) { box.hidden = true; return; }
   box.innerHTML = `
     <div class="ed-nav"><span></span><p class="ed-k"><b>${L("Du nouveau aujourd’hui", "What’s new today")}</b><span>${esc(fmtDate(new Date().toISOString()))}</span></p><span></span></div>
-    <ul class="du-list">
-      ${row(L("Sondages", "Polls"), fresh.length > 0, pollsHtml)}
-      ${row(L("Programmes", "Programs"), newProgs.length > 0, progHtml)}
-      ${row(L("À la une", "Top story"), ev.length > 0, evHtml)}
-    </ul>`;
+    <ul class="du-list">${rows}</ul>`;
 }

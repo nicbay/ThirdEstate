@@ -244,6 +244,7 @@ footer .brand .fox { width: 64px; height: 64px; }
 .foot-map > .foot-wide { grid-column: 1 / -1; }
 .foot-cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1rem 1.6rem; }
 .foot-cols > div { display: grid; gap: 0.4rem; align-content: start; }
+.foot-cols > div > a { display: inline-flex; align-items: center; min-height: 24px; } /* tap targets: 24px at least (WCAG 2.5.8) */
 .foot-g { font: 600 0.72rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--night-text-3); }
 .foot-quote { border-left: 4px solid var(--split-blue); padding-left: 0.8rem; }
 

@@ -266,7 +266,7 @@
 .ed-week { max-height: 110px; }
 
 /* the headline with the countdown beside it (the date line above it is gone) */
-.hday-titlerow { display: grid; grid-template-columns: minmax(0, auto) auto; justify-content: start; align-items: end; gap: 0.6rem 1.4rem; margin: 0.3rem 0 0.8rem; }
+.hday-titlerow { display: grid; grid-template-columns: minmax(0, auto) auto; justify-content: start; align-items: start; gap: 0.6rem 1.4rem; margin: 0.3rem 0 0.8rem; }
 .hday .hday-titlerow h1 { margin: 0; }
 .hday-count { margin: 0; display: grid; justify-items: start; gap: 0.15rem; padding-left: 1rem; border-left: 1px solid var(--night-rule-2, #3a3f5a); }
 .hday-count b { font: 800 clamp(2.6rem, 1.8rem + 2.6vw, 4rem)/0.9 var(--display); font-stretch: 78%; color: var(--night-text); font-variant-numeric: tabular-nums; }
@@ -295,11 +295,11 @@
 .hday-map { margin: 0; display: grid; gap: 0.55rem; min-width: 0; }
 .hday-map-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--night-rule-2, #3a3f5a); font: 500 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--night-text-2); }
 .hday-map-views { display: flex; gap: 0.25rem; }
-.hday-map-views button { padding: 0.2rem 0.5rem; font: 600 0.7rem var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--night-text-2); background: none; border: 1px solid var(--night-rule-2, #3a3f5a); cursor: pointer; white-space: nowrap; }
+.hday-map-views button { min-height: 24px; padding: 0.2rem 0.5rem; font: 600 0.7rem var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--night-text-2); background: none; border: 1px solid var(--night-rule-2, #3a3f5a); cursor: pointer; white-space: nowrap; }
 .hday-map-views button[aria-pressed="true"] { color: var(--night); background: var(--night-text); border-color: var(--night-text); }
 .hday-map-views button:hover, .hday-map-views button:focus-visible { border-color: var(--night-text); }
 .hday-map-views time { font: inherit; }
-.hday-map-drom { position: absolute; left: 0; top: 0; font: 500 0.62rem/1 var(--mono); color: var(--night-text-3); pointer-events: none; }
+.hday-map-drom { position: absolute; left: 0; top: 0; font: 500 0.6875rem/1 var(--mono); color: var(--night-text-3); pointer-events: none; }
 .hday-map-day { font: 600 0.72rem var(--mono); color: var(--night-text-2); text-transform: uppercase; }
 .hday-map i.is-next { box-sizing: border-box; background: none; border: 2px solid var(--c, var(--night-text)); }
 .hday-map-stage { position: relative; height: clamp(260px, 24vw, 330px); overflow: hidden; }
@@ -313,7 +313,7 @@
 .hday-map-list li:focus-visible { outline: 2px solid var(--night-text); outline-offset: 1px; }
 .hday-map-list .hday-map-what { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hday-map-list b { color: var(--c); }
-.hday-map-list a { flex: none; font: 500 0.72rem var(--mono); color: var(--night-text-3); }
+.hday-map-list a { flex: none; display: inline-flex; align-items: center; min-height: 24px; font: 500 0.72rem var(--mono); color: var(--night-text-3); }
 .hday-map-list a:hover, .hday-map-list a:focus-visible { color: var(--night-text); }
 .hday-map-none { color: var(--night-text-3); font: 500 0.8rem var(--mono); }
 .hday-map i { flex: none; display: inline-block; width: 8px; height: 8px; }
@@ -412,7 +412,7 @@
 .lg { display: grid; min-width: 0; }
 .lg-row { display: grid; grid-template-columns: 6.8rem minmax(0, 1fr); gap: 0.2rem 0.9rem; padding: 0.65rem 0; border-top: 1px solid var(--rule); }
 .lg-row:first-child { border-top: 2px solid var(--ink); }
-.lg-k { font: 400 0.6875rem/1.6 var(--pixel); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); padding-top: 0.2rem; }
+.lg-k { font: 600 0.6875rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); padding-top: 0.2rem; }
 .lg-row.is-te .lg-k { color: var(--split-red); }
 /* our take can run to a few paragraphs, across the full width of the note */
 .lg-row.is-te .lg-b { max-width: none; }
@@ -601,3 +601,22 @@
    (src/lib/town-strip.ts sets its size), so it is never smoothed. */
 .town-strip { line-height: 0; overflow: hidden; display: flex; justify-content: center; pointer-events: none; }
 .town-strip canvas { display: block; flex: none; image-rendering: pixelated; image-rendering: crisp-edges; }
+
+/* phones: the map list's lines wrap instead of ending in "…" (the what and where are the point of the map) */
+@media (max-width: 520px) {
+  .hday-map-list { max-height: 14em; }
+  .hday-map-list li { flex-wrap: wrap; }
+  .hday-map-list .hday-map-what { white-space: normal; overflow: visible; flex-basis: calc(100% - 1.2rem); }
+  .hday-map-list a { margin-left: 1.2rem; }
+}
+/* the daily promise under the trust line: what comes each morning, one click from the note */
+.hday-daily { margin: 0.35rem 0 0; }
+.hday-daily .linkish { min-height: 24px; padding: 0; font: 500 0.8rem/1.4 var(--mono); color: var(--night-text-2); text-align: left; }
+.hday-daily .linkish:hover, .hday-daily .linkish:focus-visible { color: var(--night-text); text-decoration: underline; }
+/* under the note of the day: how to come back to it */
+.ed-follow { margin: -0.6rem 0 1.4rem; font: 500 0.76rem/1.5 var(--mono); color: var(--night-text-3); }
+.ed-follow a { color: var(--night-text-2); display: inline-flex; align-items: center; min-height: 24px; }
+/* on the homepage the hero's "Suivre la présidentielle 2027" is the one filled button: the header's quiz steps back to
+   an outline there (it stays filled on every other page) */
+body:has(.page.home) .quiz-cta { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+body:has(.page.home) .quiz-cta:hover { box-shadow: inset 0 0 0 2px currentColor, 3px 3px 0 0 var(--split-blue); }

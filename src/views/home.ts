@@ -33,6 +33,7 @@ export async function renderHome(app: HTMLElement) {
           ${townLine()}
           <div class="ed-wrap"><div class="ed-perch"></div>
           <section id="edition" class="ed" aria-label="${L("L’édition du jour", "The day’s edition")}"></section></div>
+          <p class="ed-follow">${L("Une nouvelle note chaque matin vers 7 h", "A new note every morning around 7 a.m.")} · <a href="#/articles">${L("Les articles", "The articles")}</a> · <a href="/articles/feed.xml">${L("Flux RSS", "RSS feed")}</a></p>
           <section class="ed ed-pollbox" aria-labelledby="ed-pollbox-k" aria-busy="true">
             <div class="ed-nav"><span></span><p class="ed-k" id="ed-pollbox-k"><b>${L("Les sondages", "The polls")}</b><span id="pollbox-date"></span></p><span></span></div>
             <div id="trend" class="reveal is-waiting"><p class="hday-small hday-wait">${L("Chargement des sondages…", "Loading the polls…")}</p></div>
@@ -58,11 +59,21 @@ export async function renderHome(app: HTMLElement) {
   const perch = app.querySelector<HTMLElement>(".ed-perch");
   if (perch) mountFox(perch);
   if (home?.code) void drawMine(app.querySelector<HTMLElement>("#mine")!, home.code, home.commune ?? home.code);
-  // the polls next; the maps and the debt strip once the browser is free (they sit lower down)
+  // the polls next; the town's drawing, the maps and the debt strip only when the reader comes near them (they sit
+  // lower down, and the maps' outlines and the shift data are the page's heaviest files)
   void drawPolls(app);
-  const later = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => void }).requestIdleCallback;
-  const rest = () => { if (!document.body.contains(app.querySelector(".hday"))) return; void drawWidgets(app); void drawTown(app); void import("./economy").then((m) => m.mountDebtStrip(app.querySelector<HTMLElement>("#home-debt")!)).catch(() => {}); };
-  if (later) later(rest, { timeout: 1500 }); else setTimeout(rest, 300);
+  const alive = () => document.body.contains(app.querySelector(".hday"));
+  whenNear(app.querySelector("#town-strip"), () => { if (alive()) void drawTown(app); });
+  whenNear(app.querySelector("#hw-row"), () => { if (alive()) void drawWidgets(app); });
+  whenNear(app.querySelector("#home-debt"), () => { if (alive()) void import("./economy").then((m) => m.mountDebtStrip(app.querySelector<HTMLElement>("#home-debt")!)).catch(() => {}); });
+}
+
+/** Runs `go` once `el` comes within a screen of the viewport (at once without IntersectionObserver). */
+function whenNear(el: Element | null, go: () => void) {
+  if (!el) return;
+  if (!("IntersectionObserver" in window)) { go(); return; }
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "100% 0px" });
+  io.observe(el);
 }
 
 /** The poll average carried forward to the first round, the forecast line under it, and the method folded below. */

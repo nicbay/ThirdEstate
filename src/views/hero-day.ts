@@ -33,6 +33,8 @@ export function forecastLine(fc: Forecast, base?: Forecast) {
 }
 
 const DAY = 86400000;
+/** The readers' map shows from this many readers (this week, or online now without the weekly figure). */
+const READERS_MIN = 5;
 const today = () => new Date().toISOString().slice(0, 10);
 
 /** The reader's town in the town card, under its drawing: its name and MP, or the call to claim one. */
@@ -74,6 +76,7 @@ export function heroHead() {
         <a href="#/2027" data-cta="race">${L("Suivre la présidentielle 2027", "Follow the 2027 election")}</a><a class="hday-quiz" href="#/quiz" data-cta="quiz">${L("Faire le quiz · 3 min", "Take the quiz · 3 min")}</a>
       </nav>
       <p class="hday-trust"><a href="#/sources">${L("Sources publiques et méthode", "Public sources and method")}</a><span id="hday-fresh"></span></p>
+      <p class="hday-daily"><button type="button" class="linkish" data-go="edition" data-cta="daily_note">${L("Chaque matin vers 7 h : la note du jour et l’agenda des candidats", "Every morning around 7 a.m.: the note of the day and the candidates’ agenda")} <span aria-hidden="true">↓</span></button></p>
     </div>
     <figure class="hday-map" aria-labelledby="hday-map-k">
       <figcaption class="hday-map-head"><span id="hday-map-k">${L("Où sont les candidats", "Where the candidates are")}</span><span class="hday-map-views" role="group" aria-label="${L("Période", "Period")}"><button type="button" data-view="today" aria-pressed="true">${L("Aujourd’hui", "Today")} <time datetime="${today()}">${new Date().toLocaleDateString(L("fr-FR", "en-GB"), { day: "numeric", month: "short", timeZone: "Europe/Paris" })}</time></button><button type="button" data-view="next" aria-pressed="false">${L("Prochains jours", "Next days")}</button></span></figcaption>
@@ -122,6 +125,7 @@ export function startHead(root: HTMLElement) {
     if (act === "forget") { setHome(null); open(); }
   });
   root.querySelector(".hday")?.addEventListener("click", (e) => {
+    if ((e.target as Element).closest("[data-go='edition']")) root.querySelector<HTMLElement>(".ed-wrap")?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     const cta = (e.target as Element).closest<HTMLElement>("[data-cta]")?.dataset.cta;
     if (cta) track("primary_cta_click", { action: cta });
   });
@@ -140,7 +144,8 @@ export async function heroWidgets() {
 
   const pair = shifts?.pairs.filter((p) => p.level === "district").at(-1);
   // widget 1: who is reading right now, department by department, and the towns readers marked as theirs
-  const parliamentHtml = `<section class="hw hw-live" aria-labelledby="hw-live">
+  // shown once there are enough readers to say something (five): "1 reader" and an empty map read as an empty room
+  const parliamentHtml = `<section class="hw hw-live" aria-labelledby="hw-live" hidden>
     <div class="hw-head"><span class="hero-kicker">${L("Cette semaine", "This week")}</span><b id="hw-live"><span class="hw-count" id="wk-n">…</span> <span id="wk-what">${L("lecteurs de Third Estate", "Third Estate readers")}</span></b><span id="live-sum"><i class="live-dot" aria-hidden="true"></i>${L("Connexion…", "Connecting…")}</span></div>
     <figure class="hw-fig"><svg id="live-map" viewBox="0 0 600 580" role="img" aria-label="${L("Lecteurs par département", "Readers by department")}"></svg>
       <figcaption><p class="live-k">${L("Communes revendiquées par les lecteurs en ligne", "Towns claimed by readers online")}</p><ul class="live-towns" id="live-towns"></ul>
@@ -210,6 +215,7 @@ export async function heroWidgets() {
       void weeklyReaders().catch(() => null).then((w) => {
         if (!w || !document.body.contains(liveSvg)) return;
         week = w;
+        if (w.readers >= READERS_MIN) liveSvg.closest<HTMLElement>(".hw-live")?.removeAttribute("hidden");
         paintNow();
         nEl.textContent = w.readers.toLocaleString(fr ? "fr-FR" : "en-GB");
         const d = w.deps.size;
@@ -222,16 +228,18 @@ export async function heroWidgets() {
         if (!document.body.contains(liveSvg)) return off();
         live = counts;
         // no weekly figure (no backend, or the migration not applied yet): the headline counts readers online now
-        if (!week) { nEl.textContent = String(total); whatEl.textContent = L(total > 1 ? "lecteurs en ce moment" : "lecteur en ce moment", total > 1 ? "readers right now" : "reader right now"); }
+        if (!week) { nEl.textContent = String(total); whatEl.textContent = L(total > 1 ? "lecteurs en ce moment" : "lecteur en ce moment", total > 1 ? "readers right now" : "reader right now"); if (total >= READERS_MIN) liveSvg.closest<HTMLElement>(".hw-live")?.removeAttribute("hidden"); }
         shade();
         // a soft ping on every department with readers
         root.querySelector("#live-pings")!.innerHTML = [...counts].map(([d]) => { const c = centre.get(d); return c ? `<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="5" class="live-ping"/>` : ""; }).join("");
         liveTotal = total;
         paintNow();
         const list = [...towns].sort((a, b) => b[1].n - a[1].n).slice(0, 8);
-        root.querySelector("#live-towns")!.innerHTML = list.length
-          ? list.map(([code, t]) => `<li><a href="#/ville/${code}">${esc(t.name)}</a>${t.n > 1 ? ` <b>${t.n}</b>` : ""}</li>`).join("")
-          : `<li class="muted">${L("Aucune pour l’instant.", "None yet.")}</li>`;
+        // the claimed towns, when there are some (no "none yet" line)
+        const townsEl = root.querySelector<HTMLElement>("#live-towns")!;
+        townsEl.innerHTML = list.map(([code, t]) => `<li><a href="#/ville/${code}">${esc(t.name)}</a>${t.n > 1 ? ` <b>${t.n}</b>` : ""}</li>`).join("");
+        townsEl.hidden = !list.length;
+        (townsEl.previousElementSibling as HTMLElement | null)?.toggleAttribute("hidden", !list.length);
       });
     }
     const svg = root.querySelector<SVGSVGElement>("#hday-arrows");
