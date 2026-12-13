@@ -11,6 +11,7 @@
 .vf-head h2 span { font-weight: 600; color: var(--ink-3); font-size: 0.9rem; }
 .vf-kicker { margin: 0; font: 500 0.74rem var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); }
 .vf-draft { color: #b86a10; font-weight: 700; }
+.vf-draft-note { border-left: 3px solid #b86a10; background: var(--paper-2, rgba(184,106,16,.07)); padding: .6rem .9rem; margin: 1rem 0; font-size: .95rem; }
 .vf-replay { display: inline-flex; align-items: center; min-height: 24px; font: 600 0.82rem var(--text); }
 .vf-claims { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 1rem; }
 .vf-claim { padding-top: 0.8rem; border-top: 1px dashed var(--rule-2); }

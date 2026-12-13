@@ -15,8 +15,8 @@ and otherwise against public sources actually opened.
 
 ## Review before publishing
 
-Every new file has `"reviewed": false`. The site shows unreviewed checks only on the beta site and on a local build,
-marked « à relire »; production shows only files with `"reviewed": true`, set by the editor after reading them.
+Every new file has `"reviewed": false`. The site shows every check, and marks unreviewed ones « provisoire »
+(with a note at the top of the page) until the editor sets `"reviewed": true` after reading them.
 
 ## Rules
 
