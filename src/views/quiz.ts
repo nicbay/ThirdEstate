@@ -65,16 +65,15 @@ const VAL: Record<Pos, number> = { P: 1, A: 0, C: -1 };
 // subjects leaves the score; "I don't know enough" halves its weight. The order is the share code's: append only.
 type Eff = "full" | "half" | "out" | "unsure";
 interface Why { id: string; eff: Eff; agree?: [string, string]; disagree?: [string, string]; concern?: [string, string] }
+// The same families of reasons on both sides (principle, fairness, results; then cost, timing, method), so no camp
+// gets words the other lacks, and none assumes the question proposes state action.
 const WHY: Why[] = [
   { id: "principe", eff: "full", agree: ["Sur le principe", "On principle"], disagree: ["Sur le principe", "On principle"] },
-  { id: "efficacite", eff: "full", agree: ["Pour l’efficacité", "Because it works"] },
-  { id: "justice", eff: "full", agree: ["Pour la justice", "For fairness"] },
+  { id: "justice", eff: "full", agree: ["C’est plus juste", "It is fairer"], disagree: ["C’est injuste", "It is unfair"] },
+  { id: "efficacite", eff: "full", agree: ["Ça marchera", "It will work"], disagree: ["Ça ne marchera pas", "It won’t work"] },
   { id: "cout", eff: "half", agree: ["À condition d’en voir le coût", "Provided the cost is shown"], disagree: ["Pas à ce coût", "Not at this cost"] },
   { id: "tard", eff: "half", agree: ["Mais pas tout de suite", "But not right away"], disagree: ["Pas maintenant", "Not now"] },
-  { id: "faute", eff: "half", agree: ["Faute de mieux", "For lack of better"] },
-  { id: "methode", eff: "half", disagree: ["Pas comme ça", "Not this way"] },
-  { id: "inefficace", eff: "full", disagree: ["Ça ne marchera pas", "It won’t work"] },
-  { id: "etat", eff: "full", disagree: ["Ce n’est pas à l’État de le faire", "Not the State’s job"] },
+  { id: "methode", eff: "half", agree: ["Sur le fond, pas la méthode", "The aim, not the method"], disagree: ["Pas comme ça", "Not this way"] },
   { id: "orientee", eff: "out", concern: ["La question est orientée", "The question is loaded"] },
   { id: "contexte", eff: "out", concern: ["Il manque du contexte", "Context is missing"] },
   { id: "deux", eff: "out", concern: ["Elle mélange deux sujets", "It mixes two issues"] },
@@ -527,11 +526,11 @@ function draw(stage: HTMLElement, d: QuizData, dir: 1 | -1) {
         ${isVote ? opt("P", 1, L("Pour", "For"), "✓") + opt("C", 2, L("Contre", "Against"), "✕") + opt("A", 3, L("Abstention", "Abstain"), "–")
           : opt("P", 1, L("D’accord", "Agree"), "✓") + opt("C", 2, L("Pas d’accord", "Disagree"), "✕")}
       </div>
-      <div class="qz-why" hidden></div>
+      <div class="qz-why" hidden aria-live="polite"></div>
       <div class="qz-foot">
         <button type="button" class="qz-weight" aria-pressed="false"><span aria-hidden="true">★</span> ${L("C’est très important pour moi", "This matters a lot to me")} <kbd aria-hidden="true">I</kbd></button>
         <button type="button" class="qz-skip">${L("Sans avis · passer", "No opinion · skip")} <kbd aria-hidden="true">0</kbd></button>
-        <button type="button" class="qz-flagq linkish">${L("Un problème avec cette question ?", "A problem with this question?")}</button>
+        <button type="button" class="qz-flagq linkish" aria-expanded="false">${L("Un problème avec cette question ?", "A problem with this question?")}</button>
       </div>`;
 
   // the "important" toggle applies to the answer about to be given, or to the one already there
@@ -559,17 +558,22 @@ function draw(stage: HTMLElement, d: QuizData, dir: 1 | -1) {
       if (cur.r) next(260);
     }));
     whyBox.querySelector(".qz-next")!.addEventListener("click", () => { if (!busy) next(0); });
+    // the keyboard lands on "next": Enter moves on, Tab goes back to the reasons
+    card.querySelector(".qz-flagq")!.setAttribute("aria-expanded", "false");
+    whyBox.querySelector<HTMLElement>(".qz-next")!.focus({ preventScroll: true });
   };
   // a problem with the question itself: it leaves the score (or counts for half when the reader doesn't know the
   // subject well enough), and the editors get an anonymous count of which question and what kind of problem
   const showConcern = () => {
     whyBox.hidden = false;
-    whyBox.innerHTML = `<p class="qz-why-k">${L("Qu’est-ce qui ne va pas ?", "What is wrong with it?")} <span>${L("La question sortira de votre calcul. Nous relisons les questions signalées.", "The question leaves your score. We review flagged questions.")}</span></p>
+    whyBox.innerHTML = `<p class="qz-why-k">${L("Qu’est-ce qui ne va pas ?", "What is wrong with it?")} <span>${L("Une question orientée, incomplète ou double sort de votre calcul ; « je ne connais pas assez » la fait compter pour moitié. Votre réponse est gardée : répondez à nouveau pour annuler. Nous relisons les questions signalées.", "A loaded, incomplete or double question leaves your score; “I don’t know enough” makes it count for half. Your answer is kept: answer again to undo. We review flagged questions.")}</span></p>
       <div class="qz-chips" role="group" aria-label="${L("Le problème", "The problem")}">${chips(WHY.filter((w) => w.concern), "concern", s.a.get(q.key)?.r)}</div>`;
+    card.querySelector(".qz-flagq")!.setAttribute("aria-expanded", "true");
+    whyBox.querySelector<HTMLElement>(".qz-chip")!.focus({ preventScroll: true });
     whyBox.querySelectorAll<HTMLButtonElement>(".qz-chip").forEach((b) => b.addEventListener("click", () => {
       if (busy) return;
       const cur = s.a.get(q.key), r = b.dataset.why!;
-      s.a.set(q.key, cur && r === "connais" && cur.p !== "X" ? { ...cur, r } : { p: cur && r === "connais" ? cur.p : "X", w: false, r });
+      s.a.set(q.key, cur ? { ...cur, r } : { p: "X", w: false, r });
       whyBox.querySelectorAll(".qz-chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       track("quiz_concern", { q: idOf(d, q.key).toLowerCase(), why: r });
       next(320);
@@ -595,7 +599,7 @@ function draw(stage: HTMLElement, d: QuizData, dir: 1 | -1) {
     else if (e.key === "2") pick("C");
     else if (e.key === "3") pick("A");
     else if (e.key === "0") skip();
-    else if ((e.key === "Enter" && !(e.target as HTMLElement | null)?.closest?.("button, a")) || e.key === "ArrowRight") { if (s.a.has(q.key)) next(0); else skip(); }
+    else if ((e.key === "Enter" && !(e.target as HTMLElement | null)?.closest?.("button, a")) || e.key === "ArrowRight") { if (s.a.has(q.key)) next(0); else if (e.key === "ArrowRight") skip(); else return; }
     else if (e.key === "i" || e.key === "I" || e.key === "*") toggleW();
     else if (e.key === "ArrowLeft" && s.step > 0) go(stage, d, -1);
     else return;
@@ -983,6 +987,7 @@ function methodNote(d: QuizData) {
         `<b>The draw.</b> Each run draws its questions at random. The express version asks ${nShort}: ${SHORT_V} votes (of sixteen random draws, the one that best tells the candidates apart) and ${SHORT_M} measures, one from a candidate drawn in each quarter of the left–right range. The complete version asks ${nLong}: ${LONG_V} votes and ${PER_CAND} measures from every candidate. The order is random too; a run opens on a well-known vote and avoids the same subject twice in a row.`)}</p>
       <p>${L(`<b>Le calcul.</b> Sur un vote : 1 point si votre position est celle du groupe du candidat, ½ si l’un de vous s’abstient, 0 si elles s’opposent. Sur une mesure du candidat : 1 si vous êtes d’accord, 0 sinon. Une question marquée « très importante » compte double. Dans la version complète, où chaque candidat a le même nombre de mesures, une mesure compte deux fois plus qu’un vote de son groupe, parce que c’est son propre engagement ; dans la version express, où seuls ${SHORT_M} candidats en ont une, elle compte comme un vote. Le score est la part d’accord ainsi pondérée, avec un demi-point neutre ; il faut au moins ${MIN_COMPARED} questions comparables pour être classé. Un « point de rupture » est un désaccord complet sur une question que vous avez marquée très importante. Les députés et les groupes sont classés sur les seuls votes.`,
         `<b>The scoring.</b> On a vote: 1 point if your position is that of the candidate’s group, ½ if one of you abstains, 0 if opposite. On one of the candidate’s measures: 1 if you agree, 0 if not. A question marked “very important” counts double. In the complete version, where every candidate has the same number of measures, a measure counts double a vote of their group, because it is their own commitment; in the express version, where only ${SHORT_M} candidates have one, it counts as one vote. The score is that weighted share of agreement, with a neutral half-point; at least ${MIN_COMPARED} comparable questions are needed to be ranked. A “deal breaker” is a complete disagreement on a question you marked very important. MPs and groups are ranked on the votes alone.`)}</p>
+      <p>${L("<b>Pourquoi, et les questions signalées.</b> Après « D’accord » ou « Pas d’accord », vous pouvez dire pourquoi. Une raison de principe, de justice ou d’efficacité compte pleinement ; une réserve sur le coût, le calendrier ou la méthode fait compter la réponse pour moitié (à mi-chemin entre votre position et l’abstention), et vous déplace deux fois moins sur l’axe. Une question que vous signalez comme orientée, incomplète ou mêlant deux sujets sort de votre calcul ; « je ne connais pas assez le sujet » la fait compter pour moitié. Seul un décompte anonyme (quelle question, quel problème, jamais votre réponse) nous parvient, pour relire les questions signalées.", "<b>Why, and flagged questions.</b> After “Agree” or “Disagree” you may say why. A reason of principle, fairness or results counts in full; a reservation about the cost, the timing or the method makes the answer count for half (halfway between your position and abstaining), and moves you half as far on the axis. A question you flag as loaded, incomplete or mixing two subjects leaves your score; “I don’t know the subject well enough” makes it count for half. Only an anonymous count (which question, what problem, never your answer) reaches us, so we can review flagged questions.")}</p>
       <p>${L(`<b>Les limites.</b> Un candidat n’est pas son groupe parlementaire : les votes sont ceux des députés de son parti, ou des groupes les plus proches quand il n’en a pas, ce qui est signalé. La version express est un premier aperçu : ${nShort} questions classent moins sûrement que ${nLong}, et deux tirages peuvent donner des classements voisins mais différents. Quelques dizaines de questions ne résument ni un programme ni une personne ; les programmes évoluent pendant la campagne. Sur une motion de censure seuls les votes pour existent : un député en fonction qui n’a pas voté pour est compté contre. Ce n’est ni un sondage ni une consigne de vote.`,
         `<b>Limits.</b> A candidate is not their parliamentary group: the votes are those of their party’s MPs, or of the nearest groups when it has none, which is flagged. The express version is a first look: ${nShort} questions rank less reliably than ${nLong}, and two draws can give close but different rankings. A few dozen questions sum up neither a program nor a person; programs change during the campaign. On a censure motion only votes for exist: a sitting MP who did not vote for it counts as against. This is neither a poll nor voting advice.`)}</p>
       <p>${L("<b>Vos réponses</b> ne quittent pas votre navigateur : tout est calculé sur votre appareil, rien n’est envoyé. Une partie en cours est gardée dans cet onglet seulement, pour survivre à un rechargement, et effacée dès qu’elle est finie. Le lien de partage contient vos réponses, codées dans l’adresse après le #, que les navigateurs ne transmettent pas aux serveurs.", "<b>Your answers</b> never leave your browser: everything is computed on your device, nothing is sent. A run in progress is kept in this tab only, to survive a reload, and erased as soon as it is finished. The share link holds your answers, encoded in the address after the #, which browsers do not send to servers.")}</p>
