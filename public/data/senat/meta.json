@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-12T22:17:30.297Z",
+ "syncedAt": "2026-12-13T21:44:28.159Z",
  "firstSession": "2023-2024",
  "sources": {
   "api": "https://www.senat.fr/api-senat/senateurs.json",
@@ -38,7 +38,7 @@
   "votes": {
    "listed": 1182,
    "written": 1182,
-   "fetchedThisRun": 83,
+   "fetchedThisRun": 62,
    "failed": [],
    "noNominativeList": [
     "2023-100",
@@ -579,23 +579,6 @@
     "positions": "dropped"
    },
    {
-    "id": "2023-99",
-    "published": {
-     "pour": 341,
-     "contre": 0,
-     "abstention": 0,
-     "nppv": 7
-    },
-    "nominative": {
-     "P": 103,
-     "C": 228,
-     "A": 10,
-     "N": 7
-    },
-    "gap": 476,
-    "positions": "dropped"
-   },
-   {
     "id": "2023-100",
     "published": {
      "pour": 103,
@@ -610,6 +593,23 @@
      "N": 8
     },
     "gap": 475,
+    "positions": "dropped"
+   },
+   {
+    "id": "2023-99",
+    "published": {
+     "pour": 341,
+     "contre": 0,
+     "abstention": 0,
+     "nppv": 7
+    },
+    "nominative": {
+     "P": 103,
+     "C": 228,
+     "A": 10,
+     "N": 7
+    },
+    "gap": 476,
     "positions": "dropped"
    }
   ],
@@ -703,7 +703,7 @@
     "twitter": 247,
     "instagram": 55,
     "linkedin": 122,
-    "facebook": 258,
+    "facebook": 257,
     "bluesky": 15,
     "tiktok": 7,
     "youtube": 25,
@@ -714,7 +714,7 @@
     "twitter": 247,
     "instagram": 55,
     "linkedin": 122,
-    "facebook": 258,
+    "facebook": 257,
     "bluesky": 15,
     "tiktok": 7,
     "youtube": 25,
@@ -983,16 +983,6 @@
    {
     "id": "20044X",
     "nom": "Stéphane Sautarel",
-    "platform": "twitter",
-    "kept": "senat: https://x.com/SautarelS",
-    "others": [
-     "site: https://x.com/dominiquereynie",
-     "site: https://x.com/nouv_energie"
-    ]
-   },
-   {
-    "id": "20044X",
-    "nom": "Stéphane Sautarel",
     "platform": "facebook",
     "kept": "senat: https://www.facebook.com/100051467599429",
     "others": [
@@ -1101,15 +1091,6 @@
     "others": [
      "wikidata: https://www.facebook.com/Senateurpiednoir",
      "site: https://www.facebook.com/Senateurpiednoir"
-    ]
-   },
-   {
-    "id": "19533U",
-    "nom": "Stéphane Piednoir",
-    "platform": "youtube",
-    "kept": "wikidata: https://www.youtube.com/channel/UCchvqtHFECRudh4cHOJRlXw",
-    "others": [
-     "site: https://www.youtube.com/@piednoirstephane"
     ]
    },
    {
@@ -1529,7 +1510,8 @@
     "platform": "facebook",
     "kept": "wikidata: https://www.facebook.com/DiazEdwige",
     "others": [
-     "site: https://www.facebook.com/400338823633387"
+     "site: https://www.facebook.com/400338823633387",
+     "site: https://www.facebook.com/106572776041623"
     ]
    }
   ],
@@ -1623,14 +1605,6 @@
     "reason": "institution or party site, not the senator's own: http://www.senat.fr/"
    },
    {
-    "id": "20040T",
-    "nom": "Alain Duffourg",
-    "platform": "website",
-    "value": "http://www.senat.fr/senateur/duffourg_alain20040t.html",
-    "source": "wikidata",
-    "reason": "institution or party site, not the senator's own: http://www.senat.fr/senateur/duffourg_alain20040t.html"
-   },
-   {
     "id": "12016W",
     "nom": "Victorin Lurel",
     "platform": "website",
@@ -1645,6 +1619,14 @@
     "value": "Stéphane-Demilly-1497343097190263",
     "source": "wikidata",
     "reason": "not a Facebook page: Stéphane-Demilly-1497343097190263"
+   },
+   {
+    "id": "20040T",
+    "nom": "Alain Duffourg",
+    "platform": "website",
+    "value": "http://www.senat.fr/senateur/duffourg_alain20040t.html",
+    "source": "wikidata",
+    "reason": "institution or party site, not the senator's own: http://www.senat.fr/senateur/duffourg_alain20040t.html"
    },
    {
     "id": "11048N",
@@ -1669,14 +1651,6 @@
     "value": "https://www.linkedin.com/in/mayer-quentin",
     "source": "site",
     "reason": "LinkedIn profile without the senator's name"
-   },
-   {
-    "id": "20044X",
-    "nom": "Stéphane Sautarel",
-    "platform": "twitter",
-    "value": "https://twitter.com/publicsenat",
-    "source": "site",
-    "reason": "institutional account"
    }
   ],
   "siteErrors": [
@@ -1698,7 +1672,12 @@
    {
     "id": "04008A",
     "url": "http://www.mpdaubresse.com/",
-    "error": "fetch failed for http://www.mpdaubresse.com/"
+    "error": "HTTP 444"
+   },
+   {
+    "id": "12028B",
+    "url": "http://www.macarlotti.com/",
+    "error": "fetch failed for http://www.macarlotti.com/"
    },
    {
     "id": "18083K",
@@ -1874,11 +1853,6 @@
     "id": "20264J",
     "url": "https://www.yanchantrel.com/",
     "error": "fetch failed for https://www.yanchantrel.com/"
-   },
-   {
-    "id": "21095P",
-    "url": "http://www.stasassocies.com/",
-    "error": "The operation was aborted due to timeout for http://www.stasassocies.com/"
    },
    {
     "id": "21094N",
