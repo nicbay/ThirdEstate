@@ -1,192 +1,5 @@
 {
   "ratings": {
-    "yt:L5uxDNGmOlM": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-28T17:11:49.750Z",
-      "storyItems": [
-        "c730dffad621",
-        "11fad3764f22",
-        "2a5dc9eafa2d",
-        "b95d8c019997",
-        "10794633ee46",
-        "2ca7f1ded92a"
-      ],
-      "storyTitle": "Marine Le Pen promet une \"grande loi-programme\" pour l'outre-mer",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Réponse rhétorique sur la campagne de terrain, sans contenu idéologique précis.",
-        "rationale_en": "Rhetorical reply about campaigning in the field, with no specific ideological content."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Ton ironique mais pas de rhétorique populiste marquée.",
-        "rationale_en": "Ironic tone but no marked populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-28T17:00:34.000Z"
-    },
-    "yt:ZWqPOtjzLDI": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-28T17:11:49.750Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Appel à augmenter les salaires, proposition redistributive de gauche.",
-        "rationale_en": "Call to raise wages, a left-leaning redistributive proposal."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste dans ce message.",
-        "rationale_en": "No populist rhetoric in this message."
-      },
-      "check": null,
-      "postTime": "2026-11-28T17:00:08.000Z"
-    },
-    "bsky:at://did:plc:4yo5qhevwdkksmmxtvlben3v/app.bsky.feed.post/3n3f3s2mpyi2y": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-28T17:11:49.750Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message de commémoration et d'annonce de rassemblement, sans position politique explicite.",
-        "rationale_en": "Commemorative message announcing a rally, with no explicit political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-28T16:12:04.932Z"
-    },
-    "yt:oI7yFKYvZSQ": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-28T23:59:56.328Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.7,
-        "rationale_fr": "Refus de nouveaux engagements financiers pour l'Ukraine au nom des moyens de la France, position souverainiste et nationale.",
-        "rationale_en": "Refuses further financial commitments to Ukraine citing France's means; nationalist, sovereigntist position."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Argument budgétaire direct, sans opposition au peuple ni aux élites.",
-        "rationale_en": "Direct budgetary argument, with no opposition to the people or elites."
-      },
-      "check": null,
-      "postTime": "2026-11-28T22:30:27.000Z"
-    },
-    "yt:N6HAlCVA1Fc": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-28T23:59:56.328Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message sans contenu propre : présentation d'une interview et liens vers les réseaux sociaux.",
-        "rationale_en": "No substantive content: announces an interview and lists social media links."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-28T21:09:27.000Z"
-    },
-    "yt:MZuzYaIXeFA": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-28T23:59:56.328Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.2,
-        "rationale_fr": "Demande à Renault d'un véhicule bon marché pour la ruralité, orientation économique sans clivage idéologique marqué.",
-        "rationale_en": "Demands an affordable car from Renault for rural areas; economic position without strong ideological marking."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Présentation d'un besoin concret des jeunes ruraux, sans attaque contre des adversaires.",
-        "rationale_en": "Presents a concrete need of rural youth, without attacking opponents."
-      },
-      "check": null,
-      "postTime": "2026-11-28T20:30:34.000Z"
-    },
-    "yt:WPMFHOW4dQo": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-28T23:59:56.328Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0,
-        "rationale_fr": "Présentation d'un consensus transpartisan sur dix mesures de santé publique, sans marqueur idéologique fort.",
-        "rationale_en": "Presents a cross-party consensus on ten public health measures, with no strong ideological marker."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Ton institutionnel, sans rhétorique populiste.",
-        "rationale_en": "Institutional tone, no populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-28T18:25:40.000Z"
-    },
-    "yt:MpLRAmAQnnM": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-28T23:59:56.328Z",
-      "storyItems": [
-        "fa5517c19857",
-        "2ac232c9f5ef",
-        "f8dfd891374a",
-        "a0e090c1d609",
-        "5d1da78660c5",
-        "e9ecbc971d0d"
-      ],
-      "storyTitle": "Manifestations : nouvelle journée de mobilisation samedi, notamment contre les violences faites aux femmes",
-      "political": true,
-      "lean": {
-        "score": -0.7,
-        "rationale_fr": "Engagement féministe et « antifasciste », réclamation de moyens publics contre les violences sexistes : positions de gauche radicale.",
-        "rationale_en": "Feminist and 'antifascist' stance, calls for public funding against sexist violence: radical left positions."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "delegitimation",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Le terme « antifasciste » et l'appel mobilisateur qualifient implicitement des adversaires, sans attaque d'élites.",
-        "rationale_en": "The term 'antifascist' and the rallying call implicitly label opponents, without attacking elites."
-      },
-      "check": null,
-      "postTime": "2026-11-28T17:57:04.000Z"
-    },
     "yt:vCVgAg3EwjI": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -214,42 +27,6 @@
       },
       "check": null,
       "postTime": "2026-11-29T07:33:13.000Z"
-    },
-    "yt:71zQq2JtAfc": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-29T07:56:50.607Z",
-      "storyItems": [
-        "14272634769b",
-        "131f2e5b759c"
-      ],
-      "storyTitle": "Smic : les mises en garde des experts sur le coup de pouce du gouvernement",
-      "political": true,
-      "lean": {
-        "score": 0.5,
-        "rationale_fr": "Proposition de gel des charges pour les salaires modestes, orientation libérale-conservatrice sur le coût du travail.",
-        "rationale_en": "Proposal to freeze charges on wages up to 3 SMIC, a liberal-conservative stance on labour costs."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "simplisme"
-        ],
-        "rationale_fr": "Présente une mesure chiffrée comme solution simple à un problème de coût du travail.",
-        "rationale_en": "Presents a costed measure as a simple fix to a complex labour-cost problem."
-      },
-      "check": {
-        "claim": "Hausse des salaires de 10 % jusqu'à trois SMIC et gel des charges pendant cinq ans, avec 150 euros supplémentaires pour un salarié au SMIC.",
-        "why_fr": "Le chiffrage des effets sur les salaires nets et le coût pour les finances publiques n'est pas détaillé ; les experts sur le SMIC mettent en garde contre les aides ciblées et les allègements.",
-        "why_en": "The effects on net pay and the cost to public finances are not detailed; SMIC experts warn about targeted aid and reliefs.",
-        "sources": [
-          {
-            "title": "Le groupe d'experts sur le smic s'inquiète de la « smicardisation » de la France",
-            "url": "https://www.lemonde.fr/politique/article/2026/11/27/le-groupe-d-experts-sur-le-smic-s-inquiete-de-la-smicardisation-du-pays_6815906_823448.html"
-          }
-        ]
-      },
-      "postTime": "2026-11-29T01:30:03.000Z"
     },
     "yt:zAA_94wda9M": {
       "model": "claude-haiku-5-5",
@@ -464,27 +241,6 @@
       },
       "check": null,
       "postTime": "2026-11-29T09:30:11.000Z"
-    },
-    "bsky:at://did:plc:inuy32xledgkurdb4vjgvnqf/app.bsky.feed.post/3n3fcyaj65s2a": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-29T17:10:14.257Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message de félicitations et de remerciements sans contenu idéologique.",
-        "rationale_en": "Congratulatory message with no ideological content."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-28T18:20:48.628Z"
     },
     "yt:nU3YkNqWlpc": {
       "model": "claude-haiku-5-5",
@@ -19690,6 +19446,264 @@
       },
       "check": null,
       "postTime": "2026-12-11T10:12:59.857Z"
+    },
+    "bsky:at://did:plc:yphqj24zexmev436eeyx6gof/app.bsky.feed.post/3n4iwy7plh22g": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-13T06:37:58.990Z",
+      "storyItems": [
+        "5190de30a31f",
+        "dc54a0fd3b65",
+        "0a2a29e99415"
+      ],
+      "storyTitle": "Gérard Filoche, ancienne figure de l’aile gauche du Parti socialiste, est mort à l’âge de 80 ans",
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message de condoléances sans position politique ni proposition.",
+        "rationale_en": "Condolence message with no political position or proposal."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans ce message de condoléances.",
+        "rationale_en": "No populist rhetoric in this condolence message."
+      },
+      "check": null,
+      "postTime": "2026-12-12T22:21:53.471Z"
+    },
+    "bsky:at://did:plc:47fzaypb7ahtgp3wxvc2ects/app.bsky.feed.post/3n4iwgbhl7s2u": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-13T06:37:58.990Z",
+      "storyItems": [
+        "5190de30a31f",
+        "dc54a0fd3b65",
+        "0a2a29e99415"
+      ],
+      "storyTitle": "Gérard Filoche, ancienne figure de l’aile gauche du Parti socialiste, est mort à l’âge de 80 ans",
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message de condoléances sans contenu idéologique explicite.",
+        "rationale_en": "Condolence message without explicit ideological content."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste relevée.",
+        "rationale_en": "No populist rhetoric identified."
+      },
+      "check": null,
+      "postTime": "2026-12-12T22:11:51.332Z"
+    },
+    "bsky:at://did:plc:zvgnnx7oncrqqqlwmhqiccpv/app.bsky.feed.post/3n4isegyv7c2x": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-13T06:37:58.990Z",
+      "storyItems": [
+        "5190de30a31f",
+        "dc54a0fd3b65",
+        "0a2a29e99415"
+      ],
+      "storyTitle": "Gérard Filoche, ancienne figure de l’aile gauche du Parti socialiste, est mort à l’âge de 80 ans",
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Hommage essentiellement personnel ; la mention de la victoire du camp reste une formule générale.",
+        "rationale_en": "Mostly a personal tribute; the mention of the camp's victory remains a general formula."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste relevée.",
+        "rationale_en": "No populist rhetoric identified."
+      },
+      "check": null,
+      "postTime": "2026-12-12T20:59:15.060Z"
+    },
+    "bsky:at://did:plc:7qlw6gig76xhkjjkxl35xpxe/app.bsky.feed.post/3n4iqxjturc2s": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-13T06:37:58.990Z",
+      "storyItems": [
+        "5190de30a31f",
+        "dc54a0fd3b65",
+        "0a2a29e99415"
+      ],
+      "storyTitle": "Gérard Filoche, ancienne figure de l’aile gauche du Parti socialiste, est mort à l’âge de 80 ans",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Cite la réduction du temps de travail, la défense de la Sécu et du Code du travail, typiques de la gauche sociale.",
+        "rationale_en": "Cites reducing working time and defending social security and the labour code, typical of social-left positions."
+      },
+      "populism": {
+        "score": 0.05,
+        "markers": [],
+        "rationale_fr": "Hommage aux travailleurs sans opposition à un ennemi désigné.",
+        "rationale_en": "Tribute to workers without designating an enemy."
+      },
+      "check": null,
+      "postTime": "2026-12-12T20:34:08.094Z"
+    },
+    "bsky:at://did:plc:bnulcjvue27qpnwzup3y7hv3/app.bsky.feed.post/3n4ifpsq7vs2e": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-13T06:37:58.990Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message pratique sur un marché de Noël, sans position politique.",
+        "rationale_en": "Practical message about a Christmas market, with no political position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste.",
+        "rationale_en": "No populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-12T17:12:57.818Z"
+    },
+    "yt:ZfsQxpmkvIA": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-13T06:37:58.990Z",
+      "storyItems": [
+        "5657e77feb55",
+        "d01ea3f73c4d",
+        "ed78d684ae90",
+        "c1969cccd890",
+        "301cc90358b6",
+        "134b112c8c80"
+      ],
+      "storyTitle": "Budget de la Sécu: les motions de censure de gauche rejetées par l'Assemblée, Sébastien Lecornu annonce un nouveau 49.3",
+      "political": true,
+      "lean": {
+        "score": -0.6,
+        "rationale_fr": "Critique de la politique budgétaire et de la gauche de l'exécutif face au RN, au nom des « gens qui ne sont rien ».",
+        "rationale_en": "Criticizes budget policy and the executive's dealings with the RN, invoking 'people who are nothing'."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "peuple_vs_elites"
+        ],
+        "rationale_fr": "Oppose « ceux que vous appelez les gens qui ne sont rien » au pouvoir en place, sur un ton de rejet.",
+        "rationale_en": "Opposes 'those you call people who are nothing' to those in power, in a rejecting tone."
+      },
+      "check": null,
+      "postTime": "2026-12-11T14:24:44.000Z"
+    },
+    "bsky:at://did:plc:dzhhf6dtekdyjpcvm5xr6jeb/app.bsky.feed.post/3n4fd66dvy22z": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-13T06:37:58.990Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Annonce d'un ciné-débat, sans position politique.",
+        "rationale_en": "Announcement of a cinema debate, with no political position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste.",
+        "rationale_en": "No populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-11T11:49:19.320Z"
+    },
+    "yt:eLetVHPD2zs": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-13T06:37:58.990Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Demande sectorielle sur le cinéma, sans contenu idéologique clair.",
+        "rationale_en": "Sectoral demand about cinema, without clear ideological content."
+      },
+      "populism": {
+        "score": 0.05,
+        "markers": [],
+        "rationale_fr": "Critique ponctuelle d'une promesse du gouvernement, sans rhétorique populiste.",
+        "rationale_en": "Targeted criticism of a government promise, without populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-10T18:15:39.000Z"
+    },
+    "yt:of2OXxFP1So": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-13T06:38:05.978Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Critique écologiste du gouvernement qui chercherait à réautoriser des pesticides, avec des appels à l'avis de l'ANSES et de l'EFSA.",
+        "rationale_en": "Ecologist critique of the government for seeking to reauthorise pesticides, citing ANSES and EFSA opinions."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Le terme « poisons » et l'accusation que le gouvernement « fait tout » visent l'émotion plus que l'argumentation.",
+        "rationale_en": "The term 'poisons' and the claim that the government 'does everything' appeal to emotion more than to argument."
+      },
+      "check": null,
+      "postTime": "2026-12-10T16:30:16.000Z"
+    },
+    "bsky:at://did:plc:ln2ibflz7bn3uttly7yepk4f/app.bsky.feed.post/3n4dajyvd3k2p": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-13T06:38:05.978Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Annonce d'une mission confiée par le Premier ministre, sans position idéologique exprimée.",
+        "rationale_en": "Announcement of a mission entrusted by the Prime Minister, with no ideological position expressed."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans ce message d'annonce.",
+        "rationale_en": "No populist rhetoric in this announcement."
+      },
+      "check": null,
+      "postTime": "2026-12-10T15:56:55.550Z"
+    },
+    "x:2130938160633049323": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-13T06:38:05.978Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Réaction à un article sur Mélenchon et appel à l'unité face à l'extrême droite, sans contenu idéologique précis sur l'économie ou l'immigration.",
+        "rationale_en": "Reaction to an article on Mélenchon and a call for unity against the far right, with no specific ideological content on economy or immigration."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Formule solennelle (« rendez-vous avec l'Histoire ») mais sans opposition peuple contre élites ni délégitimation.",
+        "rationale_en": "Solemn phrasing ('rendez-vous avec l'Histoire') but no people-versus-elites framing or delegitimation."
+      },
+      "check": null,
+      "postTime": "2026-12-10T08:10:23.068Z"
     }
   },
   "failures": {
