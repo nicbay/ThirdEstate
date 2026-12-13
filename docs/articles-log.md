@@ -1,2 +1,3 @@
 # Articles published
 - 2026-12-12: ecologistes-vote-alliance-melenchon-tondelier-95-circonscriptions, marine-le-pen-pourvoi-cassation-4-mars-2027-audience, budget-2027-49-3-lecornu-rn-censure-retraites
+- 2026-12-13: ecologistes-departs-pierre-hurmic-70-elus-quittent-parti-alliance-melenchon, primaire-droite-centre-lisnard-moins-probable-debat-12-janvier, david-lisnard-meeting-lyon-35-heures-contrat-unique-propositions, marine-le-pen-mayotte-meeting-boueni-immigration-eau-presidentielle-2027, flnks-soutien-melenchon-presidentielle-2027-nouvelle-caledonie-independance, meeting-david-lisnard-lyon-eurexpo-chassieu-presidentielle-2027, ecologistes-67-pour-alliance-lfi-tondelier-retire-soutien-melenchon
