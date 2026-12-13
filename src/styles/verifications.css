@@ -23,3 +23,13 @@
 .vf-src a { color: var(--link); }
 .vf-method { margin-top: 2rem; }
 .v-prop { --vc: #3d5a80; }
+/* the broadcaster's YouTube video, loaded on demand, and the ▶ timestamp on each line */
+.vf-player { position: relative; aspect-ratio: 16 / 9; max-width: 640px; margin: 0.8rem 0 0.3rem; background: #000; }
+.vf-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vf-poster { position: absolute; inset: 0; width: 100%; border: 0; background: #000 center / cover no-repeat; cursor: pointer; display: grid; place-items: center; }
+.vf-poster span { padding: 0.6rem 1rem; background: rgba(0, 0, 0, 0.75); color: #fff; font: 700 0.95rem var(--text); }
+.vf-poster:hover span, .vf-poster:focus-visible span { background: var(--split-red, #c0392b); }
+.vf-yt-note { margin: 0 0 0.4rem; }
+.vf-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0; }
+.vf-at { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 28px; padding: 0 0.55rem; border: 1px solid var(--rule-2); background: var(--paper); color: var(--ink); font: 600 0.78rem var(--mono); cursor: pointer; }
+.vf-at:hover, .vf-at:focus-visible { border-color: var(--ink); }

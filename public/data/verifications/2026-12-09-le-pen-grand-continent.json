@@ -1,61 +1,218 @@
 {
- "id": "2026-12-09-le-pen-grand-continent",
- "date": "2026-12-09",
- "candidate": "le-pen",
- "appearance": { "show": "Comment Marine Le Pen veut présider la France (entretien)", "outlet": "Le Grand Continent", "kind": "presse", "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/" },
- "reviewed": false,
- "checkedAt": "2026-12-13",
- "claims": [
-  { "quote": "Il n'est pas écrit « ou », il est écrit « et ».",
-    "topic": "institutions",
-    "verdict": "vrai",
-    "explain": {
-     "fr": "L'article 3 de la Constitution dispose : « La souveraineté nationale appartient au peuple qui l'exerce par ses représentants et par la voie du référendum. »",
-     "en": "Article 3 of the Constitution reads: 'National sovereignty belongs to the people, who exercise it through their representatives and by means of referendum.'"
+  "id": "2026-12-09-le-pen-grand-continent",
+  "date": "2026-12-09",
+  "candidate": "le-pen",
+  "appearance": {
+    "show": "Comment Marine Le Pen veut présider la France (entretien)",
+    "outlet": "Le Grand Continent",
+    "kind": "presse",
+    "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
+  },
+  "reviewed": false,
+  "checkedAt": "2026-12-13",
+  "claims": [
+    {
+      "quote": "Il n'est pas écrit « ou », il est écrit « et ».",
+      "topic": "institutions",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "L'article 3 de la Constitution dispose : « La souveraineté nationale appartient au peuple qui l'exerce par ses représentants et par la voie du référendum. »",
+        "en": "Article 3 of the Constitution reads: 'National sovereignty belongs to the people, who exercise it through their representatives and by means of referendum.'"
+      },
+      "sources": [
+        {
+          "title": "Texte intégral de la Constitution du 4 octobre 1958 en vigueur (article 3)",
+          "outlet": "Conseil constitutionnel",
+          "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur"
+        }
+      ]
     },
-    "sources": [
-     { "title": "Texte intégral de la Constitution du 4 octobre 1958 en vigueur (article 3)", "outlet": "Conseil constitutionnel", "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur" }
-    ] },
-  { "quote": "Le fondateur de la Ve République y a eu recours, et à deux reprises.",
-    "topic": "institutions",
-    "verdict": "vrai",
-    "explain": {
-     "fr": "Le général de Gaulle a soumis par référendum, sur le fondement de l'article 11, la révision instituant l'élection du président au suffrage universel (adoptée le 28 octobre 1962), puis le projet sur les régions et le Sénat (décret du 2 avril 1969, rejeté le 27 avril 1969).",
-     "en": "Charles de Gaulle used Article 11 to put to referendum the amendment creating the direct election of the president (adopted on 28 October 1962), then the bill on regions and the Senate (decree of 2 April 1969, rejected on 27 April 1969)."
+    {
+      "quote": "Le fondateur de la Ve République y a eu recours, et à deux reprises.",
+      "topic": "institutions",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Le général de Gaulle a soumis par référendum, sur le fondement de l'article 11, la révision instituant l'élection du président au suffrage universel (adoptée le 28 octobre 1962), puis le projet sur les régions et le Sénat (décret du 2 avril 1969, rejeté le 27 avril 1969).",
+        "en": "Charles de Gaulle used Article 11 to put to referendum the amendment creating the direct election of the president (adopted on 28 October 1962), then the bill on regions and the Senate (decree of 2 April 1969, rejected on 27 April 1969)."
+      },
+      "sources": [
+        {
+          "title": "Lois adoptées par voie de référendum",
+          "outlet": "Sénat",
+          "url": "https://www.senat.fr/reglement/pouvoirs_publics15.html"
+        },
+        {
+          "title": "Décret du 2 avril 1969 soumettant un projet de loi au référendum (texte reproduit)",
+          "outlet": "Université de Perpignan (MJP)",
+          "url": "https://mjp.univ-perp.fr/france/pjl1969.htm"
+        }
+      ]
     },
-    "sources": [
-     { "title": "Lois adoptées par voie de référendum", "outlet": "Sénat", "url": "https://www.senat.fr/reglement/pouvoirs_publics15.html" },
-     { "title": "Décret du 2 avril 1969 soumettant un projet de loi au référendum (texte reproduit)", "outlet": "Université de Perpignan (MJP)", "url": "https://mjp.univ-perp.fr/france/pjl1969.htm" }
-    ] },
-  { "quote": "C'est avec 25 % que Giorgia Meloni est Première ministre.",
-    "topic": "europe",
-    "verdict": "plutot-vrai",
-    "explain": {
-     "fr": "Aux législatives italiennes de 2022, Fratelli d'Italia a obtenu environ 26 % des voix à la Chambre des députés ; la coalition de droite qu'il mène a recueilli 43,8 %.",
-     "en": "In Italy's 2022 general election, Brothers of Italy won about 26% of the vote for the Chamber of Deputies; the right-wing coalition it leads won 43.8%."
+    {
+      "quote": "C'est avec 25 % que Giorgia Meloni est Première ministre.",
+      "topic": "europe",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Aux législatives italiennes de 2022, Fratelli d'Italia a obtenu environ 26 % des voix à la Chambre des députés ; la coalition de droite qu'il mène a recueilli 43,8 %.",
+        "en": "In Italy's 2022 general election, Brothers of Italy won about 26% of the vote for the Chamber of Deputies; the right-wing coalition it leads won 43.8%."
+      },
+      "sources": [
+        {
+          "title": "2022 Italian general election",
+          "outlet": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2022_Italian_general_election"
+        }
+      ]
     },
-    "sources": [
-     { "title": "2022 Italian general election", "outlet": "Wikipedia", "url": "https://en.wikipedia.org/wiki/2022_Italian_general_election" }
-    ] },
-  { "quote": "à nous, on n'a pas promis 194 milliards de subventions",
-    "topic": "europe",
-    "verdict": "trompeur",
-    "explain": {
-     "fr": "Le plan de relance italien financé par l'UE totalise bien 194,4 milliards d'euros, mais il compte 71,8 milliards de subventions et 122,6 milliards de prêts à rembourser.",
-     "en": "Italy's EU-funded recovery plan does total €194.4bn, but it is made of €71.8bn in grants and €122.6bn in loans to be repaid."
+    {
+      "quote": "à nous, on n'a pas promis 194 milliards de subventions",
+      "topic": "europe",
+      "verdict": "trompeur",
+      "explain": {
+        "fr": "Le plan de relance italien financé par l'UE totalise bien 194,4 milliards d'euros, mais il compte 71,8 milliards de subventions et 122,6 milliards de prêts à rembourser.",
+        "en": "Italy's EU-funded recovery plan does total €194.4bn, but it is made of €71.8bn in grants and €122.6bn in loans to be repaid."
+      },
+      "sources": [
+        {
+          "title": "Italy's National Recovery and Resilience Plan: Latest state of play",
+          "outlet": "Service de recherche du Parlement européen",
+          "url": "https://www.europarl.europa.eu/thinktank/en/document/EPRS_BRI(2021)698847"
+        }
+      ]
     },
-    "sources": [
-     { "title": "Italy's National Recovery and Resilience Plan: Latest state of play", "outlet": "Service de recherche du Parlement européen", "url": "https://www.europarl.europa.eu/thinktank/en/document/EPRS_BRI(2021)698847" }
-    ] },
-  { "quote": "Nous sommes contributeurs nets à l'Union européenne.",
-    "topic": "europe",
-    "verdict": "vrai",
-    "explain": {
-     "fr": "Selon la commission des finances du Sénat, la France était en 2023 le deuxième contributeur net au budget de l'UE, avec un solde net estimé à −9,3 milliards d'euros, derrière l'Allemagne.",
-     "en": "According to the Senate finance committee, France was the second-largest net contributor to the EU budget in 2023, with a net balance estimated at −€9.3bn, behind Germany."
+    {
+      "quote": "Nous sommes contributeurs nets à l'Union européenne.",
+      "topic": "europe",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Selon la commission des finances du Sénat, la France était en 2023 le deuxième contributeur net au budget de l'UE, avec un solde net estimé à −9,3 milliards d'euros, derrière l'Allemagne.",
+        "en": "According to the Senate finance committee, France was the second-largest net contributor to the EU budget in 2023, with a net balance estimated at −€9.3bn, behind Germany."
+      },
+      "sources": [
+        {
+          "title": "Mission Affaires européennes, PLF 2025 — L'essentiel",
+          "outlet": "Sénat",
+          "url": "https://senat.fr/fileadmin/Commissions/Finances/2024-2025/PLF_2025/Essentiel/Mission_Aff_europeennes_Essentiel_PLF_2025.pdf"
+        }
+      ]
     },
-    "sources": [
-     { "title": "Mission Affaires européennes, PLF 2025 — L'essentiel", "outlet": "Sénat", "url": "https://senat.fr/fileadmin/Commissions/Finances/2024-2025/PLF_2025/Essentiel/Mission_Aff_europeennes_Essentiel_PLF_2025.pdf" }
-    ] }
- ]
+    {
+      "quote": "Deux millions de signatures me paraissent un seuil acceptable pour déclencher un référendum.",
+      "topic": "institutions",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Il s'agit d'une proposition : un référendum d'initiative citoyenne déclenché par 2 millions de signatures. Elle ne peut être vérifiée que par rapport au programme.",
+        "en": "This is a proposal: a citizens' initiative referendum triggered by 2 million signatures. It can only be checked against the programme."
+      },
+      "sources": [
+        {
+          "title": "Comment Marine Le Pen veut présider la France (entretien, 9 décembre 2026)",
+          "outlet": "Le Grand Continent",
+          "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
+        },
+        {
+          "title": "Le Pen toujours pour le référendum d'initiative populaire, mais à partir de 2 millions de signatures (AFP, 9 décembre 2026)",
+          "outlet": "La Gazette France",
+          "url": "https://www.lagazettefrance.fr/article/le-pen-toujours-pour-le-referendum-d-initiative-populaire-mais-a-partir-de-2-millions-de-signatures"
+        }
+      ],
+      "programme": {
+        "status": "contredit",
+        "ref": "m18",
+        "note": {
+          "fr": "m18 (2022) : « Instaurer le référendum d'initiative citoyenne », avec un seuil de 500 000 signatures dans le programme de 2022 et depuis 2012 ; le seuil annoncé est quatre fois plus élevé.",
+          "en": "m18 (2022): 'introduce the citizens' initiative referendum', with a 500,000-signature threshold in the 2022 programme and since 2012; the threshold announced is four times higher."
+        }
+      }
+    },
+    {
+      "quote": "c'est environ 5 % du corps électoral",
+      "topic": "institutions",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "L'Insee recense 50,2 millions d'inscrits sur les listes électorales au 11 février 2026 : 2 millions de signatures en représentent environ 4 %, un peu moins que le chiffre cité.",
+        "en": "Insee counts 50.2 million registered voters on 11 February 2026: 2 million signatures are about 4% of them, a little less than the figure given."
+      },
+      "sources": [
+        {
+          "title": "Inscrits sur les listes électorales — données annuelles 2026",
+          "outlet": "Insee",
+          "url": "https://www.insee.fr/fr/statistiques/2389209"
+        },
+        {
+          "title": "Le Pen toujours pour le référendum d'initiative populaire, mais à partir de 2 millions de signatures (AFP, 9 décembre 2026)",
+          "outlet": "La Gazette France",
+          "url": "https://www.lagazettefrance.fr/article/le-pen-toujours-pour-le-referendum-d-initiative-populaire-mais-a-partir-de-2-millions-de-signatures"
+        }
+      ]
+    },
+    {
+      "quote": "Emmanuel Macron en a énormément parlé sans jamais en organiser un seul",
+      "topic": "institutions",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Le dernier référendum national date du 29 mai 2005 (traité constitutionnel européen). Aucun référendum national n'a été organisé depuis 2017.",
+        "en": "The last national referendum was held on 29 May 2005 (European constitutional treaty). No national referendum has been held since 2017."
+      },
+      "sources": [
+        {
+          "title": "Référendum en France",
+          "outlet": "Wikipédia",
+          "url": "https://fr.wikipedia.org/wiki/R%C3%A9f%C3%A9rendum_en_France"
+        },
+        {
+          "title": "Comment Marine Le Pen veut présider la France (entretien, 9 décembre 2026)",
+          "outlet": "Le Grand Continent",
+          "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
+        }
+      ]
+    },
+    {
+      "quote": "il faudra attendre vingt ans pour avoir ne serait-ce qu'un groupe de députés",
+      "topic": "institutions",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Après le second tour de 2002, le RN n'a de nouveau formé un groupe à l'Assemblée qu'en juin 2022, avec 89 élus. Le précédent groupe, Front national, datait de 1986-1988.",
+        "en": "After the 2002 run-off, the RN only formed a group in the Assembly again in June 2022, with 89 MPs. The previous group, the Front national's, dated from 1986-1988."
+      },
+      "sources": [
+        {
+          "title": "Les députés Rassemblement national font leur entrée à l'Assemblée nationale (juin 2022)",
+          "outlet": "LCP",
+          "url": "https://lcp.fr/actualites/les-deputes-rassemblement-national-font-leur-entree-a-l-assemblee-nationale-123187"
+        },
+        {
+          "title": "Comment Marine Le Pen veut présider la France (entretien, 9 décembre 2026)",
+          "outlet": "Le Grand Continent",
+          "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
+        }
+      ]
+    },
+    {
+      "quote": "Vingt ans que l'Union européenne refuse de signer la Convention européenne des droits de l'homme.",
+      "topic": "europe",
+      "verdict": "trompeur",
+      "explain": {
+        "fr": "Le traité de Lisbonne (en vigueur en 2009) oblige l'UE à adhérer à la Convention. Un premier accord a été jugé incompatible par la Cour de justice de l'UE (avis 2/13, 2014) ; un nouveau projet a été conclu en 2023 et la Commission a saisi la Cour pour avis en novembre 2025.",
+        "en": "The Lisbon Treaty (in force in 2009) requires the EU to accede to the Convention. A first agreement was found incompatible by the EU Court of Justice (Opinion 2/13, 2014); a new draft was agreed in 2023 and the Commission asked the Court for an opinion in November 2025."
+      },
+      "sources": [
+        {
+          "title": "Négociations en vue de l'adhésion de l'UE à la CEDH",
+          "outlet": "Service européen pour l'action extérieure",
+          "url": "https://www.eeas.europa.eu/delegations/council-europe/n%C3%A9gociations-en-vue-de-ladh%C3%A9sion-de-lue-%C3%A0-la-cedh_fr"
+        },
+        {
+          "title": "EU accession to the European Convention on Human Rights: 2023 draft accession agreement (21 mai 2026)",
+          "outlet": "Parlement européen (EPRS)",
+          "url": "https://www.europarl.europa.eu/thinktank/en/document/EPRS_BRI(2026)789301"
+        },
+        {
+          "title": "Comment Marine Le Pen veut présider la France (entretien, 9 décembre 2026)",
+          "outlet": "Le Grand Continent",
+          "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
+        }
+      ]
+    }
+  ]
 }

@@ -3,10 +3,11 @@
   "date": "2026-11-23",
   "candidate": "villepin",
   "appearance": {
-    "show": "L'invité du 20h",
+    "show": "2027 France",
     "outlet": "France 2 / franceinfo",
     "kind": "tv",
-    "url": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-son-combat-est-le-mien-assure-raphael-glucksmann-sur-francois-ruffin-qui-s-est-retire-de-la-course-a-l-elysee_8295479.html"
+    "url": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-son-combat-est-le-mien-assure-raphael-glucksmann-sur-francois-ruffin-qui-s-est-retire-de-la-course-a-l-elysee_8295479.html",
+    "youtube": "LG9rIgqWa50"
   },
   "reviewed": false,
   "checkedAt": "2026-12-13",
@@ -146,6 +147,56 @@
           "title": "Parrainages 2027 : la chasse aux 500 signatures est ouverte (ou presque)",
           "outlet": "Landot & associés",
           "url": "https://blog.landot-avocats.net/2026/11/30/parrainages-2027-la-chasse-aux-500-signatures-est-ouverte-ou-presque-2/?noamp=mobile"
+        }
+      ]
+    },
+    {
+      "quote": "avoir une proposition qui va un peu au-delà de la règle d'or",
+      "topic": "budget",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Il propose une règle budgétaire plus contraignante qu'une règle d'or. Son programme prévoit une loi organique fixant une trajectoire de déficits sur les cinq ans de la législature, que chaque loi de finances devrait respecter sous le contrôle du Conseil constitutionnel.",
+        "en": "He proposes a fiscal rule stricter than a golden rule. His programme plans an organic law setting a five-year deficit path for the parliamentary term, which every budget would have to respect under review by the Constitutional Council."
+      },
+      "sources": [
+        {
+          "title": "Réussir à nouveau, chapitre 1 (proposition 1)",
+          "outlet": "La France humaniste",
+          "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
+        },
+        {
+          "title": "Direct présidentielle 2027 : Dominique de Villepin invité de franceinfo et France 2",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-son-combat-est-le-mien-assure-raphael-glucksmann-sur-francois-ruffin-qui-s-est-retire-de-la-course-a-l-elysee_8295479.html"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "m16",
+        "note": {
+          "fr": "Mesure m16 : « Fixer par loi organique une règle pluriannuelle de déficits sur les cinq ans de la législature ».",
+          "en": "Measure m16: \"Set by organic law a multi-year deficit rule over the five years of the parliamentary term\"."
+        }
+      }
+    },
+    {
+      "quote": "n'est pas la même si vous êtes un ouvrier, un cadre, si vous êtes en bonne santé",
+      "topic": "social",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Il parle de l'espérance de vie. Selon l'Insee, en 2020-2022, un homme cadre de 35 ans peut espérer vivre encore 48,9 ans, un ouvrier 43,6 ans, soit 5,3 ans d'écart ; 3,4 ans chez les femmes.",
+        "en": "He is talking about life expectancy. According to Insee, in 2020-2022 a 35-year-old male manager could expect to live another 48.9 years and a male manual worker 43.6, a gap of 5.3 years; 3.4 years for women."
+      },
+      "sources": [
+        {
+          "title": "Les écarts d'espérance de vie entre cadres et ouvriers : 5 ans chez les hommes, 3 ans chez les femmes (Insee Première n° 2005)",
+          "outlet": "Insee",
+          "url": "https://www.insee.fr/fr/statistiques/8220688?sommaire=8208818"
+        },
+        {
+          "title": "Direct présidentielle 2027 : Dominique de Villepin invité de franceinfo et France 2",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-son-combat-est-le-mien-assure-raphael-glucksmann-sur-francois-ruffin-qui-s-est-retire-de-la-course-a-l-elysee_8295479.html"
         }
       ]
     }

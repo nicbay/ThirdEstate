@@ -2,7 +2,13 @@
   "id": "2026-11-29-riner-france2",
   "date": "2026-11-29",
   "candidate": "riner",
-  "appearance": { "show": "Journal de 20 heures", "outlet": "France 2", "kind": "tv", "url": "https://www.franceinfo.fr/replay-jt/france-2/20-heures/jt-de-20h-du-dimanche-29-novembre-2026_8275415.html" },
+  "appearance": {
+    "show": "Journal de 20 heures",
+    "outlet": "France 2",
+    "kind": "tv",
+    "url": "https://www.franceinfo.fr/replay-jt/france-2/20-heures/jt-de-20h-du-dimanche-29-novembre-2026_8275415.html",
+    "youtube": "b95MYZXEWfM"
+  },
   "reviewed": false,
   "checkedAt": "2026-12-13",
   "claims": [
@@ -15,10 +21,26 @@
         "en": "French military personnel are indeed in Ukraine: RFI (16 November) revealed the \"Volia\" training and maintenance mission, and minister Jean-Noël Barrot said on 4 December \"we have trainers, we have maintenance\". The government disputes the word \"troops\": no combat role, it says, and numbers are not published."
       },
       "sources": [
-        { "title": "« RMC et BFM TV » - Entretien de Jean-Noël Barrot (4 décembre 2026)", "outlet": "Ministère de l'Europe et des Affaires étrangères", "url": "https://www.diplomatie.gouv.fr/fr/presse-et-ressources/decouvrir-et-informer/actualites/rmc-et-bfm-tv-entretien-de-jean-noel-barrot" },
-        { "title": "« France 5 » - Entretien de Jean-Noël Barrot dans l'émission C dans l'air", "outlet": "Ministère de l'Europe et des Affaires étrangères", "url": "https://www.diplomatie.gouv.fr/fr/presse-et-ressources/decouvrir-et-informer/actualites/france-5-entretien-de-jean-noel-barrot-dans-l-emission-c-dans-l-air" },
-        { "title": "French military personnel secretly in Ukraine to train troops and maintain equipment, RFI reports", "outlet": "The Kyiv Independent", "url": "https://kyivindependent.com/french-military-personnel-secretly-in-ukraine-to-train-troops-and-maintain-equipment-rfi-reports/" },
-        { "title": "« Je savais que ce n'était pas le même tatami » : Teddy Riner revient sur les débuts de sa campagne", "outlet": "franceinfo", "url": "https://www.franceinfo.fr/elections/video-presidentielle-2027-je-savais-que-ce-n-etait-pas-le-meme-tatami-teddy-riner-revient-sur-les-debuts-de-sa-campagne_8306133.html" }
+        {
+          "title": "« RMC et BFM TV » - Entretien de Jean-Noël Barrot (4 décembre 2026)",
+          "outlet": "Ministère de l'Europe et des Affaires étrangères",
+          "url": "https://www.diplomatie.gouv.fr/fr/presse-et-ressources/decouvrir-et-informer/actualites/rmc-et-bfm-tv-entretien-de-jean-noel-barrot"
+        },
+        {
+          "title": "« France 5 » - Entretien de Jean-Noël Barrot dans l'émission C dans l'air",
+          "outlet": "Ministère de l'Europe et des Affaires étrangères",
+          "url": "https://www.diplomatie.gouv.fr/fr/presse-et-ressources/decouvrir-et-informer/actualites/france-5-entretien-de-jean-noel-barrot-dans-l-emission-c-dans-l-air"
+        },
+        {
+          "title": "French military personnel secretly in Ukraine to train troops and maintain equipment, RFI reports",
+          "outlet": "The Kyiv Independent",
+          "url": "https://kyivindependent.com/french-military-personnel-secretly-in-ukraine-to-train-troops-and-maintain-equipment-rfi-reports/"
+        },
+        {
+          "title": "« Je savais que ce n'était pas le même tatami » : Teddy Riner revient sur les débuts de sa campagne",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/video-presidentielle-2027-je-savais-que-ce-n-etait-pas-le-meme-tatami-teddy-riner-revient-sur-les-debuts-de-sa-campagne_8306133.html"
+        }
       ]
     },
     {
@@ -30,8 +52,110 @@
         "en": "No detailed programme had been published as of 13 December 2026: the campaign site riner2027.fr shows ten \"priority commitments\" of one or two sentences each, with no list of measures. The figure of 500 measures cannot be checked."
       },
       "sources": [
-        { "title": "Site de campagne de Teddy Riner", "outlet": "riner2027.fr", "url": "https://www.riner2027.fr/" },
-        { "title": "Direct présidentielle (29 novembre 2026) : « Je veux retrouver la France que j'ai connue », déclare Teddy Riner", "outlet": "franceinfo", "url": "https://www.franceinfo.fr/elections/direct-election-presidentielle-marine-le-pen-attendue-dimanche-matin-a-la-foire-des-herolles-dans-la-vienne_8305497.html" }
+        {
+          "title": "Site de campagne de Teddy Riner",
+          "outlet": "riner2027.fr",
+          "url": "https://www.riner2027.fr/"
+        },
+        {
+          "title": "Direct présidentielle (29 novembre 2026) : « Je veux retrouver la France que j'ai connue », déclare Teddy Riner",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/direct-election-presidentielle-marine-le-pen-attendue-dimanche-matin-a-la-foire-des-herolles-dans-la-vienne_8305497.html"
+        }
+      ]
+    },
+    {
+      "quote": "Je dis qu'on a besoin de transparence financière sur : « Où va notre argent ? »",
+      "topic": "international",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Une partie des montants est déjà publique : le rapport annuel du ministère des Armées au Parlement sur les exportations d'armes chiffre l'aide militaire française cumulée à l'Ukraine (6,5 Md€ fin 2025). Le détail des matériels livrés n'est transmis qu'aux commissions de la défense des deux chambres.",
+        "en": "Part of the amounts is already public: the Armed Forces ministry's annual report to Parliament on arms exports puts cumulative French military aid to Ukraine at €6.5bn at end-2025. The detail of equipment delivered goes only to the defence committees of both chambers."
+      },
+      "sources": [
+        {
+          "title": "Combien la France a-t-elle donné à l'Ukraine ?",
+          "outlet": "Revue Conflits",
+          "url": "https://www.revueconflits.com/combien-la-france-a-t-elle-donne-a-lukraine/"
+        },
+        {
+          "title": "« Je savais que ce n'était pas le même tatami » : Teddy Riner revient sur les débuts de sa campagne",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/video-presidentielle-2027-je-savais-que-ce-n-etait-pas-le-meme-tatami-teddy-riner-revient-sur-les-debuts-de-sa-campagne_8306133.html"
+        }
+      ]
+    },
+    {
+      "quote": "Moi président, je poserai des questions simples aux Français : devons-nous soutenir l'Ukraine, financièrement et militairement ?",
+      "topic": "institutions",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Promesse, sans verdict de vérité. Aucun programme détaillé n'est publié pour comparer. L'article 11 de la Constitution limite le référendum aux projets de loi sur l'organisation des pouvoirs publics, la politique économique, sociale ou environnementale, ou la ratification d'un traité ; une simple question sur le soutien à l'Ukraine n'y figure pas telle quelle.",
+        "en": "A promise, with no truth verdict. No detailed programme is published to compare it with. Article 11 of the Constitution limits referendums to bills on the organisation of public powers, economic, social or environmental policy, or ratifying a treaty; a plain question on support for Ukraine is not among them as such."
+      },
+      "sources": [
+        {
+          "title": "Texte intégral de la Constitution du 4 octobre 1958 en vigueur (article 11)",
+          "outlet": "Conseil constitutionnel",
+          "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur"
+        },
+        {
+          "title": "« Je savais que ce n'était pas le même tatami » : Teddy Riner revient sur les débuts de sa campagne",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/video-presidentielle-2027-je-savais-que-ce-n-etait-pas-le-meme-tatami-teddy-riner-revient-sur-les-debuts-de-sa-campagne_8306133.html"
+        },
+        {
+          "title": "Site de campagne de Teddy Riner",
+          "outlet": "riner2027.fr",
+          "url": "https://www.riner2027.fr/"
+        }
+      ]
+    },
+    {
+      "quote": "le soleil ne se couche jamais",
+      "topic": "outremer",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Avec ses territoires d'outre-mer, de la Polynésie française (UTC-10) à Wallis-et-Futuna (UTC+12) en passant par l'Atlantique et l'océan Indien, la France couvre 12 fuseaux horaires (13 une partie de l'année), le record mondial selon le Guinness : il fait toujours jour sur une partie du territoire.",
+        "en": "With its overseas territories, from French Polynesia (UTC-10) to Wallis and Futuna (UTC+12) via the Atlantic and Indian Ocean, France spans 12 time zones (13 for part of the year), the world record according to Guinness: it is always daytime somewhere on French territory."
+      },
+      "sources": [
+        {
+          "title": "Country with the most time zones",
+          "outlet": "Guinness World Records",
+          "url": "https://www.guinnessworldrecords.com/world-records/584626-country-with-the-most-time-zones"
+        },
+        {
+          "title": "Which Country Has the Most Time Zones?",
+          "outlet": "timeanddate.com",
+          "url": "https://www.timeanddate.com/time/country-with-the-most-time-zones.html"
+        },
+        {
+          "title": "Présidentielle 2027 : l'interview de Teddy Riner au 20h de France 2",
+          "outlet": "jeanmarcmorandini.com",
+          "url": "https://www.jeanmarcmorandini.com/article-658685-presidentielle-2027-l-interview-poussive-et-malaisante-de-teddy-riner-au-20h-de-france-2-par-laurent-delahousse-aujourd-hui-le-monde-il-est-mechant-le-monde-il-est-dangereux.html"
+        }
+      ]
+    },
+    {
+      "quote": "Je viens du monde civil, mais j'ai besoin d'une charnière politique pour pouvoir vérifier certaines lignes de mon programme.",
+      "topic": "institutions",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Teddy Riner, judoka, n'avait exercé ni mandat électif ni fonction gouvernementale avant d'annoncer sa candidature le 9 novembre 2026 ; l'AFP le présente comme un sportif qui entre en politique et se dit « ni de droite ni de gauche ».",
+        "en": "Teddy Riner, a judoka, had held no elected office or government post before announcing his candidacy on 9 November 2026; AFP presents him as an athlete entering politics who calls himself \"neither right nor left\"."
+      },
+      "sources": [
+        {
+          "title": "Des tatamis à l'Élysée ? Teddy Riner annonce sa candidature à la présidentielle (AFP)",
+          "outlet": "La Libre Belgique",
+          "url": "https://www.lalibre.be/dernieres-depeches/2026/11/09/des-tatamis-a-lelysee-teddy-riner-annonce-sa-candidature-a-la-presidentielle-TN24TXUYZBDHLNYIUW4YHZJEI4/"
+        },
+        {
+          "title": "« Je savais que ce n'était pas le même tatami » : Teddy Riner revient sur les débuts de sa campagne",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/video-presidentielle-2027-je-savais-que-ce-n-etait-pas-le-meme-tatami-teddy-riner-revient-sur-les-debuts-de-sa-campagne_8306133.html"
+        }
       ]
     }
   ]

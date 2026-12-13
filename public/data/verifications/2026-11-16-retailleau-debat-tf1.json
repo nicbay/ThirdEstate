@@ -6,11 +6,79 @@
     "show": "Le Grand Débat (avec les Restos du cœur)",
     "outlet": "TF1 / LCI",
     "kind": "debat",
-    "url": "https://www.youtube.com/watch?v=omQ6RQwV_vo"
+    "url": "https://www.youtube.com/watch?v=omQ6RQwV_vo",
+    "youtube": "omQ6RQwV_vo"
   },
   "reviewed": false,
   "checkedAt": "2026-12-13",
   "claims": [
+    {
+      "quote": "En travaillant un petit peu plus… jusqu'à 300 € nets de plus par mois",
+      "topic": "travail",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "C'est un gain maximal annoncé pour une proposition, qui ne peut pas être constaté. En janvier 2026, il chiffrait le gain à 230 € par mois pour un salarié à 2 115 € net (Public Sénat).",
+        "en": "This is a maximum gain announced for a proposal, which cannot be observed. In January 2026 he put the gain at €230 a month for an employee on €2,115 net (Public Sénat)."
+      },
+      "sources": [
+        {
+          "title": "« La fête est finie » : Bruno Retailleau veut supprimer les 35 heures (7 janvier 2026)",
+          "outlet": "Public Sénat",
+          "url": "https://www.publicsenat.fr/actualites/politique/la-fete-est-finie-bruno-retailleau-veut-supprimer-les-35-heures-inciter-a-la-reprise-dactivite-et-plafonner-les-aides-sociales-pour-relancer-lemploi"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "r07",
+        "note": {
+          "fr": "Programme (r07) : fin des 35 heures par annualisation de 1 607 à 1 623 heures, heures au-delà exonérées de cotisations et d'impôt. Le programme ne donne pas le chiffre de 300 €.",
+          "en": "Program (r07): end the 35-hour week by annualising 1,607 to 1,623 hours, with hours beyond exempt from contributions and tax. The program gives no €300 figure."
+        }
+      },
+      "t": "14:46"
+    },
+    {
+      "quote": "de financer, de subventionner les énergies renouvelables",
+      "topic": "ecologie",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Il propose que les Français cessent de subventionner les énergies renouvelables. C'est une proposition, pas un fait vérifiable ; elle reprend son plan d'économies du 12 octobre 2026.",
+        "en": "He proposes that the French stop subsidising renewable energy. This is a proposal, not a checkable fact; it restates his savings plan of 12 October 2026."
+      },
+      "sources": [
+        {
+          "title": "Présidentielle 2027 : Bruno Retailleau s'engage sur un plan d'économies de près de 200 milliards d'euros",
+          "outlet": "Public Sénat",
+          "url": "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "r17",
+        "note": {
+          "fr": "Programme (r17) : « Fin du soutien aux nouvelles installations solaires et éoliennes ». Il vise les nouvelles installations, pas les contrats en cours.",
+          "en": "Program (r17): end support for new solar and wind installations. It targets new installations, not existing contracts."
+        }
+      },
+      "t": "15:30"
+    },
+    {
+      "t": "34:19",
+      "quote": "On est […] recordman d'Europe des impôts avec le Danemark.",
+      "topic": "budget",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Selon l'OCDE, le Danemark a en 2024 les recettes fiscales les plus élevées (45,2 % du PIB) et la France est 2e (43,5 %, cotisations comprises). La France est donc juste derrière, pas à égalité.",
+        "en": "Per the OECD, Denmark had the highest tax revenue in 2024 (45.2% of GDP) and France came 2nd (43.5%, contributions included). France is just behind, not level."
+      },
+      "sources": [
+        {
+          "title": "Revenue Statistics 2025 – France (données 2024)",
+          "outlet": "OCDE",
+          "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/12/revenue-statistics-2025-country-notes_3708be73/france_77750c88/c55b0aeb-en.pdf"
+        }
+      ]
+    },
     {
       "t": "34:38",
       "quote": "L'impôt sur le revenu, vous avez les 10 % les plus riches qui payent quasiment 75 %.",
@@ -59,55 +127,111 @@
           "outlet": "Insee",
           "url": "https://insee.fr/fr/statistiques/9118603"
         }
+      ],
+      "t": "1:16:36"
+    },
+    {
+      "t": "1:17:55",
+      "quote": "La dépense sociale en France, c'est à peu près le tiers de notre richesse nationale.",
+      "topic": "social",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Selon la Drees, les dépenses de protection sociale atteignent 33,6 % du PIB en 2024, dont 31,9 % de prestations (retraites, santé, famille, chômage…), contre 27,3 % en moyenne dans l'UE.",
+        "en": "Per the Drees, social protection spending reached 33.6% of GDP in 2024, including 31.9% in benefits (pensions, health, family, unemployment…), against an EU average of 27.3%."
+      },
+      "sources": [
+        {
+          "title": "La protection sociale en France et en Europe en 2024 (édition 2025)",
+          "outlet": "Drees",
+          "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/La%20protection%20sociale%20en%20France%20et%20en%20Europe%20en%202024%20-%20R%C3%A9sultats%20des%20comptes%20de%20la%20protection%20sociale%20-%20%C3%89dition%202025_0.pdf"
+        }
       ]
     },
     {
-      "quote": "de financer, de subventionner les énergies renouvelables",
-      "topic": "ecologie",
-      "verdict": "proposition",
+      "t": "1:18:20",
+      "quote": "6 millions de fonctionnaires",
+      "topic": "budget",
+      "verdict": "plutot-vrai",
       "explain": {
-        "fr": "Il propose que les Français cessent de subventionner les énergies renouvelables. C'est une proposition, pas un fait vérifiable ; elle reprend son plan d'économies du 12 octobre 2026.",
-        "en": "He proposes that the French stop subsidising renewable energy. This is a proposal, not a checkable fact; it restates his savings plan of 12 October 2026."
+        "fr": "Selon l'Insee, 5,9 millions d'agents travaillent dans la fonction publique fin 2024. Mais tous ne sont pas fonctionnaires : 63,8 % le sont, 24 % sont contractuels.",
+        "en": "Per Insee, 5.9 million people worked in the public service at the end of 2024. But not all are civil servants: 63.8% are, 24% are contract staff."
       },
       "sources": [
         {
-          "title": "Présidentielle 2027 : Bruno Retailleau s'engage sur un plan d'économies de près de 200 milliards d'euros",
-          "outlet": "Public Sénat",
-          "url": "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
+          "title": "L'emploi dans la fonction publique en 2024 (Insee Première n° 2094)",
+          "outlet": "Insee",
+          "url": "https://www.insee.fr/fr/statistiques/8732435"
+        }
+      ]
+    },
+    {
+      "t": "2:15:08",
+      "quote": "Quand je suis né […] quatre cotisants pour un retraité et désormais 1,6.",
+      "topic": "social",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Né en 1960, il cite un rapport qui dépassait 4 cotisants par retraité au début des années 1960 (Sénat). Le COR l'évalue à 1,8 en 2025 pour l'ensemble des régimes : la baisse est juste, le chiffre actuel un peu sous-estimé.",
+        "en": "Born in 1960, he cites a ratio above 4 contributors per retiree in the early 1960s (Senate). The COR puts it at 1.8 in 2025 across all schemes: the decline is right, today's figure slightly understated."
+      },
+      "sources": [
+        {
+          "title": "Rapport annuel 2026 : évolutions et perspectives des retraites en France",
+          "outlet": "Conseil d'orientation des retraites",
+          "url": "https://www.cor-retraites.fr/sites/default/files/2026-06/RA_2026_def.pdf"
+        },
+        {
+          "title": "PLFSS pour 2009 : assurance vieillesse (rapport)",
+          "outlet": "Sénat",
+          "url": "https://www.senat.fr/rap/l08-083-5/l08-083-52.html"
+        }
+      ]
+    },
+    {
+      "t": "2:15:52",
+      "quote": "pour […] un taux plein sans décote, il faut 67 ans […] ce sera 65 ans.",
+      "topic": "social",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Aujourd'hui, le taux plein est accordé à 67 ans quel que soit le nombre de trimestres (Service-public). Les 65 ans sont sa proposition, pas la règle actuelle.",
+        "en": "Today the full rate is granted at 67 whatever the number of quarters (Service-public). The age of 65 is his proposal, not the current rule."
+      },
+      "sources": [
+        {
+          "title": "Retraite de base à taux plein",
+          "outlet": "Service-public.gouv.fr",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14044"
         }
       ],
       "programme": {
         "status": "conforme",
-        "ref": "r17",
+        "ref": "r01",
         "note": {
-          "fr": "Programme (r17) : « Fin du soutien aux nouvelles installations solaires et éoliennes ». Il vise les nouvelles installations, pas les contrats en cours.",
-          "en": "Program (r17): end support for new solar and wind installations. It targets new installations, not existing contracts."
+          "fr": "Programme (r01) : âge minimal de départ à 63 ans, « taux plein à 65 ans », décote de 7 % par an en cas de départ à 63 ans.",
+          "en": "Program (r01): minimum retirement age 63, full rate at 65, 7% penalty per year for leaving at 63."
         }
       }
     },
     {
-      "quote": "En travaillant un petit peu plus… jusqu'à 300 € nets de plus par mois",
-      "topic": "travail",
-      "verdict": "proposition",
+      "t": "2:38:49",
+      "quote": "Les retraites, c'est la moitié du déficit public.",
+      "topic": "budget",
+      "verdict": "trompeur",
       "explain": {
-        "fr": "C'est un gain maximal annoncé pour une proposition, qui ne peut pas être constaté. En janvier 2026, il chiffrait le gain à 230 € par mois pour un salarié à 2 115 € net (Public Sénat).",
-        "en": "This is a maximum gain announced for a proposal, which cannot be observed. In January 2026 he put the gain at €230 a month for an employee on €2,115 net (Public Sénat)."
+        "fr": "Selon le COR, le système de retraite a un déficit de 5,1 Md€ (0,2 % du PIB) en 2025, pour un déficit public de 5,1 % du PIB. On n'arrive à « la moitié » qu'en comptant aussi la contribution de l'État aux retraites de ses agents, une convention discutée.",
+        "en": "Per the COR, the pension system's deficit was €5.1bn (0.2% of GDP) in 2025, against a public deficit of 5.1% of GDP. \"Half\" is reached only by also counting the State's contribution to its staff's pensions, a disputed convention."
       },
       "sources": [
         {
-          "title": "« La fête est finie » : Bruno Retailleau veut supprimer les 35 heures (7 janvier 2026)",
-          "outlet": "Public Sénat",
-          "url": "https://www.publicsenat.fr/actualites/politique/la-fete-est-finie-bruno-retailleau-veut-supprimer-les-35-heures-inciter-a-la-reprise-dactivite-et-plafonner-les-aides-sociales-pour-relancer-lemploi"
+          "title": "Rapport annuel 2026 : évolutions et perspectives des retraites en France",
+          "outlet": "Conseil d'orientation des retraites",
+          "url": "https://www.cor-retraites.fr/sites/default/files/2026-06/RA_2026_def.pdf"
+        },
+        {
+          "title": "Government finance statistics (données 2025, notification d'octobre 2026)",
+          "outlet": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Government_finance_statistics"
         }
-      ],
-      "programme": {
-        "status": "conforme",
-        "ref": "r07",
-        "note": {
-          "fr": "Programme (r07) : fin des 35 heures par annualisation de 1 607 à 1 623 heures, heures au-delà exonérées de cotisations et d'impôt. Le programme ne donne pas le chiffre de 300 €.",
-          "en": "Program (r07): end the 35-hour week by annualising 1,607 to 1,623 hours, with hours beyond exempt from contributions and tax. The program gives no €300 figure."
-        }
-      }
+      ]
     }
   ]
 }

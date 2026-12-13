@@ -6,7 +6,8 @@
     "show": "Débat présidentiel aux Restos du cœur (« Quelle société pour demain ? »)",
     "outlet": "TF1 / LCI",
     "kind": "debat",
-    "url": "https://www.youtube.com/watch?v=omQ6RQwV_vo"
+    "url": "https://www.youtube.com/watch?v=omQ6RQwV_vo",
+    "youtube": "omQ6RQwV_vo"
   },
   "reviewed": false,
   "checkedAt": "2026-12-13",
@@ -128,6 +129,56 @@
         "note": {
           "fr": "Conforme à la mesure w27-5e0934 : « créer un héritage maximal de 12 millions d'euros » (déjà dans les éditions 2022 et 2025).",
           "en": "Matches measure w27-5e0934: 'create a maximum inheritance of €12 million' (already in the 2022 and 2025 editions)."
+        }
+      }
+    },
+    {
+      "quote": "avec le Smic en France […] depuis 1953 […] c'est pas l'URSS",
+      "topic": "travail",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Le salaire minimum (Smig, créé en 1950) est indexé sur les prix depuis 1952, un an plus tôt que la date citée. Depuis 1970, le Smic est revalorisé chaque année et dès que l'inflation dépasse 2 %.",
+        "en": "The minimum wage (Smig, created in 1950) has been indexed to prices since 1952, one year before the date given. Since 1970 the Smic is raised every year and whenever inflation exceeds 2%."
+      },
+      "sources": [
+        {
+          "title": "Connaissez-vous l'histoire du SMIC et son fonctionnement ?",
+          "outlet": "Legisocial",
+          "url": "https://www.legisocial.fr/paie/smic-remuneration/le-smic-en-2016.html"
+        },
+        {
+          "title": "Hausse du Smic : « c'est pas l'URSS », rétorque Mélenchon à Le Pen (16 novembre 2026)",
+          "outlet": "Sud Radio",
+          "url": "https://www.sudradio.fr/societe/hausse-du-smic-cest-pas-lurss-retorque-melenchon-a-le-pen"
+        }
+      ]
+    },
+    {
+      "quote": "Avec ça, on paie l'allocation d'autonomie de tous les jeunes au-delà de 18 ans",
+      "topic": "social",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Il s'agit d'une proposition : financer une allocation d'autonomie des jeunes par l'impôt sur les héritages au-delà de 12 millions d'euros. LFI chiffre la garantie d'autonomie à 9,5 milliards d'euros par an.",
+        "en": "This is a proposal: funding a youth autonomy allowance through a tax on inheritances above €12 million. LFI costs the autonomy guarantee at €9.5bn a year."
+      },
+      "sources": [
+        {
+          "title": "L'Avenir en commun 2027 (programme)",
+          "outlet": "Mélenchon 2027",
+          "url": "https://melenchon2027.fr/programme/"
+        },
+        {
+          "title": "Logement, associations, jeunesse… : ce qu'il faut retenir du débat présidentiel sur LCI (16 novembre 2026)",
+          "outlet": "LCP",
+          "url": "https://lcp.fr/actualites/logement-associations-jeunesse-ce-qu-il-faut-retenir-du-debat-presidentiel-sur-lci"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "w27-696fa1",
+        "note": {
+          "fr": "Conforme à w27-696fa1 : « Financer l'autonomie des jeunes […] grâce à la garantie d'autonomie » (1 337 € pour une personne seule), et à w27-5e0934, l'héritage maximal de 12 millions, déjà lié à la garantie des jeunes en 2022.",
+          "en": "Matches w27-696fa1: 'fund young people's autonomy […] through the autonomy guarantee' (€1,337 for a single person), and w27-5e0934, the €12m inheritance cap, already tied to the youth guarantee in 2022."
         }
       }
     }

@@ -6,7 +6,8 @@
     "show": "Débat présidentiel aux Restos du Cœur",
     "outlet": "TF1 / LCI",
     "kind": "debat",
-    "url": "https://www.tf1.fr/lci"
+    "url": "https://www.youtube.com/watch?v=omQ6RQwV_vo",
+    "youtube": "omQ6RQwV_vo"
   },
   "reviewed": false,
   "checkedAt": "2026-12-13",
@@ -78,6 +79,27 @@
           "en": "2027 program (m13): “a Pass Mobilité Durable Jeunes at 1 euro a day for young people under 25”."
         }
       }
+    },
+    {
+      "quote": "Monsieur Attal, en dix ans, on a eu une explosion des inégalités",
+      "topic": "social",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Selon l'Insee, l'indice de Gini des niveaux de vie est passé de 0,282 en 2014 à 0,302 en 2024, son plus haut niveau depuis 1996, et le taux de pauvreté atteint 15,4 %. Le rapport D9/D1 est en revanche presque stable (3,43 puis 3,48) : la hausse est réelle, « explosion » l'exagère.",
+        "en": "According to Insee, the Gini index of living standards rose from 0.282 in 2014 to 0.302 in 2024, its highest since 1996, and the poverty rate reached 15.4%. The D9/D1 ratio, however, is almost flat (3.43 then 3.48): the rise is real, “explosion” overstates it."
+      },
+      "sources": [
+        {
+          "title": "Niveau de vie et pauvreté en 2024 (Insee Première n° 2117)",
+          "outlet": "Insee",
+          "url": "https://insee.fr/fr/statistiques/9019316"
+        },
+        {
+          "title": "Logement, associations, jeunesse... : ce qu'il faut retenir du débat présidentiel sur LCI",
+          "outlet": "LCP",
+          "url": "https://lcp.fr/actualites/logement-associations-jeunesse-ce-qu-il-faut-retenir-du-debat-presidentiel-sur-lci"
+        }
+      ]
     },
     {
       "quote": "les méga héritages, celui des 1% des héritiers les plus massifs",

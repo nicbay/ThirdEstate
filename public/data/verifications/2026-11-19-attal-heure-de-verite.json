@@ -6,7 +6,8 @@
     "show": "L'Heure de vérité",
     "outlet": "France 2",
     "kind": "tv",
-    "url": "https://www.franceinfo.fr/replay-magazine/france-2/l-heure-de-verite/video-gabriel-attal-interroge-par-thomas-porcher-dans-l-heure-de-verite-un-programme-economique-macroniste_8290661.html"
+    "url": "https://www.franceinfo.fr/replay-magazine/france-2/l-heure-de-verite/video-gabriel-attal-interroge-par-thomas-porcher-dans-l-heure-de-verite-un-programme-economique-macroniste_8290661.html",
+    "youtube": "gHEjiMPY5BI"
   },
   "reviewed": false,
   "checkedAt": "2026-12-13",
@@ -106,6 +107,122 @@
         "note": {
           "fr": "Son site (« Droit au brut ») dit : supprimer la CSG sur les 3 000 premiers euros bruts, « jusqu'à 270 euros nets de plus par mois ». La fiche m11 de ce site (250 €, « suppression de cotisations ») date d'une version antérieure.",
           "en": "His site (\"Droit au brut\"): remove CSG on the first €3,000 gross, \"up to €270 net more a month\". This site's m11 entry (€250, \"removing contributions\") reflects an earlier version."
+        }
+      }
+    },
+    {
+      "quote": "Le chômage a reculé, mais la pauvreté n'a pas reculé",
+      "topic": "social",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Le chômage est passé de 9,5 % mi-2017 à 7,4 % fin 2024 (Insee). Le taux de pauvreté est passé de 13,8 % en 2017 à 15,4 % en 2023 et 2024, son plus haut niveau depuis le début de la série en 1996 (Insee).",
+        "en": "Unemployment fell from 9.5% in mid-2017 to 7.4% at the end of 2024 (Insee). The poverty rate rose from 13.8% in 2017 to 15.4% in 2023 and 2024, its highest since the series began in 1996 (Insee)."
+      },
+      "sources": [
+        {
+          "title": "Niveau de vie et pauvreté en 2024 (Insee Première n° 2117)",
+          "outlet": "Insee",
+          "url": "https://www.insee.fr/fr/statistiques/9019316"
+        },
+        {
+          "title": "Taux de chômage au sens du BIT, France entière, données CVS",
+          "outlet": "Insee",
+          "url": "https://www.insee.fr/fr/statistiques/serie/011818543"
+        }
+      ]
+    },
+    {
+      "quote": "On est tous au moins quatrième dans les sondages.",
+      "topic": "institutions",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Il parle des candidats de la droite et du centre. Dans le sondage YouGov du 17 novembre, aucun n'est sur le podium. Mais l'Ifop (18 novembre) et Elabe (14 novembre) plaçaient Édouard Philippe 3e, derrière Marine Le Pen et Jean-Luc Mélenchon.",
+        "en": "He means the right and centre candidates. In the YouGov poll of 17 November none is in the top three. But Ifop (18 November) and Elabe (14 November) had Édouard Philippe 3rd, behind Marine Le Pen and Jean-Luc Mélenchon."
+      },
+      "sources": [
+        {
+          "title": "Sondages d'intention de vote, présidentielle 2027 (données reprises sur ce site)",
+          "outlet": "Third Estate / Wikipédia",
+          "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_French_presidential_election"
+        },
+        {
+          "title": "Notice Ifop, intentions de vote présidentielle (18 novembre 2026)",
+          "outlet": "Commission des sondages",
+          "url": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10384-pres-iv-ifop-18-novembre.pdf"
+        }
+      ]
+    },
+    {
+      "quote": "Ils le soutiennent, moi ce n'est pas mon cas.",
+      "topic": "immigration",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Il parle des « hubs » de retour hors de l'UE, qu'il attribue à Édouard Philippe et Bruno Retailleau. Le programme de Philippe (18 novembre) prévoit des « centres de retour » à l'étranger ; Retailleau les a proposés explicitement le 11 décembre, après l'émission.",
+        "en": "He means return \"hubs\" outside the EU, which he attributes to Édouard Philippe and Bruno Retailleau. Philippe's program (18 November) provides for \"return centres\" abroad; Retailleau explicitly proposed them on 11 December, after the show."
+      },
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : Immigration",
+          "outlet": "edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/immigration"
+        },
+        {
+          "title": "« Une bonne politique migratoire, c'est la dissuasion », selon Bruno Retailleau (11 décembre 2026)",
+          "outlet": "ICI Nord",
+          "url": "https://www.ici.fr/emissions/l-invite-d-ici-matin-ici-nord/video-presidentielle-2027-une-bonne-politique-migratoire-c-est-la-dissuasion-selon-bruno-retailleau-candidat-lr-2816285"
+        }
+      ]
+    },
+    {
+      "quote": "Je veux faire un référendum par an, sur plusieurs sujets et plusieurs thèmes.",
+      "topic": "institutions",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "C'est une proposition, pas un fait vérifiable. Elle reprend la « journée référendaire » annuelle de son programme.",
+        "en": "This is a proposal, not a checkable fact. It restates the annual \"referendum day\" in his program."
+      },
+      "sources": [
+        {
+          "title": "Primaire, racisme, référendums, IA… Ce qu'il faut retenir de l'interview de Gabriel Attal (19 novembre 2026)",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/politique/gabriel-attal/primaire-racisme-referendums-ia-ce-qu-il-faut-retenir-de-l-interview-de-gabriel-attal-dans-l-emission-l-heure-de-verite-sur-france-2_8290544.html"
+        },
+        {
+          "title": "Programme",
+          "outlet": "attalpresident.fr",
+          "url": "https://attalpresident.fr/programme"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "m23",
+        "note": {
+          "fr": "Programme (m23) : « Instaurer une journée référendaire par an pour que les Français tranchent les grandes orientations du pays ».",
+          "en": "Program (m23): hold one referendum day a year so the French decide the country's main directions."
+        }
+      }
+    },
+    {
+      "quote": "Je propose qu'on crée un nouveau système universel avec les mêmes règles pour tout le monde.",
+      "topic": "social",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "C'est une proposition, pas un fait vérifiable. Elle va avec la suppression de l'âge légal au profit de la seule durée de cotisation, qu'il a aussi redite dans l'émission.",
+        "en": "This is a proposal, not a checkable fact. It goes with abolishing the legal age in favour of contribution length only, which he also restated in the show."
+      },
+      "sources": [
+        {
+          "title": "Primaire, racisme, référendums, IA… Ce qu'il faut retenir de l'interview de Gabriel Attal (19 novembre 2026)",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/politique/gabriel-attal/primaire-racisme-referendums-ia-ce-qu-il-faut-retenir-de-l-interview-de-gabriel-attal-dans-l-emission-l-heure-de-verite-sur-france-2_8290544.html"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "m01",
+        "note": {
+          "fr": "Programme (m01) : « Supprimer l'âge légal et ne retenir que la durée de cotisation, avec décote et surcote » ; un système universel à points est évoqué.",
+          "en": "Program (m01): abolish the legal age and keep only contribution length, with penalty and bonus; a universal points system is mentioned."
         }
       }
     }

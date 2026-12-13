@@ -6,7 +6,8 @@
     "show": "Grand oral des candidats de l'Association de la presse présidentielle",
     "outlet": "LCP / Public Sénat",
     "kind": "tv",
-    "url": "https://www.publicsenat.fr/actualites/politique/en-direct-suivez-le-grand-oral-des-candidats-a-la-presidentielle-sur-la-liberte-dinformer"
+    "url": "https://www.publicsenat.fr/actualites/politique/en-direct-suivez-le-grand-oral-des-candidats-a-la-presidentielle-sur-la-liberte-dinformer",
+    "youtube": "KvWqB0xieQ0"
   },
   "reviewed": false,
   "checkedAt": "2026-12-13",
@@ -89,6 +90,48 @@
           "en": "Matches w27-8195cb: 'turn the media ethics council created in 2019 into a genuine citizens' check'."
         }
       }
+    },
+    {
+      "quote": "ce n'est pas rien de traiter de secte la première organisation politique de gauche qui siège à l'Assemblée nationale",
+      "topic": "institutions",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Le groupe La France insoumise-NFP est le premier groupe de gauche de l'Assemblée nationale : 70 députés en décembre 2026 selon les données de l'Assemblée, contre 67 pour les Socialistes. Il est le troisième groupe, après le RN et EPR.",
+        "en": "La France insoumise-NFP is the largest left-wing group in the National Assembly: 70 MPs in December 2026 according to Assembly data, against 67 for the Socialists. It is the third group, after the RN and EPR."
+      },
+      "sources": [
+        {
+          "title": "Les groupes politiques",
+          "outlet": "Assemblée nationale",
+          "url": "https://www.assemblee-nationale.fr/dyn/les-groupes-politiques"
+        },
+        {
+          "title": "Presse présidentielle : ce qu'il faut retenir du grand oral des candidats à l'Élysée (7 décembre 2026)",
+          "outlet": "LCP",
+          "url": "https://lcp.fr/actualites/presse-presidentielle-ce-qu-il-faut-retenir-du-grand-oral-des-candidats-a-l-elysee"
+        }
+      ]
+    },
+    {
+      "quote": "On ne peut donc vous interpeller ni personnellement, ni collectivement",
+      "topic": "culture",
+      "verdict": "trompeur",
+      "explain": {
+        "fr": "Il n'existe pas d'ordre des journalistes pouvant sanctionner. Mais depuis 2019, tout citoyen peut saisir le Conseil de déontologie journalistique et de médiation (CDJM) sur un acte journalistique, qui rend un avis public ; l'Arcom contrôle les radios et télévisions.",
+        "en": "There is no professional body able to sanction journalists. But since 2019 any citizen can refer a journalistic act to the ethics council CDJM, which issues a public opinion; the regulator Arcom oversees radio and TV."
+      },
+      "sources": [
+        {
+          "title": "Conseil de déontologie journalistique et de médiation — saisir le conseil",
+          "outlet": "CDJM",
+          "url": "https://cdjm.org/"
+        },
+        {
+          "title": "Presse présidentielle : ce qu'il faut retenir du grand oral des candidats à l'Élysée (7 décembre 2026)",
+          "outlet": "LCP",
+          "url": "https://lcp.fr/actualites/presse-presidentielle-ce-qu-il-faut-retenir-du-grand-oral-des-candidats-a-l-elysee"
+        }
+      ]
     }
   ]
 }

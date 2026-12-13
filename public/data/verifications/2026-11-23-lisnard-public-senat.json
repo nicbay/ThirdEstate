@@ -1,78 +1,128 @@
 {
- "id": "2026-11-23-lisnard-public-senat",
- "date": "2026-11-23",
- "candidate": "lisnard",
- "appearance": { "show": "Bonjour chez vous ! — spéciale 108e Congrès des maires", "outlet": "Public Sénat", "kind": "tv", "url": "https://www.youtube.com/watch?v=w-8BTCbqCpQ" },
- "reviewed": false,
- "checkedAt": "2026-12-13",
- "claims": [
-  { "t": "30:12",
-    "quote": "on a 40 % de nouveaux maires qui vont découvrir le Léviathan administratif",
-    "topic": "institutions",
-    "verdict": "vrai",
-    "explain": {
-     "fr": "Selon l'enquête AMF-Cevipof de l'automne 2026, près de quatre maires sur dix ont été élus pour la première fois aux municipales de mars 2026.",
-     "en": "According to the autumn 2026 AMF-Cevipof survey, nearly four mayors in ten were elected for the first time in the March 2026 municipal elections."
+  "id": "2026-11-23-lisnard-public-senat",
+  "date": "2026-11-23",
+  "candidate": "lisnard",
+  "appearance": {
+    "show": "Bonjour chez vous ! — spéciale 108e Congrès des maires",
+    "outlet": "Public Sénat",
+    "kind": "tv",
+    "url": "https://www.youtube.com/watch?v=w-8BTCbqCpQ",
+    "youtube": "w-8BTCbqCpQ"
+  },
+  "reviewed": false,
+  "checkedAt": "2026-12-13",
+  "claims": [
+    {
+      "t": "30:12",
+      "quote": "on a 40 % de nouveaux maires qui vont découvrir le Léviathan administratif",
+      "topic": "institutions",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Selon l'enquête AMF-Cevipof de l'automne 2026, près de quatre maires sur dix ont été élus pour la première fois aux municipales de mars 2026.",
+        "en": "According to the autumn 2026 AMF-Cevipof survey, nearly four mayors in ten were elected for the first time in the March 2026 municipal elections."
+      },
+      "sources": [
+        {
+          "title": "Enquête AMF-Cevipof 2026 : les maires six mois après les municipales",
+          "outlet": "Banque des Territoires",
+          "url": "https://www.banquedesterritoires.fr/enquete-amf-cevipof-2026-les-maires-six-mois-apres-les-municipales-un-moral-en-berne-des-finances"
+        }
+      ]
     },
-    "sources": [
-     { "title": "Enquête AMF-Cevipof 2026 : les maires six mois après les municipales", "outlet": "Banque des Territoires", "url": "https://www.banquedesterritoires.fr/enquete-amf-cevipof-2026-les-maires-six-mois-apres-les-municipales-un-moral-en-berne-des-finances" }
-    ] },
-  { "t": "32:47",
-    "quote": "on a multiplié par deux les déclarations des difficultés financières",
-    "topic": "budget",
-    "verdict": "vrai",
-    "explain": {
-     "fr": "Dans l'enquête AMF-Cevipof, la part des maires jugeant critique la situation financière de leur commune passe de 11,1 % en 2025 à 21 % en 2026, soit presque le double.",
-     "en": "In the AMF-Cevipof survey, the share of mayors who judge their town's finances critical rose from 11.1% in 2025 to 21% in 2026, almost double."
+    {
+      "t": "32:47",
+      "quote": "on a multiplié par deux les déclarations des difficultés financières",
+      "topic": "budget",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Dans l'enquête AMF-Cevipof, la part des maires jugeant critique la situation financière de leur commune passe de 11,1 % en 2025 à 21 % en 2026, soit presque le double.",
+        "en": "In the AMF-Cevipof survey, the share of mayors who judge their town's finances critical rose from 11.1% in 2025 to 21% in 2026, almost double."
+      },
+      "sources": [
+        {
+          "title": "Enquête AMF-Cevipof 2026 : les maires six mois après les municipales",
+          "outlet": "Banque des Territoires",
+          "url": "https://www.banquedesterritoires.fr/enquete-amf-cevipof-2026-les-maires-six-mois-apres-les-municipales-un-moral-en-berne-des-finances"
+        }
+      ]
     },
-    "sources": [
-     { "title": "Enquête AMF-Cevipof 2026 : les maires six mois après les municipales", "outlet": "Banque des Territoires", "url": "https://www.banquedesterritoires.fr/enquete-amf-cevipof-2026-les-maires-six-mois-apres-les-municipales-un-moral-en-berne-des-finances" }
-    ] },
-  { "t": "35:06",
-    "quote": "La dette totale de toutes les collectivités représente 9 % de la richesse nationale",
-    "topic": "budget",
-    "verdict": "vrai",
-    "explain": {
-     "fr": "La dette des administrations publiques locales s'élevait à 274,9 milliards d'euros fin juin 2026 (Insee), soit environ 9 % du PIB de 2025 (2 991 milliards d'euros, Eurostat).",
-     "en": "Local government debt stood at €274.9bn at the end of June 2026 (Insee), about 9% of 2025 GDP (€2,991bn, Eurostat)."
+    {
+      "t": "35:06",
+      "quote": "La dette totale de toutes les collectivités représente 9 % de la richesse nationale",
+      "topic": "budget",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "La dette des administrations publiques locales s'élevait à 274,9 milliards d'euros fin juin 2026 (Insee), soit environ 9 % du PIB de 2025 (2 991 milliards d'euros, Eurostat).",
+        "en": "Local government debt stood at €274.9bn at the end of June 2026 (Insee), about 9% of 2025 GDP (€2,991bn, Eurostat)."
+      },
+      "sources": [
+        {
+          "title": "Dette trimestrielle de Maastricht des administrations publiques, 2e trimestre 2026 (29 septembre 2026)",
+          "outlet": "Insee",
+          "url": "https://www.insee.fr/fr/statistiques/9053525"
+        },
+        {
+          "title": "PIB aux prix du marché (nama_10_gdp)",
+          "outlet": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=fr"
+        }
+      ]
     },
-    "sources": [
-     { "title": "Dette trimestrielle de Maastricht des administrations publiques, 2e trimestre 2026 (29 septembre 2026)", "outlet": "Insee", "url": "https://www.insee.fr/fr/statistiques/9053525" },
-     { "title": "PIB aux prix du marché (nama_10_gdp)", "outlet": "Eurostat", "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=fr" }
-    ] },
-  { "t": "40:35",
-    "quote": "on a une dette de 120 %",
-    "topic": "budget",
-    "verdict": "vrai",
-    "explain": {
-     "fr": "La dette publique au sens de Maastricht atteignait 3 595,5 milliards d'euros fin juin 2026, soit 119,0 % du PIB selon l'Insee.",
-     "en": "Maastricht public debt reached €3,595.5bn at the end of June 2026, 119.0% of GDP according to Insee."
+    {
+      "t": "40:35",
+      "quote": "on a une dette de 120 %",
+      "topic": "budget",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "La dette publique au sens de Maastricht atteignait 3 595,5 milliards d'euros fin juin 2026, soit 119,0 % du PIB selon l'Insee.",
+        "en": "Maastricht public debt reached €3,595.5bn at the end of June 2026, 119.0% of GDP according to Insee."
+      },
+      "sources": [
+        {
+          "title": "Dette trimestrielle de Maastricht des administrations publiques, 2e trimestre 2026 (29 septembre 2026)",
+          "outlet": "Insee",
+          "url": "https://www.insee.fr/fr/statistiques/9053525"
+        }
+      ]
     },
-    "sources": [
-     { "title": "Dette trimestrielle de Maastricht des administrations publiques, 2e trimestre 2026 (29 septembre 2026)", "outlet": "Insee", "url": "https://www.insee.fr/fr/statistiques/9053525" }
-    ] },
-  { "t": "37:16",
-    "quote": "on nous augmente de 13 points en 4 ans nos contributions d'employeurs",
-    "topic": "budget",
-    "verdict": "plutot-vrai",
-    "explain": {
-     "fr": "Le décret n° 2025-86 relève le taux de cotisation employeur des collectivités à la CNRACL de 3 points par an de 2025 à 2028, de 31,65 % à 43,65 % : une hausse de 12 points en 4 ans, et non 13.",
-     "en": "Decree 2025-86 raises the employer contribution rate paid by local authorities to the CNRACL pension fund by 3 points a year from 2025 to 2028, from 31.65% to 43.65%: a 12-point rise over 4 years, not 13."
+    {
+      "t": "37:16",
+      "quote": "on nous augmente de 13 points en 4 ans nos contributions d'employeurs",
+      "topic": "budget",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Le décret n° 2025-86 relève le taux de cotisation employeur des collectivités à la CNRACL de 3 points par an de 2025 à 2028, de 31,65 % à 43,65 % : une hausse de 12 points en 4 ans, et non 13.",
+        "en": "Decree 2025-86 raises the employer contribution rate paid by local authorities to the CNRACL pension fund by 3 points a year from 2025 to 2028, from 31.65% to 43.65%: a 12-point rise over 4 years, not 13."
+      },
+      "sources": [
+        {
+          "title": "Hausse des cotisations retraite des collectivités : le décret est paru",
+          "outlet": "Banque des Territoires",
+          "url": "https://www.banquedesterritoires.fr/hausse-des-cotisations-retraite-des-collectivites-le-decret-est-paru"
+        }
+      ]
     },
-    "sources": [
-     { "title": "Hausse des cotisations retraite des collectivités : le décret est paru", "outlet": "Banque des Territoires", "url": "https://www.banquedesterritoires.fr/hausse-des-cotisations-retraite-des-collectivites-le-decret-est-paru" }
-    ] },
-  { "t": "42:29",
-    "quote": "on est toujours à 45 %",
-    "topic": "budget",
-    "verdict": "plutot-vrai",
-    "explain": {
-     "fr": "Le taux de prélèvements obligatoires est de 43,6 % du PIB en 2025 selon l'Insee, et de 46,0 % selon Eurostat, qui compte aussi les cotisations imputées et ne déduit pas les crédits d'impôt. Le chiffre cité se situe entre les deux.",
-     "en": "The tax-to-GDP ratio was 43.6% in 2025 according to Insee, and 46.0% according to Eurostat, which also counts imputed contributions and does not deduct tax credits. The figure quoted falls between the two."
-    },
-    "sources": [
-     { "title": "Taux de prélèvements obligatoires rapportés au PIB, 1959 à 2025", "outlet": "Insee", "url": "https://www.insee.fr/fr/statistiques/2381412" },
-     { "title": "La France de nouveau le pays le plus taxé d'Europe en 2025 selon Eurostat", "outlet": "Fondation iFRAP", "url": "https://www.ifrap.org/budget-et-fiscalite/la-france-de-nouveau-le-pays-le-plus-taxe-deurope-en-2025-selon-eurostat" }
-    ] }
- ]
+    {
+      "t": "42:29",
+      "quote": "on est toujours à 45 %",
+      "topic": "budget",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Le taux de prélèvements obligatoires est de 43,6 % du PIB en 2025 selon l'Insee, et de 46,0 % selon Eurostat, qui compte aussi les cotisations imputées et ne déduit pas les crédits d'impôt. Le chiffre cité se situe entre les deux.",
+        "en": "The tax-to-GDP ratio was 43.6% in 2025 according to Insee, and 46.0% according to Eurostat, which also counts imputed contributions and does not deduct tax credits. The figure quoted falls between the two."
+      },
+      "sources": [
+        {
+          "title": "Taux de prélèvements obligatoires rapportés au PIB, 1959 à 2025",
+          "outlet": "Insee",
+          "url": "https://www.insee.fr/fr/statistiques/2381412"
+        },
+        {
+          "title": "La France de nouveau le pays le plus taxé d'Europe en 2025 selon Eurostat",
+          "outlet": "Fondation iFRAP",
+          "url": "https://www.ifrap.org/budget-et-fiscalite/la-france-de-nouveau-le-pays-le-plus-taxe-deurope-en-2025-selon-eurostat"
+        }
+      ]
+    }
+  ]
 }

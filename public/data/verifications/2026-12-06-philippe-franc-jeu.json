@@ -6,7 +6,8 @@
     "show": "Franc-Jeu",
     "outlet": "France 2 / France Inter",
     "kind": "tv",
-    "url": "https://www.franceinfo.fr/replay-magazine/france-2/franc-jeu/franc-jeu-avec-edouard-philippe_8287325.html"
+    "url": "https://www.franceinfo.fr/replay-magazine/france-2/franc-jeu/franc-jeu-avec-edouard-philippe_8287325.html",
+    "youtube": "B8jgkfG8yW0"
   },
   "reviewed": false,
   "checkedAt": "2026-12-13",
@@ -20,7 +21,11 @@
         "en": "Gérard Larcher did propose debates among the four candidates at the Senate dinner on 30 November, and Édouard Philippe said yes (Public Sénat). No public source shows whether he was the first to raise it."
       },
       "sources": [
-        { "title": "Primaire de la droite : Gérard Larcher ne parvient pas à mettre d'accord Édouard Philippe et David Lisnard (1er décembre 2026)", "outlet": "Public Sénat", "url": "https://www.publicsenat.fr/actualites/politique/primaire-de-la-droite-les-divergences-demeurent-gerard-larcher-ne-parvient-pas-a-mettre-daccord-edouard-philippe-et-david-lisnard" }
+        {
+          "title": "Primaire de la droite : Gérard Larcher ne parvient pas à mettre d'accord Édouard Philippe et David Lisnard (1er décembre 2026)",
+          "outlet": "Public Sénat",
+          "url": "https://www.publicsenat.fr/actualites/politique/primaire-de-la-droite-les-divergences-demeurent-gerard-larcher-ne-parvient-pas-a-mettre-daccord-edouard-philippe-et-david-lisnard"
+        }
       ]
     },
     {
@@ -32,7 +37,11 @@
         "en": "In August 2026 Jean-Luc Mélenchon proposed going to the Banque de France to \"take the debt securities\" and put them on the fire. His proposal targets the share held by the central bank (about 18% per Euronews), not the whole debt."
       },
       "sources": [
-        { "title": "ECB chief Christine Lagarde rejects Mélenchon's debt cancellation proposal (11 septembre 2026)", "outlet": "Euronews", "url": "https://www.euronews.com/my-europe/2026/09/11/ecb-chief-christine-lagarde-rejects-melenchons-debt-cancellation-proposal" }
+        {
+          "title": "ECB chief Christine Lagarde rejects Mélenchon's debt cancellation proposal (11 septembre 2026)",
+          "outlet": "Euronews",
+          "url": "https://www.euronews.com/my-europe/2026/09/11/ecb-chief-christine-lagarde-rejects-melenchons-debt-cancellation-proposal"
+        }
       ]
     },
     {
@@ -44,8 +53,58 @@
         "en": "At the end of 2025 public debt stood at 115.7% of GDP (3rd in the EU) and the deficit at 5.1% (4th in the EU), per Eurostat. Debt rose further to 119.1% in Q2 2026 (data used on this site)."
       },
       "sources": [
-        { "title": "Government finance statistics (données 2025)", "outlet": "Eurostat", "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Government_finance_statistics" },
-        { "title": "Dette publique trimestrielle (gov_10q_ggdebt)", "outlet": "Eurostat", "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10q_ggdebt/default/table?lang=fr" }
+        {
+          "title": "Government finance statistics (données 2025)",
+          "outlet": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Government_finance_statistics"
+        },
+        {
+          "title": "Dette publique trimestrielle (gov_10q_ggdebt)",
+          "outlet": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10q_ggdebt/default/table?lang=fr"
+        }
+      ]
+    },
+    {
+      "quote": "Quand il l'a proposé, j'ai dit oui.",
+      "topic": "institutions",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Il parle du débat à quatre proposé par Gérard Larcher. Au dîner du 30 novembre au Sénat, Édouard Philippe s'est dit favorable à des débats entre les candidats de la droite et du centre, selon Public Sénat.",
+        "en": "He means the four-way debate proposed by Gérard Larcher. At the 30 November Senate dinner, Édouard Philippe said he was in favour of debates among the right and centre candidates, per Public Sénat."
+      },
+      "sources": [
+        {
+          "title": "Primaire de la droite : Gérard Larcher ne parvient pas à mettre d'accord Édouard Philippe et David Lisnard (1er décembre 2026)",
+          "outlet": "Public Sénat",
+          "url": "https://www.publicsenat.fr/actualites/politique/primaire-de-la-droite-les-divergences-demeurent-gerard-larcher-ne-parvient-pas-a-mettre-daccord-edouard-philippe-et-david-lisnard"
+        },
+        {
+          "title": "« Débattons, on a du commun », répond Édouard Philippe (6 décembre 2026)",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/debattons-on-a-du-commun-repond-edouard-philippe-a-la-proposition-d-un-debat-des-candidats-de-la-droite-et-du-centre_8317164.html"
+        }
+      ]
+    },
+    {
+      "quote": "les sondages ne sont pas très bons",
+      "topic": "institutions",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Dans les sondages publiés avant l'émission, il obtient 6 à 8 % au premier tour (Harris et Ipsos, 3 décembre ; Ifop, 1er décembre), derrière David Lisnard (13,5 à 16 %), contre 14 à 16 % début septembre.",
+        "en": "In polls published before the show he had 6 to 8% in the first round (Harris and Ipsos, 3 December; Ifop, 1 December), behind David Lisnard (13.5 to 16%), against 14 to 16% in early September."
+      },
+      "sources": [
+        {
+          "title": "Sondages d'intention de vote, présidentielle 2027 (données reprises sur ce site)",
+          "outlet": "Third Estate / Wikipédia",
+          "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_French_presidential_election"
+        },
+        {
+          "title": "Aujourd'hui, David Lisnard battrait Marine Le Pen au second tour",
+          "outlet": "Odoxa",
+          "url": "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
+        }
       ]
     }
   ]

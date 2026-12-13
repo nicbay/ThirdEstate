@@ -6,7 +6,8 @@
     "show": "Débat présidentiel aux Restos du cœur (« Quelle société pour demain ? »)",
     "outlet": "TF1 / LCI",
     "kind": "debat",
-    "url": "https://www.youtube.com/watch?v=omQ6RQwV_vo"
+    "url": "https://www.youtube.com/watch?v=omQ6RQwV_vo",
+    "youtube": "omQ6RQwV_vo"
   },
   "reviewed": false,
   "checkedAt": "2026-12-13",
@@ -114,6 +115,50 @@
         "note": {
           "fr": "Conforme à m06 : « départ à 60 ans avec 40 annuités pour ceux ayant commencé avant 20 ans », l'âge légal étant ramené à 62 ans.",
           "en": "Matches m06: 'retirement at 60 with 40 years for those who started before 20', with the legal age brought back to 62."
+        }
+      }
+    },
+    {
+      "quote": "Ça n'est pas vrai, c'est progressif",
+      "topic": "travail",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Réponse à l'affirmation selon laquelle les cotisations patronales sont annulées jusqu'à trois Smic. Depuis 2026, la réduction générale dégressive unique (RGDU) est maximale au Smic, sans y être totale, puis diminue jusqu'à environ 3 Smic.",
+        "en": "Reply to the claim that employer contributions are cancelled up to three times the minimum wage. Since 2026 the single degressive general reduction (RGDU) is largest at the minimum wage, without being total there, then shrinks up to about 3 times the minimum wage."
+      },
+      "sources": [
+        {
+          "title": "Réduction générale dégressive unique (RGDU) de cotisations patronales (vérifié le 15 juin 2026)",
+          "outlet": "Service-public.fr",
+          "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F24542?profil=tout"
+        },
+        {
+          "title": "Hausse du Smic : « c'est pas l'URSS », rétorque Mélenchon à Le Pen (16 novembre 2026)",
+          "outlet": "Sud Radio",
+          "url": "https://www.sudradio.fr/societe/hausse-du-smic-cest-pas-lurss-retorque-melenchon-a-le-pen"
+        }
+      ]
+    },
+    {
+      "quote": "Nous allons arrêter de subventionner les associations politisées",
+      "topic": "institutions",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Il s'agit d'une proposition : supprimer les subventions publiques aux associations jugées « politisées ». La candidate n'a pas précisé la liste des structures visées. Elle ne peut être vérifiée que par rapport au programme.",
+        "en": "This is a proposal: ending public subsidies to associations deemed 'politicised'. The candidate did not list the organisations concerned. It can only be checked against the programme."
+      },
+      "sources": [
+        {
+          "title": "Logement, associations, jeunesse… : ce qu'il faut retenir du débat présidentiel sur LCI (16 novembre 2026)",
+          "outlet": "LCP",
+          "url": "https://lcp.fr/actualites/logement-associations-jeunesse-ce-qu-il-faut-retenir-du-debat-presidentiel-sur-lci"
+        }
+      ],
+      "programme": {
+        "status": "nouveau",
+        "note": {
+          "fr": "Absente des mesures relevées dans le programme (2022, 2024 et annonces 2026) : la mesure m20 vise les agences et opérateurs de l'État, pas les associations.",
+          "en": "Not among the programme measures recorded (2022, 2024 and 2026 announcements): measure m20 targets state agencies and operators, not associations."
         }
       }
     }

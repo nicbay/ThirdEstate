@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T17:31:09.130Z",
+ "generatedAt": "2026-12-13T18:01:33.113Z",
  "checks": [
   {
    "id": "2026-12-13-villepin-franceinfo",
@@ -8,15 +8,16 @@
    "show": "Le 7.40",
    "outlet": "franceinfo",
    "kind": "radio",
+   "youtube": "O1q4G73IuRY",
    "reviewed": false,
-   "n": 2,
+   "n": 5,
    "tally": {
     "vrai": 1,
     "plutot-vrai": 0,
-    "trompeur": 0,
+    "trompeur": 1,
     "faux": 0,
     "inverifiable": 0,
-    "proposition": 1
+    "proposition": 3
    },
    "contradictions": 0
   },
@@ -27,11 +28,12 @@
    "show": "Entretien (déplacement dans la Manche, 10-11 décembre)",
    "outlet": "ICI Cotentin (Radio France)",
    "kind": "presse",
+   "youtube": null,
    "reviewed": false,
-   "n": 4,
+   "n": 5,
    "tally": {
     "vrai": 0,
-    "plutot-vrai": 3,
+    "plutot-vrai": 4,
     "trompeur": 1,
     "faux": 0,
     "inverifiable": 0,
@@ -46,10 +48,11 @@
    "show": "L'invité d'ICI Matin",
    "outlet": "ICI Nord (Radio France)",
    "kind": "radio",
+   "youtube": null,
    "reviewed": false,
-   "n": 3,
+   "n": 4,
    "tally": {
-    "vrai": 0,
+    "vrai": 1,
     "plutot-vrai": 0,
     "trompeur": 0,
     "faux": 0,
@@ -65,6 +68,7 @@
    "show": "À l'EHPAD !",
    "outlet": "Public Sénat / Ouest-France",
    "kind": "tv",
+   "youtube": "tuRwSIBGH8M",
    "reviewed": false,
    "n": 2,
    "tally": {
@@ -84,17 +88,18 @@
    "show": "Comment Marine Le Pen veut présider la France (entretien)",
    "outlet": "Le Grand Continent",
    "kind": "presse",
+   "youtube": null,
    "reviewed": false,
-   "n": 5,
+   "n": 10,
    "tally": {
-    "vrai": 3,
-    "plutot-vrai": 1,
-    "trompeur": 1,
+    "vrai": 5,
+    "plutot-vrai": 2,
+    "trompeur": 2,
     "faux": 0,
     "inverifiable": 0,
-    "proposition": 0
+    "proposition": 1
    },
-   "contradictions": 0
+   "contradictions": 1
   },
   {
    "id": "2026-12-09-philippe-bfmtv",
@@ -103,15 +108,16 @@
    "show": "Face-à-Face",
    "outlet": "BFMTV / RMC",
    "kind": "tv",
+   "youtube": "MNnZJulavcE",
    "reviewed": false,
-   "n": 5,
+   "n": 7,
    "tally": {
     "vrai": 3,
-    "plutot-vrai": 0,
+    "plutot-vrai": 1,
     "trompeur": 0,
     "faux": 1,
     "inverifiable": 0,
-    "proposition": 1
+    "proposition": 2
    },
    "contradictions": 0
   },
@@ -122,15 +128,16 @@
    "show": "Point presse à Grenoble (compte rendu)",
    "outlet": "Le Travailleur alpin",
    "kind": "presse",
+   "youtube": null,
    "reviewed": false,
-   "n": 6,
+   "n": 10,
    "tally": {
-    "vrai": 1,
+    "vrai": 2,
     "plutot-vrai": 1,
     "trompeur": 0,
     "faux": 0,
-    "inverifiable": 0,
-    "proposition": 4
+    "inverifiable": 1,
+    "proposition": 6
    },
    "contradictions": 0
   },
@@ -141,12 +148,13 @@
    "show": "Grand oral des candidats de l'Association de la presse présidentielle",
    "outlet": "LCP / Public Sénat",
    "kind": "tv",
+   "youtube": "KvWqB0xieQ0",
    "reviewed": false,
-   "n": 3,
+   "n": 5,
    "tally": {
-    "vrai": 0,
+    "vrai": 1,
     "plutot-vrai": 1,
-    "trompeur": 0,
+    "trompeur": 1,
     "faux": 0,
     "inverifiable": 0,
     "proposition": 2
@@ -160,15 +168,16 @@
    "show": "Grand oral de l'Association de la presse présidentielle",
    "outlet": "LCP / Public Sénat",
    "kind": "tv",
+   "youtube": "KvWqB0xieQ0",
    "reviewed": false,
-   "n": 1,
+   "n": 2,
    "tally": {
     "vrai": 0,
     "plutot-vrai": 0,
     "trompeur": 1,
     "faux": 0,
     "inverifiable": 0,
-    "proposition": 0
+    "proposition": 1
    },
    "contradictions": 0
   },
@@ -179,15 +188,16 @@
    "show": "Grand oral de l'Association de la presse présidentielle",
    "outlet": "LCP / Public Sénat",
    "kind": "tv",
+   "youtube": "KvWqB0xieQ0",
    "reviewed": false,
-   "n": 1,
+   "n": 2,
    "tally": {
     "vrai": 0,
     "plutot-vrai": 0,
     "trompeur": 0,
     "faux": 0,
     "inverifiable": 0,
-    "proposition": 1
+    "proposition": 2
    },
    "contradictions": 0
   },
@@ -198,10 +208,11 @@
    "show": "Franc-Jeu",
    "outlet": "France 2 / France Inter",
    "kind": "tv",
+   "youtube": "B8jgkfG8yW0",
    "reviewed": false,
-   "n": 3,
+   "n": 5,
    "tally": {
-    "vrai": 1,
+    "vrai": 3,
     "plutot-vrai": 1,
     "trompeur": 0,
     "faux": 0,
@@ -217,6 +228,7 @@
    "show": "France 2027 – L'invité du 20h",
    "outlet": "France 2",
    "kind": "tv",
+   "youtube": "8lTpPb8sZJE",
    "reviewed": false,
    "n": 6,
    "tally": {
@@ -236,15 +248,16 @@
    "show": "Le 8h30 franceinfo",
    "outlet": "franceinfo",
    "kind": "radio",
+   "youtube": "V8bj9qXlQEY",
    "reviewed": false,
-   "n": 3,
+   "n": 6,
    "tally": {
-    "vrai": 2,
+    "vrai": 4,
     "plutot-vrai": 0,
     "trompeur": 1,
     "faux": 0,
     "inverifiable": 0,
-    "proposition": 0
+    "proposition": 1
    },
    "contradictions": 1
   },
@@ -255,6 +268,7 @@
    "show": "Journal de 20 heures",
    "outlet": "France 2",
    "kind": "tv",
+   "youtube": "49jhxlkN5Qs",
    "reviewed": false,
    "n": 3,
    "tally": {
@@ -274,15 +288,16 @@
    "show": "Journal de 20 heures",
    "outlet": "France 2",
    "kind": "tv",
+   "youtube": "b95MYZXEWfM",
    "reviewed": false,
-   "n": 2,
+   "n": 6,
    "tally": {
-    "vrai": 0,
+    "vrai": 2,
     "plutot-vrai": 1,
     "trompeur": 0,
     "faux": 0,
     "inverifiable": 1,
-    "proposition": 0
+    "proposition": 2
    },
    "contradictions": 0
   },
@@ -293,10 +308,11 @@
    "show": "Le Grand Enjeu",
    "outlet": "franceinfo (canal 16)",
    "kind": "tv",
+   "youtube": "88dXH9rZoXg",
    "reviewed": false,
-   "n": 6,
+   "n": 8,
    "tally": {
-    "vrai": 4,
+    "vrai": 6,
     "plutot-vrai": 2,
     "trompeur": 0,
     "faux": 0,
@@ -312,6 +328,7 @@
    "show": "L'invité de RTL Matin (7h40)",
    "outlet": "RTL",
    "kind": "radio",
+   "youtube": "NOtQe6eadRM",
    "reviewed": false,
    "n": 1,
    "tally": {
@@ -331,15 +348,16 @@
    "show": "Objectif Élysée 2027",
    "outlet": "CNews / Europe 1",
    "kind": "tv",
+   "youtube": "LoXVLCQlOFw",
    "reviewed": false,
-   "n": 4,
+   "n": 8,
    "tally": {
     "vrai": 0,
-    "plutot-vrai": 3,
+    "plutot-vrai": 4,
     "trompeur": 0,
-    "faux": 0,
+    "faux": 1,
     "inverifiable": 1,
-    "proposition": 0
+    "proposition": 2
    },
    "contradictions": 0
   },
@@ -350,6 +368,7 @@
    "show": "Salon des maires et des collectivités locales (entretien vidéo)",
    "outlet": "Acteurs publics",
    "kind": "tv",
+   "youtube": null,
    "reviewed": false,
    "n": 1,
    "tally": {
@@ -369,6 +388,7 @@
    "show": "Bonjour chez vous ! — spéciale 108e Congrès des maires",
    "outlet": "Public Sénat",
    "kind": "tv",
+   "youtube": "w-8BTCbqCpQ",
    "reviewed": false,
    "n": 6,
    "tally": {
@@ -385,18 +405,19 @@
    "id": "2026-11-23-villepin-france2",
    "date": "2026-11-23",
    "candidate": "villepin",
-   "show": "L'invité du 20h",
+   "show": "2027 France",
    "outlet": "France 2 / franceinfo",
    "kind": "tv",
+   "youtube": "LG9rIgqWa50",
    "reviewed": false,
-   "n": 6,
+   "n": 8,
    "tally": {
-    "vrai": 1,
+    "vrai": 2,
     "plutot-vrai": 0,
     "trompeur": 1,
     "faux": 0,
     "inverifiable": 1,
-    "proposition": 3
+    "proposition": 4
    },
    "contradictions": 1
   },
@@ -407,6 +428,7 @@
    "show": "Franc-Jeu",
    "outlet": "France 2 / France Inter",
    "kind": "tv",
+   "youtube": "arXus9I_Dhc",
    "reviewed": false,
    "n": 5,
    "tally": {
@@ -426,6 +448,7 @@
    "show": "Grand Oral 2027",
    "outlet": "BFMTV",
    "kind": "tv",
+   "youtube": "_AWWtgUQ2dA",
    "reviewed": false,
    "n": 6,
    "tally": {
@@ -445,15 +468,16 @@
    "show": "L'Heure de vérité",
    "outlet": "France 2",
    "kind": "tv",
+   "youtube": "gHEjiMPY5BI",
    "reviewed": false,
-   "n": 5,
+   "n": 10,
    "tally": {
-    "vrai": 2,
-    "plutot-vrai": 2,
+    "vrai": 3,
+    "plutot-vrai": 4,
     "trompeur": 0,
     "faux": 0,
     "inverifiable": 0,
-    "proposition": 1
+    "proposition": 3
    },
    "contradictions": 0
   },
@@ -461,18 +485,19 @@
    "id": "2026-11-19-glucksmann-franceinfo",
    "date": "2026-11-19",
    "candidate": "glucksmann",
-   "show": "La matinale",
+   "show": "Le 8h30 franceinfo",
    "outlet": "franceinfo",
    "kind": "radio",
+   "youtube": "PIf7YDzhBUQ",
    "reviewed": false,
-   "n": 2,
+   "n": 3,
    "tally": {
     "vrai": 1,
     "plutot-vrai": 1,
     "trompeur": 0,
     "faux": 0,
     "inverifiable": 0,
-    "proposition": 0
+    "proposition": 1
    },
    "contradictions": 0
   },
@@ -483,6 +508,7 @@
    "show": "Face à Alba Ventura",
    "outlet": "TF1",
    "kind": "tv",
+   "youtube": "51qBUwVwGpE",
    "reviewed": false,
    "n": 4,
    "tally": {
@@ -502,11 +528,12 @@
    "show": "Journal de 20 heures",
    "outlet": "France 2",
    "kind": "tv",
+   "youtube": "AoW5V6tY0sw",
    "reviewed": false,
-   "n": 1,
+   "n": 2,
    "tally": {
     "vrai": 0,
-    "plutot-vrai": 1,
+    "plutot-vrai": 2,
     "trompeur": 0,
     "faux": 0,
     "inverifiable": 0,
@@ -521,13 +548,14 @@
    "show": "Le Grand Débat (avec les Restos du cœur)",
    "outlet": "TF1 / LCI",
    "kind": "debat",
+   "youtube": "omQ6RQwV_vo",
    "reviewed": false,
-   "n": 4,
+   "n": 9,
    "tally": {
-    "vrai": 3,
-    "plutot-vrai": 1,
-    "trompeur": 0,
-    "faux": 0,
+    "vrai": 4,
+    "plutot-vrai": 3,
+    "trompeur": 1,
+    "faux": 1,
     "inverifiable": 0,
     "proposition": 0
    },
@@ -540,11 +568,12 @@
    "show": "Débat présidentiel aux Restos du Cœur",
    "outlet": "TF1 / LCI",
    "kind": "debat",
+   "youtube": "omQ6RQwV_vo",
    "reviewed": false,
-   "n": 4,
+   "n": 5,
    "tally": {
     "vrai": 1,
-    "plutot-vrai": 1,
+    "plutot-vrai": 2,
     "trompeur": 0,
     "faux": 0,
     "inverifiable": 0,
@@ -559,15 +588,16 @@
    "show": "Débat présidentiel aux Restos du cœur (« Quelle société pour demain ? »)",
    "outlet": "TF1 / LCI",
    "kind": "debat",
+   "youtube": "omQ6RQwV_vo",
    "reviewed": false,
-   "n": 5,
+   "n": 7,
    "tally": {
-    "vrai": 2,
+    "vrai": 3,
     "plutot-vrai": 1,
     "trompeur": 0,
     "faux": 0,
     "inverifiable": 0,
-    "proposition": 2
+    "proposition": 3
    },
    "contradictions": 0
   },
@@ -578,15 +608,16 @@
    "show": "Débat présidentiel aux Restos du cœur (« Quelle société pour demain ? »)",
    "outlet": "TF1 / LCI",
    "kind": "debat",
+   "youtube": "omQ6RQwV_vo",
    "reviewed": false,
-   "n": 6,
+   "n": 8,
    "tally": {
     "vrai": 2,
-    "plutot-vrai": 1,
+    "plutot-vrai": 2,
     "trompeur": 1,
     "faux": 1,
     "inverifiable": 0,
-    "proposition": 1
+    "proposition": 2
    },
    "contradictions": 0
   },
@@ -597,12 +628,13 @@
    "show": "Le Grand Débat (avec les Restos du cœur)",
    "outlet": "TF1 / LCI",
    "kind": "debat",
+   "youtube": "omQ6RQwV_vo",
    "reviewed": false,
-   "n": 5,
+   "n": 11,
    "tally": {
-    "vrai": 3,
-    "plutot-vrai": 0,
-    "trompeur": 0,
+    "vrai": 5,
+    "plutot-vrai": 3,
+    "trompeur": 1,
     "faux": 0,
     "inverifiable": 0,
     "proposition": 2

@@ -6,7 +6,8 @@
     "show": "Face-à-Face",
     "outlet": "BFMTV / RMC",
     "kind": "tv",
-    "url": "https://www.bfmtv.com/politique/elections/presidentielle/video-edouard-philippe-candidat-horizons-a-l-election-presidentielle-veut-modifier-la-constitution-pour-faciliter-la-tenue-de-question-aux-francais-chaque-annee_VN-202612090271.html"
+    "url": "https://www.bfmtv.com/politique/elections/presidentielle/video-edouard-philippe-candidat-horizons-a-l-election-presidentielle-veut-modifier-la-constitution-pour-faciliter-la-tenue-de-question-aux-francais-chaque-annee_VN-202612090271.html",
+    "youtube": "MNnZJulavcE"
   },
   "reviewed": false,
   "checkedAt": "2026-12-13",
@@ -98,6 +99,46 @@
           "url": "https://insee.fr/fr/statistiques/4309346"
         }
       ]
+    },
+    {
+      "quote": "Le 18 avril, c'est le premier tour, l'année prochaine, dans 4 mois",
+      "topic": "institutions",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Le Conseil des ministres du 1er juillet 2026 a retenu le 18 avril 2027 pour le premier tour. Mais le décret de convocation n'est pas publié, et le jour même de l'émission le gouvernement a rouvert les consultations (11 ou 18 avril possibles).",
+        "en": "The Council of Ministers of 1 July 2026 chose 18 April 2027 for the first round. But the convocation decree is not yet published, and on the day of the show the government reopened consultations (11 or 18 April possible)."
+      },
+      "sources": [
+        {
+          "title": "Dates de la présidentielle : le Gouvernement rouvre le dossier, mais ce sera 11 ou 18 avril (9 décembre 2026)",
+          "outlet": "Landot Avocats",
+          "url": "https://blog.landot-avocats.net/2026/12/09/dates-de-la-presidentielle-le-gouvernement-rouvre-le-dossier-mais-ce-sera-11-ou-18-avril-et-rien-dautre-sauf-demission/amp/"
+        }
+      ]
+    },
+    {
+      "quote": "une beaucoup plus grande autonomie aux établissements scolaires",
+      "topic": "education",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "C'est une proposition, pas un fait vérifiable. Elle reprend son programme, qui crée un statut d'école publique autonome où le chef d'établissement peut adapter méthodes et horaires.",
+        "en": "This is a proposal, not a checkable fact. It restates his program, which creates an autonomous public school status where the head can adapt methods and hours."
+      },
+      "sources": [
+        {
+          "title": "Programme 2027, volume 1 : École",
+          "outlet": "edouardphilippe.fr",
+          "url": "https://www.edouardphilippe.fr/programme/ecole"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "m18",
+        "note": {
+          "fr": "Programme (m18) : « créer un statut d'école publique autonome, où chaque établissement volontaire sera libre d'adapter ses méthodes, ses horaires et l'organisation de ses classes ».",
+          "en": "Program (m18): create an autonomous public school status, where each volunteer school is free to adapt its methods, hours and class organisation."
+        }
+      }
     }
   ]
 }

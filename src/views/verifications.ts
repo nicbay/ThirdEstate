@@ -16,7 +16,9 @@ interface Claim {
   sources: { title: string; outlet: string; url: string }[];
   programme?: { status: "conforme" | "contredit" | "nouveau"; ref?: string; note: T2 };
 }
-interface Check { id: string; date: string; candidate: string; appearance: { show: string; outlet: string; kind: string; url: string }; reviewed: boolean; claims: Claim[] }
+interface Check { id: string; date: string; candidate: string; appearance: { show: string; outlet: string; kind: string; url: string; youtube?: string }; reviewed: boolean; claims: Claim[] }
+/** "12:05" or "1:02:40" → seconds */
+const secs = (t: string) => t.split(":").map(Number).reduce((s, x) => s * 60 + x, 0);
 interface Summary { id: string; date: string; candidate: string; show: string; outlet: string; kind: string; reviewed: boolean; n: number; tally: Record<Verdict, number>; contradictions: number }
 
 export const VERDICT: Record<Verdict, { fr: string; en: string; cls: string }> = {
@@ -51,10 +53,10 @@ export async function renderVerifications(app: HTMLElement, who?: string) {
   const count = (v: Verdict) => all.filter((c) => c.verdict === v).length;
   const contra = all.filter((c) => c.programme?.status === "contredit").length;
 
-  const claimHtml = (c: Claim) => {
+  const claimHtml = (c: Claim, yt?: string) => {
     const v = VERDICT[c.verdict];
     return `<li class="vf-claim">
-      <p class="vf-verdict ${v.cls}">${esc(L(v.fr, v.en))}${c.t ? ` <span class="vf-t">${esc(c.t)}</span>` : ""}</p>
+      <p class="vf-line"><span class="vf-verdict ${v.cls}">${esc(L(v.fr, v.en))}</span>${c.t ? (yt ? `<button type="button" class="vf-at" data-t="${secs(c.t)}" aria-label="${L(`Écouter à ${esc(c.t)}`, `Play at ${esc(c.t)}`)}"><span aria-hidden="true">▶</span> ${esc(c.t)}</button>` : ` <span class="vf-t">${esc(c.t)}</span>`) : ""}</p>
       <blockquote class="vf-quote" lang="fr">« ${esc(c.quote)} »</blockquote>
       <p class="vf-explain">${esc(tr(c.explain))}</p>
       ${c.programme ? `<p class="vf-prog is-${c.programme.status}"><b>${esc(L(PROG[c.programme.status][0], PROG[c.programme.status][1]))}</b> · ${esc(tr(c.programme.note))}</p>` : ""}
@@ -69,7 +71,9 @@ export async function renderVerifications(app: HTMLElement, who?: string) {
         <h2><a href="#/candidat/${esc(c.candidate)}">${esc(m.name)}</a> · ${esc(c.appearance.show)} <span>(${esc(c.appearance.outlet)})</span></h2>
         <a class="vf-replay" href="${esc(safeUrl(c.appearance.url))}" target="_blank" rel="noopener">${L("Revoir l’émission", "Watch the show")} ↗</a>
       </header>
-      <ol class="vf-claims">${c.claims.map(claimHtml).join("")}</ol>
+      ${c.appearance.youtube ? `<div class="vf-player" data-yt="${esc(c.appearance.youtube)}"><button type="button" class="vf-poster" data-t="0" style="background-image:url(https://i.ytimg.com/vi/${esc(c.appearance.youtube)}/hqdefault.jpg)"><span>▶ ${L("Lire l’émission", "Play the show")}</span></button></div>
+        <p class="muted small vf-yt-note">${L("Vidéo YouTube de la chaîne, chargée seulement quand vous la lancez. Chaque ▶ ci-dessous la lit au moment de la phrase.", "The broadcaster’s YouTube video, loaded only when you start it. Each ▶ below plays it at the moment of the line.")}</p>` : ""}
+      <ol class="vf-claims">${[...c.claims].sort((a, b) => (a.t ? secs(a.t) : 1e9) - (b.t ? secs(b.t) : 1e9)).map((x) => claimHtml(x, c.appearance.youtube)).join("")}</ol>
     </article>`;
   };
 
@@ -90,4 +94,13 @@ export async function renderVerifications(app: HTMLElement, who?: string) {
         <p>${L("Les sources officielles passent en premier (Insee, Assemblée nationale, Légifrance, Eurostat, ministères), puis les données du site et la presse. Quand un candidat fait une proposition, nous la comparons à son propre programme : conforme, contraire ou absente. Toutes les émissions des candidats sont traitées de la même façon. Une erreur ? Écrivez à contact@thirdestate.fr : chaque correction est faite et datée.", "Official sources come first (INSEE, the Assembly, Légifrance, Eurostat, ministries), then the site’s data and the press. When a candidate makes a proposal, we compare it with their own programme: matching, contrary or absent. Every candidate’s shows are treated the same way. An error? Write to contact@thirdestate.fr: every correction is made and dated.")}</p>
       </div></details>
     </section>`;
+  // the players: the video loads on the first ▶ (nothing from YouTube before), at the line's moment
+  app.querySelectorAll<HTMLElement>(".vf-app").forEach((box) => box.addEventListener("click", (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>("[data-t]");
+    const player = box.querySelector<HTMLElement>(".vf-player");
+    if (!b || !player) return;
+    const id = player.dataset.yt!, t = Number(b.dataset.t) || 0;
+    player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?start=${t}&autoplay=1&rel=0" title="${esc(L("Vidéo de l’émission", "Video of the show"))}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+    player.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+  }));
 }

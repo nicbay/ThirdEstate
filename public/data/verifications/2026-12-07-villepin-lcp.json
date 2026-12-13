@@ -2,7 +2,13 @@
   "id": "2026-12-07-villepin-lcp",
   "date": "2026-12-07",
   "candidate": "villepin",
-  "appearance": { "show": "Grand oral de l'Association de la presse présidentielle", "outlet": "LCP / Public Sénat", "kind": "tv", "url": "https://lcp.fr/programmes/evenements/presidentielle-2027-les-candidats-face-aux-journalistes-de-la-presse" },
+  "appearance": {
+    "show": "Grand oral de l'Association de la presse présidentielle",
+    "outlet": "LCP / Public Sénat",
+    "kind": "tv",
+    "url": "https://lcp.fr/programmes/evenements/presidentielle-2027-les-candidats-face-aux-journalistes-de-la-presse",
+    "youtube": "KvWqB0xieQ0"
+  },
   "reviewed": false,
   "checkedAt": "2026-12-13",
   "claims": [
@@ -15,9 +21,41 @@
         "en": "He is speaking of David Lisnard's movement. Nouvelle Énergie claimed nearly 110,000 paying members in early November 2026, against about 30,000 earlier according to an LR official. No source reports 600,000 members; the figures are declared by the party, with no independent check."
       },
       "sources": [
-        { "title": "Présidentielle : après sa campagne virtuelle, Lisnard entre dans le pays du réel (AFP)", "outlet": "La Gazette France", "url": "https://www.lagazettefrance.fr/article/presidentielle-apres-sa-campagne-virtuelle-lisnard-entre-dans-le-pays-du-reel" },
-        { "title": "Presse présidentielle : ce qu'il faut retenir du grand oral des candidats à l'Elysée", "outlet": "LCP", "url": "https://lcp.fr/actualites/presse-presidentielle-ce-qu-il-faut-retenir-du-grand-oral-des-candidats-a-l-elysee" }
+        {
+          "title": "Présidentielle : après sa campagne virtuelle, Lisnard entre dans le pays du réel (AFP)",
+          "outlet": "La Gazette France",
+          "url": "https://www.lagazettefrance.fr/article/presidentielle-apres-sa-campagne-virtuelle-lisnard-entre-dans-le-pays-du-reel"
+        },
+        {
+          "title": "Presse présidentielle : ce qu'il faut retenir du grand oral des candidats à l'Elysée",
+          "outlet": "LCP",
+          "url": "https://lcp.fr/actualites/presse-presidentielle-ce-qu-il-faut-retenir-du-grand-oral-des-candidats-a-l-elysee"
+        }
       ]
+    },
+    {
+      "quote": "conférences de presse régulières",
+      "topic": "culture",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Il veut que le président tienne des conférences de presse régulières où les journalistes puissent l'interroger, dans le cadre d'une sortie de « l'hyperprésidence ».",
+        "en": "He wants the president to hold regular press conferences where journalists can question him, as part of ending the \"hyper-presidency\"."
+      },
+      "sources": [
+        {
+          "title": "Presse présidentielle : ce qu'il faut retenir du grand oral des candidats à l'Elysée",
+          "outlet": "LCP",
+          "url": "https://lcp.fr/actualites/presse-presidentielle-ce-qu-il-faut-retenir-du-grand-oral-des-candidats-a-l-elysee"
+        }
+      ],
+      "programme": {
+        "status": "nouveau",
+        "ref": "m52",
+        "note": {
+          "fr": "Le programme prévoit de « contractualiser dès le début du mandat un cadre de relations pluralistes et transparentes avec les journalistes accrédités à l'Élysée » (m52), sans mentionner de conférences de presse régulières.",
+          "en": "The programme plans to \"contract from the start of the term a framework of pluralist and transparent relations with journalists accredited at the Élysée\" (m52), without mentioning regular press conferences."
+        }
+      }
     }
   ]
 }

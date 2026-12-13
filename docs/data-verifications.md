@@ -26,6 +26,13 @@ marked « à relire »; production shows only files with `"reviewed": true`, set
   way); and for a promise, `proposition` (no truth verdict: only the `programme` comparison). Never « mensonge », « ment », « menteur » or any word that claims to know intent.
 - **Only checkable claims:** figures, dates, votes, what a law or a programme says, what happened. Not opinions,
   promises or predictions. A promise can be checked only against the candidate's own programme (below).
+- **The video:** `appearance.youtube` is the 11-character id of the broadcast on YouTube (the broadcaster's own
+  channel first), checked by opening the watch page; `appearance.url` stays the broadcaster's replay or the
+  article. Every claim gets `t`, the timestamp in that YouTube video ("12:05" or "1:02:40"), so the page plays the
+  exact moment.
+- **Many lines per broadcast:** 6 to 15 claims for a long show (matinale, debate, Sunday interview), fewer for a short
+  one: every checkable statement, not only a selection. Each quote is a separate short excerpt tied to its own
+  check, never consecutive passages that add up to the transcript.
 - **Quote exactly, briefly:** the candidate's words, at most 30 words, from the broadcaster's own replay or article,
   or from a press article that quotes them. Never a full transcript: the shows belong to their broadcasters.
 - **Sourced:** every verdict has at least one source opened (`sources`), the official one first (INSEE, Assemblée
@@ -45,7 +52,7 @@ marked « à relire »; production shows only files with `"reviewed": true`, set
 { "id": "2026-12-10-attal-franceinfo",
   "date": "2026-12-10",
   "candidate": "attal",
-  "appearance": { "show": "Les 4 Vérités", "outlet": "France 2", "kind": "tv", "url": "https://…" },
+  "appearance": { "show": "Les 4 Vérités", "outlet": "France 2", "kind": "tv", "url": "https://…", "youtube": "dQw4w9WgXcQ" },
   "reviewed": false,
   "checkedAt": "2026-12-13",
   "claims": [

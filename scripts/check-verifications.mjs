@@ -26,12 +26,13 @@ for (const f of files) {
   if (!ap.show || !ap.outlet) bad("appearance: show and outlet");
   if (!KINDS.includes(ap.kind)) bad(`appearance.kind: one of ${KINDS.join(", ")}`);
   if (!/^https:\/\/\S+$/.test(ap.url ?? "")) bad("appearance.url: the replay, https");
+  if (ap.youtube != null && !/^[\w-]{11}$/.test(ap.youtube)) bad("appearance.youtube: the 11-character video id");
   if (typeof v.reviewed !== "boolean") bad("reviewed: true or false");
   if (!Array.isArray(v.claims) || !v.claims.length) { bad("claims: at least one"); continue; }
   v.claims.forEach((c, i) => {
     const at = `claims[${i}]`;
     if (!c.quote || c.quote.split(/\s+/).length > 30) bad(`${at}.quote: the candidate's words, at most 30 words`);
-    if (c.t && !/^\d{1,2}:\d{2}(:\d{2})?$/.test(c.t)) bad(`${at}.t: a timecode like 08:12`);
+    if (c.t && !/^\d{1,2}:\d{2}(:\d{2})?$/.test(c.t)) bad(`${at}.t: a timestamp like 08:12 or 1:02:40`);
     if (!VERDICTS.includes(c.verdict)) bad(`${at}.verdict: one of ${VERDICTS.join(", ")}`);
     if (!TOPICS.includes(c.topic)) bad(`${at}.topic: unknown "${c.topic}"`);
     for (const l of ["fr", "en"]) {
@@ -46,7 +47,7 @@ for (const f of files) {
     }
   });
   const n = (k) => v.claims.filter((c) => c.verdict === k).length;
-  out.push({ id: v.id, date: v.date, candidate: v.candidate, show: ap.show, outlet: ap.outlet, kind: ap.kind, reviewed: v.reviewed, n: v.claims.length,
+  out.push({ id: v.id, date: v.date, candidate: v.candidate, show: ap.show, outlet: ap.outlet, kind: ap.kind, youtube: ap.youtube ?? null, reviewed: v.reviewed, n: v.claims.length,
     tally: Object.fromEntries(VERDICTS.map((k) => [k, n(k)])), contradictions: v.claims.filter((c) => c.programme?.status === "contredit").length });
 }
 if (errors.length) { console.error(`check-verifications: ${errors.length} problem(s)\n` + errors.join("\n")); process.exit(1); }

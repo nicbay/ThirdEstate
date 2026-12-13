@@ -6,7 +6,8 @@
     "show": "Le 7.40",
     "outlet": "franceinfo",
     "kind": "radio",
-    "url": "https://la1ere.franceinfo.fr/les-outre-mer-vivent-dans-la-deception-dominique-de-villepin-se-pose-en-alternative-face-a-marine-le-pen-et-jean-luc-melenchon-1767035.html"
+    "url": "https://la1ere.franceinfo.fr/les-outre-mer-vivent-dans-la-deception-dominique-de-villepin-se-pose-en-alternative-face-a-marine-le-pen-et-jean-luc-melenchon-1767035.html",
+    "youtube": "O1q4G73IuRY"
   },
   "reviewed": false,
   "checkedAt": "2026-12-13",
@@ -53,6 +54,75 @@
         "note": {
           "fr": "Mesure m35 : « Étendre le domaine réservé du Président de la République à l'Outre-mer, à la culture et à l'intelligence artificielle ».",
           "en": "Measure m35: \"Extend the President's reserved domain to the overseas territories, culture and artificial intelligence\"."
+        }
+      }
+    },
+    {
+      "quote": "La privatisation de l'école, la mise en compétition de la Sécurité sociale",
+      "topic": "autre",
+      "verdict": "trompeur",
+      "explain": {
+        "fr": "Il décrit le programme de David Lisnard. Celui-ci propose bien de laisser chaque assuré choisir un assureur privé « dès le premier euro », sur le modèle néerlandais. Mais pour l'école, il propose la fin de la carte scolaire en ville et un « crédit éducation » versé par l'État pour chaque élève, pas une privatisation.",
+        "en": "He is describing David Lisnard's programme. Lisnard does propose letting each insured person choose a private insurer \"from the first euro\", on the Dutch model. But for schools he proposes ending catchment areas in cities and a State \"education credit\" per pupil, not privatisation."
+      },
+      "sources": [
+        {
+          "title": "Sécu ouverte au privé, contrat de travail unique, plus de carte scolaire : Lisnard précise son programme (AFP)",
+          "outlet": "La Gazette France",
+          "url": "https://www.lagazettefrance.fr/article/secu-ouverte-au-prive-contrat-de-travail-unique-plus-de-carte-scolaire-lisnard-precise-son-programme"
+        },
+        {
+          "title": "Direct présidentielle 2027 (13 décembre 2026)",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-les-militants-ecologistes-votent-pour-ou-contre-l-accord-de-coalition-et-le-soutien-a-jean-luc-melenchon_8327415.html"
+        }
+      ]
+    },
+    {
+      "quote": "un partenariat pluriannuel, une co-construction [avec les Outre-mer] à travers un programme économique qui s'installera dans la durée",
+      "topic": "outremer",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Il propose un programme économique pluriannuel pour les Outre-mer. Son programme prévoit une loi programme de quinze ans, avec des stratégies différenciées par collectivité.",
+        "en": "He proposes a multi-year economic programme for the overseas territories. His programme plans a fifteen-year programme law, with strategies differentiated by territory."
+      },
+      "sources": [
+        {
+          "title": "« Les Outre-mer vivent dans la déception » : Dominique de Villepin se pose en alternative face à Marine Le Pen et Jean-Luc Mélenchon",
+          "outlet": "Outre-mer La 1ère",
+          "url": "https://la1ere.franceinfo.fr/les-outre-mer-vivent-dans-la-deception-dominique-de-villepin-se-pose-en-alternative-face-a-marine-le-pen-et-jean-luc-melenchon-1767035.html"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "m98",
+        "note": {
+          "fr": "Mesure m98 : « Adopter une loi programme de quinze ans pour les outre-mer, avec des stratégies différenciées par collectivité ».",
+          "en": "Measure m98: \"Adopt a fifteen-year programme law for the overseas territories, with strategies differentiated by territory\"."
+        }
+      }
+    },
+    {
+      "quote": "autour de 2 000 euros",
+      "topic": "budget",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "C'est le niveau de revenu au-delà duquel il retirerait aux retraités l'abattement fiscal de 10 % sur les pensions, en le gardant pour les plus modestes. Le projet de budget 2027 propose une autre voie : un plafond de 1 000 € (4 439 € par foyer aujourd'hui).",
+        "en": "This is the income level above which he would remove the 10% tax allowance on pensions, keeping it for poorer retirees. The 2027 budget bill takes another route: a €1,000 ceiling (€4,439 per household today)."
+      },
+      "sources": [
+        {
+          "title": "Abattement fiscal des retraités : la proposition de Villepin",
+          "outlet": "Économie Matin",
+          "url": "https://www.economiematin.fr/retraites-abattement-fiscal-10-pour-cent-dominique-de-villepin"
+        }
+      ],
+      "programme": {
+        "status": "nouveau",
+        "ref": "m174",
+        "note": {
+          "fr": "Le programme éteint toutes les niches fiscales en cinq ans (m02) et lie l'abattement de 10 % des retraités à une carte du citoyen engagé pour les bénévoles (m174) ; un seuil de revenu n'y figure pas.",
+          "en": "The programme phases out all tax breaks over five years (m02) and ties retirees' 10% allowance to an engaged-citizen card for volunteers (m174); an income threshold is not in it."
         }
       }
     }

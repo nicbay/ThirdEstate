@@ -2,7 +2,13 @@
   "id": "2026-11-18-tondelier-france2",
   "date": "2026-11-18",
   "candidate": "tondelier",
-  "appearance": { "show": "Journal de 20 heures", "outlet": "France 2", "kind": "tv", "url": "https://www.france.tv/france-2/journal-20h00/" },
+  "appearance": {
+    "show": "Journal de 20 heures",
+    "outlet": "France 2",
+    "kind": "tv",
+    "url": "https://www.youtube.com/watch?v=AoW5V6tY0sw",
+    "youtube": "AoW5V6tY0sw"
+  },
   "reviewed": false,
   "checkedAt": "2026-12-13",
   "claims": [
@@ -15,8 +21,37 @@
         "en": "Jean-Luc Mélenchon went from 15-17% in early September 2026 polls to 16-19% in mid-November, leading the left. The rise is real but only 1 to 2 points, within the margins of error."
       },
       "sources": [
-        { "title": "Opinion polling for the 2027 French presidential election", "outlet": "Wikipédia (relevé des sondages)", "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_French_presidential_election" },
-        { "title": "Présidentielle : Tondelier se dit prête à travailler à une coalition autour de la candidature Mélenchon (AFP)", "outlet": "La Gazette France", "url": "https://www.lagazettefrance.fr/article/presidentielle-tondelier-se-dit-prete-a-travailler-a-une-coalition-autour-de-la-candidature-melenchon" }
+        {
+          "title": "Opinion polling for the 2027 French presidential election",
+          "outlet": "Wikipédia (relevé des sondages)",
+          "url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_French_presidential_election"
+        },
+        {
+          "title": "Présidentielle : Tondelier se dit prête à travailler à une coalition autour de la candidature Mélenchon (AFP)",
+          "outlet": "La Gazette France",
+          "url": "https://www.lagazettefrance.fr/article/presidentielle-tondelier-se-dit-prete-a-travailler-a-une-coalition-autour-de-la-candidature-melenchon"
+        }
+      ]
+    },
+    {
+      "quote": "votent déjà en commun 86% des amendements",
+      "topic": "institutions",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Elle parle des députés écologistes et insoumis. Selon Datan, qui compare les votes à l'Assemblée depuis 2024, le groupe Écologiste et Social a voté comme LFI dans 83 % des 10 420 scrutins comparés, amendements et textes confondus. Le chiffre de 86 % n'a pas été retrouvé ; l'ordre de grandeur est juste.",
+        "en": "She means the Ecologist and LFI deputies. According to Datan, which compares Assembly votes since 2024, the Ecologist and Social group voted like LFI in 83% of 10,420 compared votes, amendments and bills combined. The 86% figure was not found; the order of magnitude is right."
+      },
+      "sources": [
+        {
+          "title": "Groupe Écologiste et Social : proximité avec les autres groupes",
+          "outlet": "Datan",
+          "url": "https://datan.fr/groupes/legislature-17/ecos"
+        },
+        {
+          "title": "Présidentielle 2027 : Marine Tondelier « prête » à une « coalition » autour de Jean-Luc Mélenchon",
+          "outlet": "LCP",
+          "url": "https://lcp.fr/actualites/presidentielle-2027-marine-tondelier-prete-a-une-coalition-autour-de-jean-luc-melenchon"
+        }
       ]
     }
   ]

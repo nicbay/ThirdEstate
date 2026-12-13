@@ -2,10 +2,37 @@
   "id": "2026-12-02-tondelier-franceinfo",
   "date": "2026-12-02",
   "candidate": "tondelier",
-  "appearance": { "show": "Le 8h30 franceinfo", "outlet": "franceinfo", "kind": "radio", "url": "https://www.franceinfo.fr/replay-radio/8h30-fauvelle-dely/ralliement-a-melenchon-europe-ukraine-antisemitisme-conge-climatique-le-8h30-franceinfo-de-marine-tondelier_8287391.html" },
+  "appearance": {
+    "show": "Le 8h30 franceinfo",
+    "outlet": "franceinfo",
+    "kind": "radio",
+    "url": "https://www.franceinfo.fr/replay-radio/8h30-fauvelle-dely/ralliement-a-melenchon-europe-ukraine-antisemitisme-conge-climatique-le-8h30-franceinfo-de-marine-tondelier_8287391.html",
+    "youtube": "V8bj9qXlQEY"
+  },
   "reviewed": false,
   "checkedAt": "2026-12-13",
   "claims": [
+    {
+      "quote": "J'aurais adoré faire une campagne autonome. En 2002, on avait ce luxe",
+      "topic": "institutions",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "En 2002, les Verts avaient leur propre candidat, Noël Mamère : 1 495 724 voix, soit 5,25 % des suffrages exprimés au premier tour. Cette année-là, Jean-Marie Le Pen s'est qualifié pour le second tour avec 16,86 %.",
+        "en": "In 2002 the Greens had their own candidate, Noël Mamère: 1,495,724 votes, or 5.25% of valid votes in the first round. That year Jean-Marie Le Pen reached the second round with 16.86%."
+      },
+      "sources": [
+        {
+          "title": "Décision n° 2002-109 PDR, résultats du premier tour de l'élection présidentielle",
+          "outlet": "Conseil constitutionnel",
+          "url": "https://www.conseil-constitutionnel.fr/decision/2002/2002109PDR.htm"
+        },
+        {
+          "title": "Ralliement à Mélenchon, Europe, Ukraine, antisémitisme, congé climatique… Le « 8h30 franceinfo » de Marine Tondelier",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/replay-radio/8h30-fauvelle-dely/ralliement-a-melenchon-europe-ukraine-antisemitisme-conge-climatique-le-8h30-franceinfo-de-marine-tondelier_8287391.html"
+        }
+      ]
+    },
     {
       "quote": "On garde chacun nos programmes",
       "topic": "institutions",
@@ -15,8 +42,16 @@
         "en": "The LFI-Ecologists agreement, which she says she endorses “word for word”, sets common measures that differ from Les Écologistes' program: a €1,700 net minimum wage (the program says €2,000 gross, about €1,580 net) and 100% renewables by 2060."
       },
       "sources": [
-        { "title": "Présidentielle, législatives, Ukraine, 6e République : ce que contient l'accord entre les insoumis et les écologistes", "outlet": "LCP", "url": "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les" },
-        { "title": "Montant du Smic (brut et net)", "outlet": "Service-public.gouv.fr", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300" }
+        {
+          "title": "Présidentielle, législatives, Ukraine, 6e République : ce que contient l'accord entre les insoumis et les écologistes",
+          "outlet": "LCP",
+          "url": "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les"
+        },
+        {
+          "title": "Montant du Smic (brut et net)",
+          "outlet": "Service-public.gouv.fr",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300"
+        }
       ],
       "programme": {
         "status": "contredit",
@@ -36,7 +71,11 @@
         "en": "The agreement contains joint commitments on Europe (redirecting EU policies), Ukraine (financial aid and arms) and NATO (gradual exit, first from the integrated command, after a vote of the Assembly)."
       },
       "sources": [
-        { "title": "Présidentielle, législatives, Ukraine, 6e République : ce que contient l'accord entre les insoumis et les écologistes", "outlet": "LCP", "url": "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les" }
+        {
+          "title": "Présidentielle, législatives, Ukraine, 6e République : ce que contient l'accord entre les insoumis et les écologistes",
+          "outlet": "LCP",
+          "url": "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les"
+        }
       ],
       "programme": {
         "status": "nouveau",
@@ -56,9 +95,67 @@
         "en": "She means the second round: the last left-wing candidate to qualify was François Hollande, in 2012. In 2017 and 2022 the runoff was between Emmanuel Macron and Marine Le Pen."
       },
       "sources": [
-        { "title": "Décision n° 2012-154 PDR, résultats de l'élection présidentielle (second tour)", "outlet": "Conseil constitutionnel", "url": "https://www.conseil-constitutionnel.fr/decision/2012/2012154PDR.htm" },
-        { "title": "Décision n° 2022-197 PDR, résultats de l'élection présidentielle (second tour)", "outlet": "Conseil constitutionnel", "url": "https://www.conseil-constitutionnel.fr/decision/2022/2022197PDR.htm" }
+        {
+          "title": "Décision n° 2012-154 PDR, résultats de l'élection présidentielle (second tour)",
+          "outlet": "Conseil constitutionnel",
+          "url": "https://www.conseil-constitutionnel.fr/decision/2012/2012154PDR.htm"
+        },
+        {
+          "title": "Décision n° 2022-197 PDR, résultats de l'élection présidentielle (second tour)",
+          "outlet": "Conseil constitutionnel",
+          "url": "https://www.conseil-constitutionnel.fr/decision/2022/2022197PDR.htm"
+        }
       ]
+    },
+    {
+      "quote": "La lutte très ferme, très clair, intransigeante contre l'antisémitisme et toutes les formes de racisme",
+      "topic": "justice",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Elle décrit l'accord LFI-Écologistes. Le texte publié le 1er décembre 2026 engage à combattre « toutes les formes de racisme, d'antisémitisme, d'islamophobie » et prévoit un Commissariat à l'égalité. Les qualificatifs (« très ferme », « intransigeante ») sont les siens.",
+        "en": "She is describing the LFI-Ecologists agreement. The text published on 1 December 2026 commits to fighting “all forms of racism, antisemitism, islamophobia” and creates an Equality Commission. The adjectives (“very firm”, “uncompromising”) are hers."
+      },
+      "sources": [
+        {
+          "title": "Présidentielle, législatives, Ukraine, 6e République : ce que contient l'accord entre les insoumis et les écologistes",
+          "outlet": "LCP",
+          "url": "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les"
+        },
+        {
+          "title": "Ralliement à Mélenchon, Europe, Ukraine, antisémitisme, congé climatique… Le « 8h30 franceinfo » de Marine Tondelier",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/replay-radio/8h30-fauvelle-dely/ralliement-a-melenchon-europe-ukraine-antisemitisme-conge-climatique-le-8h30-franceinfo-de-marine-tondelier_8287391.html"
+        }
+      ]
+    },
+    {
+      "quote": "La suite de l'histoire, c'est la construction européenne d'une défense commune",
+      "topic": "europe",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Il s'agit d'une orientation, pas d'un fait : une défense commune européenne après l'Otan. L'accord avec LFI prévoit une sortie graduelle de l'Otan, d'abord du commandement intégré, après un vote de l'Assemblée.",
+        "en": "This is a policy direction, not a fact: a common European defence after NATO. The agreement with LFI plans a gradual exit from NATO, first from the integrated command, after a vote of the Assembly."
+      },
+      "sources": [
+        {
+          "title": "Ralliement à Mélenchon, Europe, Ukraine, antisémitisme, congé climatique… Le « 8h30 franceinfo » de Marine Tondelier",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/replay-radio/8h30-fauvelle-dely/ralliement-a-melenchon-europe-ukraine-antisemitisme-conge-climatique-le-8h30-franceinfo-de-marine-tondelier_8287391.html"
+        },
+        {
+          "title": "Présidentielle, législatives, Ukraine, 6e République : ce que contient l'accord entre les insoumis et les écologistes",
+          "outlet": "LCP",
+          "url": "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "m15",
+        "note": {
+          "fr": "Programme des Écologistes (m15) : « Créer un commandement militaire intégré européen sous la tutelle du Conseil de l'Union européenne ».",
+          "en": "Les Écologistes' program (m15): “Create an integrated European military command under the authority of the Council of the European Union”."
+        }
+      }
     }
   ]
 }

@@ -6,11 +6,63 @@
     "show": "Le Grand Débat (avec les Restos du cœur)",
     "outlet": "TF1 / LCI",
     "kind": "debat",
-    "url": "https://www.youtube.com/watch?v=omQ6RQwV_vo"
+    "url": "https://www.youtube.com/watch?v=omQ6RQwV_vo",
+    "youtube": "omQ6RQwV_vo"
   },
   "reviewed": false,
   "checkedAt": "2026-12-13",
   "claims": [
+    {
+      "quote": "une famille sur quatre",
+      "topic": "social",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Il parle des familles monoparentales. Selon l'Insee, en 2020, 24,7 % des familles avec au moins un enfant mineur étaient monoparentales (France hors Mayotte) : « une famille sur quatre ».",
+        "en": "He means single-parent families. Per Insee, in 2020 24.7% of families with at least one minor child were single-parent families (France excluding Mayotte): \"one family in four\"."
+      },
+      "sources": [
+        {
+          "title": "Les familles en 2020 : 25 % de familles monoparentales, 21 % de familles nombreuses",
+          "outlet": "Insee",
+          "url": "https://www.insee.fr/fr/statistiques/5422681"
+        }
+      ],
+      "t": "12:06"
+    },
+    {
+      "quote": "Il y a eu 2 500 000 emplois créés",
+      "topic": "travail",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Selon Eurostat (données reprises sur ce site), la France comptait 28,05 millions de personnes en emploi en 2017 et 30,64 millions en 2025, soit environ 2,6 millions de plus.",
+        "en": "Per Eurostat (data used on this site), France had 28.05 million people in work in 2017 and 30.64 million in 2025, about 2.6 million more."
+      },
+      "sources": [
+        {
+          "title": "Emploi par branche, personnes occupées (nama_10_pe)",
+          "outlet": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_pe/default/table?lang=fr"
+        }
+      ],
+      "t": "29:01"
+    },
+    {
+      "t": "37:19",
+      "quote": "On est le deuxième pays de l'OCDE en termes de prélèvements fiscaux.",
+      "topic": "budget",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Selon l'OCDE, les recettes fiscales (cotisations sociales comprises) atteignent 43,5 % du PIB en France en 2024 : 2e des 38 pays membres, derrière le Danemark (45,2 %).",
+        "en": "Per the OECD, tax revenue (social contributions included) was 43.5% of GDP in France in 2024: 2nd of the 38 member countries, behind Denmark (45.2%)."
+      },
+      "sources": [
+        {
+          "title": "Revenue Statistics 2025 – France (données 2024)",
+          "outlet": "OCDE",
+          "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/12/revenue-statistics-2025-country-notes_3708be73/france_77750c88/c55b0aeb-en.pdf"
+        }
+      ]
+    },
     {
       "t": "1:27:13",
       "quote": "Un taux de chômage au plus bas depuis 40 ans.",
@@ -21,8 +73,33 @@
         "en": "Unemployment fell to 7.1% in late 2022 and early 2023, equal to Q2 1982 per Insee, which also notes 7.2% in early 2008. It has risen since, to 8.2% in Q3 2026."
       },
       "sources": [
-        { "title": "Au premier trimestre 2023, le taux de chômage est stable à 7,1 %", "outlet": "Insee", "url": "https://www.insee.fr/fr/statistiques/7619798" },
-        { "title": "Au troisième trimestre 2026, le taux de chômage s'établit à 8,2 %", "outlet": "Insee", "url": "https://insee.fr/fr/statistiques/9118603" }
+        {
+          "title": "Au premier trimestre 2023, le taux de chômage est stable à 7,1 %",
+          "outlet": "Insee",
+          "url": "https://www.insee.fr/fr/statistiques/7619798"
+        },
+        {
+          "title": "Au troisième trimestre 2026, le taux de chômage s'établit à 8,2 %",
+          "outlet": "Insee",
+          "url": "https://insee.fr/fr/statistiques/9118603"
+        }
+      ]
+    },
+    {
+      "t": "1:28:00",
+      "quote": "Le modèle le plus redistributif au monde […] écart de 1 à 20 […] passe à 1 à 4 […] après la redistribution.",
+      "topic": "social",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Selon l'Insee (2022), les 10 % les plus aisés ont un revenu 23,6 fois supérieur aux 10 % les plus modestes avant transferts, et un niveau de vie 3,8 fois supérieur après. Aucune source ne classe la France « la plus redistributive au monde ».",
+        "en": "Per Insee (2022), the richest 10% have 23.6 times the income of the poorest 10% before transfers, and 3.8 times their living standard after. No source ranks France \"the most redistributive in the world\"."
+      },
+      "sources": [
+        {
+          "title": "Comptes nationaux par catégorie de ménages en 2022 (Insee Première n° 2022)",
+          "outlet": "Insee",
+          "url": "https://www.insee.fr/fr/statistiques/8275760"
+        }
       ]
     },
     {
@@ -35,32 +112,77 @@
         "en": "The minimum old-age pension (Aspa) for a single person was €803.20 a month on 1 April 2017 (Cnav). It is €1,043.59 in 2026 (Service-public), about €240 more."
       },
       "sources": [
-        { "title": "Circulaire Cnav n° 2017-13 du 4 avril 2017 (montants de l'Aspa)", "outlet": "Assurance retraite", "url": "https://legislation.lassuranceretraite.fr/Pdf/circulaire_cnav_2017_13_04042017.pdf" },
-        { "title": "Allocation de solidarité aux personnes âgées (Aspa)", "outlet": "Service-public.gouv.fr", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16871" }
+        {
+          "title": "Circulaire Cnav n° 2017-13 du 4 avril 2017 (montants de l'Aspa)",
+          "outlet": "Assurance retraite",
+          "url": "https://legislation.lassuranceretraite.fr/Pdf/circulaire_cnav_2017_13_04042017.pdf"
+        },
+        {
+          "title": "Allocation de solidarité aux personnes âgées (Aspa)",
+          "outlet": "Service-public.gouv.fr",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16871"
+        }
       ]
     },
     {
-      "quote": "Il y a eu 2 500 000 emplois créés",
-      "topic": "travail",
-      "verdict": "vrai",
-      "explain": {
-        "fr": "Selon Eurostat (données reprises sur ce site), la France comptait 28,05 millions de personnes en emploi en 2017 et 30,64 millions en 2025, soit environ 2,6 millions de plus.",
-        "en": "Per Eurostat (data used on this site), France had 28.05 million people in work in 2017 and 30.64 million in 2025, about 2.6 million more."
-      },
-      "sources": [
-        { "title": "Emploi par branche, personnes occupées (nama_10_pe)", "outlet": "Eurostat", "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_pe/default/table?lang=fr" }
-      ]
-    },
-    {
-      "quote": "une famille sur quatre",
+      "t": "2:12:07",
+      "quote": "Quatre personnes […] pour […] un retraité il y a une cinquantaine d'années […] on […] tend vers le un pour un.",
       "topic": "social",
-      "verdict": "vrai",
+      "verdict": "plutot-vrai",
       "explain": {
-        "fr": "Il parle des familles monoparentales. Selon l'Insee, en 2020, 24,7 % des familles avec au moins un enfant mineur étaient monoparentales (France hors Mayotte) : « une famille sur quatre ».",
-        "en": "He means single-parent families. Per Insee, in 2020 24.7% of families with at least one minor child were single-parent families (France excluding Mayotte): \"one family in four\"."
+        "fr": "Le rapport dépassait 4 cotisants par retraité au début des années 1960 (Sénat), il y a plutôt 60 ans. Il est de 1,8 en 2025 et serait de 1,3 en 2070 selon le COR : la baisse est réelle, le « un pour un » n'est pas atteint dans le scénario central.",
+        "en": "The ratio was above 4 contributors per retiree in the early 1960s (Senate), closer to 60 years ago. It is 1.8 in 2025 and would be 1.3 in 2070 per the COR: the decline is real, but \"one for one\" is not reached in the central scenario."
       },
       "sources": [
-        { "title": "Les familles en 2020 : 25 % de familles monoparentales, 21 % de familles nombreuses", "outlet": "Insee", "url": "https://www.insee.fr/fr/statistiques/5422681" }
+        {
+          "title": "Rapport annuel 2026 : évolutions et perspectives des retraites en France",
+          "outlet": "Conseil d'orientation des retraites",
+          "url": "https://www.cor-retraites.fr/sites/default/files/2026-06/RA_2026_def.pdf"
+        },
+        {
+          "title": "PLFSS pour 2009 : assurance vieillesse (rapport)",
+          "outlet": "Sénat",
+          "url": "https://www.senat.fr/rap/l08-083-5/l08-083-52.html"
+        }
+      ]
+    },
+    {
+      "t": "2:33:55",
+      "quote": "Donnez-moi un exemple d'impôt que j'ai augmenté […] quand j'étais aux responsabilités.",
+      "topic": "budget",
+      "verdict": "trompeur",
+      "explain": {
+        "fr": "Quand il était Premier ministre, l'accise sur l'électricité des ménages est passée de 1 à 21 €/MWh le 1er février 2024, comme l'autorisait la loi de finances 2024. Elle restait sous son niveau d'avant la crise (environ 32 €/MWh).",
+        "en": "While he was Prime Minister, the household electricity excise rose from €1 to €21/MWh on 1 February 2024, as the 2024 budget law allowed. It stayed below its pre-crisis level (about €32/MWh)."
+      },
+      "sources": [
+        {
+          "title": "Augmentation des taxes sur l'électricité : « Pas un bon signal » (22 janvier 2024)",
+          "outlet": "Public Sénat",
+          "url": "https://www.publicsenat.fr/actualites/environnement/augmentation-des-taxes-sur-lelectricite-un-signal-contraire-a-lheure-de-la-transition-energetique"
+        },
+        {
+          "title": "Arrêté du 25 janvier 2024 (tarifs de l'accise sur l'électricité)",
+          "outlet": "Légifrance",
+          "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000049059983"
+        }
+      ]
+    },
+    {
+      "t": "2:50:17",
+      "quote": "300 000 gamins dans des foyers",
+      "topic": "social",
+      "verdict": "faux",
+      "explain": {
+        "fr": "Selon la Drees, 224 600 jeunes sont accueillis hors de chez eux par l'aide sociale à l'enfance fin 2024, dont 40 % en établissement. L'ASE compte 404 600 mesures en tout, y compris les aides à domicile.",
+        "en": "Per the Drees, 224,600 young people were placed outside their home by child welfare (ASE) at the end of 2024, 40% of them in residential homes. The ASE counts 404,600 measures in all, home-based support included."
+      },
+      "sources": [
+        {
+          "title": "En 2024, le nombre de mesures d'aide sociale à l'enfance augmente de 1,4 % (4 septembre 2025)",
+          "outlet": "Drees",
+          "url": "https://drees.solidarites-sante.gouv.fr/publications-jeux-de-donnees/jeux-de-donnees/250904_DATA-aide-sociale-a-lenfance"
+        }
       ]
     }
   ]
