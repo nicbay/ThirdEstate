@@ -53,18 +53,32 @@ matters for the 2027 race, written from press articles it actually opened, cited
             "en": [ … the same article in English … ] },
   "sources": [{ "outlet": "franceinfo", "title": "…", "url": "https://…", "date": "2026-12-11" }],
   "related": [{ "href": "#/sondages", "fr": "Tous les sondages", "en": "Every poll" }],
-  "image": { "alt": { "fr": "…", "en": "…" }, "palette": { ".": "#1b2a4a", "w": "#f4efe1", … }, "rows": [ 36 strings of 64 characters ] } }
+  "image": { "alt": { "fr": "…", "en": "…" }, "palette": { "a": "#1b2a4a", "b": "#f4efe1", … }, "rows": [ 72 strings of 128 characters ] } }
 ```
 
 Inline text: `**bold**` and `[label](#/route)` or `[label](https://…)`.
 
 ## The pixel picture
 
-A 64×36 grid (16:9), one character per pixel, each character a colour in `palette` (`#rrggbb`), at least four colours.
-A scene that says the subject at a glance, drawn as simple shapes: the Assemblée's hemicycle, a ballot box, a lectern
-with a microphone, an island and the sea, a map outline, a rising or falling chart, a stage with a crowd, a gavel.
-Never a real person's face or likeness, no party logo, no text. A sky or wall background, a horizon, one clear subject
-in the middle, a few details. Write it as 36 rows, check every row has exactly 64 characters, then run the check.
+A 128×72 picture (16:9) drawn with `scripts/pixel/pixel.mjs`, which prints the `image` object (palette of single
+characters → `#rrggbb`, 72 rows of 128 characters, at most 64 colours, reduced automatically). It is the first thing a
+reader sees: spend real time on it. The bar is a finished pixel-art illustration, not a diagram.
+
+- **A scene, in layers.** A background with depth (a dithered sky or a lit wall: `gradient`), a middle ground (city
+  silhouette, window view, furniture), one clear subject in the middle that says the story at a glance, and a foreground
+  that frames it (steps, a table, trees, lamps). Fill every pixel: no empty or black bands.
+- **Light and volume.** Pick one light source and keep to it. Every material gets at least three tones (light, base,
+  shadow) and a highlight edge on the lit side; columns, boxes and furniture are shaded left to right; cast shadows on
+  the floor or table; `glow` for lamps, windows, the sun; a slight vignette or a warm spill of light for mood.
+- **Detail that reads at small size.** Windows lit, fluting on columns, reflections on glass, leaves with a light and a
+  dark side, a flag that folds. Avoid stripes and moiré: lines thinner than a pixel and regular patterns that alias.
+- **Subjects that work:** the Assemblée's hemicycle, the Sénat, a courthouse, the Élysée's gate, a ballot box, a
+  polling station, a rally stage with a crowd seen from behind, a lectern with microphones, a TV studio, an island and
+  the sea at sunset, a map, a chart on a screen, a calendar on a wall. Never a real person's face or likeness, no party
+  logo, no text or numbers (they do not read at this size).
+- **Look at it.** Write the scene script in /tmp (never in the repository), then
+  `node scripts/pixel/preview.mjs /tmp/image.json /tmp/image.png` and open the PNG (Claude: the Read tool shows it).
+  Fix what looks wrong (gaps, black bands, unreadable subject, flat colours) and look again before publishing.
 
 ## Publishing
 

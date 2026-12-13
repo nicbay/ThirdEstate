@@ -1,5 +1,5 @@
 // Pixel pictures for the articles (public/data/articles/<slug>.json → "image"): a grid of characters, one per
-// pixel, each mapped to a colour by the palette. Drawn as an SVG of merged horizontal runs, so a 64×36 picture
+// pixel, each mapped to a colour by the palette. Drawn as an SVG of merged horizontal runs, so a 128×72 picture
 // is a few hundred rectangles, crisp at any size. scripts/prerender.mjs draws the same SVG for the static pages.
 export interface PixelImage { palette: Record<string, string>; rows: string[]; alt?: { fr: string; en: string } }
 

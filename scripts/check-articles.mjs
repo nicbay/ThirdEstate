@@ -46,12 +46,12 @@ for (const f of files) {
   if (!img) bad("image: missing");
   else {
     const rows = img.rows ?? [];
-    if (rows.length !== 36) bad(`image: 36 rows (has ${rows.length})`);
-    rows.forEach((r, i) => { if (r.length !== 64) bad(`image row ${i}: 64 characters (has ${r.length})`); });
+    if (rows.length !== 72) bad(`image: 72 rows (has ${rows.length})`);
+    rows.forEach((r, i) => { if (r.length !== 128) bad(`image row ${i}: 128 characters (has ${r.length})`); });
     const used = new Set(rows.join(""));
     for (const ch of used) if (!img.palette?.[ch]) bad(`image: character "${ch}" has no palette colour`);
     for (const [k, v] of Object.entries(img.palette ?? {})) if (k.length !== 1 || !/^#[0-9a-fA-F]{6}$/.test(v)) bad(`image palette: "${k}": "${v}" (one character → #rrggbb)`);
-    if (used.size < 4) bad("image: at least four colours");
+    if (used.size < 16) bad("image: at least 16 colours (shading, light, detail: see docs/data-articles.md)");
     if (!img.alt?.fr || !img.alt?.en) bad("image.alt: fr and en");
   }
   out.push({ slug: a.slug, date: a.date, ...(a.updated ? { updated: a.updated } : {}), title: a.title, dek: a.dek, tags: a.tags ?? [], image: a.image });
