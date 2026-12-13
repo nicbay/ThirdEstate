@@ -38,6 +38,11 @@ for (const f of files) {
       if (b.quote && b.quote.split(/\s+/).length > 30) bad(`body.${l}: quotes of at most 30 words`);
     }
   }
+  if (a.keyPoints) for (const l of ["fr", "en"]) {
+    const k = a.keyPoints[l];
+    if (!Array.isArray(k) || k.length < 3 || k.length > 5) bad(`keyPoints.${l}: 3 to 5 sentences`);
+    else for (const x of k) if (typeof x !== "string" || x.length < 20 || x.length > 180) bad(`keyPoints.${l}: each 20 to 180 characters`);
+  }
   if (!Array.isArray(a.sources) || a.sources.length < 2) bad("sources: at least two");
   for (const s of a.sources ?? []) if (!/^https:\/\//.test(s.url ?? "") || !s.outlet || !s.title) bad(`source needs outlet, title and an https url: ${JSON.stringify(s).slice(0, 80)}`);
   for (const c of a.candidates ?? []) if (!candidates.has(c)) bad(`candidates: unknown slug "${c}"`);
@@ -54,7 +59,7 @@ for (const f of files) {
     if (used.size < 16) bad("image: at least 16 colours (shading, light, detail: see docs/data-articles.md)");
     if (!img.alt?.fr || !img.alt?.en) bad("image.alt: fr and en");
   }
-  out.push({ slug: a.slug, date: a.date, ...(a.updated ? { updated: a.updated } : {}), title: a.title, dek: a.dek, tags: a.tags ?? [], image: a.image });
+  out.push({ slug: a.slug, date: a.date, ...(a.updated ? { updated: a.updated } : {}), title: a.title, dek: a.dek, tags: a.tags ?? [], candidates: a.candidates ?? [], image: a.image });
 }
 
 if (errors.length) { console.error(errors.join("\n")); console.error(`check-articles: ${errors.length} problem(s), index not written`); process.exit(1); }

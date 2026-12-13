@@ -10,8 +10,9 @@ Views: `src/views/articles.ts` (list and article), `src/lib/pixel-art.ts` (the p
 
 ## Who writes them
 
-Claude Code from its own web research (never the Anthropic API): one article from the news of the last hours that
-matters for the 2027 race, written from press articles it actually opened, cited at the bottom.
+The Third Estate newsroom, from its own research: one article about the news of the last hours that matters for the
+2027 race, written from press articles actually opened and cited at the bottom. No paid API is called to write them.
+The pages sign as "Rédaction Third Estate".
 
 ## Rules
 
@@ -38,6 +39,12 @@ matters for the 2027 race, written from press articles it actually opened, cited
 - Body 500 to 900 words per language: a first paragraph that says what happened, when and where; then two to four
   `h2` sections with the main keywords in them (what was decided, the reactions, what it changes for 2027, what comes
   next with dates); a closing paragraph on the next step.
+- `keyPoints` (required): 3 to 5 short sentences per language that answer the search on their own (figures,
+  names, dates); they appear in a box at the top of the page ("L’essentiel") and in the search-engine page.
+- Phrase the `h2` headings as the questions readers type ("Quel est le résultat du vote ?", "Que contient
+  l’accord ?", "Quelle est la prochaine étape ?"): they match searches and can be picked up as answers.
+- At least three links into the site (candidates, programmes, polls, calendar, earlier articles) and the image `alt`
+  describing the scene in plain words.
 - `tags`: 3 to 6 lowercase keywords in French.
 
 ## The file
@@ -47,6 +54,7 @@ matters for the 2027 race, written from press articles it actually opened, cited
   "date": "2026-12-12T11:00:00+01:00",
   "title": { "fr": "…", "en": "…" },
   "dek": { "fr": "…", "en": "…" },
+  "keyPoints": { "fr": ["…", "…", "…"], "en": ["…", "…", "…"] },
   "tags": ["budget 2027", "49.3", "motion de censure"],
   "candidates": ["le-pen"],
   "body": { "fr": [{ "p": "…" }, { "h2": "…" }, { "p": "… [la fiche de Marine Le Pen](#/candidat/le-pen) …" }, { "list": ["…", "…"] }, { "quote": "…", "who": "…" }],
@@ -77,7 +85,7 @@ reader sees: spend real time on it. The bar is a finished pixel-art illustration
   the sea at sunset, a map, a chart on a screen, a calendar on a wall. Never a real person's face or likeness, no party
   logo, no text or numbers (they do not read at this size).
 - **Look at it.** Write the scene script in /tmp (never in the repository), then
-  `node scripts/pixel/preview.mjs /tmp/image.json /tmp/image.png` and open the PNG (Claude: the Read tool shows it).
+  `node scripts/pixel/preview.mjs /tmp/image.json /tmp/image.png` and open the PNG in an image viewer.
   Fix what looks wrong (gaps, black bands, unreadable subject, flat colours) and look again before publishing.
 
 ## Publishing

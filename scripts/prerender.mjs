@@ -10,6 +10,7 @@
 // Everything comes from the data already in public/data. Pages are in French, the site's default language.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { pngOf } from "./pixel/png.mjs";
 
 const ORIGIN = "https://www.thirdestate.fr";
 const DIST = "dist";
@@ -41,7 +42,7 @@ if (!template.includes('<main id="app" tabindex="-1"></main>')) throw new Error(
 /** @type {{ loc: string, group: string, priority: number, lastmod?: string }[]} */
 const urls = [];
 
-function htmlFor({ path, title, desc, body, ld, image }) {
+function htmlFor({ path, title, desc, body, ld, image, head = "", ogType }) {
   const url = ORIGIN + (path === "/" ? "/" : path);
   const fullTitle = path === "/" ? title : `${title} — Third Estate`;
   const d = clip(desc, 200);
@@ -53,8 +54,9 @@ function htmlFor({ path, title, desc, body, ld, image }) {
     .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${esc(url)}"`)
     .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${esc(url)}"`);
   if (image) h = h.replace(/(<meta property="og:image" content=")[^"]*"/, `$1${esc(image)}"`).replace(/\s*<meta property="og:image:(width|height)"[^>]*>/g, "");
+  if (ogType) h = h.replace(/(<meta property="og:type" content=")[^"]*"/, `$1${ogType}"`);
   const lds = (ld ?? []).map((o) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...o }).replace(/</g, "\\u003c")}</script>`).join("");
-  h = h.replace("</head>", `    ${lds}\n  </head>`);
+  h = h.replace("</head>", `    ${head}${lds}\n  </head>`);
   return h.replace('<main id="app" tabindex="-1"></main>', `<main id="app" tabindex="-1"><div class="page pad prerendered" data-path="${esc(path)}">${body}</div></main>`);
 }
 
@@ -71,14 +73,14 @@ const linkList = (items) => `<ul>${items.map(([name, href, note]) => `<li><a hre
  * One page. `trail` is the breadcrumb above it ([name, href] pairs, home first); `sections` are [heading, html]
  * blocks under the summary.
  */
-function page({ path, title, h1, desc, trail = [["Accueil", "/"]], sections = [], ld = [], image, group = "pages", priority = 0.5, lastmod, lead = "" }) {
+function page({ path, title, h1, desc, trail = [["Accueil", "/"]], sections = [], ld = [], image, group = "pages", priority = 0.5, lastmod, lead = "", head, ogType }) {
   const body = `${crumbsHtml(trail)}<header class="page-head"><h1>${esc(h1 ?? title)}</h1><p>${esc(desc)}</p></header>${lead}`
     + sections.map(([head, html]) => `<section><h2>${esc(head)}</h2>${html}</section>`).join("");
   const ldAll = path === "/" ? ld : [...ld, crumbsLd(trail, [h1 ?? title, path])];
   // /depute/PA123 → dist/depute/PA123.html, served at /depute/PA123 (vercel.json: cleanUrls)
   const out = path === "/" ? join(DIST, "index.html") : join(DIST, `${path.slice(1)}.html`);
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, htmlFor({ path, title, desc, body, ld: ldAll, image }));
+  writeFileSync(out, htmlFor({ path, title, desc, body, ld: ldAll, image, head, ogType }));
   urls.push({ loc: ORIGIN + path, group, priority, ...(lastmod ? { lastmod } : {}) });
 }
 
@@ -89,6 +91,10 @@ const meps = json("pe/meps.json").filter((m) => m.current !== false);
 const candidates = json("candidates/index.json").candidates;
 const programmes = json("programmes/index.json").programmes;
 const elections = json("history/presidential/index.json").elections;
+// articles (public/data/articles, docs/data-articles.md), newest first
+const articleIndex = tryJson("articles/index.json")?.articles ?? [];
+const articleDate = (iso) => frDate(String(iso).slice(0, 10));
+const articleLinks = (list) => linkList(list.map((x) => [x.title.fr, `/articles/${x.slug}`, articleDate(x.date)]));
 // Sitemap <lastmod>: only where the data says when the page's content last changed. The latest first-round poll
 // dates the pages built on the polls; the candidates' index is rewritten only when a candidate's entry changes.
 // Everything else has no trustworthy date (its files are re-stamped on every sync), so it gets none: a build date
@@ -166,6 +172,7 @@ page({
   desc: "Sondages, prévisions, programmes, votes des élus et données de votre commune, de la présidentielle 2027 à chaque élection depuis 1848. Chaque chiffre sourcé, chaque méthode expliquée.",
   sections: [
     ["Rubriques", sectionLinks],
+    ...(articleIndex.length ? [["Derniers articles", articleLinks(articleIndex.slice(0, 10))]] : []),
     ["Candidats à la présidentielle 2027", linkList(candidates.map((c) => [c.name, `/candidat/${c.slug}`, c.party?.fr]))],
     ["Les plus grandes villes", linkList(departments.flatMap((d) => Object.values(d.communes ?? {})).filter((c) => c.type === "commune" && c.population?.value).sort((a, b) => b.population.value - a.population.value).slice(0, 40).map((c) => [c.name, `/ville/${c.code}`, c.department?.name]))],
   ],
@@ -335,6 +342,7 @@ for (const c of candidates) {
       ])],
       ...(full?.mandates?.length ? [["Mandats", `<ul>${full.mandates.slice(0, 12).map((x) => `<li>${esc(x.label?.fr ?? x.office ?? "")}${x.from ? ` (${x.from.slice(0, 4)}–${x.to ? x.to.slice(0, 4) : "en cours"})` : ""}</li>`).join("")}</ul>`]] : []),
       ...(full?.candidacies?.length ? [["Candidatures passées", `<ul>${full.candidacies.slice(0, 12).map((x) => `<li>${esc(`${x.date?.slice(0, 4) ?? ""} · ${x.office?.fr ?? x.type ?? ""}${x.place ? `, ${x.place}` : ""}${x.pct != null ? ` : ${String(x.pct).replace(".", ",")} %` : ""}${x.elected ? " (élu·e)" : ""}`)}</li>`).join("")}</ul>`]] : []),
+      ...((arts) => (arts.length ? [[`Les articles sur ${c.name}`, articleLinks(arts)]] : []))(articleIndex.filter((x) => x.candidates?.includes(c.slug)).slice(0, 10)),
       ["À lire", linkList([...(prog ? [[`Le programme ${de(c.name)}`, `/programmes/${c.slug}`]] : []), ["Les sondages de la présidentielle", "/sondages"], ["Le quiz : quel candidat vous ressemble ?", "/quiz"], ...candidates.filter((o) => o.slug !== c.slug).map((o) => [o.name, `/candidat/${o.slug}`, o.party?.fr])])],
     ],
     ...(/^https:\/\/(commons|upload)\.wikimedia\.org\//.test(c.photo ?? "") ? { image: c.photo } : {}),
@@ -370,28 +378,43 @@ const pixelSvg = (img, label) => {
   return `<svg class="px-art" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" role="img" aria-label="${esc(label)}">${[...byColour].map(([c, d]) => `<path fill="${c}" d="${d.join("")}"/>`).join("")}</svg>`;
 };
 const inlineMd = (t) => esc(t).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\[([^\]]+)\]\(((?:#\/|https:\/\/)[^)\s]+)\)/g, (_, l, href) => `<a href="${href.startsWith("#/") ? href.slice(1) : href}">${l}</a>`);
-const articleIndex = tryJson("articles/index.json")?.articles ?? [];
-const articleDate = (iso) => frDate(String(iso).slice(0, 10));
+const RSS_LINK = `<link rel="alternate" type="application/rss+xml" title="Third Estate : articles" href="${ORIGIN}/articles/feed.xml" />`;
+mkdirSync(join(DIST, "articles", "img"), { recursive: true });
+const candName = new Map(candidates.map((c) => [c.slug, c.name]));
+const words = (blocks) => blocks.map((b) => b.p ?? b.h2 ?? b.quote ?? (b.list ?? []).join(" ")).join(" ").split(/\s+/).filter(Boolean).length;
 for (const s of articleIndex) {
   const a = tryJson(`articles/${s.slug}.json`);
   if (!a?.body?.fr) continue;
   const html = a.body.fr.map((b) => b.h2 ? `<h2>${inlineMd(b.h2)}</h2>` : b.p ? `<p>${inlineMd(b.p)}</p>` : b.list ? `<ul>${b.list.map((x) => `<li>${inlineMd(x)}</li>`).join("")}</ul>` : b.quote ? `<blockquote><p>${inlineMd(b.quote)}</p><footer>${inlineMd(b.who ?? "")}</footer></blockquote>` : "").join("");
-  const lead = `<p class="eyebrow"><time datetime="${esc(a.date)}">${esc(articleDate(a.date))}</time></p>`
+  // the share image: the pixel picture as a 1280×720 PNG (link previews, Google Discover, the article's structured data)
+  const img = a.image ? `${ORIGIN}/articles/img/${a.slug}.png` : null;
+  if (a.image) writeFileSync(join(DIST, "articles", "img", `${a.slug}.png`), pngOf(a.image, 10));
+  const points = a.keyPoints?.fr ?? [];
+  const lead = `<p class="eyebrow"><time datetime="${esc(a.date)}">${esc(articleDate(a.date))}</time> · Rédaction Third Estate</p>`
     + (a.image ? `<figure>${pixelSvg(a.image, a.image.alt?.fr ?? "")}</figure>` : "")
+    + (points.length ? `<aside><h2>L’essentiel</h2><ul>${points.map((x) => `<li>${inlineMd(x)}</li>`).join("")}</ul></aside>` : "")
     + `<div class="ar-body">${html}</div>`;
+  const score = (x) => (x.candidates ?? []).filter((c) => a.candidates?.includes(c)).length * 2 + (x.tags ?? []).filter((t) => a.tags?.includes(t)).length;
+  const more = articleIndex.filter((x) => x.slug !== a.slug).map((x) => [x, score(x)]).sort((p, q) => q[1] - p[1] || q[0].date.localeCompare(p[0].date)).slice(0, 5).map((p) => p[0]);
   page({
     path: `/articles/${a.slug}`, title: a.title.fr, h1: a.title.fr, desc: a.dek.fr, lead,
     trail: [["Accueil", "/"], ["Articles", "/articles"]],
     sections: [
       ["Sources", linkList(a.sources.map((x) => [`${x.title} (${x.outlet})`, x.url]))],
+      ...(more.length ? [["À lire aussi", articleLinks(more)]] : []),
       ...(a.related?.length ? [["Pour aller plus loin", linkList(a.related.map((r) => [r.fr, r.href.slice(1)]))]] : []),
     ],
+    image: img, ogType: "article",
+    head: `${RSS_LINK}<meta property="article:published_time" content="${esc(a.date)}" /><meta property="article:modified_time" content="${esc(a.updated ?? a.date)}" /><meta property="article:section" content="Présidentielle 2027" />${(a.tags ?? []).map((t) => `<meta property="article:tag" content="${esc(t)}" />`).join("")}<meta name="twitter:card" content="summary_large_image" />`,
     ld: [{
       "@type": "NewsArticle", headline: a.title.fr, description: a.dek.fr, inLanguage: "fr",
       datePublished: a.date, dateModified: a.updated ?? a.date, mainEntityOfPage: `${ORIGIN}/articles/${a.slug}`,
       author: { "@type": "Organization", name: "Third Estate", url: ORIGIN + "/" },
       publisher: { "@type": "Organization", name: "Third Estate", logo: { "@type": "ImageObject", url: ORIGIN + "/favicon.svg" } },
       ...(a.tags?.length ? { keywords: a.tags.join(", ") } : {}),
+      ...(img ? { image: [{ "@type": "ImageObject", url: img, width: 1280, height: 720 }] } : {}),
+      articleSection: "Présidentielle 2027", wordCount: words(a.body.fr), isAccessibleForFree: true,
+      ...(a.candidates?.length ? { about: a.candidates.filter((c) => candName.has(c)).map((c) => ({ "@type": "Person", name: candName.get(c), url: `${ORIGIN}/candidat/${c}` })) } : {}),
       citation: a.sources.map((x) => x.url),
     }],
     group: "articles", priority: 0.7, lastmod: String(a.updated ?? a.date).slice(0, 10),
@@ -401,10 +424,21 @@ page({
   path: "/articles", title: "Articles : la campagne présidentielle 2027 au jour le jour",
   h1: "Articles", desc: "Ce qui s’est passé dans la course à l’Élysée et pourquoi cela compte : des synthèses courtes et neutres de l’actualité de la présidentielle 2027, chaque fait renvoyant à l’article de presse qui le rapporte.",
   trail: [["Accueil", "/"], ["Présidentielle 2027", "/2027"]],
-  sections: [["Tous les articles", linkList(articleIndex.map((x) => [x.title.fr, `/articles/${x.slug}`, articleDate(x.date)]))], ["Ailleurs sur Third Estate", sectionLinks]],
-  ld: [{ "@type": "CollectionPage", name: "Articles", url: `${ORIGIN}/articles` }],
+  sections: [["Tous les articles", articleLinks(articleIndex)], ["Ailleurs sur Third Estate", sectionLinks]],
+  ld: [{ "@type": "CollectionPage", name: "Articles", url: `${ORIGIN}/articles` }, { "@type": "ItemList", itemListElement: articleIndex.slice(0, 30).map((x, i) => ({ "@type": "ListItem", position: i + 1, url: `${ORIGIN}/articles/${x.slug}` })) }],
+  head: RSS_LINK,
   group: "articles", priority: 0.8, lastmod: articleIndex[0] ? String(articleIndex[0].updated ?? articleIndex[0].date).slice(0, 10) : undefined,
 });
+
+// the articles' RSS feed, for readers and news aggregators
+const xmlEsc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+writeFileSync(join(DIST, "articles", "feed.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>Third Estate : articles</title><link>${ORIGIN}/articles</link><description>L’actualité de la présidentielle 2027, en articles courts et sourcés.</description><language>fr</language>
+<atom:link href="${ORIGIN}/articles/feed.xml" rel="self" type="application/rss+xml" />
+${articleIndex.slice(0, 30).map((x) => `<item><title>${xmlEsc(x.title.fr)}</title><link>${ORIGIN}/articles/${x.slug}</link><guid>${ORIGIN}/articles/${x.slug}</guid><pubDate>${new Date(x.date).toUTCString()}</pubDate><description>${xmlEsc(x.dek.fr)}</description>${x.image ? `<enclosure url="${ORIGIN}/articles/img/${x.slug}.png" type="image/png" length="0" />` : ""}</item>`).join("\n")}
+</channel></rss>
+`);
 
 // ---------------------------------------------------------------- past elections
 for (const e of elections) {
@@ -522,6 +556,12 @@ for (const g of groups) {
     writeFileSync(join(DIST, name), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${list.slice(i, i + 45000).map((u) => `<url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ""}<priority>${u.priority.toFixed(1)}</priority></url>`).join("\n")}\n</urlset>\n`);
     files.push({ name, lastmod: list.slice(i, i + 45000).map((u) => u.lastmod).filter(Boolean).sort().at(-1) });
   }
+}
+// Google News sitemap: the articles of the last two days
+const recent = articleIndex.filter((x) => Date.now() - Date.parse(x.date) < 2 * 86400000);
+if (recent.length) {
+  writeFileSync(join(DIST, "sitemap-news.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${recent.map((x) => `<url><loc>${ORIGIN}/articles/${x.slug}</loc><news:news><news:publication><news:name>Third Estate</news:name><news:language>fr</news:language></news:publication><news:publication_date>${x.date}</news:publication_date><news:title>${esc(x.title.fr)}</news:title></news:news></url>`).join("\n")}\n</urlset>\n`);
+  files.push({ name: "sitemap-news.xml", lastmod: String(recent[0].date).slice(0, 10) });
 }
 writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${files.map((f) => `<sitemap><loc>${ORIGIN}/${f.name}</loc>${f.lastmod ? `<lastmod>${f.lastmod}</lastmod>` : ""}</sitemap>`).join("\n")}\n</sitemapindex>\n`);
 writeFileSync(join(DIST, "llms.txt"), `# Third Estate

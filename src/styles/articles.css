@@ -35,3 +35,14 @@
 .ar-related { margin-top: 1.6rem; }
 .ar-related ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.3rem; }
 .ar-all { margin-top: 1.6rem; }
+
+.ar-points { margin: 0 0 1.6rem; padding: 0.9rem 1.1rem; background: var(--panel); border-left: 4px solid var(--accent); max-width: var(--measure); }
+.ar-points h2 { margin: 0 0 0.5rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.ar-points ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+.ar-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.4rem 0 0; }
+.ar-tags span { font: 500 0.72rem var(--mono); padding: 0.2rem 0.5rem; border: 1px solid var(--rule-2); border-radius: 2px; color: var(--ink-2); }
+.ar-more { margin-top: 1.6rem; }
+.ar-more h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.6rem; }
+.ar-more ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+.ar-more a { color: var(--link); }
+.ar-more span { font: 500 0.72rem var(--mono); color: var(--ink-3); }

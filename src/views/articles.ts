@@ -10,12 +10,12 @@ import { pixelArtSvg, type PixelImage } from "../lib/pixel-art";
 
 type T2 = { fr: string; en: string };
 export type Block = { h2: string } | { p: string } | { list: string[] } | { quote: string; who: string };
-export interface ArticleSummary { slug: string; date: string; updated?: string; title: T2; dek: T2; tags?: string[]; image?: PixelImage }
+export interface ArticleSummary { slug: string; date: string; updated?: string; title: T2; dek: T2; tags?: string[]; candidates?: string[]; image?: PixelImage }
 export interface Article extends ArticleSummary {
   body: { fr: Block[]; en: Block[] };
   sources: { outlet: string; title: string; url: string; date?: string | null }[];
   related?: { href: string; fr: string; en: string }[];
-  candidates?: string[];
+  keyPoints?: { fr: string[]; en: string[] };
 }
 
 const tr = (x: T2) => L(x.fr, x.en);
@@ -66,12 +66,18 @@ export async function renderArticles(app: HTMLElement) {
 
 export async function renderArticle(app: HTMLElement, slug: string) {
   let a: Article;
+  const indexP = loadIndex().catch(() => ({ articles: [] as ArticleSummary[] }));
   try { a = await fetchJson<Article>(`/data/articles/${slug}.json`); }
   catch {
     app.innerHTML = `<section class="page narrow"><div class="page-head"><p class="crumbs"><a href="#/articles">${L("Articles", "Articles")}</a></p><h1>${L("Article introuvable", "Article not found")}</h1><p><a href="#/articles">${L("Tous les articles", "All articles")}</a></p></div></section>`;
     return;
   }
   const body = getLang() === "fr" ? a.body.fr : a.body.en;
+  // other articles on the same candidates or subjects, newest first
+  const { articles: all } = await indexP;
+  const score = (x: ArticleSummary) => (x.candidates ?? []).filter((c) => a.candidates?.includes(c)).length * 2 + (x.tags ?? []).filter((t) => a.tags?.includes(t)).length;
+  const more = all.filter((x) => x.slug !== a.slug).map((x) => ({ x, s: score(x) })).sort((p, q) => q.s - p.s || q.x.date.localeCompare(p.x.date)).slice(0, 4).map((p) => p.x);
+  const points = a.keyPoints ? (getLang() === "fr" ? a.keyPoints.fr : a.keyPoints.en) : [];
   const updated = a.updated && a.updated !== a.date ? ` · ${L("mis à jour", "updated")} ${esc(time(a.updated))}` : "";
   app.innerHTML = `
     <section class="page narrow ar-page">
@@ -83,13 +89,16 @@ export async function renderArticle(app: HTMLElement, slug: string) {
           <p class="dek">${esc(tr(a.dek))}</p>
         </div>
         ${a.image ? `<figure class="ar-figure">${pixelArtSvg(a.image, a.image.alt ? tr(a.image.alt) : "")}</figure>` : ""}
+        ${points.length ? `<aside class="ar-points" aria-label="${L("L’essentiel", "Key points")}"><h2>${L("L’essentiel", "Key points")}</h2><ul>${points.map((x) => `<li>${inline(x)}</li>`).join("")}</ul></aside>` : ""}
         <div class="ar-body">${body.map(block).join("")}</div>
+        ${a.tags?.length ? `<p class="ar-tags">${a.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</p>` : ""}
         <section class="ar-sources">
           <h2>${L("Sources", "Sources")}</h2>
           <ol>${a.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a> — ${esc(s.outlet)}${s.date ? `, ${esc(new Date(s.date).toLocaleDateString(getLang() === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long" }))}` : ""}</li>`).join("")}</ol>
-          <p class="ar-note">${L("Synthèse rédigée par Third Estate avec l’aide d’une IA, à partir des articles cités ci-dessus. Une erreur ? contact@thirdestate.fr", "Summary written by Third Estate with the help of an AI, from the articles listed above. Spotted an error? contact@thirdestate.fr")}</p>
+          <p class="ar-note">${L("Rédaction Third Estate. Une erreur ? contact@thirdestate.fr", "Third Estate newsroom. Spotted an error? contact@thirdestate.fr")}</p>
         </section>
         ${a.related?.length ? `<nav class="ar-related" aria-label="${L("Pour aller plus loin", "Further reading")}"><h2>${L("Pour aller plus loin", "Further reading")}</h2><ul>${a.related.filter((r) => r.href.startsWith("#/")).map((r) => `<li><a href="${esc(r.href)}">${esc(tr(r))}</a></li>`).join("")}</ul></nav>` : ""}
+        ${more.length ? `<nav class="ar-more" aria-label="${L("À lire aussi", "Read next")}"><h2>${L("À lire aussi", "Read next")}</h2><ul>${more.map((x) => `<li><a href="#/articles/${esc(x.slug)}">${esc(tr(x.title))}</a> <span>${esc(day(x.date))}</span></li>`).join("")}</ul></nav>` : ""}
         <p class="ar-all"><a href="#/articles">${L("← Tous les articles", "← All articles")}</a></p>
       </article>
     </section>`;
