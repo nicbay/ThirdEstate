@@ -1,257 +1,5 @@
 {
   "ratings": {
-    "bsky:at://did:plc:bxz2mzgckkz2noaav3jwkvij/app.bsky.feed.post/3n3jopwpm322q": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:20.641Z",
-      "storyItems": [
-        "ab3aa4d732db",
-        "5a9a473f2b46",
-        "44d488b705bf",
-        "363749d8ce06",
-        "2e423c273032",
-        "3d8620372ffd"
-      ],
-      "storyTitle": "Présidentielle 2027 : Jean-Luc Mélenchon à 50 % chez les 18-24 ans, contre 5 % chez les plus de 65 ans",
-      "political": true,
-      "lean": {
-        "score": -0.7,
-        "rationale_fr": "Appel à une 6e République « sociale et écologique » et à la campagne de Mélenchon, positions de gauche radicale.",
-        "rationale_en": "Calls for a 'social and ecological' Sixth Republic and joining Mélenchon's campaign; far-left positions."
-      },
-      "populism": {
-        "score": 0.4,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Ton triomphaliste (« campagne victorieuse », « jamais atteint ») sans attaque directe d'élites ou du peuple.",
-        "rationale_en": "Triumphalist tone ('victorious campaign', 'never reached') without direct attack on elites or the people."
-      },
-      "check": {
-        "claim": "Jean-Luc Mélenchon obtient 22 % dans les sondages, score jamais atteint jusqu'ici.",
-        "why_fr": "L'article fourni évoque environ 20 % dans un sondage Cluster 17 ; le chiffre de 22 % et le caractère « jamais atteint » méritent d'être recoupés avec d'autres enquêtes d'opinion.",
-        "why_en": "The provided article mentions about 20% in a Cluster 17 poll; the 22% figure and the 'never reached' claim should be checked against other polls.",
-        "sources": [
-          {
-            "title": "Présidentielle 2027 : Jean-Luc Mélenchon atteint les 20 %, David Lisnard confirme son avantage sur Édouard Philippe",
-            "url": "https://www.valeursactuelles.com/politique/presidentielle-2027-jean-luc-melenchon-atteint-les-20-david-lisnard-confirme-son-avantage-sur-edouard-philippe"
-          }
-        ]
-      },
-      "postTime": "2026-11-30T12:01:33.759Z"
-    },
-    "bsky:at://did:plc:d57dxlliqj3ctzpgmentyyn3/app.bsky.feed.post/3n3jog4r3s22y": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:20.641Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Demande de solution d'hébergement pérenne par l'État et défense du logement d'urgence, positions de gauche sociale.",
-        "rationale_en": "Demands a lasting housing solution from the State for homeless families; social-left position."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Mise en avant de cas d'enfants et de femme enceinte pour susciter l'émotion, sans rhétorique anti-élites.",
-        "rationale_en": "Highlights children and a pregnant woman to stir emotion, without anti-elite rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-30T11:56:04.524Z"
-    },
-    "yt:6AMtzpC9EuA": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:20.641Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Annonce pratique d'une réunion publique avec la liste des intervenants.",
-        "rationale_en": "Practical announcement of a public meeting with the list of speakers."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Simple annonce d'événement, sans rhétorique populiste.",
-        "rationale_en": "Simple event announcement, no populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-30T11:41:04.000Z"
-    },
-    "bsky:at://did:plc:acgikw5qlvyil2hucces4she/app.bsky.feed.post/3n3jmj7hpmk2j": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:20.641Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Compte rendu d'ateliers sur les services publics, sans position idéologique explicite.",
-        "rationale_en": "Report on public-service workshops, with no explicit ideological position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Message de compte rendu, sans rhétorique populiste.",
-        "rationale_en": "Event report with no populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-30T11:22:00.585Z"
-    },
-    "bsky:at://did:plc:bnulcjvue27qpnwzup3y7hv3/app.bsky.feed.post/3n3jm3uvwnk2k": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:20.641Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Agenda de la semaine, sans contenu idéologique.",
-        "rationale_en": "Weekly agenda with no ideological content."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Agenda sans rhétorique populiste.",
-        "rationale_en": "Agenda with no populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-30T11:14:33.307Z"
-    },
-    "bsky:at://did:plc:m5u2srpgzpqqo2x3k6uwi5ng/app.bsky.feed.post/3n3jlwxovic2q": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:20.641Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.3,
-        "rationale_fr": "Critique de l'absence d'enseignant dans une école, demande implicite de moyens publics pour l'éducation.",
-        "rationale_en": "Criticizes a missing teacher in a school, implicitly calling for public education resources."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Constat factuel local, sans rhétorique populiste notable.",
-        "rationale_en": "Local factual observation with no notable populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-30T11:11:48.459Z"
-    },
-    "bsky:at://did:plc:zvgnnx7oncrqqqlwmhqiccpv/app.bsky.feed.post/3n3jlhcou3s2t": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:20.641Z",
-      "storyItems": [
-        "241efc147678",
-        "a168271c817b",
-        "a212bedcc162",
-        "0c1d05fdfcca",
-        "e4676b60da46",
-        "bff438bf6ab9"
-      ],
-      "storyTitle": "Cinq euros par jour de prison : le Sénat vote pour taxer les détenus",
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Oppose la contribution des riches au harcèlement des pauvres et critique la droite ; position de gauche sociale.",
-        "rationale_en": "Contrasts taxing the rich with harassing the poor and attacks the right; social-left position."
-      },
-      "populism": {
-        "score": 0.5,
-        "markers": [
-          "anti_elites",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Oppose « les riches » aux « pauvres » et qualifie le vote de la droite de « vote de la honte ».",
-        "rationale_en": "Opposes 'the rich' to 'the poor' and calls the right's vote a 'vote of shame'."
-      },
-      "check": null,
-      "postTime": "2026-11-30T11:03:03.124Z"
-    },
-    "bsky:at://did:plc:7qlw6gig76xhkjjkxl35xpxe/app.bsky.feed.post/3n3jkyzggs22t": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:20.641Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Promotion d'un plan mer écologique avec planification et investissement public, orientation de gauche écologiste.",
-        "rationale_en": "Promotes an ecological maritime plan with public planning and investment; ecologist left orientation."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Présentation de programme sans rhétorique populiste.",
-        "rationale_en": "Program presentation with no populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-30T10:55:03.648Z"
-    },
-    "bsky:at://did:plc:bxz2mzgckkz2noaav3jwkvij/app.bsky.feed.post/3n3jke5k6ok2i": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:38.279Z",
-      "storyItems": [
-        "34c5c855af80"
-      ],
-      "storyTitle": "Pour le droit de vote à 16 ans, l’appel des lycéens au gouvernement : « Accorder ce droit, c’est montrer à la France et au monde entier que vous faites confiance à notre génération »",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Propose d'abaisser à 16 ans le droit de vote, avec La France insoumise ; valeurs de jeunesse et d'élargissement de la participation, orientation sociale-démocrate à gauche.",
-        "rationale_en": "Proposes lowering the voting age to 16 alongside La France insoumise; youth participation and inclusion themes, left-leaning social-democratic orientation."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Message institutionnel et argumenté, sans opposition au peuple ni aux élites.",
-        "rationale_en": "Institutional, argued message with no opposition to elites or claim to speak for a unified people."
-      },
-      "check": null,
-      "postTime": "2026-11-30T10:43:23.320Z"
-    },
-    "bsky:at://did:plc:i27lvonqvridxzfgstsqw6p2/app.bsky.feed.post/3n3jjqbsue22l": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:38.279Z",
-      "storyItems": [
-        "a01342946127",
-        "5ba635a5006e",
-        "47e00760a228",
-        "45ba55c304b3",
-        "b0b57b163761",
-        "91657e394bbf"
-      ],
-      "storyTitle": "Attentat raciste de Trappes et de La Verrière : un hommage national aux victimes aura lieu le 4 décembre aux Invalides",
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Dénonce un attentat raciste et une mort causée par un policier, en rappelant le contexte de quartier ; sensibilité de gauche sur la police et l'antiracisme.",
-        "rationale_en": "Denounces a racist attack and a death caused by a police officer, with a neighborhood focus; left-leaning sensitivity on policing and anti-racism."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Appel à l'émotion par le deuil et l'indignation, sans opposition populiste explicite.",
-        "rationale_en": "Emotional appeal through grief and outrage, without explicit populist opposition."
-      },
-      "check": null,
-      "postTime": "2026-11-30T10:32:16.692Z"
-    },
     "yt:rKlTxmDmYmE": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -20320,6 +20068,161 @@
         ]
       },
       "postTime": "2026-12-11T15:07:11.946Z"
+    },
+    "yt:ysgU08_dkWs": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-14T12:53:43.717Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Slogan de soutien sans contenu idéologique ni position politique explicite.",
+        "rationale_en": "Supportive slogan with no explicit ideological content or policy position."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Appel motivationnel court, sans attaque d'adversaires ni opposition peuple contre élites.",
+        "rationale_en": "Short motivational appeal, with no attack on opponents or people-versus-elite framing."
+      },
+      "check": null,
+      "postTime": "2026-12-14T12:30:32.000Z"
+    },
+    "bsky:at://did:plc:of5lwk3kijgutdoyls2wrhpz/app.bsky.feed.post/3n4mwf3ggjc2q": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-14T12:53:43.717Z",
+      "storyItems": [
+        "a18d0b57220a",
+        "408b5335b3bf",
+        "1fd032fc2f57",
+        "98b741df979f",
+        "5a83db4702dd",
+        "6593ba208fde"
+      ],
+      "storyTitle": "Budget de la Sécu: les motions de censure de gauche rejetées par l'Assemblée, Sébastien Lecornu annonce un nouveau 49.3",
+      "political": true,
+      "lean": {
+        "score": -0.6,
+        "rationale_fr": "Critique du budget et des « macronistes » au nom de la censure, position de gauche sur la Sécu.",
+        "rationale_en": "Criticizes the budget and the Macronists and calls for censure, a left-leaning position on social security."
+      },
+      "populism": {
+        "score": 0.35,
+        "markers": [
+          "delegitimation",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Qualifie les adversaires de « faux-culs » et de « honteux budget », avec une formule d'indignation.",
+        "rationale_en": "Labels opponents as hypocrites and the budget as shameful, using indignant rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-14T12:21:50.392Z"
+    },
+    "bsky:at://did:plc:k4zxrbhn35w47kyskzs3pse4/app.bsky.feed.post/3n4mvxxe75k2i": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-14T12:53:43.717Z",
+      "storyItems": [
+        "a18d0b57220a",
+        "408b5335b3bf",
+        "1fd032fc2f57",
+        "98b741df979f",
+        "5a83db4702dd",
+        "6593ba208fde"
+      ],
+      "storyTitle": "Budget de la Sécu: les motions de censure de gauche rejetées par l'Assemblée, Sébastien Lecornu annonce un nouveau 49.3",
+      "political": true,
+      "lean": {
+        "score": -0.6,
+        "rationale_fr": "Critique du recours au 49.3 sur le budget de la Sécu et du refus de censure du RN, position de gauche.",
+        "rationale_en": "Criticizes the use of Article 49.3 on the social security budget and the RN's refusal to censure, a left-leaning stance."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Ton militant et annonce spectaculaire, mais sans rhétorique anti-élites ni opposition peuple contre élite.",
+        "rationale_en": "Militant, dramatic tone, but no anti-elite rhetoric or people-versus-elite framing."
+      },
+      "check": null,
+      "postTime": "2026-12-14T12:14:29.918Z"
+    },
+    "yt:ph13cgfpAy8": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-14T12:53:43.717Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": 0.8,
+        "rationale_fr": "Promesse d'un référendum sur l'immigration, thème central de la droite nationaliste.",
+        "rationale_en": "Promise of a referendum on immigration, a central theme of the nationalist right."
+      },
+      "populism": {
+        "score": 0.4,
+        "markers": [
+          "souverainete_populaire"
+        ],
+        "rationale_fr": "Met en avant la décision directe du peuple par référendum sur un sujet d'immigration.",
+        "rationale_en": "Emphasizes direct popular decision through a referendum on immigration."
+      },
+      "check": null,
+      "postTime": "2026-12-14T11:15:22.000Z"
+    },
+    "bsky:at://did:plc:sgunesm6k7o2zrdzdico7ai7/app.bsky.feed.post/3n4mrlq6b7s2j": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-14T12:53:43.717Z",
+      "storyItems": [
+        "a18d0b57220a",
+        "408b5335b3bf",
+        "1fd032fc2f57",
+        "98b741df979f",
+        "5a83db4702dd",
+        "6593ba208fde"
+      ],
+      "storyTitle": "Budget de la Sécu: les motions de censure de gauche rejetées par l'Assemblée, Sébastien Lecornu annonce un nouveau 49.3",
+      "political": true,
+      "lean": {
+        "score": -0.6,
+        "rationale_fr": "Critique du RN et de la politique budgétaire du gouvernement, dans une logique d'opposition de gauche.",
+        "rationale_en": "Criticizes the RN and the government's budget policy from a left-wing opposition standpoint."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "delegitimation",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Présente le RN comme complice du pouvoir et use d'une formule d'indignation plutôt que d'arguments détaillés.",
+        "rationale_en": "Presents the RN as complicit with power and relies on indignation rather than detailed arguments."
+      },
+      "check": null,
+      "postTime": "2026-12-14T10:56:04.768Z"
+    },
+    "yt:iJCQOWPjBls": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-14T12:53:43.717Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Formule générale sur la paix, sans proposition politique concrète ni contenu idéologique identifiable.",
+        "rationale_en": "General statement on peace, with no concrete policy proposal or identifiable ideological content."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste relevée.",
+        "rationale_en": "No populist rhetoric identified."
+      },
+      "check": null,
+      "postTime": "2026-12-14T00:00:39.000Z"
     }
   },
   "failures": {
