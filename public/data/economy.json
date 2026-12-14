@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-08T19:28:30.880Z",
+ "fetchedAt": "2026-12-14T12:43:05.667Z",
  "debt": {
   "eur": 3595524900000,
   "pct": 119.1,
@@ -134,7 +134,7 @@
     ["2024", 2935236200000],
     ["2025", 2991055900000]
    ],
-   "updated": "2026-12-07",
+   "updated": "2026-12-09",
    "source": {
     "name": "Eurostat",
     "dataset": "nama_10_gdp",
@@ -165,7 +165,7 @@
     ["2026-Q2", 0],
     ["2026-Q3", -0.2]
    ],
-   "updated": "2026-12-07",
+   "updated": "2026-12-09",
    "source": {
     "name": "Eurostat",
     "dataset": "namq_10_gdp",
@@ -192,7 +192,7 @@
     ["2024", 1.5],
     ["2025", 0.8]
    ],
-   "updated": "2026-12-07",
+   "updated": "2026-12-09",
    "source": {
     "name": "Eurostat",
     "dataset": "nama_10_gdp",
@@ -203,7 +203,7 @@
    "id": "inflation",
    "unit": "pct",
    "period": "2026-11",
-   "value": 2.9,
+   "value": 2.8,
    "prev": 3.4,
    "series": [
     ["2024-12", 1.3],
@@ -229,9 +229,9 @@
     ["2026-08", 2.4],
     ["2026-09", 3.1],
     ["2026-10", 3.4],
-    ["2026-11", 2.9]
+    ["2026-11", 2.8]
    ],
-   "updated": "2026-11-27",
+   "updated": "2026-12-11",
    "source": {
     "name": "INSEE",
     "dataset": "011814632 (Indice des prix à la consommation - Base 2025 - Glissement annuel - Ensemble des ménages - France - Nomenclature Coicop : 00 - Ensemble)",
@@ -378,7 +378,7 @@
     ["2026-Q2", -2964400000],
     ["2026-Q3", -4094800000]
    ],
-   "updated": "2026-12-07",
+   "updated": "2026-12-09",
    "source": {
     "name": "Eurostat",
     "dataset": "namq_10_gdp",
