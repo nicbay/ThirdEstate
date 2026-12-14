@@ -22,12 +22,13 @@ import { mountEdition } from "./edition";
 import { mountDayUpdates } from "./day-updates";
 import { mountFox } from "../lib/fox-pet";
 import { track } from "../lib/track";
+import { mountBoard } from "./hero-board";
 
 export async function renderHome(app: HTMLElement) {
   const home = getHome();
   app.innerHTML = `
     <section class="page home">
-      <section class="hero-x hday" aria-labelledby="hday-title">
+      <section class="hero-x hday has-ocean" aria-labelledby="hday-title">
         ${heroHead()}
         <div class="hday-chart">
           <h2 class="hday-chapter">${L("Comprendre la course", "Understand the race")}</h2>
@@ -55,9 +56,17 @@ export async function renderHome(app: HTMLElement) {
       <div id="home-debt"></div>
     </section>`;
   startHead(app);
+  measureHome(app);
+  mountBoard(app, firstTap);
   const dayMap = app.querySelector<HTMLElement>(".hday-map");
   if (dayMap) void import("../lib/day-map").then((m) => m.mountDayMap(dayMap)).catch(() => dayMap.classList.add("is-empty"));
-  mountOcean(app.querySelector<HTMLElement>(".hday")!);
+  // the pixel ocean only on wide screens (on a phone it is masked almost everywhere and its canvas would be the whole
+  // band, ~13,000px tall, past what phones allow), and only once the first screen is painted: its shader costs ~0.5s
+  const band = app.querySelector<HTMLElement>(".hday")!;
+  if (matchMedia("(min-width: 761px)").matches) {
+    const idle = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => void }).requestIdleCallback ?? ((f: () => void) => setTimeout(f, 300));
+    idle(() => { if (document.body.contains(band)) mountOcean(band); }, { timeout: 2000 });
+  }
   void mountDayUpdates(app.querySelector<HTMLElement>("#day-updates")!);
   void mountEdition(app.querySelector<HTMLElement>("#edition")!);
   // the fox lives on the note of the day's top edge (its own perch, so changing day doesn't redraw it)
@@ -121,6 +130,8 @@ async function drawPolls(app: HTMLElement) {
   paintFreshness(app, latest);
   const num = app.querySelector<HTMLElement>("#hq-num");
   if (num) num.innerHTML = forecastLine(scenarioForecast(polls, markets, scenarioFromUrl()));
+  const sbFc = app.querySelector<HTMLElement>("#sb-fc");
+  if (sbFc) sbFc.innerHTML = forecastLine(scenarioForecast(polls, markets, []));
   trendBox.innerHTML = "";
   trendBox.classList.remove("is-waiting");
   box.removeAttribute("aria-busy");
@@ -248,3 +259,34 @@ async function drawMine(box: HTMLElement, code: string, name: string) {
 }
 
 export const shiftDays = (iso: string, d: number) => new Date(Date.parse(iso) + d * 86400000).toISOString().slice(0, 10);
+
+// ---------------------------------------------------------------- measure (lib/track.ts: counts, never content)
+let tapAt = 0, tapped = false;
+/** The first tap anywhere in the hero, once per visit of the page: how soon, in buckets. */
+function firstTap() {
+  if (tapped || !tapAt) return;
+  tapped = true;
+  const s = (performance.now() - tapAt) / 1000;
+  track("hero_first_tap", { after: s < 3 ? "lt3s" : s < 10 ? "3to10s" : s < 30 ? "10to30s" : "gt30s" });
+}
+/** The page seen (the denominator), the first tap in the hero, and how far down the reader went. */
+function measureHome(app: HTMLElement) {
+  tapAt = performance.now(); tapped = false;
+  track("home_view");
+  const top = app.querySelector<HTMLElement>(".hday-top");
+  top?.addEventListener("click", (e) => { if ((e.target as Element).closest("a, button")) firstTap(); });
+  const marks: [string, "hero" | "half" | "end"][] = [[".hday-next", "hero"], [".ed-wrap", "half"], ["#hw-row", "end"]];
+  const seen = new Set<string>();
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) {
+      const d = (e.target as HTMLElement).dataset.depth as "hero" | "half" | "end";
+      if (!e.isIntersecting || seen.has(d)) continue;
+      seen.add(d); io.unobserve(e.target);
+      track("home_scrolled", { depth: d });
+    }
+  });
+  for (const [sel, d] of marks) {
+    const el = app.querySelector<HTMLElement>(sel);
+    if (el) { el.dataset.depth = d; io.observe(el); }
+  }
+}

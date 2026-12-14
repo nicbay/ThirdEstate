@@ -68,6 +68,12 @@ test("analytics: only allowed properties and values are sent", async () => {
   assert.deepEqual(p("town_selected", { where: "home", code: "75056" }), { name: "town_selected", data: { where: "home" } });
   assert.deepEqual(p("scenario_saved", { scenario: { a: 1 } }), { name: "scenario_saved" });
   assert.equal(p("not_an_event", {}), null);
+  const u = mod.scrubUrl;
+  assert.equal(u("https://www.thirdestate.fr/quiz/l-1gaj-x9?s=1"), "https://www.thirdestate.fr/quiz/resultat");
+  assert.equal(u("https://www.thirdestate.fr/quiz/citations"), "https://www.thirdestate.fr/quiz/citations");
+  assert.equal(u("https://www.thirdestate.fr/ville/59035"), "https://www.thirdestate.fr/ville");
+  assert.equal(u("https://www.thirdestate.fr/#/comparer/59035/75056"), "https://www.thirdestate.fr/#/comparer");
+  assert.equal(u("https://www.thirdestate.fr/candidat/lisnard#votes"), "https://www.thirdestate.fr/candidat/lisnard");
 });
 
 test("town strips: every department, landmark and landscape the mapping can pick exists in the atlas", async () => {

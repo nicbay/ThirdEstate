@@ -131,7 +131,8 @@ function borrowHtml(b: Borrow, short = false) {
 }
 
 /** Figures in a line of ours ("2,6 %", "3 %pt"), in bold. */
-const figures = (html: string) => html.replace(/\d+(?:[.,]\d+)?[ \u00a0]?%(?:pt)?/g, (m) => `<b>${m}</b>`);
+// the writer's own pointers to its source list, "(story 9 et story 0)", are never for the reader
+const figures = (html: string) => html.replace(/ ?\((?:stor(?:y|ies) \d+(?:(?:,| et| and) (?:story )?\d+)*)\)/g, "").replace(/\d+(?:[.,]\d+)?[ \u00a0]?%(?:pt)?/g, (m) => `<b>${m}</b>`);
 /** Sunday's brief: three to five lines that take a stand, each a bold lead, a sentence, and its source (the outlet alone). */
 const briefHtml = (lines: BriefLine[]) => `<ol class="lg-brief">${lines.slice(0, 5).map((l) => `<li><b>${esc(L(l.lead.fr, l.lead.en))}</b> ${figures(esc(L(l.fr, l.en)))}${l.story ? ` ${src(l.story)}` : ""}</li>`).join("")}</ol>`;
 

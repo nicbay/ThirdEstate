@@ -20,6 +20,7 @@ import { arrowPaths, legend, preselectShift, unitsPerPx } from "./shifts";
 import { scenarioLabel } from "./forecast-chart";
 import { myMp, resolveMyMp, type MyMp } from "../lib/my-mp";
 import { track } from "../lib/track";
+import { boardHtml } from "./hero-board";
 import type { Forecast } from "../lib/forecast";
 
 /** Our forecast in one line; under a scenario (picked in the chart below), its figure and the like-for-like one. */
@@ -65,17 +66,13 @@ export function heroHead() {
   const daysToGo = Math.max(0, Math.round((Date.parse(ELECTION_DAY) - Date.parse(today())) / DAY));
   return `<div class="hday-top">
     <div class="hday-intro">
-      <div class="hday-titlerow">
-        <h1 id="hday-title">${L("Avant de voter en 2027, vérifiez par vous-même.", "Before you vote in 2027, check for yourself.")}</h1>
-        <p class="hday-count"><b>${daysToGo}</b><span>${L(daysToGo > 1 ? "jours avant le premier tour" : "jour avant le premier tour", daysToGo === 1 ? "day to the first round" : "days to the first round")}</span><time datetime="${ELECTION_DAY}">${fmtDate(ELECTION_DAY)}</time></p>
-      </div>
-      <p class="hday-dek">${L("Qui est en tête, ce que proposent les candidats et ce que ça coûte, comment votre député a voté. Sources publiques, méthode publiée.", "Who leads, what the candidates propose and what it costs, how your MP voted. Public sources, published method.")}</p>
+      <p class="hday-count"><b>J-${daysToGo}</b><span>${L("avant le premier tour, le", "to the first round,")} <time datetime="${ELECTION_DAY}">${fmtDate(ELECTION_DAY)}</time></span></p>
+      <h1 id="hday-title">${L("La course 2027, aujourd’hui", "The 2027 race, today")}</h1>
+      ${boardHtml()}
       <nav class="hday-doors" aria-label="${L("Par où commencer", "Where to start")}">
-        <a class="hday-quiz" href="#/quiz" data-cta="quiz">${L("Faire le quiz · 3 min", "Take the quiz · 3 min")}</a><a class="hday-race" href="#/2027" data-cta="race">${L("Voir la course 2027", "See the 2027 race")} <span aria-hidden="true">→</span></a>
+        <a class="hday-quiz" href="#/quiz" data-cta="quiz">${L("De qui êtes-vous proche ? Le quiz · 3 min", "Who are you closest to? The quiz · 3 min")}</a><a class="hday-race" href="#/2027" data-cta="race">${L("Toute la course 2027", "The whole 2027 race")} <span aria-hidden="true">→</span></a>
       </nav>
-      <p class="hday-quiz-why">${L("De quel candidat êtes-vous le plus proche ? 3 min · sans compte · vos réponses restent dans ce navigateur", "Which candidate are you closest to? 3 min · no account · your answers stay in this browser")}</p>
       <p class="hday-trust"><a href="#/sources">${L("Sources publiques et méthode", "Public sources and method")}</a><span id="hday-fresh"></span></p>
-      <p class="hday-daily"><button type="button" class="linkish" data-go="edition" data-cta="daily_note">${L("Chaque matin vers 7 h : la note du jour et l’agenda des candidats", "Every morning around 7 a.m.: the note of the day and the candidates’ agenda")} <span aria-hidden="true">↓</span></button></p>
     </div>
     <figure class="hday-map" aria-labelledby="hday-map-k">
       <figcaption class="hday-map-head"><span id="hday-map-k">${L("Où sont les candidats", "Where the candidates are")}</span><span class="hday-map-views" role="group" aria-label="${L("Période", "Period")}"><button type="button" data-view="today" aria-pressed="true">${L("Aujourd’hui", "Today")} <time datetime="${today()}">${new Date().toLocaleDateString(L("fr-FR", "en-GB"), { day: "numeric", month: "short", timeZone: "Europe/Paris" })}</time></button><button type="button" data-view="next" aria-pressed="false">${L("Prochains jours", "Next days")}</button></span></figcaption>

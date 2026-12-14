@@ -1,0 +1,389 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homepage hero options (mobile)</title>
+<!-- Open directly in Chrome (file://) or through the Vite dev server: /docs/brand/hero-options.html.
+     Fonts and pixel art are read from the repo by relative path; the brand SVGs (fox, wordmark, tab icons) are
+     inlined from src/lib/fox.ts, wordmark.ts and pixel-icons.ts. Every number below is from public/data on 14 Dec 2026. -->
+<style>
+@font-face{font-family:Archivo;src:url(../../public/fonts/archivo-100-900-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Archivo;src:url(../../public/fonts/archivo-100-900-latin-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C4,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Mono";src:url(../../public/fonts/ibm-plex-mono-500-latin.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"IBM Plex Mono";src:url(../../public/fonts/ibm-plex-mono-600-latin.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"IBM Plex Mono";src:url(../../public/fonts/ibm-plex-mono-700-latin.woff2) format("woff2");font-weight:700}
+@font-face{font-family:Silkscreen;src:url(../../public/fonts/silkscreen-400-latin.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Silkscreen;src:url(../../public/fonts/silkscreen-700-latin.woff2) format("woff2");font-weight:700}
+
+/* tokens: copied from src/styles/tokens.css (light theme; night bands) */
+:root{
+  --paper:#fff;--panel:#f3f1ea;--wash:#e6e3d9;--ink:#0d0f1a;--ink-2:#474c56;--ink-3:#686d77;--rule:#e2dfd4;--rule-2:#cfcabb;
+  --accent:#4b2fd0;--link:#3d23b8;--focus:#4b2fd0;
+  --P:#1d8a4b;--C:#c42637;--A:#c99a2e;--up-text:#176f3c;--down-text:#b01f30;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;--text:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--pixel:"Silkscreen","IBM Plex Mono",monospace;
+  --bg:#f2f0e9;--night:#0b0d18;--night-2:#141728;--night-rule:#2a2f47;--night-rule-2:#3a3f5c;--night-edge:#343a58;
+  --night-text-2:#c3c6d4;--night-text-3:#8f94ad;--night-label:#a7abc0;
+  --split-red:#ff5a6a;--split-blue:#5b8dff;
+  --box-bar:linear-gradient(90deg,var(--split-red) 0 50%,var(--split-blue) 50% 100%);
+  --px-clip:polygon(0 4px,2px 4px,2px 2px,4px 2px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 4px),0 calc(100% - 4px));
+  --px-grid:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' fill-opacity='.11' d='M0 0h2v2H0z'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--text)}
+
+/* ---------- the options page (same frame as identity-v3-options.html, in the site's own type) ---------- */
+main{max-width:1360px;margin:0 auto;padding:48px 24px 96px}
+.k{font:400 12px/16px var(--pixel);text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);margin:0}
+h1.doc{font:850 44px/1.02 var(--display);font-stretch:78%;letter-spacing:-.015em;margin:8px 0 12px}
+.dek{margin:0 0 40px;max-width:760px;color:var(--ink-2);font-size:18px;line-height:28px}
+h2.sec{font:800 28px/32px var(--display);font-stretch:82%;margin:72px 0 8px;padding-top:24px;border-top:2px solid var(--ink);position:relative}
+h2.sec::before{content:"";position:absolute;top:-5px;left:0;width:8px;height:8px;background:var(--ink)}
+h2.sec small{font:500 18px var(--text);font-stretch:100%;color:var(--ink-3);margin-left:10px}
+.lede{margin:0 0 28px;max-width:820px;color:var(--ink-2)}
+.probs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:16px 0 0;padding:0;list-style:none;border:1px solid var(--rule-2);background:var(--paper)}
+.probs li{padding:16px 20px 18px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.probs li:nth-child(3n){border-right:0}.probs li:nth-child(n+4){border-bottom:0}
+.probs b{display:block;font:800 18px/1.2 var(--display);font-stretch:88%;margin-bottom:4px}
+.probs span{font-size:15px;line-height:22px;color:var(--ink-2)}
+.dir{display:grid;grid-template-columns:390px 390px minmax(280px,1fr);gap:40px;align-items:start}
+.cap{font:600 13px/16px var(--mono);color:var(--ink-3);margin:0 0 10px;display:flex;justify-content:space-between}
+.cap b{color:var(--ink)}
+.notes{display:grid;gap:0;margin:26px 0 0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.notes li{padding:14px 0;border-bottom:1px solid var(--rule-2);font-size:15px;line-height:22px;color:var(--ink-2)}
+.notes li b{display:block;color:var(--ink);font:800 16px/1.3 var(--display);font-stretch:90%;margin-bottom:2px}
+.notes code{font:500 13px var(--mono);background:var(--panel);padding:1px 4px;color:var(--ink)}
+.verdict{margin-top:18px;padding:14px 16px;background:var(--paper);border:1px solid var(--rule-2);position:relative;font-size:15px;line-height:22px}
+.verdict::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:4px;background:var(--box-bar)}
+.verdict b{font:800 16px var(--display);font-stretch:90%}
+.reco{margin-top:20px;max-width:860px;font-size:18px;line-height:29px}
+.reco p{margin:0 0 14px}
+.pick{margin-top:40px;padding:24px;background:var(--paper);border:1px solid var(--rule-2);max-width:860px}
+.pick ol{margin:8px 0 0;padding-left:20px}
+
+/* ---------- the phone ---------- */
+.phone{position:relative;width:390px;height:844px;overflow:hidden;background:var(--night);color:#fff;box-shadow:0 0 0 2px var(--ink),8px 8px 0 rgba(11,13,24,.18);font-family:var(--text)}
+.mast{position:absolute;inset:0 0 auto 0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 16px;background:var(--night);box-shadow:0 2px 0 var(--night-rule);z-index:3}
+.brand{display:flex;align-items:center;gap:8px}
+.mb{display:flex;gap:6px}.mb i{width:34px;height:34px;display:grid;place-items:center;border:2px solid var(--night-rule-2);color:#fff}
+.mb svg{width:18px;height:18px}
+.scr{position:absolute;top:56px;bottom:62px;left:0;right:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;background:var(--night) var(--px-grid)}
+.scr::-webkit-scrollbar{display:none}
+.tabs{position:absolute;inset:auto 0 0 0;height:62px;display:grid;grid-template-columns:repeat(5,1fr);background:var(--night);border-top:2px solid var(--night-rule);z-index:3}
+.tabs span{display:grid;justify-items:center;align-content:center;gap:4px;color:var(--night-label);font:600 11px/1.1 var(--mono);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.fold{position:absolute;left:0;right:0;top:667px;border-top:2px dashed #ffd23f;z-index:4;pointer-events:none}
+.fold span{position:absolute;right:0;top:-18px;font:400 10px/1 var(--pixel);background:#ffd23f;color:var(--night);padding:3px 5px 4px}
+
+/* ---------- mock site parts ---------- */
+.band{padding:14px 16px 22px}
+.cd{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:500 14px/1.3 var(--text);color:var(--night-text-2)}
+.cd b{font:700 12px/1 var(--pixel);color:var(--night);background:#fff;padding:4px 6px 5px;clip-path:var(--px-clip)}
+.hh{font:850 33px/1 var(--display);font-stretch:78%;letter-spacing:-.015em;margin:0 0 14px;color:#fff;text-wrap:balance}
+.card{position:relative;background:var(--paper);color:var(--ink);padding:14px 16px 20px;border:1px solid var(--rule-2)}
+.card::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:4px;background:var(--box-bar)}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pill{display:inline-block;margin:0 0 8px;padding:4px 8px 6px;font:700 11px/1 var(--pixel);text-transform:uppercase;letter-spacing:.03em;border:1px solid var(--rule-2);border-bottom:0;position:relative;color:var(--ink)}
+.pill::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-3px;height:3px;background:var(--box-bar)}
+.meta{font:500 13px/1.35 var(--text);color:var(--ink-3);margin:2px 0 10px}
+.art{image-rendering:pixelated;display:block;flex:none}
+.qq{font:800 21px/1.17 var(--display);font-stretch:88%;margin:0 0 16px;text-wrap:pretty}
+.quote{font:700 22px/1.2 var(--display);font-stretch:90%;margin:0 0 10px;text-wrap:pretty}
+.who{margin:0 0 16px;font-size:14px;line-height:1.35;color:var(--ink-2)}.who b{color:var(--ink)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns.three{grid-template-columns:repeat(3,1fr);gap:8px}
+.bt{height:60px;border:0;background:var(--ink);color:#fff;font:800 21px/1 var(--display);font-stretch:85%;clip-path:var(--px-clip);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;padding:0 6px}
+.btns.three .bt{font-size:18px}
+.bt i{width:10px;height:10px;flex:none}
+.bt:hover{background:#262a3d}.bt:active{transform:translateY(2px)}
+.bt:focus-visible,.row:focus-visible,.cta:focus-visible,.dot:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--split-blue)}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:54px;margin-top:16px;padding:0 16px;background:var(--ink);color:#fff;font:800 18px/1.1 var(--display);font-stretch:88%;text-decoration:none;position:relative;border:0;width:100%;cursor:pointer;text-align:left}
+.cta::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--box-bar)}
+.cta svg{flex:none}
+.doors{margin:18px 0 0;background:var(--paper);color:var(--ink);border:1px solid var(--rule-2)}
+.door{display:grid;grid-template-columns:24px 1fr 10px;gap:12px;align-items:center;padding:12px 14px}
+.door+.door{border-top:1px solid var(--rule)}
+.door b{display:block;font:700 16px/1.2 var(--text)}.door small{display:block;font-size:13px;line-height:1.3;color:var(--ink-3)}
+.door svg{color:var(--ink)}
+.chev{width:8px;height:12px;background:var(--ink-3);clip-path:polygon(0 0,2px 0,2px 2px,4px 2px,4px 4px,6px 4px,6px 6px,8px 6px,8px 6px,6px 6px,6px 8px,4px 8px,4px 10px,2px 10px,2px 12px,0 12px)}
+.chip{font:700 11px/1 var(--pixel);text-transform:uppercase;padding:4px 6px 5px;background:var(--panel);border:1px solid var(--rule-2);white-space:nowrap}
+/* A: the result */
+.res{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px}
+.res b{font:800 19px/1.15 var(--display);font-stretch:88%}
+.tally{display:block;width:100%;height:auto}
+.tally.anim{animation:wipe .9s steps(17) both}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.lg{display:flex;gap:14px;margin:8px 0 12px;font:600 13px var(--mono);color:var(--ink-2)}
+.lg span{display:flex;align-items:center;gap:5px}.lg i{width:9px;height:9px}
+.grp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.grp div{padding:8px 8px 9px;border:1px solid var(--rule)}
+.grp div.me{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}
+.grp h4{margin:0 0 6px;font:700 10px/1 var(--pixel);text-transform:uppercase;color:var(--ink-3)}
+.grp div.me h4{color:var(--ink)}
+.grp p{margin:0;display:flex;align-items:center;gap:5px;font:700 13px/1.55 var(--text)}
+.grp p i{width:8px;height:8px;flex:none}
+.like{margin:12px 0 0;font-size:14px;line-height:1.4;color:var(--ink-2)}.like b{color:var(--ink)}
+/* B: the stamp */
+.stamp{display:inline-block;font:700 30px/1 var(--pixel);text-transform:uppercase;padding:9px 14px 11px;border:4px solid currentColor;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px currentColor;clip-path:var(--px-clip)}
+.stamp.anim{animation:thump .3s steps(3) both}
+@keyframes thump{from{transform:scale(1.7);opacity:0}to{transform:scale(1);opacity:1}}
+.v-faux{color:var(--C)}.v-trompeur{color:#a5781a}.v-vrai{color:var(--P)}
+.why{margin:12px 0 0;font-size:15px;line-height:1.4}
+.src{margin:6px 0 0;font-size:13px;color:var(--ink-3)}.src a{color:var(--link)}
+.more{margin:16px 0 0;background:var(--paper);color:var(--ink);border:1px solid var(--rule-2)}
+.more p{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start;margin:0;padding:11px 14px;font-size:14px;line-height:1.35}
+.more p+p{border-top:1px solid var(--rule)}
+.more .chip{grid-row:span 2;margin-top:2px}
+.more small{color:var(--ink-3);font-size:12px}
+.fox-row{display:flex;align-items:flex-end;gap:10px;margin:0 0 12px}
+.bubble{position:relative;background:#fff;color:var(--ink);padding:8px 12px 10px;font:850 26px/1 var(--display);font-stretch:78%;clip-path:var(--px-clip)}
+.fox-row .tail{width:8px;height:8px;background:#fff;margin:0 -10px 6px -6px;clip-path:polygon(0 50%,100% 0,100% 100%)}
+/* C: the board */
+.board{list-style:none;margin:6px 0 0;padding:0}
+.board li{border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:16px 1fr auto 52px 10px;align-items:center;gap:8px;width:100%;padding:10px 0 11px;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.row .rk{font:600 12px var(--mono);color:var(--ink-3)}
+.row .nm{display:grid;gap:5px;min-width:0}
+.row .nm b{font:700 16px/1.1 var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .bar{height:5px;background:var(--wash)}.row .bar i{display:block;height:100%}
+.row .v{font:700 21px/1 var(--mono);font-variant-numeric:tabular-nums}
+.row .d{font:600 12px var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.d.up{color:var(--up-text)}.d.down{color:var(--down-text)}.d.flat{color:var(--ink-3)}
+.row .chev{transition:transform .15s steps(2)}
+.row[aria-expanded=true] .chev{transform:rotate(90deg)}
+.xp{padding:0 0 14px 24px}
+.xp .spk{display:block;width:100%;height:64px;background:var(--panel)}
+.xp .ax{display:flex;justify-content:space-between;font:600 11px var(--mono);color:var(--ink-3);margin:4px 0 10px}
+.xp .lk{display:flex;flex-wrap:wrap;gap:6px}
+.xp .lk a{font:700 13px var(--text);color:var(--ink);text-decoration:none;padding:7px 10px 8px;border:1px solid var(--ink);clip-path:var(--px-clip)}
+.fc{margin:12px 0 0;padding-top:10px;border-top:2px solid var(--ink);font-size:14px;line-height:1.45;color:var(--ink-2)}.fc b{color:var(--ink)}
+/* D: countdown + deck */
+.cdx{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin:0 0 14px}
+.cdx .n{font:850 50px/0.9 var(--display);font-stretch:78%}
+.cdx p{margin:0;font-size:14px;line-height:1.3;color:var(--night-text-2)}.cdx p b{color:#fff;font-weight:700}
+.cdx p span{display:block;margin-top:3px;color:var(--night-text-3)}
+.dh{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}
+.dh h1{margin:0;font:850 26px/1 var(--display);font-stretch:78%}
+.dots{display:flex;gap:6px;align-items:center}
+.dot{width:12px;height:12px;border:2px solid var(--night-label);background:none;padding:0;cursor:pointer}
+.dot.on{width:26px;border:0;background:var(--box-bar)}
+.dot.done{background:var(--night-label)}
+.deck{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;padding:0 16px 8px;margin:0 -16px;scrollbar-width:none;scroll-behavior:smooth}
+.deck::-webkit-scrollbar{display:none}
+.deck>.card{flex:0 0 318px;scroll-snap-align:start}
+.deck .qq{font-size:19px}.deck .res b{font-size:17px}.deck .cta{font-size:17px}.deck .quote{font-size:20px}
+.mini{list-style:none;margin:4px 0 0;padding:0}
+.mini li{display:grid;grid-template-columns:10px 1fr auto auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--rule);font-size:15px}
+.mini li i{width:10px;height:10px}.mini b{font:700 16px var(--mono)}
+@media (prefers-reduced-motion:reduce){.tally.anim,.stamp.anim{animation:none}.deck{scroll-behavior:auto}}
+@media (max-width:1300px){.dir{grid-template-columns:390px 390px}.dir .notes-col{grid-column:1/-1}}
+</style></head><body><main>
+
+<p class="k">Third Estate · homepage hero · options</p>
+<h1 class="doc">Four mobile heroes for the homepage</h1>
+<p class="dek">Same Pixel Desk v2: night masthead with the fox, Archivo, white cards with the red and blue rule, the tab bar. Only the first screen changes. In each row, the left phone is the first screen at 390×844 and it works: tap it. The middle phone is the state after the first tap. The yellow dashed line is where a 375×667 phone ends.</p>
+
+<h2 class="sec">What the first screen does today</h2>
+<p class="lede">From the live site at 390×844 and 375×667, 14 December.</p>
+<ul class="probs">
+  <li><b>It is a mission statement</b><span>« Avant de voter en 2027, vérifiez par vous-même. » says what the site is, not what is new today.</span></li>
+  <li><b>No live data above the fold</b><span>Polls, forecast, checks and votes all start below the first screen. Only the countdown is live.</span></li>
+  <li><b>About 300 px of small print</b><span>Three grey monospace paragraphs under the buttons: quiz terms, sources, the 7 h note. They push the content down.</span></li>
+  <li><b>The quiz is not playable here</b><span>« Faire le quiz » leaves the page. The one-question teaser sits four screens down and also leaves.</span></li>
+  <li><b>The day map is empty on quiet days</b><span>« Où sont les candidats » fills the end of the first screen with an empty France when there is no event.</span></li>
+  <li><b>The pixel ocean flashes on load</b><span>The canvas paints after the text, so the band blinks. None of the options below needs it: a static pixel grid in CSS.</span></li>
+</ul>
+
+<h2 class="sec">A. Une question, maintenant</h2>
+<p class="lede">A real Assembly vote is the hero. Two big buttons in the thumb zone. The answer is the first step of the quiz.</p>
+<div class="dir">
+  <div><p class="cap"><b>First screen</b><span>tap Pour or Contre</span></p><div class="phone" id="pA1"></div></div>
+  <div><p class="cap"><b>After the tap</b><span>answered « Pour »</span></p><div class="phone" id="pA2"></div></div>
+  <div class="notes-col"><ul class="notes">
+    <li><b>Interactive</b>Pour / Contre answer in place. The reveal draws the 505 votes cast as pixels (one square, one député), then the 12 groups by how most of each voted, with the reader's column outlined. The button carries the answer into the quiz as question 1 of 12.</li>
+    <li><b>Why they stay</b>They have already started the quiz. "Which groups voted like me" is the payoff and the teaser for the candidate match, two taps later.</li>
+    <li><b>Data</b><code>an/quiz.json</code>: a <code>hook:true</code> question (5 today), <code>res</code> = [255, 146, 104], and <code>groups[g].line[i]</code> for each group. The file is 143 KB; the home only needs about 2 KB of it.</li>
+    <li><b>Cost</b>The teaser exists (<code>drawTeaser</code> in views/home.ts). Steps: answer in place, the tally SVG, hand the answer to the quiz's saved state. No new source, no API call.</li>
+    <li><b>Watch</b>Five hook questions repeat within a week; mark more of the 17 as hooks. Long official wording (this one is 120 characters) is the price of quoting the vote exactly.</li>
+  </ul></div>
+</div>
+
+<h2 class="sec">B. Vrai ou faux ?</h2>
+<p class="lede">The fox asks about one checked claim from a candidate's TV or radio appearance. Three buttons, then the verdict as a pixel stamp.</p>
+<div class="dir">
+  <div><p class="cap"><b>First screen</b><span>tap a verdict</span></p><div class="phone" id="pB1"></div></div>
+  <div><p class="cap"><b>After the tap</b><span>answered « Trompeur »</span></p><div class="phone" id="pB2"></div></div>
+  <div class="notes-col"><ul class="notes">
+    <li><b>Interactive</b>Vrai / Trompeur / Faux. The reveal stamps the verdict, gives one line of why with its source, then three more checks from other candidates.</li>
+    <li><b>Why they stay</b>A guess with an answer in five seconds, and it shows the desk's own work (32 appearances checked) instead of describing it.</li>
+    <li><b>Data</b><code>verifications/index.json</code> (13 KB) and one appearance file (8 KB). Pick from verdicts vrai, plutôt vrai, trompeur, faux; never « proposition » or « invérifiable ». « Plutôt vrai » counts as Vrai in the game, and the reveal says so.</li>
+    <li><b>Non-partisan</b>One candidate's name is on screen, small. The daily pick has to rotate across candidates and across verdicts (not only « faux »), and the rotation should be logged so anyone can audit it.</li>
+    <li><b>Cost</b>A picker in the build script and one new card. The check pages already exist.</li>
+  </ul></div>
+</div>
+
+<h2 class="sec">C. Le tableau du jour</h2>
+<p class="lede">A compact scoreboard: the polling average, top 5, with the change over a week, the forecast line and the countdown.</p>
+<div class="dir">
+  <div><p class="cap"><b>First screen</b><span>tap a row</span></p><div class="phone" id="pC1"></div></div>
+  <div><p class="cap"><b>After the tap</b><span>opened the biggest mover</span></p><div class="phone" id="pC2"></div></div>
+  <div class="notes-col"><ul class="notes">
+    <li><b>Interactive</b>Each row opens in place: the weekly line since September, then links to the programme, the group's votes and the checks.</li>
+    <li><b>Why they stay</b>The number people search for is the first thing on screen, and the week's arrows give a reason to come back tomorrow.</li>
+    <li><b>Data</b><code>polls/2027.json</code> through <code>average()</code> and <code>trend()</code> in lib/polls.ts (32,6 / 18,5 / 16,1 / 11,9 / 9,4 today), the forecast from lib/forecast.ts.</li>
+    <li><b>Watch</b>The least playable of the four, and the same name tops the site every morning. It reads as a horse race, which is what the old hero tried to avoid.</li>
+    <li><b>Cost</b>Lowest: the poll rows exist (<code>.hdp</code> in hero-day.css). Restyle, add the row expand.</li>
+  </ul></div>
+</div>
+
+<h2 class="sec">D. Le fil du jour</h2>
+<p class="lede">The countdown, then a deck of three cards to swipe: the vote of the day, vrai ou faux, the race. Each card is one tap.</p>
+<div class="dir">
+  <div><p class="cap"><b>First screen</b><span>tap, or swipe and use the dots</span></p><div class="phone" id="pD1"></div></div>
+  <div><p class="cap"><b>After the tap</b><span>card 1 answered</span></p><div class="phone" id="pD2"></div></div>
+  <div class="notes-col"><ul class="notes">
+    <li><b>Interactive</b>Swipe, or tap the dots. Each card is one tap (a vote, a verdict, or open the race), and « Suivante » moves to the next card. Done cards keep their dot filled.</li>
+    <li><b>Why they stay</b>Three small wins in a row. The hook changes every day, and the screen is never empty on a quiet day, since none of the cards depends on the agenda.</li>
+    <li><b>Data</b>One file made at build, <code>home/today.json</code> (about 3 KB): the day's vote and tally, one claim, the top 5, the countdown and the registration deadline (12 mars, from <code>2027/calendar.json</code>). It replaces the 143 KB quiz and 107 KB polls files on first paint.</li>
+    <li><b>Cost</b>The most of the four: A's and B's cards plus the deck. The deck is CSS scroll snap; the dots are about 20 lines of script. Still one commit, one deploy.</li>
+    <li><b>Watch</b>Cards 2 and 3 are off screen. The 44 px peek and the dots have to do the work; count swipes for a week to check.</li>
+  </ul></div>
+</div>
+
+<h2 class="sec">My recommendation</h2>
+<div class="reco">
+  <p><b>D, with A's card first.</b> The vote card is the only hook where the reader has to answer, and that answer is already question 1 of the quiz, the site's deepest path. It is also non-partisan by construction: the subject is a law, and all 12 groups are shown. B puts one candidate's name on the first screen every day and C puts the poll leader there every day, so both work better as the second and third card than as the lead.</p>
+  <p>D also fixes the quiet-day problem (three cards from slow-changing data, never an empty map), drops the pixel ocean, and the single <code>today.json</code> makes the first paint lighter than now, which matters for the Vercel bandwidth quota. The risk is that people never swipe; if a week of data shows that, A alone is the fallback, since D's first card is A.</p>
+</div>
+<div class="pick"><p class="k">How to answer</p><ol><li>Pick a direction (A to D), or D with a different card order.</li><li>Say what to change: copy, which data each card shows, button labels.</li></ol></div>
+</main>
+
+<script>
+const B = {"fox28":"<svg class=\"fox\" viewBox=\"0 0 16 16\" width=\"28\" height=\"28\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect x=\"2\" y=\"0\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"13\" y=\"0\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"2\" y=\"1\" width=\"1\" height=\"1\" fill=\"#e1000f\"/><rect x=\"3\" y=\"1\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"12\" y=\"1\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"13\" y=\"1\" width=\"1\" height=\"1\" fill=\"#e1000f\"/><rect x=\"14\" y=\"1\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"1\" y=\"2\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"2\" y=\"2\" width=\"2\" height=\"1\" fill=\"#e1000f\"/><rect x=\"4\" y=\"2\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"11\" y=\"2\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"12\" y=\"2\" width=\"2\" height=\"1\" fill=\"#e1000f\"/><rect x=\"14\" y=\"2\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"1\" y=\"3\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"2\" y=\"3\" width=\"1\" height=\"1\" fill=\"#e1000f\"/><rect x=\"3\" y=\"3\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"4\" y=\"3\" width=\"1\" height=\"1\" fill=\"#e1000f\"/><rect x=\"5\" y=\"3\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"10\" y=\"3\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"11\" y=\"3\" width=\"1\" height=\"1\" fill=\"#e1000f\"/><rect x=\"12\" y=\"3\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"13\" y=\"3\" width=\"1\" height=\"1\" fill=\"#e1000f\"/><rect x=\"14\" y=\"3\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"1\" y=\"4\" width=\"2\" height=\"1\" fill=\"#e1000f\"/><rect x=\"3\" y=\"4\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"4\" y=\"4\" width=\"2\" height=\"1\" fill=\"#e1000f\"/><rect x=\"6\" y=\"4\" width=\"4\" height=\"1\" fill=\"#5470ff\"/><rect x=\"10\" y=\"4\" width=\"2\" height=\"1\" fill=\"#e1000f\"/><rect x=\"12\" y=\"4\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"13\" y=\"4\" width=\"2\" height=\"1\" fill=\"#e1000f\"/><rect x=\"15\" y=\"4\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"0\" y=\"5\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"1\" y=\"5\" width=\"6\" height=\"1\" fill=\"#e1000f\"/><rect x=\"7\" y=\"5\" width=\"2\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"5\" width=\"6\" height=\"1\" fill=\"#e1000f\"/><rect x=\"15\" y=\"5\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"0\" y=\"6\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"1\" y=\"6\" width=\"6\" height=\"1\" fill=\"#e1000f\"/><rect x=\"7\" y=\"6\" width=\"2\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"6\" width=\"6\" height=\"1\" fill=\"#e1000f\"/><rect x=\"15\" y=\"6\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"0\" y=\"7\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"1\" y=\"7\" width=\"2\" height=\"1\" fill=\"#e1000f\"/><rect x=\"3\" y=\"7\" width=\"2\" height=\"1\" fill=\"#111216\"/><rect x=\"5\" y=\"7\" width=\"2\" height=\"1\" fill=\"#e1000f\"/><rect x=\"7\" y=\"7\" width=\"2\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"7\" width=\"2\" height=\"1\" fill=\"#e1000f\"/><rect x=\"11\" y=\"7\" width=\"2\" height=\"1\" fill=\"#111216\"/><rect x=\"13\" y=\"7\" width=\"2\" height=\"1\" fill=\"#e1000f\"/><rect x=\"15\" y=\"7\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"0\" y=\"8\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"1\" y=\"8\" width=\"6\" height=\"1\" fill=\"#e1000f\"/><rect x=\"7\" y=\"8\" width=\"2\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"8\" width=\"6\" height=\"1\" fill=\"#e1000f\"/><rect x=\"15\" y=\"8\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"1\" y=\"9\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"2\" y=\"9\" width=\"2\" height=\"1\" fill=\"#ffffff\"/><rect x=\"4\" y=\"9\" width=\"3\" height=\"1\" fill=\"#e1000f\"/><rect x=\"7\" y=\"9\" width=\"2\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"9\" width=\"3\" height=\"1\" fill=\"#e1000f\"/><rect x=\"12\" y=\"9\" width=\"2\" height=\"1\" fill=\"#ffffff\"/><rect x=\"14\" y=\"9\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"2\" y=\"10\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"3\" y=\"10\" width=\"3\" height=\"1\" fill=\"#ffffff\"/><rect x=\"6\" y=\"10\" width=\"1\" height=\"1\" fill=\"#e1000f\"/><rect x=\"7\" y=\"10\" width=\"2\" height=\"1\" fill=\"#ffffff\"/><rect x=\"9\" y=\"10\" width=\"1\" height=\"1\" fill=\"#e1000f\"/><rect x=\"10\" y=\"10\" width=\"3\" height=\"1\" fill=\"#ffffff\"/><rect x=\"13\" y=\"10\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"3\" y=\"11\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"4\" y=\"11\" width=\"8\" height=\"1\" fill=\"#ffffff\"/><rect x=\"12\" y=\"11\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"4\" y=\"12\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"5\" y=\"12\" width=\"6\" height=\"1\" fill=\"#ffffff\"/><rect x=\"11\" y=\"12\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"5\" y=\"13\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"6\" y=\"13\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"7\" y=\"13\" width=\"2\" height=\"1\" fill=\"#111216\"/><rect x=\"9\" y=\"13\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"10\" y=\"13\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"6\" y=\"14\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"7\" y=\"14\" width=\"2\" height=\"1\" fill=\"#111216\"/><rect x=\"9\" y=\"14\" width=\"1\" height=\"1\" fill=\"#5470ff\"/><rect x=\"7\" y=\"15\" width=\"2\" height=\"1\" fill=\"#5470ff\"/></svg>","word2":"<svg class=\"wordmark\" viewBox=\"0 0 70 7\" width=\"140\" height=\"14\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"6\" height=\"1\" fill=\"currentColor\"/><rect x=\"2\" y=\"1\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"2\" y=\"2\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"2\" y=\"3\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"2\" y=\"4\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"2\" y=\"5\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"2\" y=\"6\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"7\" y=\"0\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"11\" y=\"0\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"7\" y=\"1\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"11\" y=\"1\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"7\" y=\"2\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"11\" y=\"2\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"7\" y=\"3\" width=\"6\" height=\"1\" fill=\"currentColor\"/><rect x=\"7\" y=\"4\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"11\" y=\"4\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"7\" y=\"5\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"11\" y=\"5\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"7\" y=\"6\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"11\" y=\"6\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"14\" y=\"0\" width=\"4\" height=\"1\" fill=\"currentColor\"/><rect x=\"15\" y=\"1\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"15\" y=\"2\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"15\" y=\"3\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"15\" y=\"4\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"15\" y=\"5\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"14\" y=\"6\" width=\"4\" height=\"1\" fill=\"currentColor\"/><rect x=\"19\" y=\"0\" width=\"5\" height=\"1\" fill=\"currentColor\"/><rect x=\"19\" y=\"1\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"23\" y=\"1\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"19\" y=\"2\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"23\" y=\"2\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"19\" y=\"3\" width=\"5\" height=\"1\" fill=\"currentColor\"/><rect x=\"19\" y=\"4\" width=\"4\" height=\"1\" fill=\"currentColor\"/><rect x=\"19\" y=\"5\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"22\" y=\"5\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"19\" y=\"6\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"23\" y=\"6\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"26\" y=\"0\" width=\"5\" height=\"1\" fill=\"currentColor\"/><rect x=\"26\" y=\"1\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"30\" y=\"1\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"26\" y=\"2\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"30\" y=\"2\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"26\" y=\"3\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"30\" y=\"3\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"26\" y=\"4\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"30\" y=\"4\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"26\" y=\"5\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"30\" y=\"5\" width=\"2\" height=\"1\" fill=\"currentColor\"/><rect x=\"26\" y=\"6\" width=\"5\" height=\"1\" fill=\"currentColor\"/><rect x=\"35\" y=\"0\" width=\"5\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"35\" y=\"1\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"35\" y=\"2\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"35\" y=\"3\" width=\"4\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"35\" y=\"4\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"35\" y=\"5\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"35\" y=\"6\" width=\"5\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"42\" y=\"0\" width=\"4\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"41\" y=\"1\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"41\" y=\"2\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"42\" y=\"3\" width=\"3\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"45\" y=\"4\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"45\" y=\"5\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"41\" y=\"6\" width=\"4\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"47\" y=\"0\" width=\"5\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"49\" y=\"1\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"49\" y=\"2\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"49\" y=\"3\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"49\" y=\"4\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"49\" y=\"5\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"49\" y=\"6\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"54\" y=\"0\" width=\"3\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"53\" y=\"1\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"57\" y=\"1\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"53\" y=\"2\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"57\" y=\"2\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"53\" y=\"3\" width=\"5\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"53\" y=\"4\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"57\" y=\"4\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"53\" y=\"5\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"57\" y=\"5\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"53\" y=\"6\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"57\" y=\"6\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"59\" y=\"0\" width=\"5\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"61\" y=\"1\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"61\" y=\"2\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"61\" y=\"3\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"61\" y=\"4\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"61\" y=\"5\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"61\" y=\"6\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"65\" y=\"0\" width=\"5\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"65\" y=\"1\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"65\" y=\"2\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"65\" y=\"3\" width=\"4\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"65\" y=\"4\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"65\" y=\"5\" width=\"1\" height=\"1\" fill=\"#9b9b9b\"/><rect x=\"65\" y=\"6\" width=\"5\" height=\"1\" fill=\"#9b9b9b\"/></svg>","icons":{"ballot":"<svg class=\"px-icon\" viewBox=\"0 0 12 12\" width=\"24\" height=\"24\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect x=\"3\" y=\"0\" width=\"6\" height=\"1\"/><rect x=\"3\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"8\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"5\" y=\"2\" width=\"2\" height=\"1\"/><rect x=\"8\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"8\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"2\" height=\"1\"/><rect x=\"3\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"8\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"4\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"5\" width=\"12\" height=\"1\"/><rect x=\"0\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"7\" width=\"6\" height=\"1\"/><rect x=\"11\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"11\" width=\"12\" height=\"1\"/></svg>","home":"<svg class=\"px-icon\" viewBox=\"0 0 12 12\" width=\"24\" height=\"24\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect x=\"5\" y=\"0\" width=\"2\" height=\"1\"/><rect x=\"4\" y=\"1\" width=\"4\" height=\"1\"/><rect x=\"3\" y=\"2\" width=\"2\" height=\"1\"/><rect x=\"7\" y=\"2\" width=\"2\" height=\"1\"/><rect x=\"2\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"8\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"1\" y=\"4\" width=\"2\" height=\"1\"/><rect x=\"9\" y=\"4\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"5\" width=\"12\" height=\"1\"/><rect x=\"1\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"7\" width=\"2\" height=\"1\"/><rect x=\"7\" y=\"7\" width=\"2\" height=\"1\"/><rect x=\"10\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"8\" width=\"2\" height=\"1\"/><rect x=\"7\" y=\"8\" width=\"2\" height=\"1\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"5\" y=\"9\" width=\"2\" height=\"1\"/><rect x=\"10\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"7\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"11\" width=\"4\" height=\"1\"/><rect x=\"7\" y=\"11\" width=\"4\" height=\"1\"/></svg>","parliament":"<svg class=\"px-icon\" viewBox=\"0 0 12 12\" width=\"24\" height=\"24\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect x=\"5\" y=\"0\" width=\"2\" height=\"1\"/><rect x=\"3\" y=\"1\" width=\"6\" height=\"1\"/><rect x=\"1\" y=\"2\" width=\"10\" height=\"1\"/><rect x=\"0\" y=\"3\" width=\"12\" height=\"1\"/><rect x=\"1\" y=\"5\" width=\"2\" height=\"1\"/><rect x=\"5\" y=\"5\" width=\"2\" height=\"1\"/><rect x=\"9\" y=\"5\" width=\"2\" height=\"1\"/><rect x=\"1\" y=\"6\" width=\"2\" height=\"1\"/><rect x=\"5\" y=\"6\" width=\"2\" height=\"1\"/><rect x=\"9\" y=\"6\" width=\"2\" height=\"1\"/><rect x=\"1\" y=\"7\" width=\"2\" height=\"1\"/><rect x=\"5\" y=\"7\" width=\"2\" height=\"1\"/><rect x=\"9\" y=\"7\" width=\"2\" height=\"1\"/><rect x=\"1\" y=\"8\" width=\"2\" height=\"1\"/><rect x=\"5\" y=\"8\" width=\"2\" height=\"1\"/><rect x=\"9\" y=\"8\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"10\" width=\"12\" height=\"1\"/><rect x=\"0\" y=\"11\" width=\"12\" height=\"1\"/></svg>","archive":"<svg class=\"px-icon\" viewBox=\"0 0 12 12\" width=\"24\" height=\"24\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect x=\"0\" y=\"1\" width=\"12\" height=\"1\"/><rect x=\"0\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"3\" width=\"12\" height=\"1\"/><rect x=\"1\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"5\" width=\"4\" height=\"1\"/><rect x=\"10\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"7\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"10\" width=\"10\" height=\"1\"/></svg>","menu":"<svg class=\"px-icon\" viewBox=\"0 0 12 12\" width=\"24\" height=\"24\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect x=\"0\" y=\"2\" width=\"12\" height=\"1\"/><rect x=\"0\" y=\"3\" width=\"12\" height=\"1\"/><rect x=\"0\" y=\"5\" width=\"12\" height=\"1\"/><rect x=\"0\" y=\"6\" width=\"12\" height=\"1\"/><rect x=\"0\" y=\"8\" width=\"12\" height=\"1\"/><rect x=\"0\" y=\"9\" width=\"12\" height=\"1\"/></svg>","search":"<svg class=\"px-icon\" viewBox=\"0 0 12 12\" width=\"24\" height=\"24\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect x=\"2\" y=\"0\" width=\"4\" height=\"1\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"6\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"7\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"7\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"7\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"7\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"7\" width=\"5\" height=\"1\"/><rect x=\"6\" y=\"8\" width=\"3\" height=\"1\"/><rect x=\"7\" y=\"9\" width=\"3\" height=\"1\"/><rect x=\"8\" y=\"10\" width=\"3\" height=\"1\"/><rect x=\"9\" y=\"11\" width=\"2\" height=\"1\"/></svg>","star":"<svg class=\"px-icon\" viewBox=\"0 0 12 12\" width=\"24\" height=\"24\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect x=\"5\" y=\"0\" width=\"2\" height=\"1\"/><rect x=\"5\" y=\"1\" width=\"2\" height=\"1\"/><rect x=\"4\" y=\"2\" width=\"4\" height=\"1\"/><rect x=\"0\" y=\"3\" width=\"12\" height=\"1\"/><rect x=\"1\" y=\"4\" width=\"10\" height=\"1\"/><rect x=\"2\" y=\"5\" width=\"8\" height=\"1\"/><rect x=\"3\" y=\"6\" width=\"6\" height=\"1\"/><rect x=\"2\" y=\"7\" width=\"8\" height=\"1\"/><rect x=\"2\" y=\"8\" width=\"3\" height=\"1\"/><rect x=\"7\" y=\"8\" width=\"3\" height=\"1\"/><rect x=\"1\" y=\"9\" width=\"3\" height=\"1\"/><rect x=\"8\" y=\"9\" width=\"3\" height=\"1\"/><rect x=\"1\" y=\"10\" width=\"2\" height=\"1\"/><rect x=\"9\" y=\"10\" width=\"2\" height=\"1\"/></svg>","moon":"<svg class=\"px-icon\" viewBox=\"0 0 12 12\" width=\"24\" height=\"24\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect x=\"4\" y=\"0\" width=\"4\" height=\"1\"/><rect x=\"2\" y=\"1\" width=\"5\" height=\"1\"/><rect x=\"1\" y=\"2\" width=\"5\" height=\"1\"/><rect x=\"1\" y=\"3\" width=\"4\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"5\" height=\"1\"/><rect x=\"0\" y=\"5\" width=\"5\" height=\"1\"/><rect x=\"0\" y=\"6\" width=\"5\" height=\"1\"/><rect x=\"0\" y=\"7\" width=\"6\" height=\"1\"/><rect x=\"1\" y=\"8\" width=\"6\" height=\"1\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"9\" width=\"9\" height=\"1\"/><rect x=\"2\" y=\"10\" width=\"7\" height=\"1\"/><rect x=\"4\" y=\"11\" width=\"4\" height=\"1\"/></svg>","chart":"<svg class=\"px-icon\" viewBox=\"0 0 12 12\" width=\"24\" height=\"24\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"9\" y=\"1\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"9\" y=\"2\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"6\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"9\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"6\" y=\"4\" width=\"2\" height=\"1\"/><rect x=\"9\" y=\"4\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"5\" width=\"2\" height=\"1\"/><rect x=\"6\" y=\"5\" width=\"2\" height=\"1\"/><rect x=\"9\" y=\"5\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"6\" width=\"2\" height=\"1\"/><rect x=\"6\" y=\"6\" width=\"2\" height=\"1\"/><rect x=\"9\" y=\"6\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"7\" width=\"2\" height=\"1\"/><rect x=\"6\" y=\"7\" width=\"2\" height=\"1\"/><rect x=\"9\" y=\"7\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"8\" width=\"2\" height=\"1\"/><rect x=\"6\" y=\"8\" width=\"2\" height=\"1\"/><rect x=\"9\" y=\"8\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"10\" width=\"12\" height=\"1\"/></svg>","scales":"<svg class=\"px-icon\" viewBox=\"0 0 12 12\" width=\"24\" height=\"24\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect x=\"5\" y=\"0\" width=\"2\" height=\"1\"/><rect x=\"1\" y=\"1\" width=\"10\" height=\"1\"/><rect x=\"1\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"5\" y=\"2\" width=\"2\" height=\"1\"/><rect x=\"10\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"3\" width=\"3\" height=\"1\"/><rect x=\"5\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"9\" y=\"3\" width=\"3\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"5\" y=\"4\" width=\"2\" height=\"1\"/><rect x=\"9\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"5\" y=\"5\" width=\"2\" height=\"1\"/><rect x=\"9\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"6\" width=\"3\" height=\"1\"/><rect x=\"5\" y=\"6\" width=\"2\" height=\"1\"/><rect x=\"9\" y=\"6\" width=\"3\" height=\"1\"/><rect x=\"5\" y=\"7\" width=\"2\" height=\"1\"/><rect x=\"5\" y=\"8\" width=\"2\" height=\"1\"/><rect x=\"5\" y=\"9\" width=\"2\" height=\"1\"/><rect x=\"3\" y=\"10\" width=\"6\" height=\"1\"/><rect x=\"2\" y=\"11\" width=\"8\" height=\"1\"/></svg>","doc":"<svg class=\"px-icon\" viewBox=\"0 0 12 12\" width=\"24\" height=\"24\" fill=\"currentColor\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><rect x=\"1\" y=\"0\" width=\"8\" height=\"1\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"8\" y=\"1\" width=\"2\" height=\"1\"/><rect x=\"1\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"9\" y=\"2\" width=\"2\" height=\"1\"/><rect x=\"1\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"3\" width=\"4\" height=\"1\"/><rect x=\"10\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"5\" width=\"6\" height=\"1\"/><rect x=\"10\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"7\" width=\"6\" height=\"1\"/><rect x=\"10\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"9\" width=\"4\" height=\"1\"/><rect x=\"10\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"11\" width=\"10\" height=\"1\"/></svg>"}};
+const fox = (s) => B.fox28.replace('width="28" height="28"', `width="${s}" height="${s}"`);
+const ic = (n, s = 24) => B.icons[n].replace('width="24" height="24"', `width="${s}" height="${s}"`);
+const ART = "../../src/art/doors/";
+
+/* ---------- real data (public/data, 14 Dec 2026) ---------- */
+const VOTE = { // an/quiz.json, questions[0] "retraites", hook:true, scrutin n°3684
+  q: "Faut-il suspendre jusqu’en 2028 la réforme des retraites de 2023, qui relève progressivement l’âge légal de départ à 64 ans ?",
+  date: "12 novembre 2025", sort: "adopté", res: [255, 146, 104],
+  groups: { P: ["ECOS", "SOC", "LIOT", "RN", "NI"], C: ["LFI-NFP", "GDR", "HOR", "DR", "UDR"], A: ["DEM", "EPR"] },
+};
+const GC = { "LFI-NFP": "#C00D0D", GDR: "#830E21", ECOS: "#77AA79", SOC: "#F5B4CE", LIOT: "#FFD96F", DEM: "#F07E26", EPR: "#7B4591", HOR: "#B5E2F9", DR: "#8CB0DC", UDR: "#3367A7", RN: "#313567", NI: "#8D949A" };
+const POS = { P: "Pour", C: "Contre", A: "Abstention" };
+const CHECK = { // verifications/2026-12-09-philippe-bfmtv.json
+  quote: "« [La France] est aujourd’hui le pays d’Europe qui tient le moins bien ses comptes »",
+  who: "Édouard Philippe", show: "Face-à-Face, BFMTV / RMC, 9 décembre", verdict: "faux",
+  why: "Quatrième déficit de l’UE en 2025 (5,1 % du PIB) et troisième dette : parmi les pires, pas le pire.",
+  src: "Eurostat",
+};
+const MORE = [
+  ["faux", "Éric Zemmour", "Objectif Élysée 2027, CNews / Europe 1", "« La moitié des gamins qui rentrent en 6e ne savent pas lire et écrire »"],
+  ["trompeur", "Marine Le Pen", "Le Grand Continent, 9 décembre", "« à nous, on n’a pas promis 194 milliards de subventions »"],
+  ["faux", "Jean-Luc Mélenchon", "Débat TF1 / LCI, 16 novembre", "« Nous n’avons pas augmenté les cotisations sociales […] depuis 1990. »"],
+];
+const VLAB = { vrai: "Vrai", trompeur: "Trompeur", faux: "Faux" };
+const RACE = [ // average() at 2026-12-14 vs 2026-12-07; trend() weekly from 15 Sept
+  { n: "Marine Le Pen", c: "#1c2c6c", v: 32.6, d: 0.0, g: "RN", ch: 3, t: [33.6,33.4,33.6,33.6,35.1,35.0,34.6,34.2,34.1,33.4,33.0,32.6,32.6,32.6] },
+  { n: "Jean-Luc Mélenchon", c: "#d4253a", v: 18.5, d: 0.0, g: "LFI-NFP", ch: 2, t: [16.4,16.9,16.8,16.8,17.2,16.8,17.0,16.8,17.6,18.3,18.3,18.5,18.5,18.5] },
+  { n: "David Lisnard", c: "#1f5fcf", v: 16.1, d: 2.7, g: "DR", ch: 3, t: [null,3.5,3.4,3.4,3.0,5.4,6.4,6.6,7.8,9.4,10.2,10.8,13.5,16.1] },
+  { n: "Raphaël Glucksmann", c: "#e8559a", v: 11.9, d: 0.4, g: "SOC", ch: 2, t: [11.9,11.4,11.2,11.2,10.0,12.5,13.1,13.5,13.0,11.2,11.2,11.1,11.5,11.9] },
+  { n: "Édouard Philippe", c: "#3fa7d6", v: 9.4, d: -0.7, g: "HOR", ch: 2, t: [17.5,17.5,17.3,17.3,16.3,15.9,14.9,14.4,13.8,11.9,11.6,10.6,10.1,9.4] },
+];
+const fr = (x) => x.toFixed(1).replace(".", ",");
+
+/* ---------- chrome ---------- */
+const mast = () => `<header class="mast"><span class="brand">${fox(28)}${B.word2}</span><span class="mb"><i>${ic("search")}</i><i>${ic("star")}</i><i>${ic("moon")}</i></span></header>`;
+const tabs = () => `<nav class="tabs">${[["ballot","2027"],["home","Ma commune"],["parliament","Élus"],["archive","Résultats"],["menu","Menu"]].map(([i,l]) => `<span>${ic(i)}${l}</span>`).join("")}</nav>`;
+const phone = (inner) => `${mast()}<div class="scr">${inner}</div>${tabs()}<div class="fold"><span>375×667 fold</span></div>`;
+const cd = () => `<p class="cd"><b>J-125</b>avant le premier tour, le 18 avril 2027</p>`;
+const chev = `<i class="chev" aria-hidden="true"></i>`;
+const arrowR = `<svg width="14" height="12" viewBox="0 0 7 6" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="0" y="2" width="5" height="2"/><rect x="3" y="0" width="2" height="1"/><rect x="4" y="1" width="2" height="1"/><rect x="5" y="2" width="2" height="2"/><rect x="4" y="4" width="2" height="1"/><rect x="3" y="5" width="2" height="1"/></svg>`;
+const doors = () => `<div class="doors">
+  <div class="door">${ic("chart")}<span><b>La course</b><small>Moyenne de 10 sondages, mise à jour le 13 déc.</small></span>${chev}</div>
+  <div class="door">${ic("scales")}<span><b>Vérifié</b><small>32 passages télé et radio, sources liées</small></span>${chev}</div>
+  <div class="door">${ic("home")}<span><b>Ma commune</b><small>Votre député, vos résultats</small></span>${chev}</div></div>`;
+
+/* ---------- A: the vote card ---------- */
+function tally(anim) {
+  const [p, c] = VOTE.res, tot = VOTE.res.reduce((a, b) => a + b, 0); let r = "";
+  for (let i = 0; i < tot; i++) { const x = Math.floor(i / 10) * 6, y = (i % 10) * 6; r += `<rect x="${x}" y="${y}" width="5" height="5" fill="${i < p ? "#1d8a4b" : i < p + c ? "#c42637" : "#c99a2e"}"/>`; }
+  return `<svg class="tally${anim ? " anim" : ""}" viewBox="0 0 ${Math.ceil(tot / 10) * 6 - 1} 59" shape-rendering="crispEdges" role="img" aria-label="255 pour, 146 contre, 104 abstentions">${r}</svg>`;
+}
+function voteCard(mine, anim, small) {
+  const head = `<div class="ch"><div><p class="pill">Le vote du jour</p><p class="meta">Assemblée nationale, ${VOTE.date}</p></div><img class="art" src="${ART}bourbon.png" width="${small ? 70 : 84}" alt=""></div><p class="qq">${VOTE.q}</p>`;
+  if (!mine) return `<article class="card" data-k="vote">${head}<div class="btns"><button class="bt" data-v="P"><i style="background:var(--P)"></i>Pour</button><button class="bt" data-v="C"><i style="background:var(--C)"></i>Contre</button></div></article>`;
+  const col = (k) => `<div${k === mine ? ` class="me"` : ""}><h4>${POS[k]}</h4>${VOTE.groups[k].map((g) => `<p><i style="background:${GC[g]}"></i>${g}</p>`).join("")}</div>`;
+  return `<article class="card" data-k="vote">${head.replace(`<p class="qq">`, `<p class="qq" style="font-size:17px;margin-bottom:12px">`)}
+    <div class="res"><b>L’Assemblée a ${VOTE.sort}</b><span class="chip">Vous : ${POS[mine]}</span></div>
+    ${tally(anim)}
+    <div class="lg"><span><i style="background:var(--P)"></i>255 pour</span><span><i style="background:var(--C)"></i>146 contre</span><span><i style="background:var(--A)"></i>104 abst.</span></div>
+    <div class="grp">${col("P")}${col("C")}${col("A")}</div>
+    ${small ? `<button class="cta" data-next>Suivante : vrai ou faux ?${arrowR}</button>` : `<a class="cta" href="#">Question 2/12 : continuer le quiz${arrowR}</a>`}
+  </article>`;
+}
+
+/* ---------- B: the check card ---------- */
+function checkCard(mine, anim, small) {
+  const top = `<p class="pill">Vrai ou faux ?</p><p class="quote">${CHECK.quote}</p><p class="who"><b>${CHECK.who}</b>, ${CHECK.show}</p>`;
+  if (!mine) return `<article class="card" data-k="check">${top}<div class="btns three">${["vrai","trompeur","faux"].map((v) => `<button class="bt" data-v="${v}">${VLAB[v]}</button>`).join("")}</div></article>`;
+  const hit = mine === CHECK.verdict;
+  return `<article class="card" data-k="check">${top}
+    <div class="res"><span class="stamp v-${CHECK.verdict}${anim ? " anim" : ""}">${VLAB[CHECK.verdict]}</span><span class="chip">${hit ? "Bien vu" : "Vous : " + VLAB[mine]}</span></div>
+    <p class="why">${CHECK.why}</p><p class="src">Source : <a href="#">${CHECK.src}</a></p>
+    ${small ? `<button class="cta" data-next>Suivante : la course${arrowR}</button>` : `<a class="cta" href="#">3 autres vérifications${arrowR}</a>`}
+  </article>`;
+}
+const moreList = () => `<div class="more">${MORE.map(([v, n, s, q]) => `<p><span class="chip v-${v}">${VLAB[v]}</span><span><b>${n}</b> ${q}</span><small>${s}</small></p>`).join("")}</div>`;
+
+/* ---------- C: the board ---------- */
+function spark(t, c) {
+  const W = 300, H = 64, max = Math.max(...t.filter((v) => v != null)) * 1.15, pts = t.map((v, i) => v == null ? null : [Math.round(6 + i * (W - 12) / (t.length - 1)), Math.round(H - 6 - v / max * (H - 12))]).filter(Boolean);
+  let path = ""; pts.forEach(([x, y], i) => { if (i) { const [px, py] = pts[i - 1]; path += `H${x}V${y}`; } else path += `M${x} ${y}`; });
+  const [lx, ly] = pts[pts.length - 1];
+  return `<svg class="spk" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" shape-rendering="crispEdges"><path d="${path}" fill="none" stroke="${c}" stroke-width="3"/><rect x="${lx - 4}" y="${ly - 4}" width="8" height="8" fill="${c}"/></svg>`;
+}
+function board(open) {
+  return `<ul class="board">${RACE.map((r, i) => {
+    const d = Math.abs(r.d) < 0.05 ? `<span class="d flat">=</span>` : `<span class="d ${r.d > 0 ? "up" : "down"}">${r.d > 0 ? "▲" : "▼"}${fr(Math.abs(r.d))}</span>`;
+    const first = r.t.find((v) => v != null);
+    const xp = i === open ? `<div class="xp">${spark(r.t, r.c)}<div class="ax"><span>${r.t[0] == null ? "22 sept." : "15 sept."} ${fr(first)}</span><span>${r.v - first >= 0 ? "+" : "−"}${fr(Math.abs(r.v - first))} pts</span><span>14 déc. ${fr(r.v)}</span></div><div class="lk"><a href="#">Programme</a><a href="#">Votes du groupe ${r.g}</a><a href="#">${r.ch} passages vérifiés</a></div></div>` : "";
+    return `<li><button class="row" data-row="${i}" aria-expanded="${i === open}"><span class="rk">${i + 1}</span><span class="nm"><b>${r.n}</b><span class="bar"><i style="width:${r.v / 35 * 100}%;background:${r.c}"></i></span></span><span class="v">${fr(r.v)}</span>${d}${chev}</button>${xp}</li>`;
+  }).join("")}</ul>`;
+}
+const boardCard = (open) => `<article class="card" data-k="board"><p class="pill">Moyenne des sondages</p><p class="meta">10 enquêtes, au 13 décembre. Flèches : sur 7 jours.</p>${board(open)}<p class="fc">Chances d’être élu, selon notre prévision : <b>Le Pen 57 %</b>, <b>Lisnard 31 %</b>, <b>Mélenchon 5 %</b></p></article>`;
+const raceCard = () => `<article class="card" data-k="race"><p class="pill">La course</p><p class="meta">Moyenne de 10 sondages, au 13 décembre</p><ul class="mini">${RACE.map((r) => `<li><i style="background:${r.c}"></i><span>${r.n}</span><b>${fr(r.v)}</b>${Math.abs(r.d) < 0.05 ? `<span class="d flat">=</span>` : `<span class="d ${r.d > 0 ? "up" : "down"}">${r.d > 0 ? "▲" : "▼"}${fr(Math.abs(r.d))}</span>`}</li>`).join("")}</ul><a class="cta" href="#">Voir la course et la prévision${arrowR}</a></article>`;
+
+/* ---------- the four screens ---------- */
+const SCREENS = {
+  A: (s) => `<div class="band">${cd()}<h1 class="hh">Et vous, vous auriez voté quoi ?</h1>${voteCard(s.mine, s.anim)}${doors()}</div>`,
+  B: (s) => `<div class="band"><div class="fox-row">${fox(56)}<span class="tail"></span><span class="bubble">Vrai ou faux ?</span></div>${checkCard(s.mine, s.anim)}${s.mine ? moreList() : doors()}</div>`,
+  C: (s) => `<div class="band">${cd()}<h1 class="hh">La course, ce matin</h1>${boardCard(s.open)}${doors()}</div>`,
+  D: (s) => `<div class="band"><div class="cdx"><span class="n">125</span><p><b>jours avant le premier tour</b><br>le 18 avril 2027<span>Inscriptions : jusqu’au 12 mars</span></p><img class="art" src="${ART}icon-urne.png" width="30" alt=""></div>
+    <div class="dh"><h1>Le fil du jour</h1><span class="dots">${[0,1,2].map((i) => `<button class="dot${i === (s.at || 0) ? " on" : ""}${(s.done || []).includes(i) && i !== (s.at || 0) ? " done" : ""}" data-dot="${i}" aria-label="Carte ${i + 1}"></button>`).join("")}</span></div>
+    <div class="deck">${voteCard(s.mine, s.anim, true)}${checkCard(s.vmine, s.vanim, true)}${raceCard()}</div>${doors()}</div>`,
+};
+const state = { pA1: {}, pA2: { mine: "P" }, pB1: {}, pB2: { mine: "trompeur" }, pC1: { open: -1 }, pC2: { open: 2 }, pD1: {}, pD2: { mine: "P", done: [0] } };
+function render(id) {
+  const el = document.getElementById(id), k = id[1], keep = el.querySelector(".deck")?.scrollLeft, top = el.querySelector(".scr")?.scrollTop;
+  el.innerHTML = phone(SCREENS[k](state[id]));
+  const deck = el.querySelector(".deck");
+  if (deck) { deck.style.scrollBehavior = "auto"; if (keep) deck.scrollLeft = keep; deck.style.scrollBehavior = ""; deck.addEventListener("scroll", () => syncDots(el, id), { passive: true }); }
+  if (top) el.querySelector(".scr").scrollTop = top;
+}
+function syncDots(el, id) {
+  const deck = el.querySelector(".deck"), at = Math.round(deck.scrollLeft / 330);
+  el.querySelectorAll(".dot").forEach((d, i) => { d.classList.toggle("on", i === at); d.classList.toggle("done", (state[id].done || []).includes(i) && i !== at); });
+  state[id].at = at;
+}
+Object.keys(state).forEach(render);
+
+document.addEventListener("click", (e) => {
+  const ph = e.target.closest(".phone"); if (!ph) return;
+  const a = e.target.closest("a"); if (a) e.preventDefault();
+  const id = ph.id, s = state[id], card = e.target.closest(".card");
+  const bt = e.target.closest(".bt"), row = e.target.closest(".row"), dot = e.target.closest(".dot"), next = e.target.closest("[data-next]");
+  if (bt && card?.dataset.k === "vote") { s.mine = bt.dataset.v; s.anim = true; s.done = [...new Set([...(s.done || []), 0])]; render(id); s.anim = false; }
+  else if (bt && card?.dataset.k === "check") { if (id[1] === "D") { s.vmine = bt.dataset.v; s.vanim = true; s.done = [...new Set([...(s.done || []), 1])]; } else { s.mine = bt.dataset.v; s.anim = true; } render(id); s.anim = s.vanim = false; }
+  else if (row) { const i = +row.dataset.row; s.open = s.open === i ? -1 : i; render(id); }
+  else if (dot || next) { const deck = ph.querySelector(".deck"); const to = dot ? +dot.dataset.dot : Math.min(2, Math.round(deck.scrollLeft / 330) + 1); deck.scrollTo({ left: to * 330 }); }
+});
+</script>
+</body></html>

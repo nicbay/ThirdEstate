@@ -8,11 +8,11 @@
 export type EventName =
   | "primary_cta_click" | "town_search_started" | "town_selected" | "forecast_opened"
   | "scenario_saved" | "quiz_started" | "quiz_completed" | "share_clicked" | "source_opened" | "language_changed"
-  | "quiz_concern";
+  | "quiz_concern" | "home_view" | "hero_first_tap" | "home_scrolled";
 
 /** The only properties each event may carry, and the only values each may take (a list, or a pattern). */
 const ALLOWED: Record<EventName, Record<string, readonly string[] | RegExp>> = {
-  primary_cta_click: { action: ["race", "quiz", "town", "my_mp", "assembly", "how_to_vote", "history", "second_round", "daily_note", "quiz_teaser"] },
+  primary_cta_click: { action: ["race", "quiz", "town", "my_mp", "assembly", "how_to_vote", "history", "second_round", "daily_note", "quiz_teaser", "board_markets", "board_polls", "board_row", "board_candidate", "board_programme"] },
   town_search_started: { where: ["home", "explorer", "compare", "other"] },
   town_selected: { where: ["home", "explorer", "compare", "other"] },
   forecast_opened: {},
@@ -24,10 +24,15 @@ const ALLOWED: Record<EventName, Record<string, readonly string[] | RegExp>> = {
   language_changed: { to: ["fr", "en"] },
   // a reader found fault with a quiz question: which question and what kind of fault, never their answer (it feeds
   // the editors' review list of questions to reword)
+  // the homepage's own measure: it was seen (the denominator), how soon the reader first tapped something in the hero
+  // (a bucket, never what), and how far down the page they went
+  home_view: {},
+  hero_first_tap: { after: ["lt3s", "3to10s", "10to30s", "gt30s"] },
+  home_scrolled: { depth: ["hero", "half", "end"] },
   quiz_concern: { q: /^[vm][a-z0-9-]{1,60}$/, why: ["orientee", "contexte", "deux", "connais"] },
 };
 
-type Va = (kind: "event", e: { name: string; data?: Record<string, string> }) => void;
+type Va = (kind: string, e: unknown) => void;
 type W = Window & { va?: Va; vaq?: unknown[] };
 
 /** The payload that would be sent: unknown properties and values outside the list are dropped. */
@@ -52,3 +57,24 @@ export function track(name: EventName, props?: Record<string, unknown>) {
     w.va("event", e);
   } catch { /* measurement is never worth an error */ }
 }
+
+/** The address that goes with every pageview and event, with what would say something about the reader taken out:
+ *  a quiz result (its address encodes the answers), a town or the towns compared (where they live), any query string
+ *  (a scenario, a search) and the anchor. Exported for the tests. */
+export function scrubUrl(url: string) {
+  try {
+    const u = new URL(url);
+    const strip = (p: string) => p
+      .replace(/^\/quiz\/(?!citations$).+$/, "/quiz/resultat")
+      .replace(/^\/(ville|comparer|commune)\/.+$/, "/$1");
+    const hash = u.hash.startsWith("#/") ? strip(u.hash.slice(1).split("?")[0]) : "";
+    return `${u.origin}${strip(u.pathname)}${hash ? `#${hash}` : ""}`;
+  } catch { return url.split(/[?#]/)[0]; }
+}
+
+// registered once, before the deferred script reads its queue
+try {
+  const w = window as W;
+  w.va ??= (...a: unknown[]) => void (w.vaq ??= []).push(a);
+  w.va("beforeSend", (e: { url: string }) => ({ ...e, url: scrubUrl(e.url) }));
+} catch { /* never worth an error */ }
