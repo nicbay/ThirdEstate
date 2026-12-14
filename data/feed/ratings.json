@@ -1,56 +1,5 @@
 {
   "ratings": {
-    "yt:nU3YkNqWlpc": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T00:45:47.127Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.8,
-        "rationale_fr": "Oppose « mondialistes » et « nationaux » comme clivage principal, positionnement de droite nationaliste.",
-        "rationale_en": "Frames the main divide as 'globalists' versus 'nationals', a nationalist right-wing positioning."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Présente les adversaires comme des « mondialistes » opposés au peuple national, sans argument détaillé.",
-        "rationale_en": "Casts opponents as 'globalists' opposed to the national people, without detailed argument."
-      },
-      "check": null,
-      "postTime": "2026-11-29T23:30:02.000Z"
-    },
-    "yt:3ZbvPpryXCA": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T00:45:47.127Z",
-      "storyItems": [
-        "c730dffad621",
-        "11fad3764f22",
-        "2a5dc9eafa2d",
-        "b95d8c019997",
-        "10794633ee46",
-        "2ca7f1ded92a"
-      ],
-      "storyTitle": "Marine Le Pen promet une \"grande loi-programme\" pour l'outre-mer",
-      "political": true,
-      "lean": {
-        "score": 0.5,
-        "rationale_fr": "Défend l'unité nationale (« c'est le même pays ») et critique la vision des outre-mer comme charge, positionnement national-conservateur.",
-        "rationale_en": "Defends national unity ('same country') and criticises viewing overseas territories as a burden, a national-conservative stance."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Critique politique d'un bilan présidentiel, sans rhétorique populiste marquée.",
-        "rationale_en": "Political critique of presidential record, without marked populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-29T22:30:03.000Z"
-    },
     "bsky:at://did:plc:bxz2mzgckkz2noaav3jwkvij/app.bsky.feed.post/3n3jopwpm322q": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -302,315 +251,6 @@
       },
       "check": null,
       "postTime": "2026-11-30T10:32:16.692Z"
-    },
-    "bsky:at://did:plc:zvgnnx7oncrqqqlwmhqiccpv/app.bsky.feed.post/3n3ji2hymsc2q": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:38.279Z",
-      "storyItems": [
-        "55017f91a31d",
-        "06512e4e32c1",
-        "a577d39a1952",
-        "f23b4aa7b567",
-        "dd65f8723096",
-        "d28e28462689"
-      ],
-      "storyTitle": "L'eurodéputée de La France insoumise Rima Hassan condamnée à six mois de prison avec sursis pour apologie du terrorisme",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Exprime un soutien personnel à une élue condamnée, sans contenu idéologique explicite sur l'économie, l'immigration ou les institutions.",
-        "rationale_en": "Expresses personal support for a convicted MEP, without explicit ideological content on economy, immigration or institutions."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste : le message respecte la décision de justice et exprime un soutien.",
-        "rationale_en": "No populist rhetoric: the message acknowledges the court ruling and expresses support."
-      },
-      "check": null,
-      "postTime": "2026-11-30T10:02:11.248Z"
-    },
-    "yt:Y2-UDOM-mdc": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:38.279Z",
-      "storyItems": [
-        "c730dffad621",
-        "11fad3764f22",
-        "2a5dc9eafa2d",
-        "b95d8c019997",
-        "10794633ee46",
-        "2ca7f1ded92a"
-      ],
-      "storyTitle": "Marine Le Pen promet une \"grande loi-programme\" pour l'outre-mer",
-      "political": true,
-      "lean": {
-        "score": 0.5,
-        "rationale_fr": "Critique de la vie chère outre-mer et du pouvoir d'achat, dans une approche de droite nationale proche du programme du RN.",
-        "rationale_en": "Criticizes high living costs and purchasing power in the overseas territories, in a national-right approach close to the RN program."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Formule frappante sur la vie chère, mise en avant sans argumentation détaillée dans le message.",
-        "rationale_en": "Punchy framing on living costs, presented without detailed argument in the message."
-      },
-      "check": {
-        "claim": "La vie chère outre-mer serait supérieure de 15 à 20 % et le pouvoir d'achat inférieur de 20 à 35 % à celui de la métropole.",
-        "why_fr": "La période de comparaison, le périmètre des territoires et la méthode ne sont pas précisés dans le message ; les écarts varient fortement selon les territoires et les produits.",
-        "why_en": "The comparison period, the territories covered and the method are not specified; gaps vary strongly across territories and goods.",
-        "sources": [
-          {
-            "title": "Insee, statistiques et études",
-            "url": "https://www.insee.fr"
-          }
-        ]
-      },
-      "postTime": "2026-11-30T10:00:25.000Z"
-    },
-    "bsky:at://did:plc:otrocyu2h7akfbiurwlqxxl6/app.bsky.feed.post/3n3jfwquqxk2r": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:38.279Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Annonce pratique d'une réunion publique, sans position politique exprimée.",
-        "rationale_en": "Practical announcement of a public meeting, with no political position expressed."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Simple annonce d'événement, sans rhétorique populiste.",
-        "rationale_en": "Simple event announcement, with no populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-30T09:24:18.861Z"
-    },
-    "yt:lOrYKUtYS1E": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:38.279Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Soutien à la résistance iranienne, position de politique étrangère sans orientation gauche-droite identifiable dans le message.",
-        "rationale_en": "Support for the Iranian resistance, a foreign policy position with no identifiable left-right orientation in the message."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Message de soutien bref, sans rhétorique populiste.",
-        "rationale_en": "Brief support message, with no populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-30T09:16:46.000Z"
-    },
-    "masto:https://mastodon.social/users/_EvaSas/statuses/117704501104436429": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:38.279Z",
-      "storyItems": [
-        "6b9b64f3e490",
-        "f798434c2cd9"
-      ],
-      "storyTitle": "Budget : le Sénat diminue l’effort budgétaire des collectivités territoriales à 2,4 milliards d’euros au lieu de 5,5 milliards d’euros",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Oppose l'effort budgétaire demandé aux collectivités et défend les services publics locaux, positions proches de l'écologie et de la gauche.",
-        "rationale_en": "Opposes the budget effort asked of local authorities and defends local public services, positions close to ecology and the left."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Ton indigné avec émojis, sans opposition au peuple ni aux élites.",
-        "rationale_en": "Indignant tone with emojis, without opposing the people to elites."
-      },
-      "check": {
-        "claim": "L'effort demandé aux collectivités locales serait de 5 milliards d'euros.",
-        "why_fr": "L'article fourni indique un effort initial de 5,5 milliards d'euros ; le chiffre du message diffère et sa date de référence n'est pas précisée.",
-        "why_en": "The article provided gives an initial effort of 5.5 billion euros; the figure in the message differs and its reference date is not specified.",
-        "sources": [
-          {
-            "title": "Budget : le Sénat diminue l'effort budgétaire des collectivités territoriales à 2,4 milliards d'euros au lieu de 5,5 milliards d'euros",
-            "url": "https://www.publicsenat.fr/actualites/politique/budget-le-senat-diminue-leffort-budgetaire-des-collectivites-territoriales-a-24-milliards-deuros-au-lieu-de-55-milliards-deuros"
-          }
-        ]
-      },
-      "postTime": "2026-11-30T08:42:34.062Z"
-    },
-    "bsky:at://did:plc:fd2jc6zti4gpnk64f7rpftk7/app.bsky.feed.post/3n3jcuuupzc2j": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:38.279Z",
-      "storyItems": [
-        "edda9cffab12",
-        "440459d18d7d",
-        "dd92070e82d7",
-        "b379d55bbae4",
-        "620939223412",
-        "a9912715323b"
-      ],
-      "storyTitle": "EN DIRECT, élections en Espagne : la droite remporte les législatives, devançant le Parti socialiste de Pedro Sanchez, et pourrait gouverner avec le soutien de l’extrême droite",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Alerte sur la progression de l'extrême droite en Europe, position de gauche antifasciste.",
-        "rationale_en": "Warns about the rise of the far right in Europe, an anti-fascist left position."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Formule dramatique (« l'Espagne a basculé ») mise en avant pour susciter l'inquiétude.",
-        "rationale_en": "Dramatic framing (Spain has tipped) used to provoke concern."
-      },
-      "check": null,
-      "postTime": "2026-11-30T08:29:34.720Z"
-    },
-    "bsky:at://did:plc:i27lvonqvridxzfgstsqw6p2/app.bsky.feed.post/3n3j66dydtc2z": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:53.645Z",
-      "storyItems": [
-        "edda9cffab12",
-        "440459d18d7d",
-        "dd92070e82d7",
-        "b379d55bbae4",
-        "620939223412",
-        "a9912715323b"
-      ],
-      "storyTitle": "EN DIRECT, élections en Espagne : la droite remporte les législatives, devançant le Parti socialiste de Pedro Sanchez, et pourrait gouverner avec le soutien de l’extrême droite",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Alerte contre l'entrée de l'extrême droite au gouvernement espagnol, position de gauche sur la lutte contre l'extrême droite.",
-        "rationale_en": "Alarm over far-right entry into Spain's government, a left-leaning stance against the far right."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Recours à l'alerte et à la peur (« le danger est à nos portes ») plutôt qu'à des arguments développés.",
-        "rationale_en": "Uses alarm and fear (« the danger is at our doors ») rather than developed arguments."
-      },
-      "check": {
-        "claim": "Vox remporte 16 % des sièges et l'extrême droite va participer au gouvernement pour la première fois depuis Franco.",
-        "why_fr": "Le message donne 16 % des sièges, alors que 51 sièges sur 350 représentent environ 14,6 %. La participation au gouvernement est présentée comme acquise, alors que les articles la décrivent comme une possibilité.",
-        "why_en": "The message gives 16% of seats, while 51 of 350 seats is about 14.6%. Government participation is stated as certain, whereas the articles describe it as a possibility.",
-        "sources": [
-          {
-            "title": "EN DIRECT, élections en Espagne : la droite remporte les législatives",
-            "url": "https://www.leparisien.fr/politique/elections-legislatives-en-espagne-la-droite-francaise-ne-doit-jamais-se-compromettre-avec-lextreme-droite-reagit-le-porte-parole-du-gouvernement-30-11-2026-F5OMUBU4Q5AS7FVTEI5K6CPH4Q.php"
-          }
-        ]
-      },
-      "postTime": "2026-11-30T07:05:23.846Z"
-    },
-    "x:2127290307746177146": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:53.645Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.7,
-        "rationale_fr": "Salue l'« union des droites » et critique le « cordon sanitaire », avec des thèmes de souveraineté et de sécurité.",
-        "rationale_en": "Praises the « union of the right » and criticises the « cordon sanitaire », with themes of sovereignty and security."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Formulations enthousiastes et qualifications émotionnelles (« magnifique signal »), sans attaque directe d'élites.",
-        "rationale_en": "Enthusiastic, emotive wording (« magnificent signal »), without direct attacks on elites."
-      },
-      "check": null,
-      "postTime": "2026-11-30T06:35:07.166Z"
-    },
-    "yt:k123WTsKs5o": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:53.645Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.3,
-        "rationale_fr": "Défend le maintien de la défiscalisation des heures supplémentaires, mesure favorable au travail et au pouvoir d'achat, de tonalité libérale-conservatrice.",
-        "rationale_en": "Defends keeping overtime tax relief, a measure favouring work and purchasing power, with a liberal-conservative tone."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Position de politique économique sans rhétorique anti-élites ni opposition au peuple.",
-        "rationale_en": "Economic policy position without anti-elite rhetoric or people-versus-elites framing."
-      },
-      "check": null,
-      "postTime": "2026-11-30T01:30:21.000Z"
-    },
-    "yt:HyOjQOsOkSI": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:53.645Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Position sur les filières professionnelles sans orientation idéologique nette.",
-        "rationale_en": "Position on vocational pathways without a clear ideological orientation."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Critique d'une idée répandue sur l'enseignement, sans rhétorique populiste.",
-        "rationale_en": "Criticises a widespread idea about education, without populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-11-30T00:30:03.000Z"
-    },
-    "x:2127166099586494960": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-11-30T12:17:53.645Z",
-      "storyItems": [
-        "edda9cffab12",
-        "440459d18d7d",
-        "dd92070e82d7",
-        "b379d55bbae4",
-        "620939223412",
-        "a9912715323b"
-      ],
-      "storyTitle": "EN DIRECT, élections en Espagne : la droite remporte les législatives, devançant le Parti socialiste de Pedro Sanchez, et pourrait gouverner avec le soutien de l’extrême droite",
-      "political": true,
-      "lean": {
-        "score": 0.8,
-        "rationale_fr": "Félicite Vox, parti nationaliste, pour sa « percée » électorale, ce qui indique une sympathie pour la droite nationaliste.",
-        "rationale_en": "Congratulates Vox, a nationalist party, on its electoral « breakthrough », signalling sympathy for nationalist right."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [],
-        "rationale_fr": "Message de félicitations à un parti, sans attaque contre les élites ni opposition au peuple.",
-        "rationale_en": "Congratulatory message to a party, without attacks on elites or people-versus-elites framing."
-      },
-      "check": null,
-      "postTime": "2026-11-29T22:21:33.633Z"
     },
     "yt:rKlTxmDmYmE": {
       "model": "claude-haiku-5-5",
@@ -20301,6 +19941,385 @@
       },
       "check": null,
       "postTime": "2026-12-12T02:00:01.000Z"
+    },
+    "bsky:at://did:plc:7qlw6gig76xhkjjkxl35xpxe/app.bsky.feed.post/3n4movifdkc2y": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-14T10:13:17.608Z",
+      "storyItems": [
+        "12ad80cfaf01",
+        "9a3719f3bbd8",
+        "168f016e952b",
+        "71834166acf9",
+        "45dc82869382",
+        "094ac67cf483"
+      ],
+      "storyTitle": "DIRECT. Budget 2027 : Sébastien Lecornu déclenche un nouveau 49.3, le RN ne devrait pas voter les motions de censure de la gauche",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Critique d'un budget jugé injuste pour les fonctionnaires et retraités, défense d'un budget « juste » et annonce d'une censure ; positionnement social-démocrate à gauche.",
+        "rationale_en": "Criticizes a budget seen as unfair to civil servants and retirees, calls for a 'fair' budget and announces a vote of censure; left-leaning, social-democratic stance."
+      },
+      "populism": {
+        "score": 0.4,
+        "markers": [
+          "anti_elites",
+          "delegitimation",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Présente Macron, Lecornu et Le Pen comme responsables d'un budget injuste pour les plus modestes ; ton indigné et formule émotionnelle.",
+        "rationale_en": "Presents Macron, Lecornu and Le Pen as responsible for an unfair budget; indignant tone and emotional phrasing."
+      },
+      "check": null,
+      "postTime": "2026-12-14T10:07:50.924Z"
+    },
+    "yt:8xtbn2WlIq8": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-14T10:13:17.608Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Réaction très brève à un accord, sans contenu idéologique précisé.",
+        "rationale_en": "Very brief reaction to an agreement, with no specified ideological content."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Qualification indignée (« révoltant ») sans argument développé.",
+        "rationale_en": "Indignant qualifier ('révoltant') without developed argument."
+      },
+      "check": null,
+      "postTime": "2026-12-14T09:43:32.000Z"
+    },
+    "bsky:at://did:plc:bxz2mzgckkz2noaav3jwkvij/app.bsky.feed.post/3n4mn4fzobs2i": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-14T10:13:17.608Z",
+      "storyItems": [
+        "12ad80cfaf01",
+        "9a3719f3bbd8",
+        "168f016e952b",
+        "71834166acf9",
+        "45dc82869382",
+        "094ac67cf483"
+      ],
+      "storyTitle": "DIRECT. Budget 2027 : Sébastien Lecornu déclenche un nouveau 49.3, le RN ne devrait pas voter les motions de censure de la gauche",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Soutien à la motion de censure de la gauche (LFI, écologistes, communistes) contre un budget imposé par 49.3 ; position de gauche.",
+        "rationale_en": "Supports the left's censure motion (LFI, Greens, communists) against a budget passed via 49.3; left-wing position."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Critique procédurale d'un budget imposé sans rhétorique populiste marquée.",
+        "rationale_en": "Procedural critique of a budget imposed without marked populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-14T09:35:55.851Z"
+    },
+    "yt:deRpqhsDQRI": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-14T10:13:17.608Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": 0.5,
+        "rationale_fr": "Pas de contenu idéologique développé ; commentaire sur les relations entre partis, sans position économique ou identitaire explicite.",
+        "rationale_en": "No developed ideological content; comment on relations between parties with no explicit economic or identity position."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Déclaration mesurée sur un adversaire, sans rhétorique populiste.",
+        "rationale_en": "Measured statement about an opponent, without populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-14T09:00:22.000Z"
+    },
+    "bsky:at://did:plc:bxz2mzgckkz2noaav3jwkvij/app.bsky.feed.post/3n4mjlgtm6k2h": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-14T10:13:17.608Z",
+      "storyItems": [
+        "062d19433933"
+      ],
+      "storyTitle": "Marine Le Pen : son plan de bataille",
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Attaque personnelle contre Lisnard et ses alliés, sans position programmatique explicite.",
+        "rationale_en": "Personal attack on Lisnard and allies, without explicit policy position."
+      },
+      "populism": {
+        "score": 0.5,
+        "markers": [
+          "delegitimation",
+          "complot"
+        ],
+        "rationale_fr": "Qualifie les adversaires de « camp fasciste » et les présente comme illégitimes, avec une dramatisation sur une « bataille ».",
+        "rationale_en": "Labels opponents as a 'fascist camp' and presents them as illegitimate, with dramatic framing of a 'battle'."
+      },
+      "check": null,
+      "postTime": "2026-12-14T08:32:45.045Z"
+    },
+    "yt:DKzj3neY20g": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-14T10:13:17.608Z",
+      "storyItems": [
+        "2dc811564c32",
+        "cf8ccbaa60f9",
+        "619af1d21831",
+        "29a9a48583f0",
+        "2d9ec92adb8a",
+        "9719a20c5c38"
+      ],
+      "storyTitle": "Entre \"le racisme\" et \"l'espoir pour Mayotte\", des comités d'accueil de soutiens et d'opposants pour l'arrivée de Marine Le Pen à Mayotte",
+      "political": true,
+      "lean": {
+        "score": 0.9,
+        "rationale_fr": "Affirmation de la souveraineté française sur Mayotte, associée à une défense de la droite nationaliste.",
+        "rationale_en": "Assertion of French sovereignty over Mayotte, in a nationalist right-wing framing."
+      },
+      "populism": {
+        "score": 0.5,
+        "markers": [
+          "nativisme",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Oppose implicitement une identité nationale à des éléments extérieurs ; formule militante et émotionnelle.",
+        "rationale_en": "Implicitly opposes national identity to outside elements; militant and emotional phrasing."
+      },
+      "check": null,
+      "postTime": "2026-12-14T07:45:08.000Z"
+    },
+    "bsky:at://did:plc:k3duvs7l7xsp7varh7eoajnq/app.bsky.feed.post/3n4mfmb6dbc2m": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-14T10:13:17.608Z",
+      "storyItems": [
+        "02bd205892da"
+      ],
+      "storyTitle": "EXCLUSIF. Décrets, gouvernement, diplomatie : comment Marine Le Pen prépare déjà son arrivée à l’Élysée",
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message d'appel militant et pratique, sans position politique développée.",
+        "rationale_en": "Practical militant call with no developed political position."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Appel à l'adhésion sans rhétorique populiste notable.",
+        "rationale_en": "Membership call without notable populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-14T07:21:37.695Z"
+    },
+    "x:2132373656445845634": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-14T10:13:17.608Z",
+      "storyItems": [
+        "4709c0da1fec",
+        "836566a581ed",
+        "36d2e96246b0",
+        "3bd34a36d4ec",
+        "cf31e5a5b4bd",
+        "938e118d9aa2"
+      ],
+      "storyTitle": "Les Écologistes approuvent l’accord avec LFI : Marine Tondelier se retire au profit de Jean-Luc Mélenchon",
+      "political": true,
+      "lean": {
+        "score": 0.3,
+        "rationale_fr": "Critique de l'alliance écologistes-LFI au nom de la lutte contre l'antisémitisme et de l'exigence de rupture avec LFI ; position centre-droit.",
+        "rationale_en": "Criticizes the Greens-LFI alliance citing antisemitism and internal purges; centre-right position."
+      },
+      "populism": {
+        "score": 0.4,
+        "markers": [
+          "delegitimation",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Présente l'alliance comme une « capitulation » et qualifie les partenaires de manière disqualifiante.",
+        "rationale_en": "Presents the alliance as 'capitulation' and disqualifies partners in strong terms."
+      },
+      "check": null,
+      "postTime": "2026-12-14T07:14:31.940Z"
+    },
+    "yt:RiLlyiGB-14": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-14T10:13:32.759Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Attaque personnelle contre Jean-Luc Mélenchon sans contenu idéologique explicite dans le message.",
+        "rationale_en": "Personal attack on Jean-Luc Mélenchon with no explicit ideological content in the message."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Critique politique directe, sans rhétorique populiste marquée.",
+        "rationale_en": "Direct political criticism, without marked populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-14T05:30:01.000Z"
+    },
+    "yt:lX6jWlw3Rjg": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-14T10:13:32.759Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": 0.6,
+        "rationale_fr": "Proposition de couvre-feu centrée sur la sécurité, thème classique de la droite conservatrice.",
+        "rationale_en": "Curfew proposal focused on security, a classic conservative right-wing theme."
+      },
+      "populism": {
+        "score": 0.35,
+        "markers": [
+          "simplisme"
+        ],
+        "rationale_fr": "Opposition implicite entre « honnêtes gens » et les autres, avec une solution présentée de façon simple.",
+        "rationale_en": "Implicit split between 'honest people' and others, with a simple solution presented."
+      },
+      "check": null,
+      "postTime": "2026-12-14T01:30:06.000Z"
+    },
+    "yt:vG0NPqA52Dk": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-14T10:13:32.759Z",
+      "storyItems": [
+        "2dc811564c32",
+        "cf8ccbaa60f9",
+        "619af1d21831",
+        "29a9a48583f0",
+        "2d9ec92adb8a",
+        "9719a20c5c38"
+      ],
+      "storyTitle": "Entre \"le racisme\" et \"l'espoir pour Mayotte\", des comités d'accueil de soutiens et d'opposants pour l'arrivée de Marine Le Pen à Mayotte",
+      "political": true,
+      "lean": {
+        "score": 0.7,
+        "rationale_fr": "Demande de fermeture de Mayotte à l'immigration irrégulière, position de droite nationaliste sur les frontières.",
+        "rationale_en": "Calls for tighter control of immigration to Mayotte, a nationalist right-wing position on borders."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "simplisme"
+        ],
+        "rationale_fr": "Formule frappante et simplifiée sur un enjeu complexe, sans argumentation.",
+        "rationale_en": "Catchy, simplified formula on a complex issue, without argument."
+      },
+      "check": null,
+      "postTime": "2026-12-13T23:30:00.000Z"
+    },
+    "bsky:at://did:plc:vjwqkzs27ge527nmwckanige/app.bsky.feed.post/3n4lfrdxhz22m": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-14T10:13:32.759Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": 0.2,
+        "rationale_fr": "Appel à une réflexion sur l'efficience de l'hôpital, sans tabou, position plutôt centre-droit.",
+        "rationale_en": "Calls for reflection on hospital efficiency without taboos, a centre-right leaning position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Argumentation technique et mesurée, sans rhétorique populiste.",
+        "rationale_en": "Technical, measured argument, without populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-13T21:51:48.650Z"
+    },
+    "yt:_3aomWpRgsE": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-14T10:13:32.759Z",
+      "storyItems": [
+        "2dc811564c32",
+        "cf8ccbaa60f9",
+        "619af1d21831",
+        "29a9a48583f0",
+        "2d9ec92adb8a",
+        "9719a20c5c38"
+      ],
+      "storyTitle": "Entre \"le racisme\" et \"l'espoir pour Mayotte\", des comités d'accueil de soutiens et d'opposants pour l'arrivée de Marine Le Pen à Mayotte",
+      "political": true,
+      "lean": {
+        "score": 0.9,
+        "rationale_fr": "Attribue les flux migratoires à un État étranger, thème identitaire et anti-immigration de la droite nationaliste.",
+        "rationale_en": "Attributes migration flows to a foreign state, an identitarian anti-immigration theme of the nationalist right."
+      },
+      "populism": {
+        "score": 0.6,
+        "markers": [
+          "complot",
+          "nativisme"
+        ],
+        "rationale_fr": "Suppose une organisation cachée des flux migratoires et oppose implicitement nous aux étrangers.",
+        "rationale_en": "Suggests hidden organisation of migration flows and implicitly opposes us to foreigners."
+      },
+      "check": null,
+      "postTime": "2026-12-13T21:30:29.000Z"
+    },
+    "bsky:at://did:plc:5s35d5bkcdc4i6msaogvvl7k/app.bsky.feed.post/3n4fo7yxqbs22": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-14T10:13:32.759Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.8,
+        "rationale_fr": "Critique de l'austérité et dénonciation de l'accaparement des richesses, position de gauche radicale.",
+        "rationale_en": "Criticism of austerity and denunciation of wealth concentration, a radical left position."
+      },
+      "populism": {
+        "score": 0.4,
+        "markers": [
+          "delegitimation",
+          "anti_elites"
+        ],
+        "rationale_fr": "Qualifie le 49.3 de forfaiture démocratique et vise une minorité accaparant les richesses.",
+        "rationale_en": "Calls the 49.3 a democratic betrayal and targets a minority accumulating wealth."
+      },
+      "check": {
+        "claim": "Le budget est imposé par 49.3 pour la cinquième année consécutive.",
+        "why_fr": "Le décompte de « la 5ème année » n'est pas précisé (période de comparaison non indiquée) ; le nombre d'usages du 49.3 budgétaire mérite d'être vérifié.",
+        "why_en": "The count of 'the 5th year' is not specified (comparison period unclear); the number of budget uses of article 49.3 should be checked.",
+        "sources": [
+          {
+            "title": "Assemblée nationale, accueil",
+            "url": "https://www.assemblee-nationale.fr"
+          },
+          {
+            "title": "Vie-publique.fr, accueil",
+            "url": "https://www.vie-publique.fr"
+          }
+        ]
+      },
+      "postTime": "2026-12-11T15:07:11.946Z"
     }
   },
   "failures": {
