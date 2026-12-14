@@ -451,10 +451,22 @@
    "url": null,
    "confidence": "high",
    "why": "The only candidate is the LinkedIn profile jlmelenchon, which is the handle of Jean-Luc Mélenchon, not Anne Stambach-Terrenoir. The evidence is a party social media listing, not proof of this MP's personal account, and the handle does not contain her name. No candidate matches."
+  },
+  "PA793924:facebook:61596849875757": {
+   "at": "2026-12-14T12:48:36.329Z",
+   "url": null,
+   "confidence": "medium",
+   "why": "The only evidence is a link from the MP's website, but that website was found by guessing the domain or from the previous term, so it is not verified as the MP's official site. The Facebook handle is a numeric profile ID that does not contain the MP's name, and nothing else ties the account to her personally. The evidence does not clearly establish this as her own personal account, so I answer null."
+  },
+  "PA794910:facebook:61596643314321": {
+   "at": "2026-12-14T12:48:39.014Z",
+   "url": null,
+   "confidence": "medium",
+   "why": "The only candidate is a numeric profile.php id found on a contact page of a website that was itself located by guessing the domain or from the previous term, so the site's ownership is unverified. Nothing else confirms this is the MP's personal account rather than a party, group, or staff page, and the handle carries no name signal."
   }
  },
  "nosdeputes": {
-  "at": "2026-11-30T21:40:39.376Z",
+  "at": "2026-12-14T12:44:28.521Z",
   "rows": [
    {
     "id_an": "642847",
@@ -479,21 +491,6 @@
      }
     ],
     "twitter": "CASTORJeanVict1"
-   },
-   {
-    "id_an": "719436",
-    "sites_web": [
-     {
-      "site": "http://www.meizonnet.fr"
-     },
-     {
-      "site": "https://twitter.com/NMeizonnet"
-     },
-     {
-      "site": "https://fr-fr.facebook.com/NMeizonnet"
-     }
-    ],
-    "twitter": "NMeizonnet"
    },
    {
     "id_an": "719938",
@@ -1696,18 +1693,6 @@
      }
     ],
     "twitter": "frdric_maillot"
-   },
-   {
-    "id_an": "331582",
-    "sites_web": [
-     {
-      "site": "http://vigier-2022.fr"
-     },
-     {
-      "site": "https://twitter.com/VigierPhilippe"
-     }
-    ],
-    "twitter": "VigierPhilippe"
    },
    {
     "id_an": "795258",
@@ -5472,6 +5457,11 @@
    },
    {
     "id_an": "796106",
+    "sites_web": [],
+    "twitter": ""
+   },
+   {
+    "id_an": "793644",
     "sites_web": [],
     "twitter": ""
    },
@@ -9923,6 +9913,22 @@
    "at": "2026-12-07T22:11:08.629Z",
    "ok": true,
    "url": "https://thibaut-monnier.fr/"
+  },
+  "PA793840:carolineestevedevaux.fr": {
+   "at": "2026-12-14T12:44:28.525Z",
+   "ok": false
+  },
+  "PA793840:caroline-esteve-devaux.fr": {
+   "at": "2026-12-14T12:44:29.780Z",
+   "ok": false
+  },
+  "PA793840:carolineestevedevaux.com": {
+   "at": "2026-12-14T12:44:31.042Z",
+   "ok": false
+  },
+  "PA793840:caroline-esteve-devaux.com": {
+   "at": "2026-12-14T12:44:32.284Z",
+   "ok": false
   }
  }
 }
