@@ -1,0 +1,226 @@
+{
+  "id": "2026-12-10-lisnard-heure-de-verite",
+  "date": "2026-12-10",
+  "candidate": "lisnard",
+  "appearance": {
+    "show": "L'Heure de vérité",
+    "outlet": "France 2",
+    "kind": "tv",
+    "url": "https://www.franceinfo.fr/elections/presidentielle/candidats/direct-securite-retraites-services-publics-david-lisnard-est-l-invite-de-l-heure-de-verite-sur-france-2-a-partir-de-20h40_8323548.html",
+    "youtube": "STiJWAERCFo"
+  },
+  "reviewed": false,
+  "checkedAt": "2026-12-14",
+  "claims": [
+    {
+      "t": "12:13",
+      "quote": "le pays qui a le record du monde de la dépense publique (…) presque 58% de la richesse produite",
+      "topic": "budget",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Selon Eurostat, la dépense publique française a atteint 57,3 % du PIB en 2025 (57,0 % en 2024). Le niveau est juste, mais la France n'est pas première : la Finlande la dépasse dans l'UE (57,5 % en 2025, 57,9 % en 2024).",
+        "en": "Per Eurostat, French public spending reached 57.3% of GDP in 2025 (57.0% in 2024). The level is right, but France is not first: Finland is higher in the EU (57.5% in 2025, 57.9% in 2024)."
+      },
+      "sources": [
+        {
+          "title": "Principaux agrégats des administrations publiques (gov_10a_main), dépenses totales en % du PIB",
+          "outlet": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_main/default/table?lang=fr"
+        },
+        {
+          "title": "David Lisnard interrogé par Benjamin Duhamel dans « L'Heure de vérité » (10 décembre 2026)",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/replay-magazine/france-2/l-heure-de-verite/video-david-lisnard-interroge-par-benjamin-duhamel-dans-l-heure-de-verite-le-choix-de-la-radicalite_8323770.html"
+        }
+      ]
+    },
+    {
+      "t": "14:54",
+      "quote": "pour la première fois de notre histoire contemporaine",
+      "topic": "economie",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Il dit que la France est passée sous la moyenne européenne de richesse par habitant. Selon Eurostat (PIB par habitant en standards de pouvoir d'achat, UE à 27 = 100), la France est sous 100 depuis 2022 (97 en 2022, 98 en 2025), pour la première fois depuis le début de la série en 1995 (116).",
+        "en": "He says France has fallen below the EU average of wealth per head. Per Eurostat (GDP per head in purchasing power standards, EU-27 = 100), France has been below 100 since 2022 (97 in 2022, 98 in 2025), for the first time since the series began in 1995 (116)."
+      },
+      "sources": [
+        {
+          "title": "PIB par habitant en SPA (tec00114) et agrégats par habitant (nama_10_pc)",
+          "outlet": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/tec00114/default/table?lang=fr"
+        },
+        {
+          "title": "David Lisnard interrogé par Benjamin Duhamel dans « L'Heure de vérité » (10 décembre 2026)",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/replay-magazine/france-2/l-heure-de-verite/video-david-lisnard-interroge-par-benjamin-duhamel-dans-l-heure-de-verite-le-choix-de-la-radicalite_8323770.html"
+        }
+      ]
+    },
+    {
+      "t": "44:18",
+      "quote": "Ils ont 48 milliards de moins de frais de gestion.",
+      "topic": "sante",
+      "verdict": "faux",
+      "explain": {
+        "fr": "Il parle des Pays-Bas, à population égale avec la France. Or l'ensemble des dépenses de gestion du système de santé français (Sécurité sociale, complémentaires, ministère) est de 16,9 milliards d'euros en 2024 selon la DREES : un écart de 48 milliards est impossible.",
+        "en": "He is describing the Netherlands, scaled to France's population. But all management costs of the French health system (Social Security, complementary insurers, ministry) were €16.9bn in 2024 per DREES: a €48bn gap is impossible."
+      },
+      "sources": [
+        {
+          "title": "Les dépenses de santé en 2024, fiche 24 : Les dépenses de gestion du système de santé",
+          "outlet": "DREES",
+          "url": "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-09/CNS%20-%20Fiche%2024%20-%20Les%20d%C3%A9penses%20de%20gestion%20du%20syst%C3%A8me%20de%20sant%C3%A9.pdf"
+        },
+        {
+          "title": "David Lisnard interrogé par Thomas Porcher dans « L'Heure de vérité » (10 décembre 2026)",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/replay-magazine/france-2/l-heure-de-verite/video-david-lisnard-interroge-par-thomas-porcher-dans-l-heure-de-verite-la-securite-sociale-mise-en-concurrence_8323794.html"
+        }
+      ]
+    },
+    {
+      "t": "43:58",
+      "quote": "Et moi, je laisserai le libre choix pour la liberté.",
+      "topic": "sante",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Il propose de mettre l'assurance maladie en concurrence, sur le modèle néerlandais sans la franchise, tout en disant vouloir « sauver » la Sécurité sociale. C'est une proposition, pas un fait vérifiable.",
+        "en": "He proposes opening health insurance to competition, on the Dutch model without its deductible, while saying he wants to \"save\" Social Security. This is a proposal, not a checkable fact."
+      },
+      "sources": [
+        {
+          "title": "David Lisnard interrogé par Thomas Porcher dans « L'Heure de vérité » (10 décembre 2026)",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/replay-magazine/france-2/l-heure-de-verite/video-david-lisnard-interroge-par-thomas-porcher-dans-l-heure-de-verite-la-securite-sociale-mise-en-concurrence_8323794.html"
+        }
+      ],
+      "programme": {
+        "status": "nouveau",
+        "note": {
+          "fr": "Aucune des mesures recensées (m01 à m23) ne prévoit de mise en concurrence de l'assurance maladie.",
+          "en": "None of the listed measures (m01 to m23) provides for opening health insurance to competition."
+        }
+      }
+    },
+    {
+      "t": "1:06:56",
+      "quote": "le record du monde des impôts et des charges",
+      "topic": "budget",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Selon Eurostat, les prélèvements obligatoires (impôts et cotisations sociales) atteignent 46,0 % du PIB en France en 2025, le niveau le plus élevé de l'UE (Belgique 44,7 %). En 2024, la Belgique (45,2 %) devançait de peu la France (45,1 %). La comparaison hors UE n'a pas été vérifiée ici.",
+        "en": "Per Eurostat, taxes and social contributions reached 46.0% of GDP in France in 2025, the highest level in the EU (Belgium 44.7%). In 2024 Belgium (45.2%) was just ahead of France (45.1%). The comparison outside the EU was not checked here."
+      },
+      "sources": [
+        {
+          "title": "Principaux agrégats fiscaux (gov_10a_taxag), en % du PIB",
+          "outlet": "Eurostat",
+          "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=fr"
+        },
+        {
+          "title": "David Lisnard interrogé par Eugénie Bastié dans « L'Heure de vérité » (10 décembre 2026)",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/replay-magazine/france-2/l-heure-de-verite/video-david-lisnard-interroge-par-eugenie-bastie-dans-l-heure-de-verite-une-vision-conservatrice-de-la-societe_8323800.html"
+        }
+      ]
+    },
+    {
+      "t": "1:07:52",
+      "quote": "qui a la première police municipale de France en effectif par habitant",
+      "topic": "securite",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Selon l'enquête 2024 du ministère de l'Intérieur, Cannes compte 168 policiers municipaux pour 74 350 habitants (2,26 pour 1 000) : le premier taux des communes de plus de 20 000 habitants. Plusieurs communes plus petites ont un taux plus élevé (jusqu'à plus de 5 pour 1 000).",
+        "en": "Per the Interior Ministry's 2024 survey, Cannes has 168 municipal police officers for 74,350 residents (2.26 per 1,000): the highest rate among towns over 20,000. Several smaller towns have a higher rate (up to over 5 per 1,000)."
+      },
+      "sources": [
+        {
+          "title": "Police municipale : effectifs par commune (enquête 2024)",
+          "outlet": "Ministère de l'Intérieur / data.gouv.fr",
+          "url": "https://www.data.gouv.fr/datasets/police-municipale-effectifs-par-commune"
+        },
+        {
+          "title": "David Lisnard interrogé par Eugénie Bastié dans « L'Heure de vérité » (10 décembre 2026)",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/replay-magazine/france-2/l-heure-de-verite/video-david-lisnard-interroge-par-eugenie-bastie-dans-l-heure-de-verite-une-vision-conservatrice-de-la-societe_8323800.html"
+        }
+      ]
+    },
+    {
+      "t": "1:10:12",
+      "quote": "Un coût de détention, c'est de mémoire 120 euros par jour.",
+      "topic": "justice",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Selon le ministère de la Justice (réponse publiée au JO le 26 mai 2026), une journée de détention coûtait en moyenne 129,33 euros en 2024, dont 118,16 euros en maison d'arrêt et 262,27 euros en maison centrale. L'ordre de grandeur est juste, la moyenne un peu plus haute.",
+        "en": "Per the Justice Ministry (answer published in the Journal officiel on 26 May 2026), a day of detention cost €129.33 on average in 2024, €118.16 in remand prisons and €262.27 in high-security prisons. The order of magnitude is right, the average a little higher."
+      },
+      "sources": [
+        {
+          "title": "Question écrite n° 13927, coût de l'incarcération (réponse du 26 mai 2026)",
+          "outlet": "Assemblée nationale",
+          "url": "https://questions.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE13927.pdf"
+        },
+        {
+          "title": "David Lisnard interrogé par Eugénie Bastié dans « L'Heure de vérité » (10 décembre 2026)",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/replay-magazine/france-2/l-heure-de-verite/video-david-lisnard-interroge-par-eugenie-bastie-dans-l-heure-de-verite-une-vision-conservatrice-de-la-societe_8323800.html"
+        }
+      ]
+    },
+    {
+      "t": "23:55",
+      "quote": "Une personne qui a une double nationalité, qui vient d'acquérir une nationalité française et qui fait un acte délictuel grave, doit pouvoir",
+      "topic": "immigration",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Il propose d'étendre la déchéance de nationalité aux binationaux récemment naturalisés auteurs de délits graves. Aujourd'hui, l'article 25 du code civil la limite à des motifs précis, dont le terrorisme et l'atteinte aux intérêts fondamentaux de la Nation, dans un délai de quinze ans (Conseil d'État, 2 juillet 2026).",
+        "en": "He proposes extending loss of nationality to recently naturalised dual nationals who commit serious offences. Today Article 25 of the Civil Code limits it to set grounds, including terrorism and attacks on the nation's fundamental interests, within fifteen years (Conseil d'État, 2 July 2026)."
+      },
+      "sources": [
+        {
+          "title": "Décision n° 503999 du 2 juillet 2026 (articles 25 et 25-1 du code civil)",
+          "outlet": "Conseil d'État",
+          "url": "https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2026-07-02/503999"
+        },
+        {
+          "title": "« Je suis le meilleur antidote à tous les extrêmes » : les 10 séquences à retenir (10 décembre 2026)",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/elections/je-suis-le-meilleur-antidote-a-tous-les-extremes-les-sequences-a-retenir-du-passage-de-david-lisnard-dans-l-heure-de-verite-sur-france-2_8324166.html"
+        }
+      ],
+      "programme": {
+        "status": "nouveau",
+        "note": {
+          "fr": "Aucune des mesures recensées (m01 à m23) ne porte sur la déchéance de nationalité ; son volet immigration vise les prestations (m06), l'AME (m07) et la baisse des flux (m08).",
+          "en": "None of the listed measures (m01 to m23) covers loss of nationality; his immigration section targets benefits (m06), the AME (m07) and lower inflows (m08)."
+        }
+      }
+    },
+    {
+      "t": "1:25:39",
+      "quote": "une école publique de bon niveau, dans chaque ancien chef-lieu de canton",
+      "topic": "education",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Il la présente avec la suppression de la carte scolaire en ville et un « crédit éducation » qui suivrait l'élève. C'est une proposition, pas un fait vérifiable.",
+        "en": "He presents it alongside abolishing school catchment areas in cities and an \"education credit\" that would follow the pupil. This is a proposal, not a checkable fact."
+      },
+      "sources": [
+        {
+          "title": "David Lisnard interrogé par Neïla Latrous dans « L'Heure de vérité » (10 décembre 2026)",
+          "outlet": "franceinfo",
+          "url": "https://www.franceinfo.fr/replay-magazine/france-2/l-heure-de-verite/video-david-lisnard-interroge-par-neila-latrous-dans-l-heure-de-verite-le-libre-choix-a-l-ecole_8323818.html"
+        }
+      ],
+      "programme": {
+        "status": "nouveau",
+        "ref": "m18",
+        "note": {
+          "fr": "La garantie d'une école par ancien chef-lieu de canton n'est pas dans le programme ; la suppression de la carte scolaire « au moins en milieu urbain », elle, y figure (m18).",
+          "en": "The promise of a school in each former canton seat is not in the program; abolishing catchment areas \"at least in urban areas\" is (m18)."
+        }
+      }
+    }
+  ]
+}
