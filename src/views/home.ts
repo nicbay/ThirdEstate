@@ -17,7 +17,6 @@ import { fetchJson } from "../data";
 import { armsSlot, loadCommuneArms, loadDepartmentArms, paintArms } from "../lib/arms";
 import { mountForecastChart, scenarioForecast, scenarioFromUrl } from "./forecast-chart";
 import { forecastLine, heroHead, heroWidgets, paintFreshness, startHead, townLine } from "./hero-day";
-import { mountOcean } from "../lib/ocean";
 import { mountEdition } from "./edition";
 import { mountDayUpdates } from "./day-updates";
 import { mountFox } from "../lib/fox-pet";
@@ -28,7 +27,7 @@ export async function renderHome(app: HTMLElement) {
   const home = getHome();
   app.innerHTML = `
     <section class="page home">
-      <section class="hero-x hday has-ocean" aria-labelledby="hday-title">
+      <section class="hero-x hday is-plain" aria-labelledby="hday-title">
         ${heroHead()}
         <div class="hday-chart">
           <h2 class="hday-chapter">${L("Comprendre la course", "Understand the race")}</h2>
@@ -60,13 +59,6 @@ export async function renderHome(app: HTMLElement) {
   mountBoard(app, firstTap);
   const dayMap = app.querySelector<HTMLElement>(".hday-map");
   if (dayMap) void import("../lib/day-map").then((m) => m.mountDayMap(dayMap)).catch(() => dayMap.classList.add("is-empty"));
-  // the pixel ocean only on wide screens (on a phone it is masked almost everywhere and its canvas would be the whole
-  // band, ~13,000px tall, past what phones allow), and only once the first screen is painted: its shader costs ~0.5s
-  const band = app.querySelector<HTMLElement>(".hday")!;
-  if (matchMedia("(min-width: 761px)").matches) {
-    const idle = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => void }).requestIdleCallback ?? ((f: () => void) => setTimeout(f, 300));
-    idle(() => { if (document.body.contains(band)) mountOcean(band); }, { timeout: 2000 });
-  }
   void mountDayUpdates(app.querySelector<HTMLElement>("#day-updates")!);
   void mountEdition(app.querySelector<HTMLElement>("#edition")!);
   // the fox lives on the note of the day's top edge (its own perch, so changing day doesn't redraw it)

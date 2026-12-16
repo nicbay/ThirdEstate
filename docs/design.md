@@ -130,8 +130,8 @@ same criteria for everyone.
    observer: content is complete at rest, and moments start only on screen, in under ~400 ms.
    **One motion per screen, and it carries data.** On the homepage hero that motion is the map of the day: one slow
    ring (every 2 s) around the place being shown, one tour of the day's places, then it rests. No ambient loops:
-   the pixel ocean behind the hero (`src/lib/ocean.ts`) is one still frame, and only the reader's circle opens on
-   hover; the fox (`src/lib/fox-pet.ts`) sits on the note of the day and blinks now and then (`CALM`). Loops pause
+   the hero band is plain night with no texture behind it (the pixel ocean was removed for good on 14 December
+   2026: do not bring it back); the fox (`src/lib/fox-pet.ts`) sits on the note of the day and blinks now and then (`CALM`). Loops pause
    off screen; nothing blinks faster than once a second; under reduced motion nothing moves or blinks at all.
 6. **Phone first for data.** Charts switch to a narrower canvas below 640px so labels stay legible; maps
    size arrowheads in screen pixels; wide tables scroll inside their own box; tab rows scroll sideways.

@@ -61,11 +61,12 @@ jobs:
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
           git add $files
           git commit -m "update"
-          git pull --rebase --autostash
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
+          # other jobs push to main too: rebase and push, retrying if one lands in between
+          bash scripts/lib/push-main.sh
 
-      # Last, after the data is pushed: a poll the press reported (named institute, last 4 days) that Wikipedia
-      # hasn't listed yet fails the job, so the failure email says a poll needs adding by hand. False alarms
-      # (popularity barometers): add the story id to public/data/polls/coverage-ignore.json.
+      # Last, after the data is pushed: a voting-intention poll the press reported (named institute, last 4 days) that
+      # Wikipedia hasn't listed yet shows as a warning on the run's summary page (not a failure: Wikipedia is often a
+      # day or two late, and failing the hourly sync kept it red for days, mostly on opinion polls). Add the poll by
+      # hand if it lingers; false alarms: add the story id to public/data/polls/coverage-ignore.json.
       - name: Check no reported poll is missing
         run: node scripts/check-polls-coverage.mjs

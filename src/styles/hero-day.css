@@ -128,20 +128,7 @@
 .hw-more { justify-self: start; font: 700 0.92rem var(--display); color: var(--ink); text-decoration: none; }
 .hw-more:hover { text-decoration: underline; }
 
-/* the pixel ocean behind the hero (src/lib/ocean.ts): one pixel per inhabitant, the reader's one glowing */
-.ocean { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; pointer-events: none; image-rendering: pixelated; }
-.hero-x.has-ocean::before { background: none; }
-.ocean-me { position: absolute; z-index: 3; width: 32px; height: 32px; margin: -16px 0 0 -16px; padding: 0; border: 0; background: none; cursor: pointer; }
-.ocean-me:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-/* the circle the pixels leave around the reader's: the band's own colour, the message inside, the pixel kept */
-.ocean-say { position: absolute; z-index: 3; width: calc(2 * var(--r, 118px)); height: calc(2 * var(--r, 118px)); margin: calc(-1 * var(--r, 118px)) 0 0 calc(-1 * var(--r, 118px)); border-radius: 50%; background: radial-gradient(closest-side, var(--night) 76%, transparent 84%); opacity: 0; display: grid; align-content: center; justify-items: center; gap: 0.3rem; padding: 2.4rem 1.1rem 0; box-sizing: border-box; text-align: center; color: var(--night-text-2); pointer-events: none; }
-.ocean-say i { position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px; background: #fff; box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.5); }
-/* one small pixel-type line under the reader's pixel, clear of the arrow cursor that sits on it */
-.ocean-say p { position: absolute; left: 0; right: 0; top: calc(50% + 26px); margin: 0; opacity: 0; transition: opacity 0.15s; }
-.ocean-say.is-on p { opacity: 1; transition: opacity 0.3s 0.22s; }
-.ocean-say b { display: block; font: 400 0.6875rem/1 var(--pixel); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; color: var(--night-text); }
-@media (prefers-reduced-motion: reduce) { .ocean-say p, .ocean-say.is-on p { transition: none; } }
-.hday > :not(.ocean):not(.ocean-me):not(.ocean-say) { position: relative; }
+.hday > * { position: relative; }
 
 /* the forecast chart's views (src/views/forecast-chart.ts): polls, prediction markets, odds of winning, scenarios */
 .fc-views { display: flex; flex-wrap: wrap; gap: 0 1.2rem; border-bottom: 1px solid var(--rule-2); margin-bottom: 0.7rem; }
@@ -522,7 +509,7 @@
   border: 1px solid var(--box-line); border-bottom: 0;
   background: var(--box-bar) left bottom / 100% var(--box-bar-h) no-repeat border-box, var(--box-bg); }
 
-/* light theme: the note of the day / week is a sheet of white paper laid on the dark pixel ocean (the band, the chart
+/* light theme: the note of the day / week is a sheet of white paper laid on the dark band (the band, the chart
    and the rest of the hero stay night). The night overrides of .hday-chart are reset to the paper palette inside it.
    Dark theme: unchanged. */
 :root[data-theme="light"] .hday-chart .ed {

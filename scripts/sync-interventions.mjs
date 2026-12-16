@@ -18,6 +18,7 @@
 //   <PA>.json      one MP: speech counts, top ~60 distinctive terms (TF-IDF vs the other MPs), theme shares
 
 import { safeName } from "./lib/safe-name.mjs";
+import { downloadBytes, sourceDownExit } from "./lib/http-cache.mjs";
 import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { unzipSync, strFromU8 } from "fflate";
 
@@ -206,10 +207,12 @@ let cached = await stat(ZIP).catch(() => null);
 let lastModified = null;
 if (!args.has("--cache") && (!cached || Date.now() - cached.mtimeMs > 20 * 3600e3)) {
   console.log(`↓ ${SOURCE}`);
-  const res = await fetch(SOURCE);
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${SOURCE}`);
-  lastModified = res.headers.get("last-modified");
-  await writeFile(ZIP, new Uint8Array(await res.arrayBuffer()));
+  // The ~60 MB zip often drops mid-download ("terminated: other side closed"): downloadBytes retries
+  // the whole fetch + body read. If the source stays down, exit cleanly before anything is written
+  // (the zip is only saved once complete, so no partial file lands in the cache either).
+  const dl = await downloadBytes(SOURCE).catch((e) => sourceDownExit(e, "Interventions sync"));
+  lastModified = dl.lastModified;
+  await writeFile(ZIP, dl.bytes);
   cached = await stat(ZIP);
 } else console.log(`· using cached ${ZIP.pathname}`);
 lastModified ??= cached.mtime.toUTCString();

@@ -55,5 +55,5 @@ jobs:
           git add public/data/news
           git diff --cached --quiet && { echo "No data change."; exit 0; }
           git commit -m "update"
-          git pull --rebase --autostash
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
+          # other jobs push to main too: rebase and push, retrying if one lands in between
+          bash scripts/lib/push-main.sh

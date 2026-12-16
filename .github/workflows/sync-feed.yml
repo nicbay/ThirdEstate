@@ -26,6 +26,9 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false # the token is given only to the push step
+          # the branch as it is now, not the commit the run was queued on: a run that waited in the claude-budget
+          # queue would otherwise start from a usage ledger that the previous run has since updated
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
@@ -70,5 +73,5 @@ jobs:
           [ -d data/usage ] && git add data/usage
           git diff --cached --quiet && { echo "No change."; exit 0; }
           git commit -m "update"
-          git pull --rebase --autostash
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
+          # other jobs push to main too: rebase and push, retrying if one lands in between
+          bash scripts/lib/push-main.sh

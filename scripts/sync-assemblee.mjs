@@ -14,6 +14,7 @@ import { safeName } from "./lib/safe-name.mjs";
 import { mkdir, writeFile, rm } from "node:fs/promises";
 import { unzipSync, strFromU8 } from "fflate";
 import { loyaltyTracker } from "./lib/loyalty.mjs";
+import { downloadBytes, sourceDownExit } from "./lib/http-cache.mjs";
 
 const LEG = 17;
 const SOURCES = {
@@ -26,10 +27,11 @@ const arr = (x) => (x == null ? [] : Array.isArray(x) ? x : [x]);
 
 async function fetchZip(url) {
   console.log(`↓ ${url}`);
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
-  const files = unzipSync(new Uint8Array(await res.arrayBuffer()));
-  return { files, lastModified: res.headers.get("last-modified") };
+  // Retries drops mid-download; if the source stays down, exit cleanly (both downloads run before
+  // anything is written, so the previous data is kept untouched).
+  const { bytes, lastModified } = await downloadBytes(url).catch((e) => sourceDownExit(e, "Assemblée nationale sync"));
+  const files = unzipSync(bytes);
+  return { files, lastModified };
 }
 
 const json = (u8) => JSON.parse(strFromU8(u8));

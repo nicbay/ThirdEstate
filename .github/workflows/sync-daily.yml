@@ -9,7 +9,11 @@ name: Daily brief
 on:
   schedule:
     - cron: "5 6 * * *" # 07:05 or 08:05 in Paris
-  workflow_dispatch:
+    # Safety nets: GitHub delays scheduled runs (by many hours lately) and sometimes drops one. A scheduled run
+    # does nothing (no API call) when today's brief is already on the branch, so only the first one to run writes it.
+    - cron: "35 7 * * *"
+    - cron: "5 9 * * *"
+  workflow_dispatch: # a manual run always writes the brief
 
 permissions:
   contents: read
@@ -19,7 +23,38 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Is today's brief already on the branch? public/data/daily/latest.json carries the date of the brief it holds;
+  # scripts/daily-brief.ts dates it in UTC (toISOString), so the comparison is in UTC too.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      done: ${{ steps.today.outputs.done }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+          ref: ${{ github.ref_name }} # the branch now, not the commit the run was queued on
+          sparse-checkout: public/data/daily/latest.json
+          sparse-checkout-cone-mode: false
+
+      - id: today
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          today="$(date -u +%F)"
+          have="$(node -e 'try { console.log(require("./public/data/daily/latest.json").date ?? "") } catch { console.log("") }')"
+          if [ "$EVENT" = schedule ] && [ "$have" = "$today" ]; then
+            echo "Today's brief ($today) is already on the branch: nothing to do."
+            echo "done=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Brief on the branch: ${have:-none}; today: $today; event: $EVENT. Writing it."
+            echo "done=false" >> "$GITHUB_OUTPUT"
+          fi
+
   brief:
+    needs: check
+    if: needs.check.outputs.done != 'true'
     permissions:
       contents: write # push the refreshed data
     runs-on: ubuntu-latest
@@ -28,6 +63,9 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false # the token is given only to the push step
+          # the branch as it is now, not the commit the run was queued on: a run that waited in the claude-budget
+          # queue would otherwise start from a usage ledger that the previous run has since updated
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
@@ -61,5 +99,5 @@ jobs:
           [ -d data/usage ] && git add data/usage
           git diff --cached --quiet && { echo "No change."; exit 0; }
           git commit -m "update"
-          git pull --rebase --autostash
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
+          # other jobs push to main too: rebase and push, retrying if one lands in between
+          bash scripts/lib/push-main.sh
