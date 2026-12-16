@@ -86,8 +86,8 @@
   --px-dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' shape-rendering='crispEdges'%3E%3Cpath fill='%23f2f0e9' d='M0 0h4v4H0zM4 4h4v4H4zM12 4h4v4h-4z'/%3E%3C/svg%3E");
   --px-fade: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='24' shape-rendering='crispEdges'%3E%3Cpath fill='%23f2f0e9' d='M0 0h4v4h-4zM20 0h4v4h-4zM8 4h4v4h-4zM16 4h4v4h-4zM28 4h4v4h-4zM0 8h4v4h-4zM12 8h4v4h-4zM20 8h4v4h-4zM24 8h4v4h-4zM4 12h4v4h-4zM8 12h4v4h-4zM16 12h4v4h-4zM24 12h4v4h-4zM28 12h4v4h-4zM0 16h4v4h-4zM4 16h4v4h-4zM12 16h4v4h-4zM16 16h4v4h-4zM20 16h4v4h-4zM28 16h4v4h-4zM0 20h4v4h-4zM4 20h4v4h-4zM8 20h4v4h-4zM12 20h4v4h-4zM20 20h4v4h-4zM24 20h4v4h-4zM28 20h4v4h-4z'/%3E%3C/svg%3E"); /* the night band dissolving into the page, pixel by pixel */
   --px-dither-night: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' shape-rendering='crispEdges'%3E%3Cpath fill='%230b0d18' d='M0 0h4v4H0zM4 4h4v4H4zM12 4h4v4h-4z'/%3E%3C/svg%3E");
-  /* a faint grid of 2px squares for the dark bands */
-  --px-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' fill-opacity='.11' d='M0 0h2v2H0z'/%3E%3C/svg%3E");
+  /* was a faint grid of 2px squares for the dark bands; kept as a name so its uses stay valid */
+  --px-grid: none; /* the dotted pixel texture is retired site-wide (hero, footer, menu, cards): plain night only */
 
   /* ---- night bands (masthead, heroes, footer): text and rules on --night ---- */
   --night-panel: #1d2236;   /* filled shapes on night (the hero's map) */
