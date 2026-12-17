@@ -1814,52 +1814,6 @@
       "check": null,
       "postTime": "2026-12-03T07:19:07.815Z"
     },
-    "yt:DFvGR_fbsnc": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-03T21:50:43.923Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.7,
-        "rationale_fr": "Critique de l'UE « autoritaire », éloge de la « fermeté » envers Poutine ; positions nationalistes et eurosceptiques.",
-        "rationale_en": "Describes the EU as authoritarian and praises firmness toward Putin; nationalist and Eurosceptic positions."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Présente l'Union européenne comme autoritaire, ce qui disqualifie des institutions sans argumentation détaillée.",
-        "rationale_en": "Portrays the EU as authoritarian, discrediting institutions without detailed argument."
-      },
-      "check": null,
-      "postTime": "2026-12-03T00:00:15.000Z"
-    },
-    "bsky:at://did:plc:acgikw5qlvyil2hucces4she/app.bsky.feed.post/3n3pvfl7j4c2m": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-03T21:50:43.923Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.8,
-        "rationale_fr": "Appel à soutenir le meeting de Jean-Luc Mélenchon, candidat de la gauche radicale ; orientation de gauche radicale.",
-        "rationale_en": "Calls to attend Jean-Luc Mélenchon's rally; radical left orientation."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Formules enthousiastes (« clameurs de l'espoir », « allez zou ») mises en avant plutôt qu'un argumentaire.",
-        "rationale_en": "Enthusiastic phrasing (clameurs de l'espoir, allez zou) used in place of argument."
-      },
-      "check": null,
-      "postTime": "2026-12-02T23:17:00.786Z"
-    },
     "bsky:at://did:plc:bnulcjvue27qpnwzup3y7hv3/app.bsky.feed.post/3n3tnh7jepc2r": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -20500,6 +20454,71 @@
       },
       "check": null,
       "postTime": "2026-12-14T16:12:41.131Z"
+    },
+    "bsky:at://did:plc:inuy32xledgkurdb4vjgvnqf/app.bsky.feed.post/3n4sdjhraz22e": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-17T06:34:30.595Z",
+      "storyItems": [
+        "d79a551a79d1",
+        "fc965e99d094",
+        "98ccdff66d55"
+      ],
+      "storyTitle": "Présidentielle 2027 : Cette phrase qui vaut à David Lisnard le grand prix de l’humour politique",
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message de félicitations pour un prix littéraire, sans position politique.",
+        "rationale_en": "Congratulatory message for a literary prize, with no political position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans ce message.",
+        "rationale_en": "No populist rhetoric in this message."
+      },
+      "check": null,
+      "postTime": "2026-12-16T16:00:14.888Z"
+    },
+    "x:2132478104253710786": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-17T06:34:30.596Z",
+      "storyItems": [
+        "124e79cfab12",
+        "c1a7799c0333"
+      ],
+      "storyTitle": "Le Japon supprime pour deux ans la TVA alimentaire",
+      "political": true,
+      "lean": {
+        "score": 0.5,
+        "rationale_fr": "Baisse de la TVA sur l'énergie et restitution de l'octroi de mer aux habitants d'Outre-mer, mesures fiscales orientées vers la baisse des prélèvements.",
+        "rationale_en": "Cuts to energy VAT and returning octroi de mer to Overseas residents, fiscal measures oriented toward lower taxation."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [
+          "souverainete_populaire"
+        ],
+        "rationale_fr": "Présentation des mesures comme un bénéfice direct rendu aux habitants, sans attaque explicite des élites ou des adversaires.",
+        "rationale_en": "Presents measures as direct benefits returned to residents, without explicit attacks on elites or opponents."
+      },
+      "check": {
+        "claim": "Une réforme de l'octroi de mer rendant 9 milliards d'euros sur cinq ans aux habitants d'Outre-mer, avec une TVA à 5,5 % sur l'énergie.",
+        "why_fr": "L'article fourni indique que des régimes spéciaux existent déjà dans les Outre-mer, ce que le message ne précise pas ; le montant de 9 milliards mérite d'être replacé dans le détail du chiffrage.",
+        "why_en": "The provided article notes that special regimes already exist in the Overseas territories, which the message does not mention; the 9 billion figure should be checked against the detailed costing.",
+        "sources": [
+          {
+            "title": "Outre-mer : Marine Le Pen veut baisser la TVA sur les énergies, mais n'y a-t-il pas déjà des régimes spéciaux ?",
+            "url": "https://www.20minutes.fr/politique/4270399-20261217-outre-mer-marine-pen-veut-baisser-tva-energies-deja-regimes-speciaux"
+          },
+          {
+            "title": "Le Japon supprime pour deux ans la TVA alimentaire",
+            "url": "https://www.franceinfo.fr/replay-radio/bientot-chez-vous/le-japon-supprime-pour-deux-ans-la-tva-alimentaire_8310306.html"
+          }
+        ]
+      },
+      "postTime": "2026-12-14T14:09:34.238Z"
     }
   },
   "failures": {
