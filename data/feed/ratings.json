@@ -1,56 +1,5 @@
 {
   "ratings": {
-    "yt:0uQmFB-ztEc": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-03T21:48:57.008Z",
-      "storyItems": [
-        "5647f89ae445",
-        "e538cffef84a",
-        "80b251075f34"
-      ],
-      "storyTitle": "Revalorisation du smic, augmentation du prix du gaz, prime de Noël… Des changements au 1er décembre sur le budget des ménages",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Promesse générale sur le pouvoir d'achat, sans contenu idéologique explicite dans le message.",
-        "rationale_en": "Generic promise on purchasing power, with no explicit ideological content in the message."
-      },
-      "populism": {
-        "score": 0.4,
-        "markers": [
-          "simplisme",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Affirmation absolue (« tous les Français vont immédiatement en bénéficier ») présentée sans détail, pour frapper l'émotion.",
-        "rationale_en": "Absolute claim (« all French people will immediately benefit ») presented without detail to stir emotion."
-      },
-      "check": null,
-      "postTime": "2026-12-03T20:30:03.000Z"
-    },
-    "bsky:at://did:plc:of5lwk3kijgutdoyls2wrhpz/app.bsky.feed.post/3n3rzcd6ftc2l": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-03T21:48:57.008Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Dénonce un projet d'extrême droite et appelle au rassemblement républicain, positions de gauche républicaine.",
-        "rationale_en": "Denounces a far-right project and calls for republican unity, a centre-left republican position."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Qualifie le projet adverse d'anti-républicain et d'extrême droite, sans argument détaillé.",
-        "rationale_en": "Labels the opposing project as anti-republican and far-right, without detailed argument."
-      },
-      "check": null,
-      "postTime": "2026-12-03T19:32:06.151Z"
-    },
     "bsky:at://did:plc:bnulcjvue27qpnwzup3y7hv3/app.bsky.feed.post/3n3tnh7jepc2r": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -539,119 +488,6 @@
         ]
       },
       "postTime": "2026-12-04T00:49:35.895Z"
-    },
-    "x:2128626428069417216": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-04T11:16:52.906Z",
-      "storyItems": [
-        "ba240770b8c8",
-        "47991fcff710"
-      ],
-      "storyTitle": "Le militant écologiste et propalestinien suédois Andreas Malm arrêté à Paris avant une conférence, La France insoumise dénonce un \"scandale politique\"",
-      "political": true,
-      "lean": {
-        "score": 0.3,
-        "rationale_fr": "Approuve une interdiction administrative du territoire visant un militant, position sécuritaire plutôt à droite.",
-        "rationale_en": "Supports an administrative entry ban on an activist, a security-oriented position leaning right."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Argumentation factuelle sur une décision administrative, sans rhétorique populiste.",
-        "rationale_en": "Factual argument about an administrative decision, without populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-03T23:04:23.075Z"
-    },
-    "bsky:at://did:plc:zvgnnx7oncrqqqlwmhqiccpv/app.bsky.feed.post/3n3seepeo6k2q": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-04T11:16:52.906Z",
-      "storyItems": [
-        "ba240770b8c8",
-        "47991fcff710"
-      ],
-      "storyTitle": "Le militant écologiste et propalestinien suédois Andreas Malm arrêté à Paris avant une conférence, La France insoumise dénonce un \"scandale politique\"",
-      "political": true,
-      "lean": {
-        "score": -0.4,
-        "rationale_fr": "Critique l'arrestation et appelle à libérer un militant écologiste, position de gauche écologiste.",
-        "rationale_en": "Criticizes the arrest and calls for freeing an ecological activist, a left-ecologist position."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Réaction d'indignation (« Quelle honte ») sans argument développé.",
-        "rationale_en": "Indignant reaction (« Quelle honte ») without developed argument."
-      },
-      "check": null,
-      "postTime": "2026-12-03T22:50:17.211Z"
-    },
-    "x:2128621595656962150": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-04T11:16:52.906Z",
-      "storyItems": [
-        "ba240770b8c8",
-        "47991fcff710"
-      ],
-      "storyTitle": "Le militant écologiste et propalestinien suédois Andreas Malm arrêté à Paris avant une conférence, La France insoumise dénonce un \"scandale politique\"",
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Qualifie la police de « police politique de Macron », critique frontale d'un gouvernement de centre-droit depuis la gauche radicale.",
-        "rationale_en": "Calls the police the « political police of Macron », a frontal critique of the government from the radical left."
-      },
-      "populism": {
-        "score": 0.4,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Présente le pouvoir comme illégitime (« police politique »), sans argument détaillé.",
-        "rationale_en": "Presents the government as illegitimate (« political police »), without detailed argument."
-      },
-      "check": null,
-      "postTime": "2026-12-03T22:45:10.938Z"
-    },
-    "x:2128598947232948645": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-04T11:16:52.906Z",
-      "storyItems": [
-        "ba240770b8c8",
-        "47991fcff710"
-      ],
-      "storyTitle": "Le militant écologiste et propalestinien suédois Andreas Malm arrêté à Paris avant une conférence, La France insoumise dénonce un \"scandale politique\"",
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Défend un intellectuel « écologie anticapitaliste » et dénonce une traque des intellectuels, positionnement de gauche radicale.",
-        "rationale_en": "Defends an « anticapitalist ecology » intellectual and denounces a hunt for intellectuals, a radical left position."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "delegitimation",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Accuse l'État d'un système de traque et appelle à la libération sans argumentaire détaillé.",
-        "rationale_en": "Accuses the state of a hunting system and calls for release without detailed argument."
-      },
-      "check": {
-        "claim": "Andreas Malm a été arrêté dans la rue à la sortie d'une conférence.",
-        "why_fr": "Les articles fournis parlent d'une interpellation avant une conférence, et non à sa sortie ; la période et le lieu précis méritent d'être confirmés.",
-        "why_en": "The provided articles describe an arrest before a conference, not after it; the exact timing and location should be confirmed.",
-        "sources": [
-          {
-            "title": "Le militant écologiste et propalestinien Andreas Malm arrêté à Paris avant une conférence",
-            "url": "https://www.franceinfo.fr/environnement/militants-pour-l-environnement/le-militant-ecologiste-et-propalestinien-andreas-malm-arrete-a-paris-avant-une-conference-la-france-insoumise-denonce-un-scandale-politique_8313840.html"
-          }
-        ]
-      },
-      "postTime": "2026-12-03T21:15:11.133Z"
     },
     "yt:XiL4VagKEYM": {
       "model": "claude-haiku-5-5",
@@ -19686,6 +19522,167 @@
       },
       "check": null,
       "postTime": "2026-12-16T06:15:17.000Z"
+    },
+    "yt:AgoIdYhKwbo": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-17T23:52:30.674Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message très court sans position politique explicite, centré sur une formule ironique.",
+        "rationale_en": "Very short message with no explicit political position, built on an ironic phrase."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste identifiable dans le texte.",
+        "rationale_en": "No identifiable populist rhetoric in the text."
+      },
+      "check": null,
+      "postTime": "2026-12-17T23:37:30.000Z"
+    },
+    "yt:lECh2tNh2_s": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-17T23:52:30.674Z",
+      "storyItems": [
+        "0667188b580d",
+        "886d8ac5302e",
+        "f12d36033d7d",
+        "1ea901d28b18",
+        "b9940f19da87"
+      ],
+      "storyTitle": "Présidentielle 2027 : à La Réunion, la commémoration de l’abolition de l’esclavage de Marine Le Pen fait polémique",
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message d'agenda sur une visite à La Réunion, sans contenu idéologique.",
+        "rationale_en": "Agenda message about a visit to La Réunion, with no ideological content."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Simple annonce d'un déplacement, sans rhétorique populiste.",
+        "rationale_en": "Simple announcement of a trip, with no populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-17T22:17:21.000Z"
+    },
+    "yt:FEjvVXGElXM": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-17T23:52:30.674Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Engagement à combattre la vie chère,ثم interview annoncée ; orientation sociale de gauche peu détaillée.",
+        "rationale_en": "Pledge to fight the high cost of living; social left orientation, though details are sparse."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Formule de combat généraliste, sans opposition peuple contre élites.",
+        "rationale_en": "General fighting slogan, with no people-versus-elites framing."
+      },
+      "check": null,
+      "postTime": "2026-12-17T20:52:29.000Z"
+    },
+    "yt:0z3OxHU5oIo": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-17T23:52:30.674Z",
+      "storyItems": [
+        "f33592718ec2",
+        "b265e7bf22da"
+      ],
+      "storyTitle": "Violences du 17 octobre : les directeurs de la police et de la gendarmerie nationales défendent l’action de leurs troupes",
+      "political": true,
+      "lean": {
+        "score": -0.6,
+        "rationale_fr": "Critique de la police et du gouvernement, et promesse de réformer police et gendarmerie : orientation de gauche radicale sur les libertés.",
+        "rationale_en": "Criticizes police and government and promises to reform police and gendarmerie: radical left orientation on civil liberties."
+      },
+      "populism": {
+        "score": 0.4,
+        "markers": [
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Appel à la peur et à l'indignation (« où manifester fait peur ») plutôt qu'à des arguments détaillés.",
+        "rationale_en": "Appeals to fear and indignation (\"where protesting is scary\") rather than detailed arguments."
+      },
+      "check": null,
+      "postTime": "2026-12-17T20:31:05.000Z"
+    },
+    "bsky:at://did:plc:awp4pev7xbtmhlwvq6qfirpz/app.bsky.feed.post/3n4vcopfvok2g": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-17T23:52:30.674Z",
+      "storyItems": [
+        "8ec3742d16ff",
+        "e889d9280fea"
+      ],
+      "storyTitle": "« Les outre-mer sont trop souvent appréhendés comme une exception à traiter plutôt que comme une composante à part entière de la réalité française »",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Plaide pour la hausse des salaires, des pensions et de la consommation populaire contre la vie chère : orientation sociale de gauche.",
+        "rationale_en": "Calls for higher wages, pensions and popular consumption against high living costs: social left orientation."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Argumentation économique sans opposition au peuple contre des élites.",
+        "rationale_en": "Economic argument with no people-versus-elites framing."
+      },
+      "check": null,
+      "postTime": "2026-12-17T20:23:16.150Z"
+    },
+    "yt:lvBC94d22P0": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-17T23:52:30.674Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": 0.3,
+        "rationale_fr": "Position sur la défense : application de l'article 5 de l'OTAN sans discussion, orientation souverainiste légèrement à droite.",
+        "rationale_en": "Defense stance on applying NATO Article 5 without discussion, slightly right-leaning sovereigntist orientation."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Formule courte sans rhétorique populiste développée.",
+        "rationale_en": "Short statement with no developed populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-17T20:00:07.000Z"
+    },
+    "bsky:at://did:plc:jk3xvtjsvyzcpqamvsgriqt6/app.bsky.feed.post/3n4ubnnhbfs2p": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-17T23:52:30.674Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message sur une visite scolaire de découverte du travail parlementaire, sans position politique.",
+        "rationale_en": "Message about a school visit to discover parliamentary work, with no political position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans le message.",
+        "rationale_en": "No populist rhetoric in the message."
+      },
+      "check": null,
+      "postTime": "2026-12-17T10:32:07.053Z"
     }
   },
   "failures": {
