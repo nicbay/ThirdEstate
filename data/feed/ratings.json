@@ -1,150 +1,5 @@
 {
   "ratings": {
-    "yt:XiL4VagKEYM": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-04T21:11:52.495Z",
-      "storyItems": [
-        "4a40edfbfd3a",
-        "5aaaee77f40f",
-        "88468bf5b711",
-        "71eed8a722db",
-        "864ebade8289",
-        "115ba3d2e699"
-      ],
-      "storyTitle": "EN DIRECT – Hommage aux victimes de l’attentat de Trappes : Sébastien Lecornu appelle à «regarder en face le racisme qui tue»",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message d'hommage ; critique du gouvernement sur ses actes mais sans positionnement idéologique clair sur l'axe gauche-droite.",
-        "rationale_en": "Tribute message; criticizes government actions without a clear left-right ideological position."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Appel émotionnel fort (peur, deuil) sans opposition peuple contre élites.",
-        "rationale_en": "Strong emotional appeal (grief, fear) without people-versus-elites framing."
-      },
-      "check": null,
-      "postTime": "2026-12-04T21:09:39.000Z"
-    },
-    "yt:iuy82be7kFE": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-04T21:11:52.495Z",
-      "storyItems": [
-        "a311937cec33"
-      ],
-      "storyTitle": "Des faux Corot aux arnaques à l’IA, l’Assemblée nationale s'attaque à une loi vieille de 131 ans",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Soutien à une proposition de loi sur les fraudes artistiques, sans contenu idéologique marqué.",
-        "rationale_en": "Supports a bill on art fraud with no marked ideological content."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-04T21:08:06.000Z"
-    },
-    "yt:KpOKINTbcJI": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-04T21:11:52.495Z",
-      "storyItems": [
-        "9c9e4b33a8cc",
-        "53b05ea99475",
-        "47a01d4572e6",
-        "9785aae30853",
-        "ba240770b8c8",
-        "5a17f088c256"
-      ],
-      "storyTitle": "Le militant suédois Andreas Malm arrêté et expulsé de France, LFI dénonce un \"scandale politique\"",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Dénonce l'expulsion et affirme une « fascisation » ; critique de la politique migratoire et sécuritaire, positionnement de gauche radicale.",
-        "rationale_en": "Denounces the expulsion and claims 'fascisation'; critique of security and migration policy, far-left positioning."
-      },
-      "populism": {
-        "score": 0.5,
-        "markers": [
-          "delegitimation",
-          "complot",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Accuse les responsables de partager un « agenda de l'extrême droite » et use d'une rhétorique alarmiste.",
-        "rationale_en": "Accuses officials of adopting the far right's agenda and uses alarmist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-04T20:34:07.000Z"
-    },
-    "yt:6dSQFNj3JGY": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-04T21:11:52.495Z",
-      "storyItems": [
-        "9c9e4b33a8cc",
-        "53b05ea99475",
-        "47a01d4572e6",
-        "9785aae30853",
-        "ba240770b8c8",
-        "5a17f088c256"
-      ],
-      "storyTitle": "Le militant suédois Andreas Malm arrêté et expulsé de France, LFI dénonce un \"scandale politique\"",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Critique de l'action policière et de la « fachosphère » ; positionnement de gauche sur les libertés et la politique israélienne.",
-        "rationale_en": "Criticizes police action and the 'fachosphere'; left-leaning stance on civil liberties and Israeli policy."
-      },
-      "populism": {
-        "score": 0.5,
-        "markers": [
-          "delegitimation",
-          "complot",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Présente les adversaires comme « fanatisés » et « limiers », avec une dramatisation de l'arrestation.",
-        "rationale_en": "Portrays opponents as 'fanatical' and dramatizes the arrest."
-      },
-      "check": null,
-      "postTime": "2026-12-04T20:24:26.000Z"
-    },
-    "yt:FiRii9sdzo8": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-04T21:11:52.495Z",
-      "storyItems": [
-        "da1e302f0056",
-        "dafab58075bf",
-        "3016fc208da6",
-        "47000e35184b",
-        "7a06a218dcb8",
-        "6b36f6bf8a34"
-      ],
-      "storyTitle": "Mathilde Panot appelle les jeunes à convaincre \"leurs parents et grands-parents\" de voter LFI",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Discours de meeting LFI ; message de promotion sans contenu idéologique explicite dans le texte.",
-        "rationale_en": "LFI rally promotion; no explicit ideological content in the text."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Message de promotion de meeting, peu de rhétorique populiste explicite.",
-        "rationale_en": "Rally promotion message with little explicit populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-04T20:12:31.000Z"
-    },
     "yt:JmLWGMCi6bM": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -440,88 +295,6 @@
       },
       "check": null,
       "postTime": "2026-12-05T03:00:33.000Z"
-    },
-    "x:2128973183357170019": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-05T13:44:53.271Z",
-      "storyItems": [
-        "d1a4b20ce063",
-        "db7dbbf984f0",
-        "861e8acdfaf4",
-        "fb8d82311dd5",
-        "dcff27a9d496",
-        "cb75d67d3ef3"
-      ],
-      "storyTitle": "Julie Martinez, l’élue d’opposition socialiste à Clichy-la-Garenne, hospitalisée après une agression",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Condamnation de la violence politique sans position idéologique exprimée.",
-        "rationale_en": "Condemns political violence without expressing an ideological position."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Appel à un sursaut face à la violence, sans rhétorique populiste marquée.",
-        "rationale_en": "Calls for a rally against violence, without marked populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-04T22:02:15.978Z"
-    },
-    "yt:p0I2ynKSzDY": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-05T13:44:53.271Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message de remerciement sur l'affluence à un événement, sans contenu idéologique.",
-        "rationale_en": "Thanks attendees for turnout at an event, with no ideological content."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-04T21:43:30.000Z"
-    },
-    "x:2128967245359358335": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-05T13:44:53.271Z",
-      "storyItems": [
-        "d1a4b20ce063",
-        "db7dbbf984f0",
-        "861e8acdfaf4",
-        "fb8d82311dd5",
-        "dcff27a9d496",
-        "cb75d67d3ef3"
-      ],
-      "storyTitle": "Julie Martinez, l’élue d’opposition socialiste à Clichy-la-Garenne, hospitalisée après une agression",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Réaction à une agression d'élue sans position idéologique sur les politiques publiques.",
-        "rationale_en": "Reaction to an attack on an elected official with no ideological position on public policy."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "appel_emotionnel",
-          "delegitimation"
-        ],
-        "rationale_fr": "Qualifie l'agression de « scandale » et interroge « au nom de qui » le suspect a agi, suggérant un mobile politique.",
-        "rationale_en": "Calls the attack a 'scandal' and asks 'on whose behalf' the suspect acted, implying a political motive."
-      },
-      "check": null,
-      "postTime": "2026-12-04T21:38:40.249Z"
     },
     "yt:VURb3fGa3V8": {
       "model": "claude-haiku-5-5",
@@ -19091,6 +18864,265 @@
         ]
       },
       "postTime": "2026-12-17T22:31:29.913Z"
+    },
+    "yt:LGZC2KqU9KE": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-18T23:53:37.199Z",
+      "storyItems": [
+        "2b11d4115e29",
+        "2e4e713600c8",
+        "8a7bd826cf53",
+        "e8c546eaea3a",
+        "56ed99e723f9",
+        "b630906e9bf6"
+      ],
+      "storyTitle": "Le budget de la Sécurité sociale définitivement adopté après le rejet d'ultimes motions de censure à l'Assemblée",
+      "political": true,
+      "lean": {
+        "score": -0.6,
+        "rationale_fr": "Critique d'un budget « injuste » et d'une « destruction » de la Sécurité sociale, défense d'une motion de censure ; orientation sociale-écologiste.",
+        "rationale_en": "Calls the budget unfair and says it destroys social security, and backs a censure motion; social-ecologist orientation."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Formules polémiques (« macronisme honteux », « doit être censuré ») mais pas d'opposition peuple contre élites.",
+        "rationale_en": "Polemical phrasing (« macronisme honteux », « must be censured ») but no people-versus-elite framing."
+      },
+      "check": null,
+      "postTime": "2026-12-18T23:00:37.000Z"
+    },
+    "bsky:at://did:plc:sgunesm6k7o2zrdzdico7ai7/app.bsky.feed.post/3n4xt2n5n3c22": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-18T23:53:37.199Z",
+      "storyItems": [
+        "2b11d4115e29",
+        "2e4e713600c8",
+        "8a7bd826cf53",
+        "e8c546eaea3a",
+        "56ed99e723f9",
+        "b630906e9bf6"
+      ],
+      "storyTitle": "Le budget de la Sécurité sociale définitivement adopté après le rejet d'ultimes motions de censure à l'Assemblée",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Dénonce des privilèges préservés pour les plus riches et un manque de moyens pour le service public ; orientation de gauche.",
+        "rationale_en": "Denounces preserved privileges for the richest and cuts to public services; left-leaning."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [
+          "delegitimation"
+        ],
+        "rationale_fr": "Présente le gouvernement comme contournant l'Assemblée et soutenu par le RN, sans rhétorique de peuple contre élites.",
+        "rationale_en": "Presents the government as bypassing the Assembly and backed by the RN, without a people-versus-elite rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-18T20:21:35.784Z"
+    },
+    "yt:qOlVhue84Jg": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-18T23:53:37.199Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message de promotion d'une interview télévisée, sans contenu idéologique.",
+        "rationale_en": "Promotional post for a TV interview, with no ideological content."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans ce message de promotion.",
+        "rationale_en": "No populist rhetoric in this promotional post."
+      },
+      "check": null,
+      "postTime": "2026-12-18T20:17:04.000Z"
+    },
+    "bsky:at://did:plc:bnulcjvue27qpnwzup3y7hv3/app.bsky.feed.post/3n4xsbl3kms24": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-18T23:53:37.199Z",
+      "storyItems": [
+        "2b11d4115e29",
+        "2e4e713600c8",
+        "8a7bd826cf53",
+        "e8c546eaea3a",
+        "56ed99e723f9",
+        "b630906e9bf6"
+      ],
+      "storyTitle": "Le budget de la Sécurité sociale définitivement adopté après le rejet d'ultimes motions de censure à l'Assemblée",
+      "political": true,
+      "lean": {
+        "score": -0.6,
+        "rationale_fr": "Rejette des budgets « macronistes » jugés dramatiques pour la santé ; position de gauche radicale, LFI.",
+        "rationale_en": "Rejects « macronist » budgets deemed dramatic for health; far-left LFI position."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Formules tranchées (« funeste objectif », « on dégage tout ça ») et appel à l'indignation plus qu'à des arguments détaillés.",
+        "rationale_en": "Strong phrasing (« funeste objectif », « on dégage tout ça ») and appeal to outrage over detailed arguments."
+      },
+      "check": null,
+      "postTime": "2026-12-18T20:07:34.754Z"
+    },
+    "yt:8wFxKTCNWcY": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-18T23:53:37.199Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message de promotion vidéo sur les filières professionnelles, sans lien avec l'actualité citée.",
+        "rationale_en": "Video promotion about vocational tracks, unrelated to the candidate stories."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste.",
+        "rationale_en": "No populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-18T20:00:13.000Z"
+    },
+    "yt:P3z0TveGM7w": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-18T23:53:37.199Z",
+      "storyItems": [
+        "f18270120ead",
+        "01530d47b091"
+      ],
+      "storyTitle": "Présidentielle 2027 : Malgré la polémique, LFI publie un livret « Convainquez vos parents » pour Noël",
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Simple slogan de campagne incitant à convaincre ses proches, sans contenu idéologique précis dans le message.",
+        "rationale_en": "Bare campaign slogan urging persuasion of relatives, with no specific ideological content in the message."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Slogan de mobilisation militante sans rhétorique populiste explicite.",
+        "rationale_en": "Militant mobilization slogan with no explicit populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-18T19:40:47.000Z"
+    },
+    "bsky:at://did:plc:5s35d5bkcdc4i6msaogvvl7k/app.bsky.feed.post/3n4xqamy56k26": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-18T23:53:37.199Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.7,
+        "rationale_fr": "Dénonce « inégalité, répression, autoritarisme » et dix ans de macronisme ; critique de gauche radicale.",
+        "rationale_en": "Denounces « inequality, repression, authoritarianism » and ten years of Macronism; radical-left critique."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "delegitimation"
+        ],
+        "rationale_fr": "Qualifie le pouvoir d'autoritaire et d'indigne, et le tourne en dérision (« la castafiore »).",
+        "rationale_en": "Labels the government authoritarian and unworthy, and mocks it (« la castafiore »)."
+      },
+      "check": null,
+      "postTime": "2026-12-18T19:31:15.702Z"
+    },
+    "bsky:at://did:plc:bnulcjvue27qpnwzup3y7hv3/app.bsky.feed.post/3n4xgu4ntvk2f": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-18T23:53:37.199Z",
+      "storyItems": [
+        "095570442eab"
+      ],
+      "storyTitle": "Présidentielle 2027 : en Alsace, Marine Le Pen termine l’année sur une carte postale de Noël",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Plaide pour un pôle public respectant l'intérêt général et l'environnement, contre des projets industriels privés ; gauche écologiste.",
+        "rationale_en": "Calls for a public pole respecting the general interest and environment, against private industrial projects; ecologist left."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [
+          "delegitimation"
+        ],
+        "rationale_fr": "Qualifie Marine Le Pen d'hypocrite et l'accuse de mépriser la démocratie locale.",
+        "rationale_en": "Calls Marine Le Pen hypocritical and accuses her of disregarding local democracy."
+      },
+      "check": null,
+      "postTime": "2026-12-18T16:43:12.257Z"
+    },
+    "x:2133916945216852317": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-18T23:53:44.197Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": 0.6,
+        "rationale_fr": "Critique de la politique présidentielle au nom du travail et du mérite, avec une thématique de dignité sociale proche de la droite nationale.",
+        "rationale_en": "Criticizes the presidency in the name of work and merit, with a social-dignity theme close to the national right."
+      },
+      "populism": {
+        "score": 0.6,
+        "markers": [
+          "anti_elites",
+          "peuple_vs_elites",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Oppose « la France du travail » et les « honnêtes gens » à Emmanuel Macron, avec un ton émotionnel.",
+        "rationale_en": "Sets 'the France of work' and 'honest people' against Emmanuel Macron, in an emotional tone."
+      },
+      "check": null,
+      "postTime": "2026-12-18T13:27:00.656Z"
+    },
+    "x:2133120301969928364": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-18T23:53:44.197Z",
+      "storyItems": [
+        "8ece62e49247",
+        "90147df15f09",
+        "1d49a10e814f",
+        "a8f79fe28511",
+        "10e33930e001",
+        "efa122b05c68"
+      ],
+      "storyTitle": "Présidentielle 2027 : comment David Lisnard est devenu le cauchemar de ses concurrents",
+      "political": true,
+      "lean": {
+        "score": 0.5,
+        "rationale_fr": "Critique libérale-conservatrice d'une candidature de droite : promesses de baisse de la dépense publique jugées peu chiffrées, et préférence implicite pour le RN.",
+        "rationale_en": "Liberal-conservative critique of a right-wing candidacy: spending-cut promises judged vague, with an implicit preference for the RN."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "anti_elites"
+        ],
+        "rationale_fr": "Dénonce « le même système » ayant plongé la France dans le déclin, sans attaquer nommément une catégorie précise.",
+        "rationale_en": "Denounces 'the same system' that supposedly sank France, without naming a specific group."
+      },
+      "check": null,
+      "postTime": "2026-12-16T08:41:26.105Z"
     }
   },
   "failures": {
