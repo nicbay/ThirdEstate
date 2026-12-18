@@ -449,46 +449,6 @@
       "check": null,
       "postTime": "2026-12-04T06:00:20.000Z"
     },
-    "x:2128652905955958951": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-04T11:16:52.906Z",
-      "storyItems": [
-        "44ab3aa0fabb",
-        "a7f30a189bf3",
-        "62e5e70f615a",
-        "64c85739cd31",
-        "63565814e267",
-        "aa5ff5f7552e"
-      ],
-      "storyTitle": "\"Il n'est pas le bienvenu\" : Jordan Bardella chahuté lors de son déplacement en Guadeloupe",
-      "political": true,
-      "lean": {
-        "score": 0.4,
-        "rationale_fr": "Dénonce des violences « d'ultra-gauche » lors d'un déplacement politique, thème de sécurité et d'ordre public proche de la droite.",
-        "rationale_en": "Denounces « ultra-left » violence during a political trip, a security and public order theme close to the right."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Met en avant l'indignation (« violence inouïe ») plutôt que des éléments détaillés.",
-        "rationale_en": "Foregrounds indignation (« violence inouïe ») rather than detailed evidence."
-      },
-      "check": {
-        "claim": "Le véhicule a été encerclé, les pneus et vitres visés, et l'auteur et son équipe ont été agressés physiquement.",
-        "why_fr": "Le récit des agressions physiques repose sur le témoignage d'une seule partie ; les articles fournis décrivent un chahut et une voiture encerclée, sans précision sur les agressions.",
-        "why_en": "The account of physical assaults relies on one party's testimony; the articles describe a heckling and a surrounded car, without details on assaults.",
-        "sources": [
-          {
-            "title": "Il n'est pas le bienvenu ici : la voiture de Jordan Bardella encerclée en Guadeloupe",
-            "url": "https://www.leparisien.fr/elections/presidentielle/il-nest-pas-le-bienvenu-ici-le-patron-du-rn-jordan-bardella-chahute-en-guadeloupe-sur-le-chemin-dun-plateau-tele-04-12-2026-R3MCCDLNWVHMXDNRSL6MD7PYGI.php"
-          }
-        ]
-      },
-      "postTime": "2026-12-04T00:49:35.895Z"
-    },
     "yt:XiL4VagKEYM": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -3326,27 +3286,6 @@
         ]
       },
       "postTime": "2026-12-04T16:00:16.000Z"
-    },
-    "yt:nzXBLLdktZ0": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-06T22:04:43.378Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Défense des filières professionnelles contre le mépris, sans positionnement gauche-droite clair.",
-        "rationale_en": "Defends vocational tracks against contempt, with no clear left-right positioning."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Formule d'indignation légère, sans opposition peuple contre élites.",
-        "rationale_en": "Mild indignation without a people-versus-elites framing."
-      },
-      "check": null,
-      "postTime": "2026-12-04T03:00:13.000Z"
     },
     "yt:4cmbgId4LwE": {
       "model": "claude-haiku-5-5",
@@ -19683,6 +19622,105 @@
       },
       "check": null,
       "postTime": "2026-12-17T10:32:07.053Z"
+    },
+    "yt:PEYoyNayD0U": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-18T05:53:19.094Z",
+      "storyItems": [
+        "01530d47b091"
+      ],
+      "storyTitle": "Présidentielle 2027 : Malgré la polémique, LFI publie un livret « Convainquez vos parents » pour Noël",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Message de promotion d'un kit argumentaire LFI, pour convaincre des proches de voter Mélenchon ; idées de gauche radicale sur l'ensemble du programme.",
+        "rationale_en": "Promotes an LFI argument kit urging relatives to back Mélenchon; expresses left-wing radical positions in general terms."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Ton de mobilisation militante et d'humour, sans attaque directe contre les élites ni appel au peuple homogène.",
+        "rationale_en": "Militant, humorous mobilisation tone without direct attacks on elites or appeals to a homogeneous people."
+      },
+      "check": null,
+      "postTime": "2026-12-18T05:30:14.000Z"
+    },
+    "yt:n7L6m7D1wVM": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-18T05:53:19.094Z",
+      "storyItems": [
+        "bcca2d7c3fef"
+      ],
+      "storyTitle": "«Il n’y a pas beaucoup de monde pour aller au combat» : derrière l’objectif Élysée de Marine Le Pen, le défi de l’Assemblée pour le RN",
+      "political": true,
+      "lean": {
+        "score": 0.5,
+        "rationale_fr": "Déclaration de candidature implicite au poste de président de la République, sans contenu idéologique explicite dans le message.",
+        "rationale_en": "Implicit declaration of presidential ambition with no explicit ideological content in the message."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Simple annonce d'objectif politique, sans rhétorique populiste identifiable.",
+        "rationale_en": "Simple statement of political goal with no identifiable populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-18T02:00:22.000Z"
+    },
+    "yt:wvZnzbcp6Jg": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-18T05:53:19.094Z",
+      "storyItems": [
+        "2efa9a9927fa",
+        "84b4d512754f",
+        "92bd3db34dfb",
+        "625a60b106dd"
+      ],
+      "storyTitle": "Guerre en Ukraine : le premier intercepteur antibalistique ukraino-européen sera testé \"au début de l'année 2027\", annonce Emmanuel Macron",
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Position de soutien à l'Ukraine sans contenu idéologique relevant de l'axe gauche-droite.",
+        "rationale_en": "Position supporting Ukraine with no ideological content on the left-right axis."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Déclaration de soutien sobre, sans rhétorique populiste.",
+        "rationale_en": "Sober statement of support with no populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-18T01:08:00.000Z"
+    },
+    "yt:PPsZXkJ6fQ4": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-18T05:53:19.094Z",
+      "storyItems": [
+        "61529bea1668"
+      ],
+      "storyTitle": "Mouvement lycéen : une jeunesse réprimée par la politique sécuritaire de la macronie",
+      "political": true,
+      "lean": {
+        "score": 0.3,
+        "rationale_fr": "Message de solidarité envers la jeunesse mahoraise, sans proposition précise ; accent sur l'identité française.",
+        "rationale_en": "Solidarity message toward Mayotte's youth with no concrete proposal; emphasis on French identity."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Formule émotionnelle courte (redonner foi en l'avenir), sans opposition au peuple contre des élites.",
+        "rationale_en": "Short emotional formula (restore faith in the future) without people-versus-elites framing."
+      },
+      "check": null,
+      "postTime": "2026-12-17T17:41:20.000Z"
     }
   },
   "failures": {
