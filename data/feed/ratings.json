@@ -23,255 +23,6 @@
       "check": null,
       "postTime": "2026-12-05T13:00:18.000Z"
     },
-    "bsky:at://did:plc:bnulcjvue27qpnwzup3y7hv3/app.bsky.feed.post/3n3wcf5oxfc2f": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-05T13:44:43.967Z",
-      "storyItems": [
-        "5b7b63c57e0f",
-        "b0ae3162660f",
-        "a8b32d6c1e80",
-        "746855d1d549",
-        "9fe9519ca98d",
-        "971f4a828aa8"
-      ],
-      "storyTitle": "Jean-Luc Mélenchon au Havre, Raphaël Glucksmann à Paris : un week-end de duel à distance pour la gauche",
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Annonce pratique d'un meeting et de sa diffusion en direct, sans position exprimée.",
-        "rationale_en": "Practical announcement of a rally and its livestream, with no position expressed."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Simple annonce d'événement, sans rhétorique populiste.",
-        "rationale_en": "Simple event announcement with no populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-05T12:25:23.695Z"
-    },
-    "yt:NIEwyo6kP-w": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-05T13:44:43.967Z",
-      "storyItems": [
-        "3e61ba3e5bf9",
-        "f0630034e433",
-        "0870566127bd",
-        "2223cdf5ef58",
-        "12400e988ca4",
-        "e6066c0e451a"
-      ],
-      "storyTitle": "Le prochain banquet du Canon français, à Vannes, inquiète",
-      "political": true,
-      "lean": {
-        "score": -0.3,
-        "rationale_fr": "Demande l'interdiction d'un banquet lié à l'extrême droite et dénonce des saluts nazis et propos racistes : position de gauche sur la sécurité et les libertés.",
-        "rationale_en": "Calls for banning a banquet linked to the far right, denouncing Nazi salutes and racist remarks: a left-leaning position on security and rights."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Met en avant la peur et l'indignation face aux saluts nazis et aux appels à la haine.",
-        "rationale_en": "Emphasizes fear and outrage over Nazi salutes and calls to hatred."
-      },
-      "check": null,
-      "postTime": "2026-12-05T12:06:50.000Z"
-    },
-    "yt:tbpLdF1j-74": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-05T13:44:43.967Z",
-      "storyItems": [
-        "3e61ba3e5bf9",
-        "f0630034e433",
-        "0870566127bd",
-        "2223cdf5ef58",
-        "12400e988ca4",
-        "e6066c0e451a"
-      ],
-      "storyTitle": "Le prochain banquet du Canon français, à Vannes, inquiète",
-      "political": true,
-      "lean": {
-        "score": -0.3,
-        "rationale_fr": "Demande l'interdiction du banquet du Canon français en dénonçant saluts nazis et insultes : position de gauche sur la sécurité.",
-        "rationale_en": "Calls for banning the Canon français banquet, denouncing Nazi salutes and insults: a left-leaning security position."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Recourt à l'indignation face aux saluts nazis plutôt qu'à une argumentation détaillée.",
-        "rationale_en": "Relies on outrage over Nazi salutes rather than detailed argument."
-      },
-      "check": null,
-      "postTime": "2026-12-05T12:00:11.000Z"
-    },
-    "bsky:at://did:plc:zvgnnx7oncrqqqlwmhqiccpv/app.bsky.feed.post/3n3vwo233f227": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-05T13:44:43.967Z",
-      "storyItems": [
-        "810aa1c82764",
-        "f095a3df12f7",
-        "eb4c1616e888",
-        "5da6f647b769",
-        "b8802055b55d"
-      ],
-      "storyTitle": "Christine Lagarde prend la tête du Forum de Davos et s’éloigne de l’Elysée",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Critique la BCE et ses liens avec le club des plus riches, orientation de gauche sur le rôle des institutions économiques.",
-        "rationale_en": "Criticizes the ECB and its ties to the wealthy elite, a left-leaning view of economic institutions."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "anti_elites"
-        ],
-        "rationale_fr": "Oppose la banque centrale au « club des plus riches de la planète ».",
-        "rationale_en": "Contrasts the central bank with the world's richest club."
-      },
-      "check": null,
-      "postTime": "2026-12-05T08:55:36.988Z"
-    },
-    "yt:6yaKE0sDjy0": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-05T13:44:43.967Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.8,
-        "rationale_fr": "Soutient la candidature de Jean-Luc Mélenchon, figure de La France insoumise : position de gauche radicale.",
-        "rationale_en": "Backs Jean-Luc Mélenchon's candidacy, a figure of La France insoumise: a radical-left position."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Message de soutien court, sans attaque contre des élites ni rhétorique émotionnelle.",
-        "rationale_en": "Short endorsement with no attack on elites and no emotional rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-05T08:55:29.000Z"
-    },
-    "bsky:at://did:plc:zvgnnx7oncrqqqlwmhqiccpv/app.bsky.feed.post/3n3vw7qcfl227": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-05T13:44:43.967Z",
-      "storyItems": [
-        "d1a4b20ce063",
-        "db7dbbf984f0",
-        "861e8acdfaf4",
-        "fb8d82311dd5",
-        "dcff27a9d496",
-        "cb75d67d3ef3"
-      ],
-      "storyTitle": "Julie Martinez, l’élue d’opposition socialiste à Clichy-la-Garenne, hospitalisée après une agression",
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message de soutien et de compassion envers une élue agressée, sans position politique.",
-        "rationale_en": "Message of support and sympathy for an attacked elected official, with no political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Expression de solidarité, sans rhétorique populiste.",
-        "rationale_en": "Expression of solidarity with no populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-05T08:47:36.977Z"
-    },
-    "yt:bhR9Of76NyQ": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-05T13:44:43.967Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.2,
-        "rationale_fr": "Propose de restreindre la notion de bien professionnel pour les yachts et voitures de luxe : position fiscale modérément libérale.",
-        "rationale_en": "Proposes restricting the professional asset exemption for yachts and luxury cars: a moderately liberal fiscal position."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Formule ferme et concrète, sans attaque contre des élites ni appel au peuple.",
-        "rationale_en": "Firm, concrete wording with no attack on elites and no appeal to the people."
-      },
-      "check": null,
-      "postTime": "2026-12-05T08:30:25.000Z"
-    },
-    "yt:fRVcOb31KS4": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-05T13:44:53.270Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Présente des propositions de La France insoumise pour le secteur du jeu vidéo ; orientation sociale-écologique sans précision chiffrée.",
-        "rationale_en": "Presents La France insoumise proposals for the video game sector; left-leaning orientation, no detailed figures."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Message de présentation de propositions, sans rhétorique populiste notable.",
-        "rationale_en": "Presentation of proposals with no notable populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-05T08:00:03.000Z"
-    },
-    "yt:1cf3zjMxfc0": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-05T13:44:53.271Z",
-      "storyItems": [
-        "5b7b63c57e0f",
-        "b0ae3162660f",
-        "a8b32d6c1e80",
-        "746855d1d549",
-        "9fe9519ca98d",
-        "971f4a828aa8"
-      ],
-      "storyTitle": "Jean-Luc Mélenchon au Havre, Raphaël Glucksmann à Paris : un week-end de duel à distance pour la gauche",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Soutien à la campagne de Jean-Luc Mélenchon (LFI) et à son programme L'Avenir en commun, de gauche radicale.",
-        "rationale_en": "Supports Jean-Luc Mélenchon's campaign (LFI) and its L'Avenir en commun programme, a left-wing position."
-      },
-      "populism": {
-        "score": 0.4,
-        "markers": [
-          "delegitimation",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Dénonce des « déformations médiatiques » et une « désinformation télévisée » et met en avant l'enthousiasme de la campagne.",
-        "rationale_en": "Denounces media 'distortions' and televised 'disinformation' and emphasizes campaign enthusiasm."
-      },
-      "check": {
-        "claim": "La campagne enregistre des records : 117 000 programmes L'Avenir en commun vendus.",
-        "why_fr": "Chiffre de ventes fourni par le camp du candidat ; les données indépendantes sur les ventes de programmes ne sont pas disponibles.",
-        "why_en": "The sales figure comes from the candidate's side; no independent data on programme sales is available.",
-        "sources": [
-          {
-            "title": "Présidentielle 2027 : suivez le meeting de Jean-Luc Mélenchon au Havre",
-            "url": "https://www.leparisien.fr/politique/direct-presidentielle-2027-suivez-le-meeting-de-jean-luc-melenchon-au-havre-sur-les-terres-dedouard-philippe-05-12-2026-LCGSR4EQBNGQ3I4S45GSCX7N7A.php"
-          }
-        ]
-      },
-      "postTime": "2026-12-05T07:00:31.000Z"
-    },
     "yt:VURb3fGa3V8": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -19101,6 +18852,325 @@
       },
       "check": null,
       "postTime": "2026-12-16T15:51:51.467Z"
+    },
+    "bsky:at://did:plc:fd2jc6zti4gpnk64f7rpftk7/app.bsky.feed.post/3n4zjkamkp22w": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T12:45:31.595Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Demande d'un moratoire sur les fermetures de bureaux de poste et défense du service public de proximité, orientation sociale-démocrate.",
+        "rationale_en": "Calls for a moratorium on post office closures and defends local public service, a social-democratic position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste relevée dans ce message.",
+        "rationale_en": "No populist rhetoric in this message."
+      },
+      "check": null,
+      "postTime": "2026-12-19T12:36:41.565Z"
+    },
+    "yt:nDVCP_Ret50": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T12:45:31.595Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": 0.5,
+        "rationale_fr": "Promesse de rétablir le suramortissement pour l'industrie, mesure fiscale de soutien aux entreprises à orientation libérale-conservatrice.",
+        "rationale_en": "Promise to restore accelerated depreciation for industry, a business-tax measure with a liberal-conservative orientation."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Message bref et technique, sans rhétorique populiste.",
+        "rationale_en": "Short technical message with no populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-19T11:41:12.000Z"
+    },
+    "yt:EM-0AAzNNLw": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T12:45:31.595Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Demande le rattachement de la police judiciaire à l'autorité judiciaire et critique les contrôles fondés sur la couleur de peau.",
+        "rationale_en": "Calls for placing judicial police under judicial authority and criticizes profiling based on skin colour."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Dénonce l'influence du pouvoir politique sur la police, sans attaque populiste explicite.",
+        "rationale_en": "Denounces political influence over police without explicit populist attacks."
+      },
+      "check": null,
+      "postTime": "2026-12-19T11:11:39.000Z"
+    },
+    "yt:iU3ETQtC128": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T12:45:31.595Z",
+      "storyItems": [
+        "0667188b580d",
+        "886d8ac5302e",
+        "f12d36033d7d",
+        "1ea901d28b18",
+        "b9940f19da87",
+        "c7c886805410"
+      ],
+      "storyTitle": "Présidentielle 2027 : à La Réunion, la commémoration de l’abolition de l’esclavage de Marine Le Pen fait polémique",
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Critique de l'action de Macron sur l'outre-mer sans contenu idéologique précis.",
+        "rationale_en": "Criticizes Macron's overseas policy without specific ideological content."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Critique de l'exécutif sans rhétorique populiste identifiable.",
+        "rationale_en": "Criticism of the executive without identifiable populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-19T11:10:29.000Z"
+    },
+    "yt:yy0ylC9umOM": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T12:45:31.595Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Annonce de conséquences futures sur l'eau sans contenu idéologique explicite.",
+        "rationale_en": "Predicts future water consequences without explicit ideological content."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste relevée.",
+        "rationale_en": "No populist rhetoric identified."
+      },
+      "check": null,
+      "postTime": "2026-12-19T11:10:02.000Z"
+    },
+    "bsky:at://did:plc:fakceyj3l3pen4wtnjhgudd3/app.bsky.feed.post/3n4zej5sle22o": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T12:45:31.595Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Annonce pratique d'une réunion de campagne avec des invités, sans position politique exprimée.",
+        "rationale_en": "Practical announcement of a campaign meeting with guests, no political position stated."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Simple invitation à participer, sans rhétorique populiste.",
+        "rationale_en": "Simple invitation to take part, without populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-19T11:06:36.358Z"
+    },
+    "bsky:at://did:plc:m5u2srpgzpqqo2x3k6uwi5ng/app.bsky.feed.post/3n4zb4k5vtc23": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T12:45:31.595Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Annonce d'une conférence-débat et d'une dédicace, message surtout pratique.",
+        "rationale_en": "Announces a debate and a book signing; mainly practical."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste relevée.",
+        "rationale_en": "No populist rhetoric identified."
+      },
+      "check": null,
+      "postTime": "2026-12-19T10:05:51.877Z"
+    },
+    "yt:Rw6hU6OQ-9U": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T12:45:31.595Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Prise de position sur le traitement médiatique, sans contenu idéologique sur l'axe gauche-droite.",
+        "rationale_en": "Stance on media coverage with no ideological content on the left-right axis."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Critique brève du ton des émissions, sans opposition peuple contre élites.",
+        "rationale_en": "Brief criticism of TV tone, without people-versus-elites framing."
+      },
+      "check": null,
+      "postTime": "2026-12-19T09:00:39.000Z"
+    },
+    "bsky:at://did:plc:vjwqkzs27ge527nmwckanige/app.bsky.feed.post/3n4yz2shxx22e": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T12:45:44.688Z",
+      "storyItems": [
+        "bef9570496e7",
+        "3d79f021fba7",
+        "2b11d4115e29",
+        "2e4e713600c8",
+        "8a7bd826cf53",
+        "e8c546eaea3a"
+      ],
+      "storyTitle": "Le budget de l’État et celui de la Sécurité sociale pour 2027 définitivement adoptés à l’Assemblée nationale, les dernières motions de censure rejetées",
+      "political": true,
+      "lean": {
+        "score": 0.3,
+        "rationale_fr": "Défend le budget adopté et critique les contre-propositions de la gauche, qui prévoient plus d'impôts sur l'épargne : position centriste à centre-droit.",
+        "rationale_en": "Defends the adopted budget and criticizes left-wing counterproposals that would raise taxes on savings: centrist to center-right position."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Ton polémique envers les censeurs, sans appel au peuple ni dénonciation des élites.",
+        "rationale_en": "Polemical tone toward critics, but no appeal to the people or attack on elites."
+      },
+      "check": null,
+      "postTime": "2026-12-19T07:41:43.554Z"
+    },
+    "yt:r-XOPsQmu5w": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T12:45:44.688Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Le message refuse de supprimer une « surrémunération » sans préciser son objet ni d'argument idéologique explicite.",
+        "rationale_en": "The message refuses to remove a 'surrémunération' without specifying its subject or giving an explicit ideological argument."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Formule courte et sans rhétorique populiste identifiable.",
+        "rationale_en": "Short statement with no identifiable populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-19T07:40:29.000Z"
+    },
+    "yt:-G0rwfnoiYE": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T12:45:44.688Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.8,
+        "rationale_fr": "Valorise l'action de La France insoumise et la « victoire » de 2027, en opposition au RN : gauche radicale.",
+        "rationale_en": "Praises La France insoumise and anticipates 'victory' in 2027, opposing the RN: radical left."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "delegitimation"
+        ],
+        "rationale_fr": "Présente le RN comme moralement effondré et mobilise les militants contre des adversaires, sans argument détaillé.",
+        "rationale_en": "Describes the RN as morally collapsed and rallies militants against opponents, without detailed argument."
+      },
+      "check": null,
+      "postTime": "2026-12-19T07:00:12.000Z"
+    },
+    "yt:dsKsp0771_s": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T12:45:44.688Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": 0.8,
+        "rationale_fr": "Dénonce les normes européennes qui « étouffent » les entreprises, thème souverainiste de droite nationaliste.",
+        "rationale_en": "Denounces European norms that 'suffocate' businesses, a sovereigntist theme of the national right."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "appel_emotionnel",
+          "simplisme"
+        ],
+        "rationale_fr": "Formule imagée (« étouffer ») et présentation des normes comme cause unique sans nuance.",
+        "rationale_en": "Vivid wording ('suffocate') and presents EU norms as a single cause without nuance."
+      },
+      "check": null,
+      "postTime": "2026-12-19T06:23:15.000Z"
+    },
+    "yt:NOg7j3gmarI": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T12:45:44.688Z",
+      "storyItems": [
+        "146c74d91720",
+        "1f69eb9d5e68",
+        "124e79cfab12",
+        "c1ebb3c32426",
+        "e2bb255db7d9"
+      ],
+      "storyTitle": "«Si elle vise Vincent Bolloré, la hausse de la TVA rate sa cible» : le patron de Canal+ s’insurge contre le budget 2027",
+      "political": true,
+      "lean": {
+        "score": 0.5,
+        "rationale_fr": "S'oppose à la hausse de la TVA dans le budget : position de droite hostile à l'impôt supplémentaire.",
+        "rationale_en": "Opposes the VAT increase in the budget: right-leaning position against additional taxation."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Affirmation brève et sans rhétorique anti-élites ni appel au peuple.",
+        "rationale_en": "Brief statement with no anti-elite rhetoric or appeal to the people."
+      },
+      "check": null,
+      "postTime": "2026-12-19T05:20:15.000Z"
+    },
+    "yt:w-YsFlfUJvA": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T12:45:44.688Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Slogan général sur la « guerre de tous contre tous », sans position de politique publique identifiable.",
+        "rationale_en": "General slogan about a 'war of all against all', with no identifiable public policy position."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Message bref et sans rhétorique populiste claire.",
+        "rationale_en": "Brief message with no clear populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-19T02:00:26.000Z"
     }
   },
   "failures": {
