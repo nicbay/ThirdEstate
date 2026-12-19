@@ -1,99 +1,5 @@
 {
   "ratings": {
-    "yt:VURb3fGa3V8": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-05T22:01:03.343Z",
-      "storyItems": [
-        "641caee78537",
-        "32b505b7d201",
-        "724251c8b2ed",
-        "03bd183c4063",
-        "576910d17ff1",
-        "08904c5d7eec"
-      ],
-      "storyTitle": "Les retrouvailles calculées de Marine Le Pen et Giorgia Meloni",
-      "political": true,
-      "lean": {
-        "score": 0.8,
-        "rationale_fr": "Mise en avant de Giorgia Meloni, de la « minorité de blocage » européenne et de la critique de l'extrême gauche : positionnement de droite nationaliste.",
-        "rationale_en": "Highlights Meloni, a European 'blocking minority' and criticism of the far left: national-right positioning."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Ton institutionnel de présentation d'une interview, sans opposition peuple contre élites visible.",
-        "rationale_en": "Institutional tone promoting an interview, with no visible people-versus-elites framing."
-      },
-      "check": null,
-      "postTime": "2026-12-05T20:45:52.000Z"
-    },
-    "bsky:at://did:plc:k4zxrbhn35w47kyskzs3pse4/app.bsky.feed.post/3n3x4ynaink2f": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-05T22:01:03.343Z",
-      "storyItems": [
-        "36f04fdc54c6",
-        "c808f92637c8",
-        "a8b32d6c1e80",
-        "c19eebce7758",
-        "c07e618a08ba",
-        "3239cfb192ed"
-      ],
-      "storyTitle": "Jean-Luc Mélenchon au Havre, Raphaël Glucksmann à Paris : un week-end de duel à distance pour la gauche",
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message de satisfaction sur l'organisation d'un meeting, sans position politique.",
-        "rationale_en": "Satisfaction about organising a rally, with no political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": {
-        "claim": "Près de 10 000 personnes réunies au meeting du Havre",
-        "why_fr": "Le chiffre est communiqué par l'organisateur du meeting ; il s'agit donc d'un décompte d'une seule partie, qui mérite d'être recoupé.",
-        "why_en": "The figure comes from the rally organiser, a single-party count that merits cross-checking.",
-        "sources": [
-          {
-            "title": "Présidentielle 2027 : lors de son meeting au Havre, Mélenchon indique vouloir élargir la base électorale de LFI",
-            "url": "https://www.lopinion.fr/politique/presidentielle-2027-lors-de-son-meeting-au-havre-melenchon-indique-vouloir-elargir-la-base-electorale-de-lfi"
-          }
-        ]
-      },
-      "postTime": "2026-12-05T20:21:34.815Z"
-    },
-    "yt:UQXaQ-Ox_eE": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-05T22:01:03.343Z",
-      "storyItems": [
-        "641caee78537",
-        "32b505b7d201",
-        "724251c8b2ed",
-        "03bd183c4063",
-        "576910d17ff1",
-        "08904c5d7eec"
-      ],
-      "storyTitle": "Les retrouvailles calculées de Marine Le Pen et Giorgia Meloni",
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Annonce d'une émission en direct, sans contenu idéologique.",
-        "rationale_en": "Announcement of a live broadcast, with no ideological content."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-05T19:34:49.000Z"
-    },
     "yt:4HhDiFO8qYo": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -19159,6 +19065,170 @@
       },
       "check": null,
       "postTime": "2026-12-18T11:00:21.084Z"
+    },
+    "yt:RUdX9N0yLos": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T23:29:42.932Z",
+      "storyItems": [
+        "84c5cc4ca649"
+      ],
+      "storyTitle": "Présidentielle 2027 : « Si le vieillissement électoral s’impose à l’ensemble des partis, c’est à la gauche qu’il porte plus préjudice »",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Appel à l'unité de la gauche pour éviter une défaite face à l'extrême droite ; position de gauche sur l'échiquier.",
+        "rationale_en": "Calls for left-wing unity to avoid defeat against the far right; a left-of-centre position."
+      },
+      "populism": {
+        "score": 0.05,
+        "markers": [],
+        "rationale_fr": "Message argumentatif et sobre, sans opposition peuple contre élites.",
+        "rationale_en": "Sober argumentative message with no people-versus-elite framing."
+      },
+      "check": {
+        "claim": "L'extrême droite est à 35 % dans les intentions de vote.",
+        "why_fr": "Le chiffre n'est pas précisé (intentions de vote, premier tour, périmètre) ; il mérite d'être vérifié auprès des sondages publiés.",
+        "why_en": "The figure is not specified (voting intentions, first round, scope) and should be checked against published polls.",
+        "sources": [
+          {
+            "title": "Vie publique - Élections",
+            "url": "https://www.vie-publique.fr/"
+          }
+        ]
+      },
+      "postTime": "2026-12-19T20:30:29.000Z"
+    },
+    "bsky:at://did:plc:eojm3knz6goltuzh5uwkwxji/app.bsky.feed.post/3n52dddyhgk2w": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T23:29:42.932Z",
+      "storyItems": [
+        "1fd66cb9614f"
+      ],
+      "storyTitle": "Présidentielle 2027 : y aura-t-il de la gêne à Noël ?",
+      "political": true,
+      "lean": {
+        "score": 0.5,
+        "rationale_fr": "Critique des militants d'extrême gauche et défense de la « valeur du travail » ; positionnement de droite.",
+        "rationale_en": "Criticises far-left activists and invokes the 'value of work'; a right-leaning position."
+      },
+      "populism": {
+        "score": 0.4,
+        "markers": [
+          "delegitimation",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Qualifie les adversaires de « conneries » et de provocateurs, sur un ton indigné.",
+        "rationale_en": "Dismisses opponents as provocateurs in an indignant tone."
+      },
+      "check": null,
+      "postTime": "2026-12-19T20:18:07.512Z"
+    },
+    "yt:vIDMBEojUts": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T23:29:42.932Z",
+      "storyItems": [
+        "251f653ff0d7",
+        "158670877f5d",
+        "3834dc29bb54",
+        "4b8e31c7d896",
+        "8d4a17c7ba89",
+        "be4128adcf71"
+      ],
+      "storyTitle": "« S’il y a un pays qui veut la paix, c’est l’Ukraine » : Emmanuel Macron répond à Donald Trump",
+      "political": true,
+      "lean": {
+        "score": 0.1,
+        "rationale_fr": "Soutien à l'Ukraine et défense européenne ; position centriste pro-européenne.",
+        "rationale_en": "Support for Ukraine and European defence; a centrist, pro-European position."
+      },
+      "populism": {
+        "score": 0.05,
+        "markers": [],
+        "rationale_fr": "Message institutionnel sans rhétorique populiste.",
+        "rationale_en": "Institutional message without populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-19T19:35:11.000Z"
+    },
+    "bsky:at://did:plc:of5lwk3kijgutdoyls2wrhpz/app.bsky.feed.post/3n527b2jibk2q": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T23:29:42.932Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Critique des hausses fiscales et de la baisse des allocations, et dénonce les avantages aux ultra-riches ; orientation de gauche.",
+        "rationale_en": "Criticises tax rises and benefit cuts and denounces advantages for the ultra-rich; a left-wing orientation."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [
+          "anti_elites"
+        ],
+        "rationale_fr": "Oppose les ultra-riches et grandes entreprises au reste de la population, sur un ton humoristique.",
+        "rationale_en": "Contrasts the ultra-rich and large companies with the rest of the population in a humorous tone."
+      },
+      "check": null,
+      "postTime": "2026-12-19T19:05:15.509Z"
+    },
+    "bsky:at://did:plc:47fzaypb7ahtgp3wxvc2ects/app.bsky.feed.post/3n526wsvb5s2k": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T23:29:42.932Z",
+      "storyItems": [
+        "21cd863ddd81",
+        "70bfb31a555b",
+        "8be58afa44ec",
+        "ba48f709aac2",
+        "c6f70f2b387e",
+        "32dfcf0826ff"
+      ],
+      "storyTitle": "Mobilisation du samedi 19 décembre : la justice confirme l'interdiction du parcours entre République et Nation à Paris",
+      "political": true,
+      "lean": {
+        "score": -0.6,
+        "rationale_fr": "Dénonce l'interdiction des manifestations et la fin des libertés ; position de gauche contestataire.",
+        "rationale_en": "Denounces the protest bans and the end of freedoms; a dissenting left-wing position."
+      },
+      "populism": {
+        "score": 0.5,
+        "markers": [
+          "delegitimation",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Qualifie le pouvoir de régime fasciste, outrance émotionnelle sans argument étayé.",
+        "rationale_en": "Labels the government a fascist regime, an emotional exaggeration without supporting argument."
+      },
+      "check": null,
+      "postTime": "2026-12-19T18:59:31.964Z"
+    },
+    "bsky:at://did:plc:i27lvonqvridxzfgstsqw6p2/app.bsky.feed.post/3n526sndqa22v": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T23:29:42.932Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message de remerciement et de promotion d'un événement local, sans contenu idéologique.",
+        "rationale_en": "Thank-you and local event promotion message with no ideological content."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Ton enthousiaste, sans rhétorique populiste notable.",
+        "rationale_en": "Enthusiastic tone with no notable populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-19T18:57:11.925Z"
     }
   },
   "failures": {
