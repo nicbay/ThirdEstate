@@ -272,30 +272,6 @@
       },
       "postTime": "2026-12-05T07:00:31.000Z"
     },
-    "yt:8jaGUL9Qo6s": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-05T13:44:53.271Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.5,
-        "rationale_fr": "Critique de la difficulté d'accès à la propriété et défense des Français face au discours sur l'emploi ; positionnement de droite nationaliste sur la question sociale.",
-        "rationale_en": "Criticizes difficulty of home ownership and defends French workers; nationalist-right positioning on social issues."
-      },
-      "populism": {
-        "score": 0.5,
-        "markers": [
-          "peuple_homogene",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Parle au nom des « Français » comme bloc et s'appuie sur l'indignation face au coût du logement.",
-        "rationale_en": "Speaks for 'the French' as a single bloc and relies on indignation over housing costs."
-      },
-      "check": null,
-      "postTime": "2026-12-05T03:00:33.000Z"
-    },
     "yt:VURb3fGa3V8": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -1312,27 +1288,6 @@
       },
       "check": null,
       "postTime": "2026-12-06T15:06:12.004Z"
-    },
-    "yt:4cmbgId4LwE": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-07T03:47:47.234Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.8,
-        "rationale_fr": "Le message lie le droit de rester au fait de travailler et de détenir un titre de séjour, sur fond de débat sur l'immigration, positions de droite nationaliste.",
-        "rationale_en": "The message ties the right to stay to holding a residence permit and working, in a debate on immigration, a nationalist right-wing position."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [],
-        "rationale_fr": "Formule tranchée (« Les choses sont très claires ») sans rhétorique anti-élites ni appel au peuple ; faible niveau de simplisme.",
-        "rationale_en": "Categorical phrasing (\"Les choses sont très claires\") without anti-elite or people-versus-elites rhetoric; mild simplism at most."
-      },
-      "check": null,
-      "postTime": "2026-12-05T01:00:01.000Z"
     },
     "bsky:at://did:plc:zvgnnx7oncrqqqlwmhqiccpv/app.bsky.feed.post/3n4barehqd22v": {
       "model": "claude-haiku-5-5",
@@ -19123,6 +19078,29 @@
       },
       "check": null,
       "postTime": "2026-12-16T08:41:26.105Z"
+    },
+    "bsky:at://did:plc:7qlw6gig76xhkjjkxl35xpxe/app.bsky.feed.post/3n4sd2ho6ts2p": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-19T05:43:05.045Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Critique des coupes budgétaires régionales et défense de l'économie sociale et solidaire, orientation sociale-démocrate ou de gauche.",
+        "rationale_en": "Criticizes regional budget cuts and defends the social and solidarity economy, a left-leaning, social-democratic position."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Ton polémique (surnom moqueur, « Stupide ») et appel à se mobiliser, sans rhétorique populiste structurée.",
+        "rationale_en": "Polemical tone (mocking nickname, \"Stupide\") and call to mobilize, without structured populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-16T15:51:51.467Z"
     }
   },
   "failures": {
