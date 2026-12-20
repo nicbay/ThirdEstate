@@ -154,7 +154,7 @@ function tableHtml(g: Ledger) {
   const wk = g.span === "week", span = wk ? L("7 j", "7 days") : L("24 h", "24h");
   const d = (v: number | null | undefined) => v == null ? `<small class="flat"></small>` : `<small class="${moved(v) ? (v > 0 ? "up" : "down") : "flat"}">${moved(v) ? `${v > 0 ? "▲" : "▼"} ${dec(Math.abs(v))}` : "="}</small>`;
   return `<table class="lg-table">
-    <caption><span>${L("Sondages et marchés de prédiction", "Polls and prediction markets")}</span><a class="ed-wk-go" href="#trend">${L("Tous les sondages", "Every poll")} ↓</a></caption>
+    <caption><span>${L("Sondages et marchés de prédiction", "Polls and prediction markets")}</span><a class="ed-wk-go" href="#/sondages">${L("Tous les sondages", "Every poll")} →</a></caption>
     <thead><tr><th scope="col">${L("Candidat", "Candidate")}</th><th scope="col">${L("Sondages", "Polls")}, ${span}</th><th scope="col">${L("Chance de victoire", "Chance to win")}, ${span}</th></tr></thead>
     <tbody>${g.table.map((r) => `<tr><th scope="row"><i style="background:${esc(meta(r.name).color)}" aria-hidden="true"></i>${sur(r.name)}</th><td>${r.polls == null ? "–" : pct(r.polls)}${d(wk ? r.polls7 : r.polls1)}</td><td>${r.market == null ? "–" : pct(r.market)}${d(wk ? r.d7 : r.d1)}</td></tr>`).join("")}</tbody>
   </table>
@@ -340,8 +340,6 @@ export async function mountEdition(box: HTMLElement) {
     box.innerHTML = render(e, idx);
     paintArms(box);
     box.querySelectorAll<HTMLButtonElement>(".ed-go").forEach((b) => b.addEventListener("click", () => void show(b.dataset.d!)));
-    // "every poll" leads to the polls chart below (an in-page scroll, not a route change)
-    box.querySelector(".ed-wk-go")?.addEventListener("click", (ev) => { ev.preventDefault(); document.getElementById("trend")?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }); });
     animate(box);
   };
   box.addEventListener("keydown", (ev) => {
@@ -354,4 +352,26 @@ export async function mountEdition(box: HTMLElement) {
     if (await get(idx[i].date)) { await show(idx[i].date); return; }
   }
   box.remove();
+}
+
+/** The note of the day's headline beside the homepage scoreboard: the latest edition's date and headline, the first
+ *  paragraph of our analysis, and the way down to the whole note. Same files as mountEdition (read once). */
+export async function mountEditionTeaser(box: HTMLElement) {
+  const idx = await fetchJson<{ date: string; head: T }[]>("/data/daily/editions/index.json").catch(() => null);
+  const last = idx?.at(-1);
+  if (!last || !document.body.contains(box)) { box.remove(); return; }
+  const e = await fetchJson<Edition>(`/data/daily/editions/${last.date}.json`).catch(() => null);
+  if (!document.body.contains(box)) return;
+  const head = e?.insight?.head ?? e?.head ?? last.head;
+  const g = e?.ledger;
+  const first = g?.brief?.length
+    ? g.brief.slice(0, 2).map((b) => `<b>${esc(L(b.lead.fr, b.lead.en))}</b> ${esc(L(b.fr, b.en))}`).join(" ")
+    : g?.take ? esc(L(g.take.fr, g.take.en).split(/\n{2,}/)[0] ?? "") : "";
+  const day = new Date(last.date).toLocaleDateString(L("fr-FR", "en-GB"), { weekday: "long", day: "numeric", month: "long" });
+  box.removeAttribute("aria-busy");
+  box.innerHTML = `<p class="hday-teaser-k"><b>${g?.span === "week" ? L("La note de la semaine", "Note of the week") : L("La note du jour", "Note of the day")}</b><span>${esc(day)}</span></p>
+    <h2 id="hday-teaser-h">${esc(L(head.fr, head.en))}</h2>
+    ${first ? `<p class="hday-teaser-text">${figures(first)}</p>` : ""}
+    <a class="hday-teaser-go" href="#edition" data-go="edition" data-cta="note">${L("Lire la note du jour", "Read the note of the day")} <span aria-hidden="true">↓</span></a>`;
+  box.querySelector(".hday-teaser-go")?.addEventListener("click", (ev) => ev.preventDefault());
 }

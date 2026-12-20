@@ -1,6 +1,7 @@
-// Homepage parts. heroHead(): what the site is and where to start, drawn at once with no data to wait for (the
-// headline, two doors, and beside them the reader's town: its pixel town under its own sky, its MP, or the call to
-// claim it), then four doors into the rest of the site. heroWidgets(): the parts that need maps and lists, loaded
+// Homepage parts. heroHead(): drawn at once with no data to wait for: a full-width band under the menu, the
+// reader's town drawn under its own sky (a village of France until they claim one) with the countdown and the
+// headline in the sky, and their town and MP (or the call to claim it) on the right; under it the scoreboard beside
+// the note of the day's headline, then three doors into the rest of the site. heroWidgets(): the parts that need maps and lists, loaded
 // after the first screen is up: the readers' live map and a small shift map (how each district moved between the
 // last two legislative elections, with the national change at every election since 1848).
 import "../styles/hero-day.css";
@@ -39,9 +40,9 @@ const today = () => new Date().toISOString().slice(0, 10);
 
 /** The reader's town in the town card, under its drawing: its name and MP, or the call to claim one. */
 function mineHtml(home: Home | null, mp: MyMp | null) {
-  if (!home?.code) return `<h2 id="hday-town-title">${L("Qui vous représente, et comment il vote ?", "Who represents you, and how do they vote?")}</h2>
+  if (!home?.code) return `<p class="hday-town-k">${L("Votre député, vos élus, votre commune sous son ciel", "Your MP, your officials, your town under its own sky")}</p>
     <button type="button" class="hday-claim" data-me="claim" data-cta="town">${L("Revendiquer ma commune", "Claim my town")}<span aria-hidden="true">→</span></button>
-    <p class="hday-town-why">${L("Votre député et ses votes, vos élus locaux, et votre commune dessinée sous son ciel, heure par heure. Votre choix reste dans ce navigateur.", "Your MP and how they vote, your local officials, and your town drawn under its own sky, hour by hour. Your choice stays in this browser.")}</p>`;
+    <p class="hday-town-why">${L("Votre choix reste dans ce navigateur.", "Your choice stays in this browser.")}</p>`;
   const who = mp?.id
     ? `${L("Votre député", "Your MP")}${colon()}<a href="#/depute/${mp.id}" data-cta="my_mp">${esc(mp.name ?? "")} →</a>`
     : mp && (mp.n ?? 0) > 1
@@ -59,49 +60,54 @@ const NEXT: { href: string; cta: string; art: string; w: number; h: number; fr: 
   { href: "#/simulateur", cta: "second_round", art: urneUrl, w: 60, h: 64, fr: ["Votre second tour", "Le simulateur des reports de voix"], en: ["Your second round", "The vote transfer simulator"] },
 ];
 
-/** What the site is and where to start: no data needed, so it is on screen at once. The
- *  right half is the map of the day (lib/day-map.ts): where the candidates are travelling today and the day's known
- *  events, drawn once the agenda is in; the reader's town has its own line lower down (townLine). */
+/** "La course 2027, aujourd’hui", or seen from the reader's town once they have claimed one ("vue de Colmar",
+ *  "vue d’Arles", "vue du Havre", "vue des Ulis"). */
+export function bandTitle(home: Home | null) {
+  const n = home?.code ? home.commune?.trim() : "";
+  if (!n) return L("La course 2027, aujourd’hui", "The 2027 race, today");
+  const m = /^(Le|Les)\s+(.+)$/.exec(n);
+  const from = m ? `${m[1] === "Le" ? "du" : "des"} ${esc(m[2])}` : /^[AEIOUYÂÀÉÈÊÎÏÔÛ]/i.test(n) ? `d’${esc(n)}` : `de ${esc(n)}`;
+  return L(`La course 2027, vue ${from}`, `The 2027 race, from ${esc(n)}`);
+}
+
+/** The first screen, drawn at once: the town band (lib/town-strip.ts paints the drawing into #town-strip once the
+ *  page is up), then the scoreboard beside the note of the day's headline (filled by views/edition.ts
+ *  mountEditionTeaser), then the doors. */
 export function heroHead() {
   const daysToGo = Math.max(0, Math.round((Date.parse(ELECTION_DAY) - Date.parse(today())) / DAY));
-  return `<div class="hday-top">
-    <div class="hday-intro">
+  const home = getHome();
+  return `<section class="hday-band" aria-labelledby="hday-title">
+    <div class="town-strip" id="town-strip"></div>
+    <div class="hday-band-title">
       <p class="hday-count"><b>J-${daysToGo}</b><span>${L("avant le premier tour, le", "to the first round,")} <time datetime="${ELECTION_DAY}">${fmtDate(ELECTION_DAY)}</time></span></p>
-      <h1 id="hday-title">${L("La course 2027, aujourd’hui", "The 2027 race, today")}</h1>
+      <h1 id="hday-title">${bandTitle(home)}</h1>
+    </div>
+    <div class="hday-town">
+      <div class="hday-town-me" id="hday-me" aria-live="polite">${mineHtml(home, home?.code ? myMp(home.code) : null)}</div>
+      <div class="hday-find" hidden>${searchBox(L("Votre commune ou votre code postal", "Your town or postcode"))}</div>
+    </div>
+  </section>
+  <div class="hday-top">
+    <div class="hday-intro">
       ${boardHtml()}
       <nav class="hday-doors" aria-label="${L("Par où commencer", "Where to start")}">
         <a class="hday-quiz" href="#/quiz" data-cta="quiz">${L("De qui êtes-vous proche ? Le quiz · 3 min", "Who are you closest to? The quiz · 3 min")}</a><a class="hday-race" href="#/2027" data-cta="race">${L("Toute la course 2027", "The whole 2027 race")} <span aria-hidden="true">→</span></a>
       </nav>
       <p class="hday-trust"><a href="#/sources">${L("Sources publiques et méthode", "Public sources and method")}</a><span id="hday-fresh"></span></p>
     </div>
-    <figure class="hday-map" aria-labelledby="hday-map-k">
-      <figcaption class="hday-map-head"><span id="hday-map-k">${L("Où sont les candidats", "Where the candidates are")}</span><span class="hday-map-views" role="group" aria-label="${L("Période", "Period")}"><button type="button" data-view="today" aria-pressed="true">${L("Aujourd’hui", "Today")} <time datetime="${today()}">${new Date().toLocaleDateString(L("fr-FR", "en-GB"), { day: "numeric", month: "short", timeZone: "Europe/Paris" })}</time></button><button type="button" data-view="next" aria-pressed="false">${L("Prochains jours", "Next days")}</button></span></figcaption>
-      <div class="hday-map-stage"><canvas aria-hidden="true"></canvas></div>
-      <ol class="hday-map-list" aria-label="${L("Déplacements et rendez-vous du jour", "Today’s trips and events")}"><li class="hday-map-none">${L("Chargement de l’agenda…", "Loading the agenda…")}</li></ol>
-      <p class="hday-map-key"><span><i class="is-trip" aria-hidden="true"></i>${L("point : en déplacement", "dot: on a trip")}</span><span><i class="is-event" aria-hidden="true"></i>${L("carré jaune : rendez-vous connu", "yellow square: known event")}</span></p>
-    </figure>
+    <section class="box hday-teaser" id="hday-teaser" aria-labelledby="hday-teaser-h" aria-busy="true">
+      <p class="hday-teaser-k"><b>${L("La note du jour", "Note of the day")}</b><span></span></p>
+      <h2 id="hday-teaser-h" class="hday-wait">${L("Chargement de la note…", "Loading the note…")}</h2>
+    </section>
   </div>
   <nav class="hday-next" aria-label="${L("Ailleurs sur Third Estate", "Elsewhere on Third Estate")}">${NEXT.map((d) => `<a href="${d.href}" data-cta="${d.cta}"><span class="hday-next-art"><img src="${d.art}" alt="" width="${d.w}" height="${d.h}" decoding="async"/></span><span class="hday-next-text"><b>${L(d.fr[0], d.en[0])}</b><span>${L(d.fr[1], d.en[1])}</span></span></a>`).join("")}</nav>`;
 }
 
-/** The reader's town on its own line, full width above the note of the day: its pixel street under its own sky (a
- *  village of France until they claim one), and under it their town and MP, or the button that opens the search. */
-export function townLine() {
-  const home = getHome();
-  return `<section class="box hday-town" aria-labelledby="hday-town-title">
-    <div class="town-strip" id="town-strip"></div>
-    <div class="hday-town-body">
-      <p class="hday-town-k">${L("Votre commune, votre député", "Your town, your MP")}</p>
-      <div class="hday-town-me" id="hday-me" aria-live="polite">${mineHtml(home, home?.code ? myMp(home.code) : null)}</div>
-      <div class="hday-find" hidden>${searchBox(L("Votre commune ou votre code postal", "Your town or postcode"))}</div>
-    </div>
-  </section>`;
-}
-
 /** Wires the head: the claim button and the town search, the reader's MP (worked out once, then remembered),
- *  change / forget, and the count of clicks on the doors. */
+ *  change / forget (the band's headline follows the town), and the count of clicks on the doors. */
 export function startHead(root: HTMLElement) {
   const townBox = root.querySelector<HTMLElement>(".hday-town");
+  const title = root.querySelector<HTMLElement>("#hday-title");
   const me = root.querySelector<HTMLElement>("#hday-me");
   const find = root.querySelector<HTMLElement>(".hday-find");
   if (!townBox || !me || !find) return;
@@ -111,6 +117,7 @@ export function startHead(root: HTMLElement) {
     const home = getHome();
     find.hidden = true;
     me.innerHTML = mineHtml(home, home?.code ? myMp(home.code) : null);
+    if (title) title.innerHTML = bandTitle(home);
     if (home?.code && !myMp(home.code)) void resolveMyMp(home.code).then((mp) => { if (mp && document.body.contains(me) && getHome()?.code === home.code) me.innerHTML = mineHtml(home, mp); });
   };
   paint();

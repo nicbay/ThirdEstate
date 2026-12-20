@@ -1,0 +1,332 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homepage hero, round 2: the town back above the fold</title>
+<meta name="claude:search" content="An options page comparing four homepage hero designs for a French election data site, each shown as a desktop and a phone mockup in a dark pixel-art style. It lists what is wrong with the current first screen, ideas for the rest of the page and a recommendation. Similar to a design review or proposal board.">
+<!-- Open directly in Chrome (file://). Fonts are read from the repo by relative path; the board, the town drawings and the
+     article pictures in hero-v2/ are crops of www.thirdestate.fr and renders of the article JSON on 20 Dec 2026. -->
+<style>
+@font-face{font-family:Archivo;src:url(../../public/fonts/archivo-100-900-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Archivo;src:url(../../public/fonts/archivo-100-900-latin-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C4,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Mono";src:url(../../public/fonts/ibm-plex-mono-500-latin.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"IBM Plex Mono";src:url(../../public/fonts/ibm-plex-mono-600-latin.woff2) format("woff2");font-weight:600}
+@font-face{font-family:Silkscreen;src:url(../../public/fonts/silkscreen-400-latin.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Silkscreen;src:url(../../public/fonts/silkscreen-700-latin.woff2) format("woff2");font-weight:700}
+:root{
+  --paper:#fff;--panel:#f3f1ea;--ink:#0d0f1a;--ink-2:#474c56;--ink-3:#686d77;--rule:#e2dfd4;--rule-2:#cfcabb;--link:#3d23b8;
+  --up-text:#176f3c;--down-text:#b01f30;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;--text:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--pixel:"Silkscreen","IBM Plex Mono",monospace;
+  --bg:#f2f0e9;--night:#0b0d18;--night-2:#141728;--night-rule:#2a2f47;--night-rule-2:#3a3f5c;
+  --night-text-2:#c3c6d4;--night-text-3:#8f94ad;
+  --split-red:#ff5a6a;--split-blue:#5b8dff;--box-bar:linear-gradient(90deg,var(--split-red) 0 50%,var(--split-blue) 50% 100%);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--text)}
+img{image-rendering:pixelated;display:block}
+main{max-width:1240px;margin:0 auto;padding:48px 24px 96px}
+.k{font:400 12px/16px var(--pixel);text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);margin:0}
+h1.doc{font:850 44px/1.02 var(--display);font-stretch:78%;letter-spacing:-.015em;margin:8px 0 12px}
+.dek{margin:0 0 32px;max-width:780px;color:var(--ink-2);font-size:18px;line-height:28px}
+h2.sec{font:800 28px/32px var(--display);font-stretch:82%;margin:72px 0 8px;padding-top:24px;border-top:2px solid var(--ink);position:relative}
+h2.sec::before{content:"";position:absolute;top:-5px;left:0;width:8px;height:8px;background:var(--ink)}
+h2.sec small{font:500 18px var(--text);font-stretch:100%;color:var(--ink-3);margin-left:10px}
+.lede{margin:0 0 24px;max-width:840px;color:var(--ink-2)}
+.probs{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 0;padding:0;list-style:none;border:1px solid var(--rule-2);background:var(--paper)}
+.probs li{padding:16px 20px 18px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.probs li:nth-child(3n){border-right:0}.probs li:nth-child(n+4){border-bottom:0}
+.probs b{display:block;font:800 18px/1.2 var(--display);font-stretch:88%;margin-bottom:4px}
+.probs span{font-size:15px;line-height:22px;color:var(--ink-2)}
+.shot{margin:24px 0 0;border:2px solid var(--ink);max-width:760px}
+.shot img{width:100%;image-rendering:auto}
+.shot figcaption{font:600 13px/18px var(--mono);color:var(--ink-3);padding:8px 10px;background:var(--paper);border-top:1px solid var(--rule-2)}
+.dir{display:grid;grid-template-columns:auto auto;gap:32px;align-items:start;justify-content:start}
+.cap{font:600 13px/16px var(--mono);color:var(--ink-3);margin:0 0 10px}
+.cap b{color:var(--ink)}
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px;margin:26px 0 0;padding:0;list-style:none;border-top:2px solid var(--ink);max-width:1100px}
+.notes li{padding:14px 0;border-bottom:1px solid var(--rule-2);font-size:15px;line-height:22px;color:var(--ink-2)}
+.notes li b{display:block;color:var(--ink);font:800 16px/1.3 var(--display);font-stretch:90%;margin-bottom:2px}
+.verdict{margin-top:18px;padding:14px 16px;background:var(--paper);border:1px solid var(--rule-2);position:relative;font-size:15px;line-height:22px;max-width:1100px}
+.verdict::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:4px;background:var(--box-bar)}
+.verdict b{font:800 16px var(--display);font-stretch:90%}
+.reco{margin-top:20px;max-width:860px;font-size:18px;line-height:29px}
+.reco p{margin:0 0 14px}
+.pick{margin-top:32px;padding:24px;background:var(--paper);border:1px solid var(--rule-2);max-width:860px}
+.pick ol{margin:8px 0 0;padding-left:20px}
+
+/* ---------- frames: the desktop at 1000 × 720 shown at 62 %, the phone at 390 × 844 shown at 74 % ---------- */
+.desk{width:1000px;height:720px;zoom:.62;overflow:hidden;position:relative;background:var(--night);color:#fff;box-shadow:0 0 0 3px var(--ink),12px 12px 0 rgba(11,13,24,.18)}
+.phone{width:390px;height:844px;zoom:.74;overflow:hidden;position:relative;background:var(--night);color:#fff;box-shadow:0 0 0 3px var(--ink),10px 10px 0 rgba(11,13,24,.18)}
+.fold{position:absolute;left:0;right:0;border-top:2px dashed #ffd84a;z-index:5}
+.fold span{position:absolute;right:8px;top:-22px;font:600 13px var(--mono);color:#ffd84a;background:var(--night);padding:0 6px}
+.mast{height:60px;display:flex;align-items:center;gap:26px;padding:0 16px;border-bottom:1px solid var(--night-rule);font:700 15px var(--text)}
+.mast .wm{font:700 19px var(--pixel);letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.mast .wm i{width:26px;height:22px;background:#e23b3b;clip-path:polygon(0 0,30% 30%,70% 30%,100% 0,100% 60%,50% 100%,0 60%)}
+.mast .wm em{font-style:normal;font-weight:400;color:var(--night-text-2)}
+.mast .nav{display:flex;gap:22px;color:#fff}
+.mast .ic{margin-left:auto;display:flex;gap:8px}.mast .ic i{width:34px;height:34px;border:1px solid var(--night-rule-2)}
+.phone .mast{height:54px;gap:10px}.phone .mast .ic i{width:30px;height:30px}
+.wrap{padding:22px 16px 0}
+.count{display:flex;align-items:center;gap:10px;font:400 15px var(--text);color:var(--night-text-2)}
+.count b{font:700 12px var(--pixel);background:#fff;color:var(--ink);padding:3px 7px}
+.h1{font:850 46px/1.02 var(--display);font-stretch:80%;letter-spacing:-.015em;margin:10px 0 18px}
+.phone .h1{font-size:36px;margin:8px 0 14px}
+.board{width:480px;border:0}
+.phone .board{width:358px}
+.doors{display:flex;align-items:center;gap:22px;margin-top:16px;font:700 16px var(--text)}
+.doors .q{background:#fff;color:var(--ink);padding:13px 18px}
+.doors .r{text-decoration:underline;text-underline-offset:4px}
+.cols{display:grid;grid-template-columns:480px 1fr;gap:40px;align-items:start}
+.lab{font:500 12px/16px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--night-text-3);margin:0 0 6px}
+
+/* the town card (as on the site under "Vous et vos élus") */
+.town{border:1px solid var(--night-rule);background:var(--night-2);position:relative}
+.town::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:4px;background:var(--box-bar)}
+.town .strip{width:100%;height:auto}
+.town .crop{height:118px;overflow:hidden;position:relative}
+.town .crop img{position:absolute;left:50%;bottom:0;width:auto;height:150px;transform:translateX(-50%)}
+.town .sky{position:absolute;left:12px;top:8px;font:500 11px/14px var(--mono);color:var(--night-text-2);z-index:1}
+.town .body{padding:12px 16px 18px;border-top:1px solid var(--night-rule)}
+.town h3{font:800 20px/1.2 var(--display);font-stretch:88%;margin:2px 0 6px}
+.town p{margin:0;font-size:14px;line-height:20px;color:var(--night-text-2)}
+.town .row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.town .btn{background:#fff;color:var(--ink);font:800 16px var(--display);font-stretch:90%;padding:11px 16px;white-space:nowrap}
+.town .tools{font-size:13px;color:var(--night-text-2);margin-top:6px}
+.town .tools u{text-underline-offset:3px}
+.town .mp b{color:#fff}
+.town .stat{display:flex;gap:18px;margin-top:8px}
+.town .stat span{font:500 12px/16px var(--mono);color:var(--night-text-3)}
+.town .stat b{display:block;font:800 20px var(--display);color:#fff}
+
+/* the note of the day (white card, as on the site) */
+.note{background:var(--paper);color:var(--ink);padding:16px 18px 18px;position:relative}
+.note::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--box-bar)}
+.note .ek{font:700 11px var(--pixel);letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;color:var(--ink-3)}
+.note .ek b{color:var(--ink)}
+.note h3{font:850 22px/1.15 var(--display);font-stretch:84%;margin:8px 0 8px}
+.note p{margin:0 0 8px;font-size:14px;line-height:21px;color:var(--ink-2)}
+.note .more{font:700 14px var(--text);color:var(--link);text-decoration:underline}
+
+/* articles and fact-check rows */
+.arts{display:grid;gap:10px}
+.art{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:start;border-top:1px solid var(--night-rule);padding-top:10px}
+.art img{width:128px;height:72px}
+.art b{font:800 16px/1.2 var(--display);font-stretch:88%;display:block}
+.art span{font:500 11px var(--mono);color:var(--night-text-3)}
+.vf{border:1px solid var(--night-rule);padding:12px 14px;margin-top:12px}
+.vf .bar{display:flex;height:10px;margin:8px 0 6px}
+.vf .bar i{display:block;height:100%}
+.vf p{margin:0;font-size:13px;line-height:19px;color:var(--night-text-2)}
+.vf b{color:#fff}
+
+/* the map of the day, as it is now (for D) */
+.map{border-top:1px solid var(--night-rule);padding-top:10px}
+.map .fr{height:200px;display:grid;place-items:center;color:var(--night-text-3);font:500 13px var(--mono);background:repeating-linear-gradient(0deg,transparent 0 6px,rgba(91,141,255,.06) 6px 7px)}
+
+/* B: the town band at the top */
+.band{position:relative;height:250px;overflow:hidden;border-bottom:1px solid var(--night-rule)}
+.band img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:250px;width:auto}
+.band .over{position:absolute;left:24px;top:18px;right:24px;display:flex;justify-content:space-between;align-items:flex-start}
+.band .over .h1{margin:8px 0 0;text-shadow:0 2px 0 var(--night)}
+.band .claim{background:#fff;color:var(--ink);font:800 16px var(--display);font-stretch:90%;padding:11px 16px}
+.band .who{font-size:14px;color:var(--night-text-2);background:rgba(11,13,24,.8);padding:8px 12px;text-align:right}
+.band .who b{color:#fff;font-size:18px;display:block}
+.phone .band{height:200px}.phone .band img{height:170px}
+.phone .band .over{left:14px;right:14px;top:12px;display:block}
+
+/* small mocks for the rest of the page */
+.ideas{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:20px;max-width:1140px}
+.idea{background:var(--paper);border:1px solid var(--rule-2);padding:18px 20px 20px}
+.idea h3{font:800 20px/1.2 var(--display);font-stretch:86%;margin:4px 0 6px}
+.idea p{margin:0 0 10px;font-size:15px;line-height:22px;color:var(--ink-2)}
+.idea .mini{background:var(--night);color:#fff;padding:14px;margin-top:10px}
+</style></head><body><main>
+
+<p class="k">Third Estate · homepage · 20 December 2026</p>
+<h1 class="doc">The hero, round 2: your town back above the fold</h1>
+<p class="dek">The scoreboard (picked on 14 December) stays. The question is what goes in the other half of the first screen, now that the map of the day is mostly empty. Below: what's wrong today, four directions as desktop and phone mockups, ideas for the rest of the page, then my pick. The yellow dashed line in each frame is the bottom of the first screen.</p>
+
+<h2 class="sec">What's wrong today</h2>
+<ul class="probs">
+  <li><b>The map is empty most days</b><span>It isn't broken in the code: the morning agenda is. 18, 19 and 20 Dec: 0 trips, 0 events. 15 to 17 Dec: 1 or 2 items a day. On desktop it takes half the first screen to show an empty France.</span></li>
+  <li><b>"Claim my town" is buried</b><span>It's the very last block of the dark hero, under the poll chart, the quiz, the day's updates and the note of the day: about five screens down on desktop.</span></li>
+  <li><b>The town drawing is slow to appear</b><span>After you claim a town, the drawing takes about 8 seconds and the box stays empty meanwhile (checked with Colmar). The "village of France" should stay up until yours is ready.</span></li>
+  <li><b>The poll chart repeats the board</b><span>The big poll chart right under the hero shows the same average as the board's "Sondages" tab, so the note of the day is pushed further down.</span></li>
+  <li><b>Articles and fact-checks aren't on the homepage</b><span>Eighteen articles with their own pixel pictures, 39 checked appearances: the homepage only has a small text link to the articles.</span></li>
+  <li><b>Phones see only the board</b><span>On a phone the first screen is the countdown, the headline and the board. That's fine, but the town should come right after, not five screens later.</span></li>
+</ul>
+<figure class="shot"><img src="hero-v2/today-desktop.png" alt=""><figcaption>Today on desktop, 20 Dec: the board on the left, the empty map of the day on the right.</figcaption></figure>
+
+<!-- ============ A ============ -->
+<h2 class="sec">A. Ma commune, puis la note <small>the town on top of the note of the day, in place of the map</small></h2>
+<p class="lede">Exactly what you described. The right half of the first screen becomes a stack: the town card (the drawing, plus the claim button or your town and MP), then the note of the day's headline as a link to it. The map leaves the hero. It moves to the campaign calendar, and comes back on the homepage only on days with at least three trips or events.</p>
+<div class="dir">
+  <div><p class="cap"><b>Desktop</b> · before claiming</p>
+    <div class="desk">
+      <div class="mast"><span class="wm"><i></i>THIRD <em>ESTATE</em></span><span class="nav"><span>Présidentielle 2027</span><span>Ma commune</span><span>Les élus</span><span>Résultats et histoire</span></span><span class="ic"><i></i><i></i><i></i></span></div>
+      <div class="wrap"><div class="cols">
+        <div><p class="count"><b>J-119</b>avant le premier tour, le 18 avr. 2027</p><div class="h1">La course 2027, aujourd’hui</div><img class="board" src="hero-v2/board.png" alt=""></div>
+        <div style="padding-top:4px">
+          <p class="lab">Votre commune, votre député</p>
+          <div class="town"><div class="crop"><span class="sky">Un village de France, en attendant le vôtre</span><img src="hero-v2/town-strip.png" alt=""></div>
+            <div class="body"><h3>Qui vous représente, et comment il vote ?</h3><p>Votre député et ses votes, vos élus locaux, et votre commune dessinée sous son ciel. Votre choix reste dans ce navigateur.</p>
+            <div class="row" style="margin-top:12px"><span class="btn">Revendiquer ma commune →</span></div></div></div>
+          <p class="lab" style="margin-top:20px">La note du jour · 19 déc.</p>
+          <div class="note"><h3>Lisnard gagne 1,9 pt dans les sondages sur sept jours, mais recule sur Kalshi</h3><p>Le fait du jour : la Cour de cassation ne transmet pas les QPC de Marine Le Pen ; le pourvoi sera examiné le 4 mars.</p><span class="more">Lire la note du jour ↓</span></div>
+        </div>
+      </div></div>
+      <div class="fold" style="top:704px"><span>first screen (1009 × 768)</span></div>
+    </div></div>
+  <div><p class="cap"><b>Phone</b> · after claiming Colmar</p>
+    <div class="phone">
+      <div class="mast"><span class="wm"><i></i>THIRD <em>ESTATE</em></span><span class="ic"><i></i><i></i></span></div>
+      <div class="wrap"><p class="count"><b>J-119</b>avant le 1er tour</p><div class="h1">La course 2027, aujourd’hui</div>
+        <img class="board" src="hero-v2/board.png" alt="" style="height:300px;object-fit:cover;object-position:top">
+        <div class="town" style="margin-top:16px"><div class="crop" style="height:96px"><span class="sky">Mulhouse, près de chez vous : dégagé, 6 °C</span><img src="hero-v2/town-colmar.png" alt="" style="height:124px"></div>
+          <div class="body"><h3>Colmar</h3><p class="mp">Votre députée : <b>Brigitte Klinkert</b> (EPR)</p>
+          <div class="stat"><span><b>97 %</b>vote avec son groupe</span><span><b>24 %</b>des scrutins</span></div>
+          <p class="tools">Toute la commune → · Changer · Oublier</p></div></div>
+        <div class="note" style="margin-top:14px"><p class="ek"><b>La note du jour</b><span>19 déc.</span></p><h3>Lisnard gagne 1,9 pt dans les sondages, mais recule sur Kalshi</h3></div>
+      </div>
+      <div class="fold" style="top:844px"><span>first screen</span></div>
+    </div></div>
+</div>
+<ul class="notes">
+  <li><b>What moves</b>The town line comes up from the bottom of the hero to the right half. The map goes to <code>#/2027/calendrier</code> and is shown in the hero only when the agenda has 3 or more items that day. The note of the day stays where it is; this is a headline that jumps to it.</li>
+  <li><b>Once claimed</b>The card shows your town drawn under its sky, your MP and two figures from <code>an/loyalty.json</code> (votes with their group, share of votes taken part in), and the change and forget links. Brigitte Klinkert's real figures are used here.</li>
+  <li><b>Phones</b>The board stays first, then the town, then the note's headline. The claim button is about 1.2 screens down instead of 5.</li>
+  <li><b>Effort</b>Small: <code>heroHead()</code> swaps the map figure for <code>townLine()</code> plus a note teaser; the town line under the note goes. One deploy.</li>
+</ul>
+<p class="verdict"><b>Verdict:</b> the most direct answer to "the map doesn't work, bring the town back". It keeps the look you chose and only swaps what's in the right half. The town drawing gets the first screen it was made for.</p>
+
+<!-- ============ B ============ -->
+<h2 class="sec">B. La commune en bandeau <small>your town as the top of the page</small></h2>
+<p class="lede">The town drawing spans the full width right under the menu, with the countdown and the headline set in its night sky. Until you claim a town, it's the village of France with the claim button in the sky. After that, it's your town every visit, with your MP on the right. The board and the note of the day sit side by side under it.</p>
+<div class="dir">
+  <div><p class="cap"><b>Desktop</b> · after claiming Colmar</p>
+    <div class="desk">
+      <div class="mast"><span class="wm"><i></i>THIRD <em>ESTATE</em></span><span class="nav"><span>Présidentielle 2027</span><span>Ma commune</span><span>Les élus</span><span>Résultats et histoire</span></span><span class="ic"><i></i><i></i><i></i></span></div>
+      <div class="band" style="height:270px"><img src="hero-v2/town-colmar.png" alt="" style="height:300px;bottom:-30px">
+        <div class="over"><div><p class="count"><b>J-119</b>avant le premier tour, le 18 avr. 2027</p><div class="h1" style="font-size:40px;white-space:nowrap">La course 2027, vue de Colmar</div></div>
+        <div class="who"><b>Colmar</b>Votre députée : Brigitte Klinkert →<br>Changer · Oublier</div></div></div>
+      <div class="wrap"><div class="cols">
+        <img class="board" src="hero-v2/board.png" alt="">
+        <div class="note"><p class="ek"><b>La note du jour</b><span>19 déc.</span></p><h3>Lisnard gagne 1,9 pt dans les sondages sur sept jours, mais recule sur Kalshi</h3><p>Le fait du jour : la Cour de cassation ne transmet pas les QPC de Marine Le Pen ; le pourvoi sera examiné le 4 mars.</p><p>Cazeneuve soutient Glucksmann ; Mélenchon en Guadeloupe.</p><span class="more">Lire la note du jour ↓</span></div>
+      </div></div>
+      <div class="fold" style="top:704px"><span>first screen</span></div>
+    </div></div>
+  <div><p class="cap"><b>Phone</b> · before claiming</p>
+    <div class="phone">
+      <div class="mast"><span class="wm"><i></i>THIRD <em>ESTATE</em></span><span class="ic"><i></i><i></i></span></div>
+      <div class="band"><img src="hero-v2/town-strip.png" alt="">
+        <div class="over"><p class="count"><b>J-119</b>avant le 1er tour</p><div class="h1" style="font-size:28px">La course 2027, aujourd’hui</div></div></div>
+      <div class="wrap" style="padding-top:12px"><div class="town" style="border-top:0"><div class="body" style="border:0;padding-top:4px"><div class="row"><p style="font-size:13px">Votre député, vos élus, votre commune sous son ciel</p><span class="btn" style="font-size:14px;padding:9px 12px">Ma commune →</span></div></div></div>
+        <img class="board" src="hero-v2/board.png" alt="" style="margin-top:14px">
+      </div>
+      <div class="fold" style="top:844px"><span>first screen</span></div>
+    </div></div>
+</div>
+<ul class="notes">
+  <li><b>What it says</b>The site is local first: everyone gets their own front page. The headline can follow the town ("vue de Colmar") once claimed.</li>
+  <li><b>Cost</b>The drawing becomes the first thing on the page, so it has to be fast: the village of France would be prerendered as a still PNG, and your town swaps in when ready. Today it takes about 8 seconds.</li>
+  <li><b>Risk</b>It pushes the board down by about 250 px, so on phones the board starts mid-screen. Hero taps on the board (the 34% baseline) may drop.</li>
+  <li><b>Effort</b>Medium: a new band layout, a prerendered fallback image, a headline that changes with the town.</li>
+</ul>
+<p class="verdict"><b>Verdict:</b> the most striking and the most "Third Estate" option. But it trades the board's place for identity, and the board was the pick a week ago.</p>
+
+<!-- ============ C ============ -->
+<h2 class="sec">C. Le fil de la semaine <small>articles and fact-checks in the right half, the town right under</small></h2>
+<p class="lede">The right half shows what the newsroom made this week: the three latest articles with their pixel pictures, and the latest fact-check's verdicts as a bar. The town card moves to just under the first screen, above the note of the day.</p>
+<div class="dir">
+  <div><p class="cap"><b>Desktop</b></p>
+    <div class="desk">
+      <div class="mast"><span class="wm"><i></i>THIRD <em>ESTATE</em></span><span class="nav"><span>Présidentielle 2027</span><span>Ma commune</span><span>Les élus</span><span>Résultats et histoire</span></span><span class="ic"><i></i><i></i><i></i></span></div>
+      <div class="wrap"><div class="cols">
+        <div><p class="count"><b>J-119</b>avant le premier tour, le 18 avr. 2027</p><div class="h1">La course 2027, aujourd’hui</div><img class="board" src="hero-v2/board.png" alt=""></div>
+        <div><p class="lab">Cette semaine</p>
+          <div class="arts">
+            <div class="art"><img src="hero-v2/art-presidentiel.png" alt=""><div><b>Présidentielle 2027 avant Noël : le RN en tête, son image recule</b><span>20 DÉC. · ARTICLE</span></div></div>
+            <div class="art"><img src="hero-v2/art-marine-le-pe.png" alt=""><div><b>Marine Le Pen : la Cour de cassation ne transmet pas ses QPC</b><span>20 DÉC. · ARTICLE</span></div></div>
+            <div class="art"><img src="hero-v2/art-melenchon-gu.png" alt=""><div><b>Mélenchon en Guadeloupe : un plan eau à 2,3 milliards</b><span>20 DÉC. · ARTICLE</span></div></div>
+          </div>
+          <div class="vf"><p class="lab" style="margin:0">Vérifié · Glucksmann, Le Grand Continent, 18 déc.</p>
+            <div class="bar"><i style="width:27%;background:#2fae64"></i><i style="width:40%;background:#9ccf6a"></i><i style="width:13%;background:#8f94ad"></i><i style="width:20%;background:#5b8dff"></i></div>
+            <p><b>15 affirmations</b> : 4 vraies, 6 plutôt vraies, 2 invérifiables, 3 propositions. <u>Voir le détail →</u></p></div>
+        </div>
+      </div></div>
+      <div class="fold" style="top:704px"><span>first screen</span></div>
+    </div></div>
+  <div><p class="cap"><b>Phone</b></p>
+    <div class="phone">
+      <div class="mast"><span class="wm"><i></i>THIRD <em>ESTATE</em></span><span class="ic"><i></i><i></i></span></div>
+      <div class="wrap"><p class="count"><b>J-119</b>avant le 1er tour</p><div class="h1">La course 2027, aujourd’hui</div>
+        <img class="board" src="hero-v2/board.png" alt="" style="height:300px;object-fit:cover;object-position:top">
+        <p class="lab" style="margin-top:16px">Cette semaine</p>
+        <div class="arts"><div class="art" style="grid-template-columns:96px 1fr"><img src="hero-v2/art-presidentiel.png" alt="" style="width:96px;height:54px"><div><b style="font-size:15px">Présidentielle 2027 avant Noël : le RN en tête, son image recule</b></div></div>
+        <div class="art" style="grid-template-columns:96px 1fr"><img src="hero-v2/art-marine-le-pe.png" alt="" style="width:96px;height:54px"><div><b style="font-size:15px">Le Pen : la Cour de cassation ne transmet pas ses QPC</b></div></div></div>
+        <div class="town" style="margin-top:14px"><div class="crop" style="height:90px"><img src="hero-v2/town-strip.png" alt="" style="height:120px"></div><div class="body"><div class="row"><h3 style="font-size:17px">Qui vous représente ?</h3><span class="btn" style="font-size:14px;padding:9px 12px">Ma commune →</span></div></div></div>
+      </div>
+      <div class="fold" style="top:844px"><span>first screen</span></div>
+    </div></div>
+</div>
+<ul class="notes">
+  <li><b>Why</b>The articles and fact-checks are the newest and most original work on the site, and nothing on the homepage points to them. Each article has a picture, so the right half is never empty, even on a quiet Sunday.</li>
+  <li><b>The town</b>It sits right under the first screen on desktop, above the note of the day: close, but not above the fold.</li>
+  <li><b>Data</b>Reads <code>articles/index.json</code> and <code>verifications/index.json</code>, already loaded live from GitHub. No new files, no extra builds.</li>
+  <li><b>Effort</b>Small to medium: an articles list and a verdict bar, both reusing existing parts.</li>
+</ul>
+<p class="verdict"><b>Verdict:</b> the strongest for showing what the site makes and for return visits. It doesn't put the town above the fold, which is what you asked for.</p>
+
+<!-- ============ D ============ -->
+<h2 class="sec">D. Garder la carte, quand elle a quelque chose à montrer <small>the smallest change</small></h2>
+<p class="lede">Keep the hero as it is, but the map only shows on days with at least three trips or events (or upcoming ones). On other days the right half falls back to the town card. Separately, the town line moves from the bottom of the hero to just above the note of the day.</p>
+<div class="dir">
+  <div><p class="cap"><b>Desktop</b> · a quiet day (today)</p>
+    <div class="desk">
+      <div class="mast"><span class="wm"><i></i>THIRD <em>ESTATE</em></span><span class="nav"><span>Présidentielle 2027</span><span>Ma commune</span><span>Les élus</span><span>Résultats et histoire</span></span><span class="ic"><i></i><i></i><i></i></span></div>
+      <div class="wrap"><div class="cols">
+        <div><p class="count"><b>J-119</b>avant le premier tour, le 18 avr. 2027</p><div class="h1">La course 2027, aujourd’hui</div><img class="board" src="hero-v2/board.png" alt=""></div>
+        <div><p class="lab">Votre commune, votre député</p>
+          <div class="town"><img class="strip" src="hero-v2/town-strip.png" alt=""><div class="body"><h3>Qui vous représente, et comment il vote ?</h3><p>Votre député et ses votes, vos élus locaux, et votre commune dessinée sous son ciel.</p><div class="row" style="margin-top:12px"><span class="btn">Revendiquer ma commune →</span></div></div></div>
+          <div class="map" style="margin-top:18px"><p class="lab">Où sont les candidats · prochains jours</p><div class="fr" style="height:120px">la carte revient les jours chargés (3 rendez-vous ou plus)</div></div>
+        </div>
+      </div></div>
+      <div class="fold" style="top:704px"><span>first screen</span></div>
+    </div></div>
+  <div><p class="cap"><b>Phone</b></p>
+    <div class="phone">
+      <div class="mast"><span class="wm"><i></i>THIRD <em>ESTATE</em></span><span class="ic"><i></i><i></i></span></div>
+      <div class="wrap"><p class="count"><b>J-119</b>avant le 1er tour</p><div class="h1">La course 2027, aujourd’hui</div>
+        <img class="board" src="hero-v2/board.png" alt="">
+        <div class="town" style="margin-top:16px"><img class="strip" src="hero-v2/town-strip.png" alt=""></div>
+      </div>
+      <div class="fold" style="top:844px"><span>first screen</span></div>
+    </div></div>
+</div>
+<ul class="notes">
+  <li><b>What changes</b>One rule in <code>day-map.ts</code> (fewer than 3 items: hand over to the town card), and the town line moves above the note.</li>
+  <li><b>What doesn't</b>The map keeps its place on busy days. That depends on the morning research finding trips, and it found almost none this week.</li>
+  <li><b>Effort</b>The smallest of the four. One deploy.</li>
+  <li><b>Risk</b>The hero changes from one day to the next, which can feel unpredictable, and the map stays a half-screen promise that's often empty.</li>
+</ul>
+<p class="verdict"><b>Verdict:</b> safe, but it keeps the thing that's failing. Only worth it if you want to give the agenda research another try.</p>
+
+<!-- ============ the rest ============ -->
+<h2 class="sec">The rest of the homepage <small>ideas to take with any of the four</small></h2>
+<div class="ideas">
+  <div class="idea"><p class="k">1 · faster</p><h3>The town drawing appears at once</h3><p>Keep the village of France on screen while your town loads, and start loading the art as soon as the search opens, not after you pick. Today: about 8 seconds of empty box after claiming.</p></div>
+  <div class="idea"><p class="k">2 · shorter</p><h3>The note of the day goes up</h3><p>The big poll chart under the hero repeats the board's "Sondages" tab. Show it as a small line inside that tab instead, and the note of the day starts one screen higher.</p></div>
+  <div class="idea"><p class="k">3 · new</p><h3>"Cette semaine" row</h3><p>The three latest articles with their pixel pictures, between the note and "Vous et vos élus" (if C isn't chosen). Live from <code>articles/index.json</code>, no build needed.</p>
+    <div class="mini"><div class="arts"><div class="art" style="grid-template-columns:96px 1fr;border:0;padding:0"><img src="hero-v2/art-melenchon-gu.png" alt="" style="width:96px;height:54px"><div><b style="font-size:14px">Mélenchon en Guadeloupe : un plan eau à 2,3 milliards</b><span>20 DÉC.</span></div></div></div></div></div>
+  <div class="idea"><p class="k">4 · new</p><h3>"Vérifié" card</h3><p>The latest checked appearance as a verdict bar (vrai / plutôt vrai / trompeur / faux…) with a link to the claims. Only reviewed ones, once you've reviewed the three from today.</p>
+    <div class="mini"><div class="bar" style="display:flex;height:10px"><i style="display:block;width:33%;background:#2fae64"></i><i style="display:block;width:20%;background:#9ccf6a"></i><i style="display:block;width:7%;background:#e0a030"></i><i style="display:block;width:7%;background:#e23b3b"></i><i style="display:block;width:13%;background:#8f94ad"></i><i style="display:block;width:20%;background:#5b8dff"></i></div><p style="margin:6px 0 0;font-size:13px;color:var(--night-text-2)">Retailleau, Acteurs publics · 15 affirmations · 1 fausse</p></div></div>
+  <div class="idea"><p class="k">5 · personal</p><h3>Your MP's latest vote, once claimed</h3><p>Under your town: the last vote your MP took part in, how they voted and how their group voted (from <code>an/votes/</code>). A reason to come back every week.</p></div>
+  <div class="idea"><p class="k">6 · map</p><h3>The map of the day, where it fits</h3><p>Move it to the campaign calendar page, with the "next days" view as the default. Fix the morning research: it found 0 trips on 18–20 Dec. Part of that is the Christmas break, but 15–17 Dec were nearly empty too.</p></div>
+</div>
+
+<h2 class="sec">My pick</h2>
+<div class="reco">
+  <p><b>A, with ideas 1, 2 and 3.</b> A does exactly what you asked: the town comes back above the fold, on top of the note of the day, in the space the map leaves. It keeps the scoreboard you picked and the look you like, so it's a swap, not a redesign.</p>
+  <p>Ideas 1 and 2 make it work: the drawing has to appear at once now that it's on the first screen, and taking the repeated poll chart out lifts the note of the day. Idea 3 gets the articles onto the homepage without competing with the town for the first screen.</p>
+  <p>B is the bolder version of the same idea. Worth it if you'd rather the site feel local first than race first.</p>
+</div>
+<div class="pick"><p class="k">How to pick</p><ol><li>Reply with a letter (A, B, C or D) and the numbers of the ideas you want, e.g. "A + 1 2 3".</li><li>It goes to beta first, one commit and one push. I'll check it on desktop and on a phone before telling you it's ready.</li></ol></div>
+</main></body></html>

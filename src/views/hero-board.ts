@@ -1,6 +1,7 @@
 // The homepage scoreboard, at the top of the night band: the top five of the race, the betting markets first
-// (Kalshi and Polymarket, each one's figure under the combined one), the polls average on the second tab. Each row
-// opens in place: its line since the history began, and the doors to the candidate's page and programme.
+// (Kalshi and Polymarket, each one's figure under the combined one), the polls average on the second tab, with the
+// five lines over three months under the rows (the homepage's only poll chart; the full one is on #/sondages). Each
+// row opens in place: its line since the history began, and the doors to the candidate's page and programme.
 // First paint: the board's frame and five empty rows (no layout shift). Then markets.json (11 KB, hourly), then
 // the daily history (one snapshot a day of the polls and both markets) for the week's move and the lines.
 import { fetchJson, loadMarkets, type Market } from "../data";
@@ -29,6 +30,7 @@ export function boardHtml() {
     </div>
     <p class="sb-cap" id="sb-cap">${L("Chances de victoire selon les marchés de paris Kalshi et Polymarket", "Chance of winning according to the Kalshi and Polymarket betting markets")}</p>
     <ol class="sb-list" id="sb-list" role="tabpanel" aria-labelledby="sb-t-markets" aria-live="polite">${wait}</ol>
+    <div class="sb-more" id="sb-more" hidden></div>
     <p class="sb-fc" id="sb-fc"></p>
   </section>`;
 }
@@ -76,6 +78,26 @@ function spark(values: (number | null)[], color: string) {
   return `<svg class="sb-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="${esc(color)}" stroke-width="2.5" vector-effect="non-scaling-stroke"/><rect x="${(lx - 3).toFixed(1)}" y="${(ly - 3).toFixed(1)}" width="6" height="6" fill="${esc(color)}"/></svg>`;
 }
 
+/** The top five's poll lines on one scale, the last 90 days of the history: the polls tab's small chart. */
+function pollsChart(days: Snap[], names: string[]) {
+  const span = days.slice(-90).filter((d) => d.polls);
+  if (span.length < 2) return "";
+  const w = 300, h = 96, pad = 5;
+  const lines = names.map((n) => ({ n, v: span.map((d) => pollDay(d, n)) }));
+  const all = lines.flatMap((l) => l.v).filter((v): v is number => v != null);
+  if (!all.length) return "";
+  const lo = Math.max(0, Math.floor(Math.min(...all) - 1)), hi = Math.ceil(Math.max(...all) + 1);
+  const x = (i: number) => pad + ((w - 2 * pad) * i) / (span.length - 1);
+  const y = (v: number) => h - pad - ((h - 2 * pad) * (v - lo)) / (hi - lo || 1);
+  const paths = lines.map(({ n, v }) => {
+    const d = v.map((p, i) => (p == null ? "" : `${i && v[i - 1] != null ? "L" : "M"}${x(i).toFixed(1)} ${y(p).toFixed(1)}`)).join("");
+    return d ? `<path d="${d}" fill="none" stroke="${esc(meta(n).color)}" stroke-width="2" vector-effect="non-scaling-stroke"/>` : "";
+  }).join("");
+  return `<figure class="sb-chart"><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="${L("Les cinq premiers dans la moyenne des sondages, sur trois mois", "The top five in the polling average, over three months")}">${paths}</svg>
+    <figcaption class="sb-ax"><span>${fmtDate(span[0].date)}</span><span>${L("moyenne des sondages", "polling average")}</span><span>${fmtDate(span[span.length - 1].date)}</span></figcaption></figure>
+    <a class="sb-all" href="#/sondages" data-cta="board_all_polls">${L("La courbe complète, la projection et les scénarios", "The full chart, the projection and the scenarios")} →</a>`;
+}
+
 function moveHtml(d: number | null) {
   if (d == null) return `<span class="sb-d"></span>`;
   const r = Math.round(d * 10) / 10;
@@ -90,6 +112,7 @@ export function mountBoard(root: HTMLElement, onTap: () => void) {
   const box = root.querySelector<HTMLElement>(".sb");
   const list = root.querySelector<HTMLElement>("#sb-list");
   const cap = root.querySelector<HTMLElement>("#sb-cap");
+  const more = root.querySelector<HTMLElement>("#sb-more");
   if (!box || !list || !cap) return;
   let tab: Tab = "markets";
   let markets: Market[] | null = null, fetchedAt = "";
@@ -123,6 +146,10 @@ export function mountBoard(root: HTMLElement, onTap: () => void) {
   const draw = () => {
     const rs = rows(tab);
     cap.innerHTML = caption();
+    if (more) {
+      more.innerHTML = tab === "polls" && rs.length ? pollsChart(days, rs.map((r) => r.name)) : "";
+      more.hidden = !more.innerHTML;
+    }
     if (!rs.length) {
       if (tab === "polls" && !days.length) return; // the history is still on its way: keep the rows waiting
       list.innerHTML = `<li class="sb-none">${tab === "markets" ? L("Les cotes n’ont pas pu être chargées.", "The odds could not be loaded.") : L("Les sondages n’ont pas pu être chargés.", "The polls could not be loaded.")} <a href="#/2027">${L("La course 2027", "The 2027 race")} →</a></li>`;

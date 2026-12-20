@@ -1,23 +1,25 @@
-// Front page, top to bottom: what the site is and where to start beside the map of the day (on the dark hero, the
-// words drawn at once, the map once the agenda is in), four doors into the rest of the site, then the day's updates, the
-// reader's town drawn under its own sky on a line of its own, the note of the day and the polls carried forward to
-// the first round; the reader's own town (when known); two widgets, the readers' live map and the shift map.
-// Order of loading: the words and doors first; the agenda and the polls next (the map, the chart, the forecast); the town's
-// drawing, the maps and the shift data last, once the first screen is up. The parts are built in views/hero-day.ts.
+// Front page, top to bottom, on the dark band: the reader's town drawn full width under its own sky with the
+// countdown and the headline in it (a village of France until they claim one), the scoreboard beside the note of the
+// day's headline, three doors; then the quiz in one question, the day's updates, the whole note of the day, the
+// week's articles. Under the band: the reader's own town (when known), then two widgets, the readers' live map and
+// the shift map. Order of loading: the words and doors first; the markets, the note and the town's drawing next;
+// the polls (forecast line), the maps and the shift data last. The parts are built in views/hero-day.ts.
 import { loadMarkets, loadPolls } from "../data";
-import { L, fmtDate } from "../i18n";
+import { L } from "../i18n";
 import { registerParties } from "../lib/candidates";
 import { getHome, onHome } from "../lib/cloud";
-import { average, latestPollDate, pollsInWindow, WINDOW } from "../lib/polls";
+import { latestPollDate } from "../lib/polls";
 import { colon } from "../lib/format";
 import { esc, safeUrl } from "../util";
 import { mpChip, townBrief } from "./brief";
 import { byTownHall, depOf, eventItem, loadDepartmentTowns, loadTownBundle, townExtra, upcoming } from "./explore";
 import { fetchJson } from "../data";
 import { armsSlot, loadCommuneArms, loadDepartmentArms, paintArms } from "../lib/arms";
-import { mountForecastChart, scenarioForecast, scenarioFromUrl } from "./forecast-chart";
-import { forecastLine, heroHead, heroWidgets, paintFreshness, startHead, townLine } from "./hero-day";
-import { mountEdition } from "./edition";
+import { scenarioForecast } from "./forecast-chart";
+import { forecastLine, heroHead, heroWidgets, paintFreshness, startHead } from "./hero-day";
+import { mountEdition, mountEditionTeaser } from "./edition";
+import { pixelArtSvg } from "../lib/pixel-art";
+import type { ArticleSummary } from "./articles";
 import { mountDayUpdates } from "./day-updates";
 import { mountFox } from "../lib/fox-pet";
 import { track } from "../lib/track";
@@ -31,19 +33,15 @@ export async function renderHome(app: HTMLElement) {
         ${heroHead()}
         <div class="hday-chart">
           <h2 class="hday-chapter">${L("Comprendre la course", "Understand the race")}</h2>
-          <section class="ed ed-pollbox" aria-labelledby="ed-pollbox-k" aria-busy="true">
-            <div class="ed-nav"><span></span><p class="ed-k" id="ed-pollbox-k"><b>${L("Les sondages", "The polls")}</b><span id="pollbox-date"></span></p><span></span></div>
-            <div id="trend" class="reveal is-waiting"><p class="hday-small hday-wait">${L("Chargement des sondages…", "Loading the polls…")}</p></div>
-            <div id="hq-num"></div>
-            <div id="hq-foot" class="hday-small"></div>
-          </section>
           <section class="ed ed-teaser" id="quiz-teaser" aria-labelledby="qt-k"><p class="hday-small hday-wait" id="qt-k">${L("Le quiz en une question…", "The quiz in one question…")}</p></section>
           <section id="day-updates" class="ed ed-updates" aria-label="${L("Du nouveau aujourd’hui", "What’s new today")}"></section>
           <div class="ed-wrap"><div class="ed-perch"></div>
           <section id="edition" class="ed" aria-label="${L("L’édition du jour", "The day’s edition")}"></section></div>
           <p class="ed-follow">${L("Une nouvelle note chaque matin vers 7 h", "A new note every morning around 7 a.m.")} · <a href="#/articles">${L("Les articles", "The articles")}</a> · <a href="/articles/feed.xml">${L("Flux RSS", "RSS feed")}</a></p>
-          <h2 class="hday-chapter">${L("Vous et vos élus", "You and your representatives")}</h2>
-          ${townLine()}
+          <section class="hday-week" id="hday-week" aria-labelledby="hday-week-k" hidden>
+            <div class="hday-week-head"><h2 class="hday-chapter" id="hday-week-k">${L("Cette semaine", "This week")}</h2><a href="#/articles">${L("Tous les articles", "All the articles")} →</a></div>
+            <div class="hday-arts"></div>
+          </section>
         </div>
         <div class="px-edge" aria-hidden="true"></div>
       </section>
@@ -57,20 +55,21 @@ export async function renderHome(app: HTMLElement) {
   startHead(app);
   measureHome(app);
   mountBoard(app, firstTap);
-  const dayMap = app.querySelector<HTMLElement>(".hday-map");
-  if (dayMap) void import("../lib/day-map").then((m) => m.mountDayMap(dayMap)).catch(() => dayMap.classList.add("is-empty"));
+  void mountEditionTeaser(app.querySelector<HTMLElement>("#hday-teaser")!);
   void mountDayUpdates(app.querySelector<HTMLElement>("#day-updates")!);
   void mountEdition(app.querySelector<HTMLElement>("#edition")!);
   // the fox lives on the note of the day's top edge (its own perch, so changing day doesn't redraw it)
   const perch = app.querySelector<HTMLElement>(".ed-perch");
   if (perch) mountFox(perch);
   if (home?.code) void drawMine(app.querySelector<HTMLElement>("#mine")!, home.code, home.commune ?? home.code);
-  // the polls next; the town's drawing, the maps and the debt strip only when the reader comes near them (they sit
-  // lower down, and the maps' outlines and the shift data are the page's heaviest files)
+  // the town's drawing at once (it is the top of the page), the polls next; the articles, the maps and the debt strip
+  // only when the reader comes near them (the maps' outlines and the shift data are the page's heaviest files)
+  const alive = () => document.body.contains(app.querySelector(".hday"));
+  void drawTown(app);
   void drawPolls(app);
   whenNear(app.querySelector("#quiz-teaser"), () => void drawTeaser(app.querySelector<HTMLElement>("#quiz-teaser")!));
-  const alive = () => document.body.contains(app.querySelector(".hday"));
-  whenNear(app.querySelector("#town-strip"), () => { if (alive()) void drawTown(app); });
+  // the week's articles: watched from the line above them, as the row stays hidden (never seen) until it is filled
+  whenNear(app.querySelector(".ed-follow"), () => { if (alive()) void drawWeek(app.querySelector<HTMLElement>("#hday-week")!); });
   whenNear(app.querySelector("#hw-row"), () => { if (alive()) void drawWidgets(app); });
   whenNear(app.querySelector("#home-debt"), () => { if (alive()) void import("./economy").then((m) => m.mountDebtStrip(app.querySelector<HTMLElement>("#home-debt")!)).catch(() => {}); });
 }
@@ -99,57 +98,29 @@ function whenNear(el: Element | null, go: () => void) {
   io.observe(el);
 }
 
-/** The poll average carried forward to the first round, the forecast line under it, and the method folded below. */
+/** The polls, for two lines only (the chart is on the board's polls tab and on #/sondages): our forecast under the
+ *  board, and how fresh the latest poll is on the trust line. */
 async function drawPolls(app: HTMLElement) {
-  const box = app.querySelector<HTMLElement>(".ed-pollbox");
-  const trendBox = app.querySelector<HTMLElement>("#trend");
-  if (!box || !trendBox) return;
-  let polls, markets;
-  try {
-    [polls, markets] = await Promise.all([loadPolls("2027"), loadMarkets().catch(() => null)]);
-  } catch {
-    if (!document.body.contains(box)) return;
-    box.removeAttribute("aria-busy");
-    trendBox.innerHTML = `<p class="hday-small">${L("Les sondages n’ont pas pu être chargés. Ils restent consultables sur", "The polls could not be loaded. They are still on")} <a href="#/sondages">${L("la page des sondages", "the polls page")}</a>.</p>`;
-    return;
-  }
-  if (!document.body.contains(box)) return; // the reader left the page meanwhile
+  const [polls, markets] = await Promise.all([loadPolls("2027"), loadMarkets().catch(() => null)]).catch(() => [null, null] as const);
+  if (!polls || !document.body.contains(app.querySelector(".hday"))) return;
   registerParties(polls.parties);
-  const latest = latestPollDate(polls.firstRound);
-  const now = average(polls.firstRound, latest);
-  const nPolls = pollsInWindow(polls.firstRound, latest).length;
-  app.querySelector("#pollbox-date")!.textContent = `${L("Moyenne au", "Average as of")} ${fmtDate(latest)}`;
-  paintFreshness(app, latest);
-  const num = app.querySelector<HTMLElement>("#hq-num");
-  if (num) num.innerHTML = forecastLine(scenarioForecast(polls, markets, scenarioFromUrl()));
+  paintFreshness(app, latestPollDate(polls.firstRound));
   const sbFc = app.querySelector<HTMLElement>("#sb-fc");
   if (sbFc) sbFc.innerHTML = forecastLine(scenarioForecast(polls, markets, []));
-  trendBox.innerHTML = "";
-  trendBox.classList.remove("is-waiting");
-  box.removeAttribute("aria-busy");
+}
 
-  // five months back on a wide screen, about three on a phone: the projection to the first round gets as much room
-  const from = shiftDays(latest, window.innerWidth < 640 ? -100 : -150);
-  // every candidate in the model (polled at least FIELD_MIN_POLLS times lately), largest first; the chart leaves out
-  // those under 4 %
-  const field = scenarioForecast(polls, markets, []).projection.map((p) => p.name);
-  const rank = (n: string) => now.find((r) => r.name === n)?.avg ?? 0;
-  const shown = [...field].sort((a, b) => rank(b) - rank(a));
-  const foot = app.querySelector<HTMLElement>("#hq-foot")!;
-  const redraw = mountForecastChart(trendBox, {
-    polls, markets, from: () => from, shown: () => shown, height: 340, after: foot, views: true, minShare: 4,
-    onChange: (fc) => { if (num) num.innerHTML = forecastLine(fc, fc.scenarios.length ? scenarioForecast(polls, markets, []) : undefined); },
-  });
-  // the method behind the average, folded with the rest of the method
-  foot.querySelector(".scn-more")?.insertAdjacentHTML("beforeend", `<p>${L(`Moyenne des sondages du premier tour sur ${WINDOW} jours, pondérée par la note des instituts et corrigée de leurs penchants (<a href="#/sondages/instituts">le classement</a>), jusqu’au dernier sondage (${fmtDate(latest)}, ${nPolls} sondages dans la fenêtre). Points : sondages individuels.`, `First-round polling average over ${WINDOW} days, weighted by each institute’s grade and corrected for their leans (<a href="#/sondages/instituts">the ranking</a>), up to the latest poll (${fmtDate(latest)}, ${nPolls} polls in the window). Dots: individual polls.`)}</p>`);
-  // phones get a narrower canvas: redraw when the window crosses the 640px line
-  const narrow = matchMedia("(max-width: 639px)");
-  const onNarrow = () => { if (!document.body.contains(trendBox)) return narrow.removeEventListener("change", onNarrow); redraw(); };
-  narrow.addEventListener("change", onNarrow);
-
-  // draw-in when scrolled into view
-  const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.25 });
-  app.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+/** The week's articles, the three latest with their pixel pictures (public/data/articles/index.json, read live). */
+async function drawWeek(box: HTMLElement) {
+  const d = await fetchJson<{ articles: ArticleSummary[] }>("/data/articles/index.json").catch(() => null);
+  const list = [...(d?.articles ?? [])].sort((x, y) => y.date.localeCompare(x.date)).slice(0, 3);
+  if (!list.length || !document.body.contains(box)) return;
+  const day = (iso: string) => new Date(iso).toLocaleDateString(L("fr-FR", "en-GB"), { day: "numeric", month: "short", timeZone: "Europe/Paris" });
+  box.querySelector(".hday-arts")!.innerHTML = list.map((a) => `<a class="box hday-art" href="#/articles/${esc(a.slug)}" data-cta="week_article">
+    ${a.image ? `<span class="hday-art-pic">${pixelArtSvg(a.image)}</span>` : ""}
+    <span class="hday-art-text"><span class="hday-art-day">${esc(day(a.date))}</span><b>${esc(L(a.title.fr, a.title.en))}</b></span>
+  </a>`).join("");
+  box.hidden = false;
+  box.addEventListener("click", (e) => { if ((e.target as Element).closest(".hday-art")) track("primary_cta_click", { action: "week_article" }); });
 }
 
 /** The reader's town at night at the top of the town card (a village of France until they claim one); drawn again
@@ -265,8 +236,8 @@ function firstTap() {
 function measureHome(app: HTMLElement) {
   tapAt = performance.now(); tapped = false;
   track("home_view");
-  const top = app.querySelector<HTMLElement>(".hday-top");
-  top?.addEventListener("click", (e) => { if ((e.target as Element).closest("a, button")) firstTap(); });
+  // the first screen: the town band and the board beside the note's headline
+  for (const el of app.querySelectorAll<HTMLElement>(".hday-band, .hday-top")) el.addEventListener("click", (e) => { if ((e.target as Element).closest("a, button")) firstTap(); });
   const marks: [string, "hero" | "half" | "end"][] = [[".hday-next", "hero"], [".ed-wrap", "half"], ["#hw-row", "end"]];
   const seen = new Set<string>();
   const io = new IntersectionObserver((es) => {
