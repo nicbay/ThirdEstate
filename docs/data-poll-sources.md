@@ -41,13 +41,17 @@ Pollster domains (`FIRMS` in the script; a pollster name can match several firms
 
 Every poll published in France files a notice with the Commission des sondages before it is published (loi du
 19 juillet 1977, art. 3). The notices site has no usable per-year listing (`/notices/medias/dossiers/view/<year>`
-returns HTTP 500), and its theme pages are incomplete. Its title search does work:
+returns HTTP 500), and its theme pages are incomplete. In December 2026 the site moved everything out of `/notices/`:
 
-- `POST https://www.commission-des-sondages.fr/notices/medias/fichiers/search` with `searchterm=<firm>` lists every
-  notice whose title has that word, each as `<n°> <scrutin> <sujet> <INSTITUT> <média> <date de publication>` followed
-  by `- <Mois> <Année>` (the month it was filed), linking to `/notices/medias/fichiers/add/<id>`.
-- `/notices/medias/fichiers/add/<id>` redirects to the PDF, `/notices/files/notices/<année>/<mois>/<n°>-<slug>.pdf`.
-  That file URL is what gets stored, over https.
+- `POST https://www.commission-des-sondages.fr/medias/fichiers/search` with `searchterm=<firm>` lists every notice
+  whose title has that word, each as `<n°> <scrutin> <sujet> <INSTITUT> <média> <date de publication>` followed by
+  `- <Mois> <Année>` (the month it was filed), linking to `/medias/fichiers/add/<id>`. Since December 2026 it answers
+  **403** to scripts (it wants a session and a CSRF token). The script then falls back on the latest notices listed on
+  `https://www.commission-des-sondages.fr/notices/` (about a dozen, newest first), matched on the firm's name in the
+  title and filed the month of the title's date. That covers new polls; older ones keep what the cache already holds.
+- `/medias/fichiers/add/<id>` redirects to the PDF, `/files/notices/<année>/<mois>/<n°>-<slug>.pdf`. That file URL is
+  what gets stored, over https. Older links under `/notices/files/notices/` (which now return the index page) are
+  rewritten by `cdsUrl()` at every sync.
 
 For a poll still left with a press link (or none), the script:
 
@@ -78,3 +82,12 @@ For a poll still left with a press link (or none), the script:
 
 At most `POLLS_MAX_PDFS` (default 40) PDFs are downloaded per run. Network errors and the budget leave a lookup
 for the next run, and a lookup failure never fails the sync. The file is safe to delete; the next runs rebuild it.
+
+## Editor's overrides
+
+Wikipedia can be edited by anyone, and there is no other source. `public/data/polls/overrides.json` holds the
+corrections applied at every sync, per year, keyed `<firm in lower case>|<start>|<end>`: `drop` removes a poll
+(with `why`, and `until`, a date after which the drop lapses so the row is checked again), `patch` replaces fields
+(`url`, `urlKind`, `sample`…). A hand edit to `2027.json` itself is lost at the next hourly sync.
+Example: on 20 Dec 2026 a "Harris Interactive 15–17 Dec" row appeared on en.wikipedia, citing the 2–3 Dec report,
+with no release and no Commission notice behind it; it is dropped until 15 Jan 2027.

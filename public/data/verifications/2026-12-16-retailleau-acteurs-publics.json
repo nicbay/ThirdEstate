@@ -1,0 +1,295 @@
+{
+  "id": "2026-12-16-retailleau-acteurs-publics",
+  "date": "2026-12-16",
+  "candidate": "retailleau",
+  "appearance": {
+    "show": "« Je veux supprimer 400 000 postes dans la fonction publique, sans aucun licenciement » (entretien)",
+    "outlet": "Acteurs publics",
+    "kind": "presse",
+    "url": "https://acteurspublics.fr/articles/bruno-retailleau-je-veux-supprimer-400-000-postes-dans-la-fonction-publique-sans-aucun-licenciement/",
+    "youtube": null
+  },
+  "reviewed": false,
+  "checkedAt": "2026-12-20",
+  "claims": [
+    {
+      "quote": "les retraites, qui représentent un quart de la dépense publique totale",
+      "topic": "budget",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Selon le Conseil d'orientation des retraites, les dépenses de retraite atteignent 422 milliards d'euros en 2025, soit 14,1 % du PIB. La dépense publique représente 57 % du PIB (Insee, 1 672 milliards en 2024) : les retraites en font environ 25 %.",
+        "en": "According to the Pensions Advisory Council (COR), pension spending reached 422 billion euros in 2025, or 14.1% of GDP. Public spending is 57% of GDP (Insee, 1,672 billion in 2024): pensions make up about 25% of it."
+      },
+      "sources": [
+        {
+          "title": "Rapport annuel du COR, juin 2026 : synthèse",
+          "outlet": "Conseil d'orientation des retraites",
+          "url": "https://www.cor-retraites.fr/sites/default/files/2026-06/Synth%C3%A8se%20RA.pdf"
+        },
+        {
+          "title": "Usage de l'argent public : les dépenses publiques par fonction en 2024",
+          "outlet": "Insee",
+          "url": "https://www.insee.fr/fr/statistiques/8735252"
+        }
+      ]
+    },
+    {
+      "quote": "Les 400 000 postes que j'envisage de supprimer concernent les trois fonctions publiques.",
+      "topic": "budget",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Proposition. Il cite trois leviers : l'intelligence artificielle (300 000 postes, dont 150 000 « rendus au terrain »), la suppression ou la fusion d'agences et d'opérateurs, et la hausse du temps de travail, « sans aucun licenciement ».",
+        "en": "Proposal. He names three levers: artificial intelligence (300,000 posts, of which 150,000 \"returned to the field\"), closing or merging agencies and operators, and longer working time, \"without a single layoff\"."
+      },
+      "sources": [
+        {
+          "title": "Bruno Retailleau : « Je veux supprimer 400 000 postes dans la fonction publique, sans aucun licenciement »",
+          "outlet": "Acteurs publics",
+          "url": "https://acteurspublics.fr/articles/bruno-retailleau-je-veux-supprimer-400-000-postes-dans-la-fonction-publique-sans-aucun-licenciement/"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "r02",
+        "note": {
+          "fr": "Conforme à r02 : « ne pas remplacer environ 400 000 fonctionnaires partant à la retraite d'ici 2032 ».",
+          "en": "Matches r02: \"not replacing about 400,000 civil servants retiring by 2032\"."
+        }
+      }
+    },
+    {
+      "quote": "De grands instituts, comme l'Alan Turing Institute, estiment qu'environ 41 % des tâches des agents publics pourraient être économisées grâce à l'intelligence artificielle",
+      "topic": "travail",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Le chiffre existe : selon l'Alan Turing Institute, cité par le gouvernement britannique, l'IA « pourrait aider » jusqu'à 41 % des tâches dans le secteur public. Il s'agit de tâches assistées, pas de tâches supprimées, et l'étude porte sur le Royaume-Uni.",
+        "en": "The figure exists: according to the Alan Turing Institute, cited by the UK government, AI \"could support\" up to 41% of tasks in the public sector. These are tasks assisted, not tasks removed, and the study covers the United Kingdom."
+      },
+      "sources": [
+        {
+          "title": "Landmark government trial shows AI could save civil servants nearly 2 weeks a year",
+          "outlet": "GOV.UK",
+          "url": "https://www.gov.uk/government/news/landmark-government-trial-shows-ai-could-save-civil-servants-nearly-2-weeks-a-year"
+        }
+      ]
+    },
+    {
+      "quote": "une étude menée sur un échantillon de 20 000 fonctionnaires a montré que les agents dont les tâches étaient les plus exposées pouvaient gagner environ 26 % de temps",
+      "topic": "travail",
+      "verdict": "faux",
+      "explain": {
+        "fr": "L'essai britannique de Copilot (environ 20 000 agents, fin 2024) mesure un gain moyen déclaré de 26 minutes par jour, soit environ 6 % d'une journée de travail. Le rapport ne donne aucun pourcentage de temps gagné et ne distingue pas les agents « les plus exposés ».",
+        "en": "The UK Copilot trial (about 20,000 staff, late 2024) found an average self-reported saving of 26 minutes a day, about 6% of a working day. The report gives no percentage of time saved and does not single out the \"most exposed\" staff."
+      },
+      "sources": [
+        {
+          "title": "Microsoft 365 Copilot Experiment: Cross-Government Findings Report",
+          "outlet": "GOV.UK (Government Digital Service)",
+          "url": "https://www.gov.uk/government/publications/microsoft-365-copilot-experiment-cross-government-findings-report/microsoft-365-copilot-experiment-cross-government-findings-report-html"
+        }
+      ]
+    },
+    {
+      "quote": "Les trois grandes inspections générales de l'État ont par ailleurs estimé qu'environ 1,13 million de postes d'agents publics étaient exposés à l'intelligence artificielle",
+      "topic": "travail",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Le rapport IGF-IGAS-IGA d'avril 2026 estime qu'un agent public sur cinq est « en théorie, sensiblement exposé » à l'IA, soit environ 1,13 million. Il précise que cette exposition « ne préjuge pas des gains de productivité effectifs » : ce n'est pas une estimation de postes supprimables.",
+        "en": "The April 2026 IGF-IGAS-IGA report estimates that one public servant in five is \"in theory, significantly exposed\" to AI, about 1.13 million. It states that this exposure does not predict actual productivity gains: it is not an estimate of posts that can be cut."
+      },
+      "sources": [
+        {
+          "title": "Le déploiement de l'intelligence artificielle dans les administrations publiques (synthèse)",
+          "outlet": "IGF, IGAS, IGA",
+          "url": "https://www.igas.gouv.fr/sites/igas/files/2026-07/Rapport%20IGF-IGAS-IGA%20D%C3%A9ploiement%20IA%20dans%20AP%20%28synth%C3%A8se%20et%20recommandations%29_0.pdf"
+        }
+      ]
+    },
+    {
+      "quote": "nous avons environ 1 200 agences et opérateurs [...] Ces opérateurs rassemblent environ un demi-million de fonctionnaires",
+      "topic": "budget",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "La commission d'enquête du Sénat (2025) recense 1 153 organismes publics nationaux, dont 434 opérateurs au PLF 2025. Ces opérateurs rémunèrent 402 218 emplois sous plafond (ETPT), contractuels compris : moins qu'un demi-million de fonctionnaires.",
+        "en": "The Senate inquiry (2025) counts 1,153 national public bodies, including 434 operators in the 2025 budget bill. Those operators pay 402,218 capped jobs (full-time equivalent), contract staff included: fewer than half a million civil servants."
+      },
+      "sources": [
+        {
+          "title": "Rapport de la commission d'enquête sur les agences, opérateurs et organismes consultatifs de l'État",
+          "outlet": "Sénat",
+          "url": "https://www.senat.fr/rap/r24-807-1/r24-807-19.html"
+        }
+      ]
+    },
+    {
+      "quote": "j'augmente le temps de travail de 16 heures, au-delà des 1 607 heures annuelles, pour atteindre 1 623 heures",
+      "topic": "travail",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Proposition. La durée annuelle de référence de 1 607 heures est bien celle en vigueur dans la fonction publique ; il propose de la porter à 1 623 heures, avec des heures payées, et d'exonérer de cotisations les heures supplémentaires au-delà.",
+        "en": "Proposal. The 1,607-hour annual reference is indeed the one in force in the civil service; he proposes raising it to 1,623 hours, with the hours paid, and exempting overtime beyond that from contributions."
+      },
+      "sources": [
+        {
+          "title": "Bruno Retailleau : « Je veux supprimer 400 000 postes dans la fonction publique, sans aucun licenciement »",
+          "outlet": "Acteurs publics",
+          "url": "https://acteurspublics.fr/articles/bruno-retailleau-je-veux-supprimer-400-000-postes-dans-la-fonction-publique-sans-aucun-licenciement/"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "r07",
+        "note": {
+          "fr": "Conforme à r07 : « fin des 35 heures par annualisation de 1 607 à 1 623 heures », heures au-delà exonérées de cotisations.",
+          "en": "Matches r07: \"end of the 35-hour week by annualisation from 1,607 to 1,623 hours\", hours beyond exempt from contributions."
+        }
+      }
+    },
+    {
+      "quote": "À l'État, 50 millions d'heures supplémentaires ne sont actuellement pas payées.",
+      "topic": "travail",
+      "verdict": "trompeur",
+      "explain": {
+        "fr": "Le chiffre vient de la Cour des comptes (2020) : plus de 50 millions d'heures en attente d'indemnisation ou de récupération fin 2018, mais pour les trois fonctions publiques (hôpital et collectivités compris). À l'État, l'essentiel du stock est dans la police : 20,9 millions d'heures fin 2019.",
+        "en": "The figure comes from the Cour des comptes (2020): over 50 million hours awaiting payment or time off at end-2018, but across all three civil services (hospitals and local authorities included). In the State, most of the stock is in the police: 20.9 million hours at end-2019."
+      },
+      "sources": [
+        {
+          "title": "Commission des finances, audition de M. Louis Gautier sur les heures supplémentaires dans la fonction publique (28 octobre 2020)",
+          "outlet": "Assemblée nationale",
+          "url": "https://www.assemblee-nationale.fr/dyn/15/comptes-rendus/cion_fin/l15cion_fin2021022_compte-rendu.pdf"
+        },
+        {
+          "title": "Le stockage des heures sup dans la fonction publique, une pratique risquée selon la Cour des comptes",
+          "outlet": "Acteurs publics",
+          "url": "https://acteurspublics.fr/articles/exclusif-le-stockage-des-heures-sup-dans-la-fonction-publique-une-pratique-risquee-selon-la-cour-des-comptes/"
+        }
+      ]
+    },
+    {
+      "quote": "Les normes françaises coûtent aujourd'hui vingt fois plus cher que les normes allemandes.",
+      "topic": "economie",
+      "verdict": "inverifiable",
+      "explain": {
+        "fr": "Aucune étude publique trouvée ne chiffre un coût des normes françaises vingt fois supérieur à celui des normes allemandes. Les travaux disponibles (Institut Montaigne, Assemblée nationale) décrivent des normes plus contraignantes en France, sans ce ratio.",
+        "en": "No public study found puts the cost of French standards at twenty times that of German ones. The available work (Institut Montaigne, National Assembly) describes stricter rules in France, without this ratio."
+      },
+      "sources": [
+        {
+          "title": "Normes européennes : soigner le mal français",
+          "outlet": "Institut Montaigne",
+          "url": "https://institutmontaigne.org/ressources/pdfs/publications/note-normes-europeennes-soigner-le-mal-francais.pdf"
+        }
+      ]
+    },
+    {
+      "quote": "Nous avons fêté récemment le 80e anniversaire du statut.",
+      "topic": "institutions",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "La loi relative au statut général des fonctionnaires date du 19 octobre 1946. La DGAFP a marqué ses 80 ans par un colloque à l'Institut de France le 12 octobre 2026.",
+        "en": "The law on the general status of civil servants dates from 19 October 1946. The DGAFP marked its 80th anniversary with a conference at the Institut de France on 12 October 2026."
+      },
+      "sources": [
+        {
+          "title": "80 ans du statut des fonctionnaires de 1946",
+          "outlet": "DGAFP (fonction-publique.gouv.fr)",
+          "url": "https://www.fonction-publique.gouv.fr/tous-les-evenements/80-ans-du-statut-des-fonctionnaires-de-1946-acheve"
+        }
+      ]
+    },
+    {
+      "quote": "nous avons travaillé pendant six mois, d'abord avec Michel Barnier puis avec François Bayrou, pour aboutir au décret du 30 juillet 2025",
+      "topic": "institutions",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Trois décrets du 30 juillet 2025, publiés fin juillet, renforcent l'autorité des préfets sur les services de l'État et les opérateurs, et suppriment la liste limitative des domaines où ils peuvent déroger aux normes. Il était alors ministre de l'Intérieur.",
+        "en": "Three decrees of 30 July 2025, published at the end of July, strengthen prefects' authority over State services and operators and remove the closed list of areas where they may waive rules. He was Interior Minister at the time."
+      },
+      "sources": [
+        {
+          "title": "Trois décrets et une circulaire pour acter un renforcement important des pouvoirs des préfets",
+          "outlet": "Maire-info",
+          "url": "https://www.maire-info.com/imprimer2.php?param=29984"
+        }
+      ]
+    },
+    {
+      "quote": "Le Conseil constitutionnel a censuré l'essentiel d'une loi visant à renforcer la justice pénale des mineurs",
+      "topic": "justice",
+      "verdict": "plutot-vrai",
+      "explain": {
+        "fr": "Par sa décision 2025-886 DC du 19 juin 2025, le Conseil a censuré les articles 4, 5, 7, 12 et 15 et une partie de l'article 6 de la loi « Attal », dont la comparution immédiate des mineurs et l'inversion de l'excuse de minorité. D'autres dispositions, comme celles sur la responsabilité des parents, ont été validées.",
+        "en": "In decision 2025-886 DC of 19 June 2025, the Council struck down articles 4, 5, 7, 12 and 15 and part of article 6 of the \"Attal\" law, including fast-track trials for minors and reversing the minority excuse. Other provisions, such as those on parents' liability, were upheld."
+      },
+      "sources": [
+        {
+          "title": "Décision n° 2025-886 DC du 19 juin 2025",
+          "outlet": "Conseil constitutionnel",
+          "url": "https://www.conseil-constitutionnel.fr/decision/2025/2025886DC.htm"
+        }
+      ]
+    },
+    {
+      "quote": "En dix ans, les tentatives d'homicide ont doublé",
+      "topic": "securite",
+      "verdict": "vrai",
+      "explain": {
+        "fr": "Le SSMSI recense 4 477 victimes de tentatives d'homicide en 2025, avec une hausse moyenne de 8 % par an depuis 2016 : à ce rythme, le nombre a à peu près doublé en neuf ans.",
+        "en": "The interior ministry's statistics service (SSMSI) counts 4,477 victims of attempted homicide in 2025, with an average rise of 8% a year since 2016: at that rate, the number has roughly doubled in nine years."
+      },
+      "sources": [
+        {
+          "title": "Insécurité et délinquance : chiffres clés 2026",
+          "outlet": "SSMSI (ministère de l'Intérieur)",
+          "url": "https://statistiques.interieur.gouv.fr/ssmsi/files/ssmsi/2026-11/SSMSI%20Chiffres%20cle%CC%81s%202026.pdf"
+        }
+      ]
+    },
+    {
+      "quote": "Un agent public sur deux est directement confronté à des incivilités",
+      "topic": "travail",
+      "verdict": "inverifiable",
+      "explain": {
+        "fr": "Aucune statistique publique ne mesure les « incivilités » subies par les agents. L'enquête officielle la plus proche (DGAFP, 2025) indique que 16 % des agents ont subi au moins une atteinte en 2022 (injures, menaces, harcèlement, violences) et que 26 % se sentent en insécurité au travail.",
+        "en": "No public statistic measures the \"incivilities\" faced by public servants. The closest official survey (DGAFP, 2025) finds that 16% suffered at least one offence in 2022 (insults, threats, harassment, violence) and 26% feel unsafe at work."
+      },
+      "sources": [
+        {
+          "title": "Les agents de la fonction publique victimes de violences dans le cadre de leur métier en 2022",
+          "outlet": "DGAFP",
+          "url": "https://www.fonction-publique.gouv.fr/files/files/Publications/Publications%20Etudes%20et%20statistiques/Stats%20Rapides/2025/les-agents-de-la-fonction-publique-victimes-de-violences-dans-le-cadre-de-leur-metier.pdf"
+        }
+      ]
+    },
+    {
+      "quote": "Je veux réviser la Constitution par l'article 89 pour élargir le champ du référendum prévu à l'article 11.",
+      "topic": "institutions",
+      "verdict": "proposition",
+      "explain": {
+        "fr": "Proposition. L'article 89 de la Constitution impose l'adoption du texte par les deux assemblées en termes identiques, puis un référendum ou un vote du Congrès à la majorité des trois cinquièmes.",
+        "en": "Proposal. Article 89 of the Constitution requires both chambers to pass the text in identical terms, followed by a referendum or a three-fifths vote of Congress."
+      },
+      "sources": [
+        {
+          "title": "Constitution du 4 octobre 1958, article 89",
+          "outlet": "Conseil constitutionnel",
+          "url": "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur"
+        },
+        {
+          "title": "Bruno Retailleau : « Je veux supprimer 400 000 postes dans la fonction publique, sans aucun licenciement »",
+          "outlet": "Acteurs publics",
+          "url": "https://acteurspublics.fr/articles/bruno-retailleau-je-veux-supprimer-400-000-postes-dans-la-fonction-publique-sans-aucun-licenciement/"
+        }
+      ],
+      "programme": {
+        "status": "conforme",
+        "ref": "r09",
+        "note": {
+          "fr": "Conforme à r09 : « étendre le référendum de l'article 11 à toute question législative ».",
+          "en": "Matches r09: \"extend the Article 11 referendum to any legislative question\"."
+        }
+      }
+    }
+  ]
+}

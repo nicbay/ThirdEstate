@@ -74,7 +74,7 @@ for (const s of stories.values()) {
   const named = [...new Set(INSTITUTES.filter(([re]) => re.test(all)).map(([, n]) => n))];
   if (!named.length) { unnamed.push({ date: s.firstTime.slice(0, 10), title: s.title, link }); continue; }
   for (const inst of named) {
-    const has = polls.some((p) => p.pollster === inst && Date.parse(p.end) >= t - 6 * DAY);
+    const has = polls.some((p) => p.pollster.toLowerCase() === inst.toLowerCase() && Date.parse(p.end) >= t - 6 * DAY);
     if (!has) missing.push({ id: s.id, institute: inst, date: s.firstTime.slice(0, 10), title: s.title, link });
   }
 }

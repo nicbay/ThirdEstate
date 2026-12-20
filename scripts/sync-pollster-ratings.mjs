@@ -366,7 +366,7 @@ function skip(e, why) {
 }
 
 // ---------------------------------------------------------------- methodology (sourced; see docs/data-pollsters.md)
-const NOTICE = (n) => `https://www.commission-des-sondages.fr/notices/medias/fichiers/add/${n}`;
+const NOTICE = (n) => `https://www.commission-des-sondages.fr/medias/fichiers/add/${n}`;
 const ONLINE = { fr: "Questionnaire auto-administré en ligne (panel)", en: "Self-administered online questionnaire (panel)" };
 const METHODOLOGY = {
   Ifop: {
@@ -422,7 +422,7 @@ const METHODOLOGY = {
   Viavoice: {
     mode: { fr: "Interviews en ligne", en: "Online interviews" }, sample: "≈2 000 (européennes 2024)",
     notes: { fr: "Quotas (sexe, âge, profession, région, catégorie d'agglomération) ; redressement sociodémographique et sur les comportements électoraux passés. Notices déposées à la Commission des sondages.", en: "Quotas (sex, age, occupation, region, town size); weighted on demographics and past voting behaviour. Files notices with the Commission des sondages." },
-    url: "https://commission-des-sondages.fr/notices/medias/fichiers/add/1770",
+    url: "https://commission-des-sondages.fr/medias/fichiers/add/1770",
   },
 };
 

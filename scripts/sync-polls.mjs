@@ -94,7 +94,7 @@ function parseTable(table, { blocs = false, resolve = () => [] } = {}) {
       if (a) name = a.getAttribute("title").replace(/\s*\(.*\)$/, "");
     }
     name ??= header.map((row) => row[c]?.text).filter(Boolean).at(-1)?.replace(/\s*\(.*\)$/, "") ?? null;
-    if (name && !/^(abstention|lead|others?|undecided|turnout)$/i.test(name)) names[c] = name;
+    if (name && !/^(abstention|abs\.?|lead|others?|undecided|turnout)$/i.test(name)) names[c] = name;
   }
   const rows = [];
   for (const row of g.slice(firstData)) {
@@ -180,10 +180,13 @@ function pickSource(cites, pollster) {
 
 // ── Commission des sondages lookup ─────────────────────────────────────────────────────────────
 // Every published poll files a notice with the Commission (loi du 19 juillet 1977, art. 3). Its
-// notices site has a title search (POST /notices/medias/fichiers/search) listing each notice as
+// notices site has a title search (POST /medias/fichiers/search) listing each notice as
 // "<n°> <scrutin> <sujet> <INSTITUT> <média> <date de publication>" + " - <Mois> <Année>" (month filed),
-// linking to /notices/medias/fichiers/add/<id>, which redirects to the PDF under
-// /notices/files/notices/<année>/<mois>/<n°>-<slug>.pdf. A poll still left with a press link is
+// linking to /medias/fichiers/add/<id>, which redirects to the PDF under
+// /files/notices/<année>/<mois>/<n°>-<slug>.pdf (before December 2026 all of these sat under /notices/; old
+// links are rewritten by cdsUrl). Since December 2026 the search answers 403 to scripts (it wants a session
+// and a CSRF token): when it fails, the latest notices listed on /notices/ are used instead, which is enough
+// for polls of the last few days. A poll still left with a press link is
 // matched on firm (title) and filing month, then the PDF is read and only accepted when its
 // fieldwork ("Terrain du 12 au 15 octobre 2026", "Dates de réalisation : du 21 au 22 octobre 2026")
 // ends within a day of the poll's. Results are cached in public/data/polls/notices-cache.json:
@@ -203,6 +206,30 @@ let pdfBudget = MAX_PDFS;
 const searches = new Map(); // search term → listing entries (this run)
 const today = new Date().toISOString().slice(0, 10);
 
+/** A Commission link in its current form (the files moved from /notices/files/notices/ to /files/notices/ in Dec 2026), over https. */
+export const cdsUrl = (u) => (u && /commission-des-sondages\.fr/.test(u) ? u.replace(/^http:/, "https:").replace("/notices/files/notices/", "/files/notices/") : u);
+
+let latest; // the notices listed on the Commission's /notices/ page (this run)
+async function latestNotices() {
+  if (latest !== undefined) return latest;
+  latest = null;
+  try {
+    const res = await get(`${CDS}/notices/`);
+    if (res.ok) {
+      const html = await res.text();
+      const year = Number(today.slice(0, 4)), month = Number(today.slice(5, 7)) - 1;
+      latest = [];
+      for (const m of html.matchAll(/<a href="\/(?:notices\/)?medias\/fichiers\/add\/(\d+)"[^>]*>([^<]*)<\/a>/g)) {
+        const title = parse(m[2]).text.trim();
+        // filed the month of the title's publication date ("… IFOP 16 decembre"); a later month is last year's
+        const mi = MOIS.findIndex((x) => new RegExp(`\\b${x}\\s*$`).test(fold(title)));
+        if (mi >= 0) latest.push({ id: m[1], title, filed: [mi > month ? year - 1 : year, mi] });
+      }
+    } else console.warn(`  ! Commission /notices/: HTTP ${res.status}`);
+  } catch (e) { console.warn(`  ! Commission /notices/: ${e.message}`); }
+  return latest;
+}
+
 async function get(url, init = {}) {
   return fetch(url, { ...init, headers: { ...UA, ...init.headers }, signal: AbortSignal.timeout(30000) });
 }
@@ -212,17 +239,19 @@ async function searchNotices(term) {
   if (searches.has(term)) return searches.get(term);
   let out = null;
   try {
-    const res = await get(`${CDS}/notices/medias/fichiers/search`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ _method: "POST", searchterm: term }) });
+    const res = await get(`${CDS}/medias/fichiers/search`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ _method: "POST", searchterm: term }) });
     if (res.ok) {
       const html = await res.text();
       out = [];
-      const re = /<a href="\/notices\/medias\/fichiers\/add\/(\d+)"[^>]*>([^<]*)<\/a>\s*-\s*([^\s<]+)\s+(\d{4})/g;
+      const re = /<a href="\/(?:notices\/)?medias\/fichiers\/add\/(\d+)"[^>]*>([^<]*)<\/a>\s*-\s*([^\s<]+)\s+(\d{4})/g;
       for (let m; (m = re.exec(html)); ) {
         const month = MOIS.indexOf(fold(m[3]));
         if (month >= 0) out.push({ id: m[1], title: parse(m[2]).text.trim(), filed: [Number(m[4]), month] });
       }
     } else console.warn(`  ! Commission search "${term}": HTTP ${res.status}`);
   } catch (e) { console.warn(`  ! Commission search "${term}": ${e.message}`); }
+  // search refused: fall back on the latest notices, matched on the term in their titles
+  if (!out) { const l = await latestNotices(); if (l) out = l.filter((e) => fold(e.title).includes(fold(term))); }
   searches.set(term, out);
   return out;
 }
@@ -265,10 +294,10 @@ async function readNotice(id) {
   if (pdfBudget <= 0) return null;
   pdfBudget--;
   try {
-    const r = await get(`${CDS}/notices/medias/fichiers/add/${id}`, { redirect: "manual" });
+    const r = await get(`${CDS}/medias/fichiers/add/${id}`, { redirect: "manual" });
     const loc = r.headers.get("location");
     const gone = { url: null, fieldwork: null }; // no PDF behind this notice: remember, don't re-download
-    if (!loc || !/\/notices\/files\/notices\/.+\.pdf$/i.test(loc)) return r.status >= 500 ? null : (cache.notices[id] = gone);
+    if (!loc || !/\/files\/notices\/.+\.pdf$/i.test(loc)) return r.status >= 500 ? null : (cache.notices[id] = gone);
     const file = new URL(loc, CDS).href.replace(/^http:/, "https:"); // the Commission serves its files over https too
     const pdf = await get(file);
     if (pdf.status >= 500) return null;
@@ -473,6 +502,27 @@ function pdfText(buf) {
   return text;
 }
 
+// ── Editor's overrides (public/data/polls/overrides.json) ───────────────────────────────────────
+// Wikipedia is edited by anyone: a row with no source can appear. Per year, polls keyed "<firm>|<start>|<end>"
+// (firm in lower case, as Wikipedia spells it):
+//   drop:  [{ key, why, until? }]  removed at every sync (until a date, if given, so it is checked again);
+//   patch: [{ key, set: { url, urlKind, sample… }, why }]  fields replaced.
+let overrides = {};
+try { overrides = JSON.parse(await readFile(new URL("overrides.json", OUT), "utf8")); } catch { /* none */ }
+const keyOf = (p) => `${p.pollster.toLowerCase()}|${p.start}|${p.end}`;
+function applyOverrides(fr, o) {
+  if (!o) return;
+  for (const d of o.drop ?? []) {
+    if (d.until && today > d.until) continue;
+    const i = fr.findIndex((p) => keyOf(p) === d.key);
+    if (i >= 0) { fr.splice(i, 1); console.log(`  - dropped ${d.key} (${d.why})`); }
+  }
+  for (const x of o.patch ?? []) {
+    const p = fr.find((p) => keyOf(p) === x.key);
+    if (p) Object.assign(p, x.set);
+  }
+}
+
 async function syncYear(year) {
   const page = PAGES[year];
   const url = `https://en.wikipedia.org/w/api.php?action=parse&page=${page}&prop=text&format=json&formatversion=2`;
@@ -518,6 +568,8 @@ async function syncYear(year) {
   // Best source per poll (pollster's own release > Commission notice > press); then look up the notice for the rest.
   const fr = [...firstRound.values()].map(({ cites, hyps, ...p }) => ({ ...p, ...pickSource(cites, p.pollster), hyps }));
   await findNotices(fr, String(year).startsWith("legislatives") ? "legislative" : "presidential");
+  for (const p of fr) p.url = cdsUrl(p.url);
+  applyOverrides(fr, overrides[year]);
   fr.sort((x, y) => y.end.localeCompare(x.end));
   secondRound.sort((x, y) => y.end.localeCompare(x.end));
 
