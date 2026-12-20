@@ -1,63 +1,5 @@
 {
   "ratings": {
-    "bsky:at://did:plc:yphqj24zexmev436eeyx6gof/app.bsky.feed.post/3n3zqijyxu222": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-06T22:04:24.970Z",
-      "storyItems": [
-        "f934cd53303b",
-        "b2b81be9f486",
-        "d8617cc013ec",
-        "1cb043e32f3f",
-        "0300b26daf71",
-        "1045a8c693dd"
-      ],
-      "storyTitle": "Raphaël Glucksmann : \"Notre ennemi, c'est le capitalisme algorithmique\"",
-      "political": true,
-      "lean": {
-        "score": -0.8,
-        "rationale_fr": "Défend l'union de la gauche et critique le PS et Glucksmann pour avoir mis en parallèle la gauche et l'extrême droite ; positionnement de gauche de rupture.",
-        "rationale_en": "Defends left unity and criticizes Glucksmann for equating the left with the far right; a left-of-center, LFI-aligned stance."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Ton indigné et formules d'interpellation (« Socialistes sincères, fuyez ») sans véritable rhétorique anti-élites.",
-        "rationale_en": "Indignant tone and call-out phrasing, but no real anti-elite rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-06T21:15:48.868Z"
-    },
-    "bsky:at://did:plc:zvgnnx7oncrqqqlwmhqiccpv/app.bsky.feed.post/3n3zmf4sd2222": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-06T22:04:24.970Z",
-      "storyItems": [
-        "0d2bc626201a",
-        "01402d35538e",
-        "44cabcec35e5",
-        "d1a3267be2f7",
-        "e9eb24da6c05",
-        "b1016cdb6812"
-      ],
-      "storyTitle": "DIRECT. Présidentielle 2027 : suivez le meeting de Jean-Luc Mélenchon au Havre sur les terres d'Édouard Philippe",
-      "political": true,
-      "lean": {
-        "score": -0.4,
-        "rationale_fr": "Appelle la gauche à combattre l'extrême droite plutôt que Mélenchon ; positionnement de gauche, sans programme économique précisé.",
-        "rationale_en": "Urges the left to fight the far right rather than Mélenchon; left-leaning, with no economic program stated."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Critique d'un adversaire politique sans rhétorique populiste marquée.",
-        "rationale_en": "Criticizes a political rival without marked populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-06T20:02:19.387Z"
-    },
     "bsky:at://did:plc:zvgnnx7oncrqqqlwmhqiccpv/app.bsky.feed.post/3n4barehqd22v": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -19354,6 +19296,75 @@
       },
       "check": null,
       "postTime": "2026-12-18T11:00:28.000Z"
+    },
+    "yt:ScyscllLZlk": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T23:50:22.447Z",
+      "storyItems": [
+        "f1025ad94888",
+        "5233541e7f60",
+        "dc501833a395"
+      ],
+      "storyTitle": "« Rien n’est plus français que la convivialité » : à Colmar, Marine Le Pen chante Noël et l’art de vivre",
+      "political": true,
+      "lean": {
+        "score": 0.5,
+        "rationale_fr": "Message culturel sur les traditions de Noël et l'identité alsacienne, avec une référence au banquet RN ; orientation identitaire modérée.",
+        "rationale_en": "Cultural message on Christmas traditions and Alsatian identity, tied to the RN banquet; moderate identitarian orientation."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Formule d'humour sans attaque d'élites ni opposition peuple contre élites.",
+        "rationale_en": "Humorous line with no attack on elites or people-versus-elite framing."
+      },
+      "check": null,
+      "postTime": "2026-12-20T21:00:16.000Z"
+    },
+    "yt:ojZoqdcTt7s": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T23:50:22.447Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": 0,
+        "rationale_fr": "Critique d'une victoire de Marine Le Pen au regard de l'Europe et de l'Ukraine ; position pro-européenne et centriste, sans contenu économique ou sociétal détaillé.",
+        "rationale_en": "Criticizes a Marine Le Pen victory on grounds of Europe and Ukraine; pro-European, centrist stance with no detailed economic or social content."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste : critique politique argumentée sur des enjeux européens.",
+        "rationale_en": "No populist rhetoric: argued political criticism on European issues."
+      },
+      "check": null,
+      "postTime": "2026-12-20T19:15:03.000Z"
+    },
+    "yt:4iePtnlq-Do": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T23:50:22.447Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": 0.5,
+        "rationale_fr": "Interrogation sur des sapins brûlés, présentée comme atteinte à la tradition ; posture identitaire et conservatrice modérée.",
+        "rationale_en": "Question about burned Christmas trees framed as an attack on tradition; moderate conservative-identitarian posture."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "La question rhétorique indignée remplace un argument sur les faits concernés.",
+        "rationale_en": "The indignant rhetorical question replaces an argument about the actual facts."
+      },
+      "check": null,
+      "postTime": "2026-12-20T19:00:30.000Z"
     }
   },
   "failures": {
