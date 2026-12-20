@@ -1,28 +1,5 @@
 {
   "ratings": {
-    "yt:4HhDiFO8qYo": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-06T03:28:57.503Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.7,
-        "rationale_fr": "Critique de l'immigration de travail et explication des métiers en tension par le logement, cadrage de droite nationale.",
-        "rationale_en": "Criticizes labour immigration as a fix for hard-to-fill jobs and attributes shortages to housing, a national-right framing."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "simplisme"
-        ],
-        "rationale_fr": "Présente le logement comme explication principale d'un problème complexe, sans nuance.",
-        "rationale_en": "Presents housing as the main explanation of a complex problem without nuance."
-      },
-      "check": null,
-      "postTime": "2026-12-06T03:00:29.000Z"
-    },
     "bsky:at://did:plc:5s35d5bkcdc4i6msaogvvl7k/app.bsky.feed.post/3n3yxas4sec2h": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -330,30 +307,6 @@
       },
       "check": null,
       "postTime": "2026-12-06T06:00:29.000Z"
-    },
-    "yt:-vnW5rMouQ0": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-06T13:56:25.387Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.8,
-        "rationale_fr": "Priorité donnée aux Français sur l'emploi et lien entre immigration légale et chômage, position de droite nationaliste.",
-        "rationale_en": "Prioritizes French workers for jobs and links legal immigration to unemployment, a nationalist right-wing position."
-      },
-      "populism": {
-        "score": 0.5,
-        "markers": [
-          "nativisme",
-          "simplisme"
-        ],
-        "rationale_fr": "Oppose « les Français » aux étrangers et présente le chômage comme solvable par une seule priorité.",
-        "rationale_en": "Contrasts \"the French\" with foreigners and presents unemployment as solvable by a single priority."
-      },
-      "check": null,
-      "postTime": "2026-12-06T05:00:22.000Z"
     },
     "bsky:at://did:plc:yphqj24zexmev436eeyx6gof/app.bsky.feed.post/3n3zqijyxu222": {
       "model": "claude-haiku-5-5",
@@ -19229,6 +19182,55 @@
       },
       "check": null,
       "postTime": "2026-12-19T18:57:11.925Z"
+    },
+    "x:2133907047913529739": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T05:38:20.304Z",
+      "storyItems": [
+        "04d2b91c51da",
+        "c4fd80602420",
+        "1900f9dea2dd",
+        "6fcbb730b2ca",
+        "9c565e3d9136",
+        "39b3850d3c88"
+      ],
+      "storyTitle": "Meurtre de Thomas à Crépol : la circonstance aggravante de racisme contre la race blanche et la nation française confirmée",
+      "political": true,
+      "lean": {
+        "score": -0.7,
+        "rationale_fr": "Le message rejette la notion de « racisme anti-Blancs », qu'il juge dénuée de sens, et la lie aux rapports d'oppression et de domination, position de gauche radicale.",
+        "rationale_en": "The message rejects the notion of 'anti-white racism' as meaningless and ties racism to structures of oppression and domination, a far-left position."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Ton indigné et ironique, mais sans opposition peuple contre élites ni appel à une volonté populaire.",
+        "rationale_en": "Indignant, ironic tone, but no people-versus-elites framing or appeal to a popular will."
+      },
+      "check": null,
+      "postTime": "2026-12-18T12:47:40.955Z"
+    },
+    "bsky:at://did:plc:dzhhf6dtekdyjpcvm5xr6jeb/app.bsky.feed.post/3n4uuap3m6c26": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T05:38:20.304Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.4,
+        "rationale_fr": "Le message critique le RN pour avoir sauvé le gouvernement de la censure, sans proposition économique ou sociétale précise, avec une orientation antilibérale implicite.",
+        "rationale_en": "The message criticises the RN for saving the government from censure, with no explicit policy proposal and an implicit anti-liberal orientation."
+      },
+      "populism": {
+        "score": 0.15,
+        "markers": [],
+        "rationale_fr": "Moquerie envers les partis, sans opposition peuple contre élites ni rhétorique d'exclusion.",
+        "rationale_en": "Mocking tone toward parties, without people-versus-elites framing or exclusionary rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-17T16:04:53.662Z"
     }
   },
   "failures": {
