@@ -1,26 +1,5 @@
 {
   "ratings": {
-    "bsky:at://did:plc:5s35d5bkcdc4i6msaogvvl7k/app.bsky.feed.post/3n3yxas4sec2h": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-06T13:56:12.092Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Annonce pratique d'une réunion publique (date, lieu, intervenants), sans contenu idéologique.",
-        "rationale_en": "Practical announcement of a public meeting (date, venue, speakers) with no ideological content."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste dans cette annonce logistique.",
-        "rationale_en": "No populist rhetoric in this logistical announcement."
-      },
-      "check": null,
-      "postTime": "2026-12-06T13:44:05.402Z"
-    },
     "bsky:at://did:plc:yphqj24zexmev436eeyx6gof/app.bsky.feed.post/3n3zqijyxu222": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -78,268 +57,6 @@
       },
       "check": null,
       "postTime": "2026-12-06T20:02:19.387Z"
-    },
-    "yt:p2_Fqrrxd-M": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-06T22:04:24.970Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.7,
-        "rationale_fr": "Appel à une grève générale, mot d'ordre d'une gauche de rupture ; seul le titre est fourni, le contenu détaillé est limité.",
-        "rationale_en": "Calls for a general strike, a radical-left demand; only the title is provided, so detail is limited."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Mot d'ordre mobilisateur (« Grève générale ! ») qui s'appuie sur la mobilisation plus que sur l'argumentation.",
-        "rationale_en": "Mobilizing slogan (\"General strike!\") relying on mobilization more than argument."
-      },
-      "check": null,
-      "postTime": "2026-12-06T18:31:37.000Z"
-    },
-    "bsky:at://did:plc:acgikw5qlvyil2hucces4she/app.bsky.feed.post/3n3zbyjmju22u": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-06T22:04:24.971Z",
-      "storyItems": [
-        "0d2bc626201a",
-        "01402d35538e",
-        "44cabcec35e5",
-        "d1a3267be2f7",
-        "e9eb24da6c05",
-        "b1016cdb6812"
-      ],
-      "storyTitle": "DIRECT. Présidentielle 2027 : suivez le meeting de Jean-Luc Mélenchon au Havre sur les terres d'Édouard Philippe",
-      "political": true,
-      "lean": {
-        "score": -0.7,
-        "rationale_fr": "Soutien affiché à la candidature de Jean-Luc Mélenchon, figure de la gauche de rupture.",
-        "rationale_en": "Explicit support for Jean-Luc Mélenchon's candidacy, a figure of the radical left."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Message de soutien factuel sans opposition aux élites ni rhétorique populiste.",
-        "rationale_en": "Factual support message with no anti-elite or populist framing."
-      },
-      "check": {
-        "claim": "Près de 10 000 personnes présentes au meeting du Havre",
-        "why_fr": "Le chiffre semble correspondre à un décompte des organisateurs ; les articles fournis parlent d'une « foule impressionnante » sans donner de chiffre indépendant.",
-        "why_en": "The figure appears to come from organizers; the articles provided describe an \"impressive crowd\" without an independent count.",
-        "sources": [
-          {
-            "title": "De Raphaël Glucksmann à Jean-Luc Mélenchon, la gauche fait son show avant les fêtes",
-            "url": "https://www.lefigaro.fr/elections/presidentielles/presidentielle-2027-de-raphael-glucksmann-a-jean-luc-melenchon-la-gauche-fait-son-show-avant-les-fetes-20261206"
-          }
-        ]
-      },
-      "postTime": "2026-12-06T16:56:19.122Z"
-    },
-    "bsky:at://did:plc:dzhhf6dtekdyjpcvm5xr6jeb/app.bsky.feed.post/3n3zb3f2ik224": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-06T22:04:24.971Z",
-      "storyItems": [
-        "6d175aec1758",
-        "942b15523210",
-        "6016a79dcb59"
-      ],
-      "storyTitle": "En grève jusqu'en février, les pompiers professionnels manifestent devant les préfectures",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Demande de moyens et d'effectifs professionnels pour les pompiers, financement public renforcé ; orientation de gauche sociale.",
-        "rationale_en": "Calls for more professional staff and public funding for firefighters; socially left-leaning."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Relaie une alerte syndicale sur les effectifs, sans rhétorique populiste.",
-        "rationale_en": "Relays a union alert on staffing, with no populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-06T16:40:01.342Z"
-    },
-    "yt:3SXC8eSiwjw": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-06T22:04:24.971Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.3,
-        "rationale_fr": "Salue la loi VSS portée par les députés socialistes et le développement des Maisons des femmes ; sensibilité centre-gauche.",
-        "rationale_en": "Praises the VSS law backed by Socialist deputies and expansion of women's houses; center-left sensibility."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Message institutionnel et commémoratif, sans rhétorique populiste.",
-        "rationale_en": "Institutional, commemorative message with no populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-06T16:30:06.000Z"
-    },
-    "bsky:at://did:plc:wu3up6kgql5q3v4wtdh2h624/app.bsky.feed.post/3n3za6dfjqk24": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-06T22:04:24.971Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Compte rendu d'une inauguration de café associatif, sans contenu idéologique.",
-        "rationale_en": "Report on the opening of a community café, with no ideological content."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-06T16:23:46.521Z"
-    },
-    "bsky:at://did:plc:acgikw5qlvyil2hucces4she/app.bsky.feed.post/3n3z6rxcf3c2j": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-06T22:04:24.971Z",
-      "storyItems": [
-        "b9b05571a973",
-        "81b657459a96",
-        "ef52820ff549",
-        "491cda1cdceb",
-        "762ce96a3063",
-        "93ec5492c030"
-      ],
-      "storyTitle": "La Ville de Paris veut débaptiser l’avenue Lamoricière pour la renommer Malik Oussekine",
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Appelle à « refonder la police », critique impunité policière ; orientation de gauche sur les questions de sécurité et de police.",
-        "rationale_en": "Calls to \"refound the police\" and criticizes lack of punishment; left-leaning on policing."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Formule émotionnelle (« Nous n'oublions pas ») et hommage marqué, sans opposition peuple contre élite.",
-        "rationale_en": "Emotional framing (\"We do not forget\") and tribute, without people-versus-elite framing."
-      },
-      "check": null,
-      "postTime": "2026-12-06T15:58:57.445Z"
-    },
-    "bsky:at://did:plc:k3duvs7l7xsp7varh7eoajnq/app.bsky.feed.post/3n3z5koi2qs2v": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-06T22:04:43.377Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message de condoléances sans position politique ni contenu idéologique.",
-        "rationale_en": "Condolence message with no political position or ideological content."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste ; l'annonce d'un meurtre reste factuelle.",
-        "rationale_en": "No populist rhetoric; the message simply reports a killing factually."
-      },
-      "check": null,
-      "postTime": "2026-12-06T15:36:59.569Z"
-    },
-    "bsky:at://did:plc:wu3up6kgql5q3v4wtdh2h624/app.bsky.feed.post/3n3z5bj3n2s26": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-06T22:04:43.378Z",
-      "storyItems": [
-        "70bba3241087",
-        "2b3f18f13a5b",
-        "df75f855f6a5"
-      ],
-      "storyTitle": "Téléthon : 83,8 millions d'euros de promesses de dons pour la 40e édition",
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Remerciements et compte rendu d'événement, sans contenu idéologique.",
-        "rationale_en": "Thanks and event report with no ideological content."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-06T15:31:51.921Z"
-    },
-    "bsky:at://did:plc:k4zxrbhn35w47kyskzs3pse4/app.bsky.feed.post/3n3z4ojsvfs2s": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-06T22:04:43.378Z",
-      "storyItems": [
-        "b9b05571a973",
-        "81b657459a96",
-        "ef52820ff549",
-        "491cda1cdceb",
-        "762ce96a3063",
-        "93ec5492c030"
-      ],
-      "storyTitle": "La Ville de Paris veut débaptiser l’avenue Lamoricière pour la renommer Malik Oussekine",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Commémoration de Malik Oussekine et critique des violences policières, cadrage de gauche sur la sécurité et la police.",
-        "rationale_en": "Commemorates Malik Oussekine and criticises police violence, a left-leaning framing on policing."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Appel à l'émotion par le rappel de morts violentes, sans attaque des élites ni du peuple.",
-        "rationale_en": "Emotional appeal through recalling violent deaths, without attacking elites or invoking the people."
-      },
-      "check": null,
-      "postTime": "2026-12-06T15:21:15.158Z"
-    },
-    "x:2129593252592701582": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-06T22:04:43.378Z",
-      "storyItems": [
-        "7b6e11451f29",
-        "88f3cd3b62f4",
-        "6fcfb59f14cd",
-        "32493118b4be",
-        "4026a10359d4",
-        "c7caeeaf7de0"
-      ],
-      "storyTitle": "Rencontre à Rome : entre Marine Le Pen et Giorgia Meloni, je t’extrême moi non plus",
-      "political": true,
-      "lean": {
-        "score": 0.8,
-        "rationale_fr": "Discours sur la « Renaissance de l'Europe » à Atreju, aux côtés de Meloni : cadrage de droite nationaliste.",
-        "rationale_en": "Speech on the 'Renaissance of Europe' at Atreju with Meloni: nationalist right-wing framing."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Message d'agenda et de déclaration d'intention, sans rhétorique populiste marquée.",
-        "rationale_en": "Agenda and stated intent, with no marked populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-06T15:06:12.004Z"
     },
     "bsky:at://did:plc:zvgnnx7oncrqqqlwmhqiccpv/app.bsky.feed.post/3n4barehqd22v": {
       "model": "claude-haiku-5-5",
@@ -19192,6 +18909,451 @@
       },
       "check": null,
       "postTime": "2026-12-18T06:40:04.000Z"
+    },
+    "yt:F2bA-bhFiD0": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T18:49:16.123Z",
+      "storyItems": [
+        "095570442eab"
+      ],
+      "storyTitle": "Présidentielle 2027 : en Alsace, Marine Le Pen termine l’année sur une carte postale de Noël",
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message promotionnel sur un déplacement de marché de Noël, sans position politique exprimée.",
+        "rationale_en": "Promotional post about a Christmas market visit, with no political position expressed."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans ce message.",
+        "rationale_en": "No populist rhetoric in this message."
+      },
+      "check": null,
+      "postTime": "2026-12-20T18:00:17.000Z"
+    },
+    "yt:bPo1HaErlLI": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T18:49:16.123Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message de soutien au peuple ukrainien sans contenu idéologique gauche-droite identifiable.",
+        "rationale_en": "Message supporting the Ukrainian people with no identifiable left-right ideological content."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans ce message.",
+        "rationale_en": "No populist rhetoric in this message."
+      },
+      "check": null,
+      "postTime": "2026-12-20T16:30:16.000Z"
+    },
+    "yt:zHZoOeswC4E": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T18:49:16.123Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Simple message de vœux, sans position politique.",
+        "rationale_en": "Simple greeting with no political position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans ce message.",
+        "rationale_en": "No populist rhetoric in this message."
+      },
+      "check": null,
+      "postTime": "2026-12-20T16:25:51.000Z"
+    },
+    "bsky:at://did:plc:acgikw5qlvyil2hucces4she/app.bsky.feed.post/3n54eixibmk2c": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T18:49:16.123Z",
+      "storyItems": [
+        "787f3f7ebfd2",
+        "828cd9648c12"
+      ],
+      "storyTitle": "Siège de LFI ciblé, enveloppes piégées… Deux adolescents écroués pour « association de malfaiteurs terroriste »",
+      "political": true,
+      "lean": {
+        "score": -0.4,
+        "rationale_fr": "Défense de LFI contre la « diabolisation » et critique du ministre de l'Intérieur, position de gauche.",
+        "rationale_en": "Defends LFI against 'demonization' and criticizes the Interior Minister, a left-wing position."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [],
+        "rationale_fr": "Mise en cause du ministre sans complot démontré, avec une question rhétorique à forte charge émotionnelle.",
+        "rationale_en": "Criticizes the minister without demonstrated conspiracy, using a rhetorical question with emotional charge."
+      },
+      "check": null,
+      "postTime": "2026-12-20T15:44:28.900Z"
+    },
+    "masto:https://piaille.fr/users/cyrielle_chatelain/statuses/117819360606160934": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T18:49:16.123Z",
+      "storyItems": [
+        "ca6b525676da",
+        "d429d2b434af",
+        "6d032ab5997d",
+        "7a2643b4e624",
+        "9bdee5dbaecf",
+        "c93bd96fcd98"
+      ],
+      "storyTitle": "Ce que l’on sait des deux adolescents mis en examen pour un projet «terroriste» ciblant des politiques, des médias et le siège de LFI",
+      "political": true,
+      "lean": {
+        "score": -0.6,
+        "rationale_fr": "Appel à « stopper l'extrême droite » et dénonce la diabolisation de LFI, position de gauche antiraciste.",
+        "rationale_en": "Calls to 'stop the far right' and denounces the demonization of LFI, a left-wing anti-racist position."
+      },
+      "populism": {
+        "score": 0.15,
+        "markers": [
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Mise en avant de la peur et de la « haine mortelle » plutôt que d'arguments détaillés.",
+        "rationale_en": "Emphasizes fear and 'deadly hatred' rather than detailed arguments."
+      },
+      "check": null,
+      "postTime": "2026-12-20T15:32:50.968Z"
+    },
+    "x:2134673178966298684": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T18:49:16.123Z",
+      "storyItems": [
+        "ca6b525676da",
+        "d429d2b434af",
+        "6d032ab5997d",
+        "7a2643b4e624",
+        "9bdee5dbaecf",
+        "c93bd96fcd98"
+      ],
+      "storyTitle": "Ce que l’on sait des deux adolescents mis en examen pour un projet «terroriste» ciblant des politiques, des médias et le siège de LFI",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Dénonce l'ultra droite et exprime sa solidarité avec LFI, position de gauche.",
+        "rationale_en": "Denounces the ultra-right and expresses solidarity with LFI, a left-wing position."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Ton indigné sans rhétorique anti-élites ni peuple homogène.",
+        "rationale_en": "Indignant tone without anti-elite or homogeneous-people rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-20T15:32:00.832Z"
+    },
+    "bsky:at://did:plc:fd2jc6zti4gpnk64f7rpftk7/app.bsky.feed.post/3n54b6irfzs2p": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T18:49:16.123Z",
+      "storyItems": [
+        "787f3f7ebfd2",
+        "828cd9648c12"
+      ],
+      "storyTitle": "Siège de LFI ciblé, enveloppes piégées… Deux adolescents écroués pour « association de malfaiteurs terroriste »",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Dénonce le racisme et l'extrême droite et exprime sa solidarité avec LFI, position de gauche.",
+        "rationale_en": "Denounces racism and the far right and expresses solidarity with LFI, a left-wing position."
+      },
+      "populism": {
+        "score": 0.05,
+        "markers": [],
+        "rationale_fr": "Ton solidaire sobre, sans rhétorique populiste marquée.",
+        "rationale_en": "Measured solidarity tone with no marked populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-20T14:44:56.746Z"
+    },
+    "yt:M-G-p2skKgM": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T18:49:16.123Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Soutien à l'Ukraine sans contenu idéologique gauche-droite identifiable.",
+        "rationale_en": "Support for Ukraine with no identifiable left-right ideological content."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans ce message.",
+        "rationale_en": "No populist rhetoric in this message."
+      },
+      "check": null,
+      "postTime": "2026-12-20T14:44:16.000Z"
+    },
+    "bsky:at://did:plc:bnulcjvue27qpnwzup3y7hv3/app.bsky.feed.post/3n547uwgv722w": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T18:49:28.419Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.9,
+        "rationale_fr": "Annonce de « débarrasser la police de ces barbares » après une victoire électorale, position de rupture anti-institutionnelle d'extrême gauche.",
+        "rationale_en": "Announces plans to rid the police of 'these barbarians' after an electoral win, a radical anti-institutional far-left position."
+      },
+      "populism": {
+        "score": 0.6,
+        "markers": [
+          "delegitimation",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Qualifie les forces de l'ordre de « barbares » et mobilise l'indignation plutôt que des arguments détaillés.",
+        "rationale_en": "Calls police 'barbarians' and relies on outrage rather than detailed arguments."
+      },
+      "check": null,
+      "postTime": "2026-12-20T14:21:41.794Z"
+    },
+    "bsky:at://did:plc:i27lvonqvridxzfgstsqw6p2/app.bsky.feed.post/3n5474h6zas2v": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T18:49:28.419Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Compte rendu d'une visite au marché de Noël, sans position politique.",
+        "rationale_en": "Account of a visit to a Christmas market, with no political position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans ce message pratique.",
+        "rationale_en": "No populist rhetoric in this practical message."
+      },
+      "check": null,
+      "postTime": "2026-12-20T14:08:00.502Z"
+    },
+    "yt:MCEVIAFk2C0": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T18:49:28.419Z",
+      "storyItems": [
+        "ca6b525676da",
+        "d429d2b434af",
+        "6d032ab5997d",
+        "7a2643b4e624",
+        "9bdee5dbaecf",
+        "c93bd96fcd98"
+      ],
+      "storyTitle": "Ce que l’on sait des deux adolescents mis en examen pour un projet «terroriste» ciblant des politiques, des médias et le siège de LFI",
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Réaction procédurale sur l'information du ministère, sans contenu idéologique explicite.",
+        "rationale_en": "Procedural reaction about the ministry's information, with no explicit ideological content."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Critique d'un ministre sur un point précis, sans opposition peuple contre élites.",
+        "rationale_en": "Criticises a minister on a specific point, without people-versus-elites framing."
+      },
+      "check": null,
+      "postTime": "2026-12-20T13:45:27.000Z"
+    },
+    "bsky:at://did:plc:5s35d5bkcdc4i6msaogvvl7k/app.bsky.feed.post/3n545bfohzc2s": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T18:49:28.419Z",
+      "storyItems": [
+        "ca6b525676da",
+        "d429d2b434af",
+        "6d032ab5997d",
+        "7a2643b4e624",
+        "9bdee5dbaecf",
+        "c93bd96fcd98"
+      ],
+      "storyTitle": "Ce que l’on sait des deux adolescents mis en examen pour un projet «terroriste» ciblant des politiques, des médias et le siège de LFI",
+      "political": true,
+      "lean": {
+        "score": -0.3,
+        "rationale_fr": "Défend LFI contre la « diabolisation » et critique le ministre de l'Intérieur sur l'information des élus.",
+        "rationale_en": "Defends LFI against 'demonization' and criticises the Interior Minister over informing elected officials."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [],
+        "rationale_fr": "Critique d'un ministre et appel à la prudence, sans rhétorique populiste marquée.",
+        "rationale_en": "Criticises a minister and calls for caution, without marked populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-20T13:34:59.199Z"
+    },
+    "x:2134619073690349823": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T18:49:28.419Z",
+      "storyItems": [
+        "ca6b525676da",
+        "d429d2b434af",
+        "6d032ab5997d",
+        "7a2643b4e624",
+        "9bdee5dbaecf",
+        "c93bd96fcd98"
+      ],
+      "storyTitle": "Ce que l’on sait des deux adolescents mis en examen pour un projet «terroriste» ciblant des politiques, des médias et le siège de LFI",
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Critique procédurale de l'absence d'information, sans contenu idéologique explicite.",
+        "rationale_en": "Procedural criticism of the lack of information, with no explicit ideological content."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Reproche adressé au ministère, sans opposition peuple contre élites.",
+        "rationale_en": "Reproach aimed at the ministry, without people-versus-elites framing."
+      },
+      "check": null,
+      "postTime": "2026-12-20T11:57:01.129Z"
+    },
+    "x:2134618591211266411": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T18:49:28.419Z",
+      "storyItems": [
+        "7cbf0dbf3fef",
+        "424a79057893",
+        "7dbd73b79b17",
+        "e88997ce62ac",
+        "083ef0f84f55"
+      ],
+      "storyTitle": "Jacques Peyrat, ancien maire de Nice, est mort",
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Hommage funèbre, sans position politique exprimée.",
+        "rationale_en": "Funeral tribute, with no political position expressed."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Message de condoléances sans rhétorique populiste.",
+        "rationale_en": "Condolence message without populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-20T11:55:06.097Z"
+    },
+    "x:2134608324129640628": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T18:49:28.419Z",
+      "storyItems": [
+        "7cbf0dbf3fef",
+        "424a79057893",
+        "7dbd73b79b17",
+        "e88997ce62ac",
+        "083ef0f84f55"
+      ],
+      "storyTitle": "Jacques Peyrat, ancien maire de Nice, est mort",
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Annonce du décès et hommage, sans position politique.",
+        "rationale_en": "Announcement of death and tribute, with no political position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Message d'annonce et d'hommage sans rhétorique populiste.",
+        "rationale_en": "Announcement and tribute message without populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-20T11:14:18.234Z"
+    },
+    "bsky:at://did:plc:wu3up6kgql5q3v4wtdh2h624/app.bsky.feed.post/3n53rd523cs2k": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T18:49:28.419Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Invitation à une exposition, sans position politique.",
+        "rationale_en": "Invitation to an exhibition, with no political position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans ce message culturel.",
+        "rationale_en": "No populist rhetoric in this cultural message."
+      },
+      "check": null,
+      "postTime": "2026-12-20T10:01:12.334Z"
+    },
+    "yt:sKMC7z4GSNs": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T18:49:30.748Z",
+      "storyItems": [
+        "6161ed5c8471",
+        "8f3ea7008a4b",
+        "cbbd439a21d4",
+        "235958d657a9",
+        "835f02cbf83f",
+        "12cf63156886"
+      ],
+      "storyTitle": "Présidentielle 2027 : Jean-Luc Mélenchon se dit \"très surpris par le calendrier\" judiciaire de Marine Le Pen, après le rejet des QPC par la Cour de cassation",
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message très court, slogan sur le fait de changer d'avis, sans contenu idéologique identifiable.",
+        "rationale_en": "Very short slogan about changing one's mind, with no identifiable ideological content."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Slogan personnel sans attaque contre des élites, un peuple ou des adversaires.",
+        "rationale_en": "Personal slogan with no attack on elites, the people, or opponents."
+      },
+      "check": null,
+      "postTime": "2026-12-19T20:00:33.000Z"
+    },
+    "yt:9fz_5mCC3vc": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-20T18:49:30.748Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message de partage d'un portrait d'agriculteur local, sans position politique.",
+        "rationale_en": "Post sharing a local farmer profile, with no political position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans le message.",
+        "rationale_en": "No populist rhetoric in the message."
+      },
+      "check": null,
+      "postTime": "2026-12-18T11:00:28.000Z"
     }
   },
   "failures": {
