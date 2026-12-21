@@ -19365,6 +19365,27 @@
       },
       "check": null,
       "postTime": "2026-12-20T19:00:30.000Z"
+    },
+    "masto:https://piaille.fr/users/LisaBelluco/statuses/117806730615046826": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-21T06:17:04.457Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Critique de l'absence de soutien public aux associations de solidarité, demande d'action des pouvoirs publics ; orientation sociale de gauche.",
+        "rationale_en": "Criticizes lack of public support for solidarity associations and calls on public authorities to act; socially left-leaning."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Critique politique mesurée sans opposition peuple contre élites ni rhétorique d'indignation marquée.",
+        "rationale_en": "Measured policy critique without people-versus-elites framing or strong outrage rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-18T10:00:52.597Z"
     }
   },
   "failures": {
