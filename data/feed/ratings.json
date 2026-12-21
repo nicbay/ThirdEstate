@@ -3873,251 +3873,6 @@
       "check": null,
       "postTime": "2026-12-08T06:35:24.760Z"
     },
-    "x:2130056884338270606": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-10T10:48:25.440Z",
-      "storyItems": [
-        "5af460c957cc",
-        "e33b3ff22937",
-        "8598af63df1c",
-        "dd207c77cdc2",
-        "fd6271e1207b",
-        "f99bb9b29827"
-      ],
-      "storyTitle": "EN DIRECT Budget 2027 : Sébastien Lecornu dégaine un premier 49.3 sur le budget de la Sécu, le PS et LFI déposent des motions de censure...",
-      "political": true,
-      "lean": {
-        "score": -0.8,
-        "rationale_fr": "Dénonce les économies sur la santé et l'hôpital dans le budget de la Sécurité sociale, position de gauche radicale.",
-        "rationale_en": "Denounces health and hospital savings in the social security budget, a radical-left position."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Ton indigné (« Incroyable », « tournant ») et présentation dramatisée de la position du RN.",
-        "rationale_en": "Indignant tone ('Incredible', 'turning point') and a dramatised account of the RN position."
-      },
-      "check": {
-        "claim": "5,6 milliards d'économies sur la santé dans le budget de la Sécurité sociale",
-        "why_fr": "Le chiffre n'apparaît pas dans les articles fournis ; il mérite d'être vérifié dans le texte budgétaire officiel avant d'être repris.",
-        "why_en": "The figure does not appear in the provided articles; it should be checked against the official budget text before being repeated.",
-        "sources": [
-          {
-            "title": "Franceinfo, motion de censure et budget de la Sécu",
-            "url": "https://www.franceinfo.fr/economie/budget/motion-de-censure-le-rn-epargne-sebastien-lecornu-mais-garde-l-abattement-fiscal-des-retraites-dans-son-viseur_8323248.html"
-          },
-          {
-            "title": "Assemblée nationale",
-            "url": "https://www.assemblee-nationale.fr"
-          }
-        ]
-      },
-      "postTime": "2026-12-07T21:48:30.426Z"
-    },
-    "yt:z-8FgcFEZX8": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-10T10:48:39.678Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Critique du privé lucratif et du texte de régulation, présenté comme une privatisation de l'enseignement supérieur public, ce qui relève de la gauche sociale-démocrate.",
-        "rationale_en": "Criticizes for-profit higher education and the regulation bill, framed as privatization of public higher education; social-democratic left."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Indignation mise en avant (« escrocs », « profiteurs ») sans argument chiffré détaillé.",
-        "rationale_en": "Emphasizes outrage (\"scammers\", \"profiteers\") with few detailed arguments."
-      },
-      "check": null,
-      "postTime": "2026-12-07T20:04:09.000Z"
-    },
-    "yt:amLYSSVnno8": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-10T10:48:39.678Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Simple annonce d'une émission, sans position politique.",
-        "rationale_en": "Simple announcement of a broadcast, with no political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste dans ce message de promotion.",
-        "rationale_en": "No populist rhetoric in this promotional message."
-      },
-      "check": null,
-      "postTime": "2026-12-07T18:30:20.000Z"
-    },
-    "yt:IqTNyS7h82k": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-10T10:48:39.678Z",
-      "storyItems": [
-        "d2957a35e0a0",
-        "8a21bf205c30",
-        "169c4a40f237",
-        "34164f5ac35e",
-        "f6cf7bea887e",
-        "ea0c636123fa"
-      ],
-      "storyTitle": "Mort de Quentin Deranque : Le député Raphaël Arnault doit démissionner estime le porte-parole du gouvernement",
-      "political": true,
-      "lean": {
-        "score": -0.7,
-        "rationale_fr": "Défense de l'égalité républicaine, opposition au chèque éducation et à un candidat « ultralibéral » : positions de gauche radicale.",
-        "rationale_en": "Defends republican equality and opposes an education voucher and an \"ultraliberal\" candidate; radical-left positions."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Présente un adversaire comme « un danger pour le pays » et dénonce des indignations jugées sélectives.",
-        "rationale_en": "Describes an opponent as \"a danger for the country\" and denounces selective outrage."
-      },
-      "check": null,
-      "postTime": "2026-12-07T17:31:03.000Z"
-    },
-    "yt:6Kh6Fp1LDd8": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-10T10:48:39.678Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0,
-        "rationale_fr": "Plaide pour une régulation par la qualité sans opposer public et privé, position centriste et consensuelle.",
-        "rationale_en": "Calls for quality-based regulation without opposing public and private higher education; centrist, consensual stance."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Argumentation institutionnelle, sans rhétorique populiste.",
-        "rationale_en": "Institutional argumentation, without populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-07T17:11:17.000Z"
-    },
-    "bsky:at://did:plc:7qlw6gig76xhkjjkxl35xpxe/app.bsky.feed.post/3n43szi76j222": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-10T10:48:39.678Z",
-      "storyItems": [
-        "c9c185727fbc",
-        "65e2a1dabbbd",
-        "5d1ce11d6baf",
-        "4184aa438645",
-        "109ad15f44ae",
-        "d18d91bd91cb"
-      ],
-      "storyTitle": "BFMTV n'invitera plus LFI sur ses plateaux \"jusqu'à nouvel ordre\" après des critiques de Jean-Luc Mélenchon contre la chaîne",
-      "political": true,
-      "lean": {
-        "score": -0.8,
-        "rationale_fr": "Demande la dissolution des empires médiatiques et dénonce un milliardaire : rupture anticapitaliste de gauche radicale.",
-        "rationale_en": "Calls for dissolving media empires and attacks a billionaire owner; radical anticapitalist left."
-      },
-      "populism": {
-        "score": 0.6,
-        "markers": [
-          "anti_elites",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Oppose le milliardaire aux citoyens, appelle à la dissolution et utilise « Alerte ! » pour susciter l'indignation.",
-        "rationale_en": "Opposes a billionaire to citizens, calls for dissolution and uses \"Alert!\" to provoke outrage."
-      },
-      "check": null,
-      "postTime": "2026-12-07T17:06:24.365Z"
-    },
-    "bsky:at://did:plc:bxz2mzgckkz2noaav3jwkvij/app.bsky.feed.post/3n43rvtbhxk2n": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-10T10:48:39.678Z",
-      "storyItems": [
-        "de32a3bd736b"
-      ],
-      "storyTitle": "EN DIRECT, discours de Sébastien Lecornu : 800 infirmiers, assistants sociaux et psychologues supplémentaires dans les lycées à la rentrée, annonce Edouard Geffray",
-      "political": true,
-      "lean": {
-        "score": -0.4,
-        "rationale_fr": "Critique du gouvernement et du « blanquérisme » en matière éducative, orientation de gauche sociale-démocrate.",
-        "rationale_en": "Criticizes the government and Blanquer-style education policy; social-democratic left orientation."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Critique politique directe sans opposition peuple contre élites.",
-        "rationale_en": "Direct political criticism without people-versus-elite framing."
-      },
-      "check": null,
-      "postTime": "2026-12-07T16:46:27.989Z"
-    },
-    "yt:bJbZLBHvl_c": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-10T10:48:39.678Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.4,
-        "rationale_fr": "Proposition de statut pour les parents solos contre la précarité, orientation de gauche sociale-démocrate.",
-        "rationale_en": "Proposes a status for single parents against precarity; social-democratic left orientation."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Présentation d'une proposition de loi sans rhétorique populiste.",
-        "rationale_en": "Presents a bill proposal without populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-07T16:30:01.000Z"
-    },
-    "bsky:at://did:plc:qbkihi5tj3ng2no6ycodztnp/app.bsky.feed.post/3n43pxrcj4225": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-10T10:48:39.678Z",
-      "storyItems": [
-        "c9c185727fbc",
-        "65e2a1dabbbd",
-        "5d1ce11d6baf",
-        "4184aa438645",
-        "109ad15f44ae",
-        "d18d91bd91cb"
-      ],
-      "storyTitle": "BFMTV n'invitera plus LFI sur ses plateaux \"jusqu'à nouvel ordre\" après des critiques de Jean-Luc Mélenchon contre la chaîne",
-      "political": true,
-      "lean": {
-        "score": -0.7,
-        "rationale_fr": "Dénonce la censure de LFI et la ligne éditoriale de BFMTV, positions de gauche radicale.",
-        "rationale_en": "Denounces the exclusion of LFI and BFMTV's editorial line; radical-left positions."
-      },
-      "populism": {
-        "score": 0.4,
-        "markers": [
-          "appel_emotionnel",
-          "delegitimation"
-        ],
-        "rationale_fr": "Emploie « Honteux » pour susciter l'indignation et présente la chaîne comme relayant des fausses informations.",
-        "rationale_en": "Uses \"Shameful\" to provoke outrage and portrays the channel as spreading false information."
-      },
-      "check": null,
-      "postTime": "2026-12-07T16:11:45.572Z"
-    },
     "yt:_V5huP8v0Pw": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -19277,6 +19032,191 @@
       },
       "check": null,
       "postTime": "2026-12-20T23:25:21.647Z"
+    },
+    "yt:-9Ny8C3ayrE": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-21T23:15:39.141Z",
+      "storyItems": [
+        "f1025ad94888",
+        "5233541e7f60",
+        "095570442eab"
+      ],
+      "storyTitle": "« Rien n’est plus français que la convivialité » : à Colmar, Marine Le Pen chante Noël et l’art de vivre",
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message de vœux et de remerciements sans contenu idéologique.",
+        "rationale_en": "Holiday greetings and thanks with no ideological content."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans des vœux de fin d'année.",
+        "rationale_en": "No populist rhetoric in year-end greetings."
+      },
+      "check": null,
+      "postTime": "2026-12-21T22:24:18.000Z"
+    },
+    "yt:2aftVz2_X_k": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-21T23:15:39.141Z",
+      "storyItems": [
+        "f1025ad94888",
+        "5233541e7f60",
+        "095570442eab"
+      ],
+      "storyTitle": "« Rien n’est plus français que la convivialité » : à Colmar, Marine Le Pen chante Noël et l’art de vivre",
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Publication de photo de déplacement, sans prise de position.",
+        "rationale_en": "Photo post from a trip, with no policy stance."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste présente.",
+        "rationale_en": "No populist rhetoric present."
+      },
+      "check": null,
+      "postTime": "2026-12-21T18:30:36.000Z"
+    },
+    "bsky:at://did:plc:eojm3knz6goltuzh5uwkwxji/app.bsky.feed.post/3n575ijep3s24": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-21T23:15:39.141Z",
+      "storyItems": [
+        "53d91078e9f0",
+        "614a88b1bbca",
+        "444ff57abb22",
+        "d8df3f56a3e0",
+        "aff095c90fe0",
+        "26e6297afeca"
+      ],
+      "storyTitle": "Projet d’attentat visant LFI et des médias «proches de l’extrême droite» : deux jeunes écroués",
+      "political": true,
+      "lean": {
+        "score": 0,
+        "rationale_fr": "Appel à l'union contre le terrorisme et au-delà des clivages, sans position de droite ou de gauche identifiable.",
+        "rationale_en": "Calls for unity against terrorism beyond party lines; no identifiable left or right position."
+      },
+      "populism": {
+        "score": 0.05,
+        "markers": [],
+        "rationale_fr": "Message consensuel de remerciement, sans attaque d'élites ni appel émotionnel marqué.",
+        "rationale_en": "Consensual thank-you message, with no attack on elites and no strong emotional appeal."
+      },
+      "check": null,
+      "postTime": "2026-12-21T18:16:57.170Z"
+    },
+    "yt:JGkLaASHet8": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-21T23:15:39.141Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Défense de la liberté académique et critique de l'intervention policière, position associée à la gauche écologiste.",
+        "rationale_en": "Defends academic freedom and criticizes police intervention, a position associated with ecological left."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Mise en avant de l'inquiétude, sans opposition peuple contre élites.",
+        "rationale_en": "Emphasizes concern, without a people-versus-elites framing."
+      },
+      "check": null,
+      "postTime": "2026-12-21T16:49:32.000Z"
+    },
+    "bsky:at://did:plc:trj7jvmh2g7ekxbuqem6zgzq/app.bsky.feed.post/3n56ygfopos2b": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-21T23:15:39.141Z",
+      "storyItems": [
+        "3e124b9c9b04",
+        "948d5d1f54fa"
+      ],
+      "storyTitle": "La crèche de Noël est-elle à sa place dans une mairie ? Le « pour » de Louis Aliot",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Critique de l'instrumentalisation des crèches par LR et RN, position de gauche laïque.",
+        "rationale_en": "Criticizes the use of nativity scenes by LR and RN mayors; secular left position."
+      },
+      "populism": {
+        "score": 0.15,
+        "markers": [
+          "delegitimation"
+        ],
+        "rationale_fr": "Présente les mairies LR et RN comme instrumentalisant la question, sans attaque systémique.",
+        "rationale_en": "Presents LR and RN mayors as instrumentalizing the issue, without a systemic attack."
+      },
+      "check": null,
+      "postTime": "2026-12-21T16:46:17.487Z"
+    },
+    "bsky:at://did:plc:3kfgitwv3pzw2gich6ik4djg/app.bsky.feed.post/3n56fbocwes2i": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-21T23:15:39.141Z",
+      "storyItems": [
+        "832961c92c5d",
+        "2bee39d25130",
+        "56c6b90873ad",
+        "69d6f751a74d",
+        "74c57ca212d8",
+        "4dfd3bd8362b"
+      ],
+      "storyTitle": "EN DIRECT – Présidentielle 2027 : Bernard Cazeneuve va «aider» Raphaël Glucksmann",
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message de soutien à un mouvement sans argument idéologique développé.",
+        "rationale_en": "Support message for a movement with no developed ideological argument."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste présente.",
+        "rationale_en": "No populist rhetoric present."
+      },
+      "check": null,
+      "postTime": "2026-12-21T11:03:37.670Z"
+    },
+    "x:2134628172305965537": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-21T23:15:39.141Z",
+      "storyItems": [
+        "53d91078e9f0",
+        "614a88b1bbca",
+        "444ff57abb22",
+        "d8df3f56a3e0",
+        "aff095c90fe0",
+        "26e6297afeca"
+      ],
+      "storyTitle": "Projet d’attentat visant LFI et des médias «proches de l’extrême droite» : deux jeunes écroués",
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Alerte sur une menace terroriste visant le mouvement, sans position idéologique précise.",
+        "rationale_en": "Alert about a terrorist threat against the movement, with no clear ideological position."
+      },
+      "populism": {
+        "score": 0.15,
+        "markers": [
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Mise en avant de la gravité et de la peur, sans opposition peuple contre élites.",
+        "rationale_en": "Stresses gravity and fear, without a people-versus-elites framing."
+      },
+      "check": null,
+      "postTime": "2026-12-20T12:33:10.408Z"
     }
   },
   "failures": {
