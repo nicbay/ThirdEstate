@@ -144,7 +144,7 @@ const pollDatasetLd = () => POLL ? [{
 }] : [];
 const depFiles = readdirSync(join(DATA, "communes-dep")).filter((f) => /^\w{2,3}\.json$/.test(f)).sort();
 const departments = depFiles.map((f) => json(`communes-dep/${f}`));
-const districtCodes = readdirSync(join(DATA, "districts")).filter((f) => /^\w{4,5}\.json$/.test(f)).map((f) => f.replace(".json", "")).sort();
+const districtCodes = readdirSync(join(DATA, "districts")).filter((f) => /^[0-9][0-9AB]\w{2,3}\.json$/.test(f)).map((f) => f.replace(".json", "")).sort();
 const mpByCirco = new Map(deputes.map((d) => [d.circo, d]));
 const RANK_N = tryJson("rankings/meta.json")?.n ?? {};
 const townsOfDistrict = new Map();
@@ -239,6 +239,121 @@ page({
   lastmod: HOME_DATE,
 });
 
+// ---------------------------------------------------------------- the sections' own text
+// Each section page gets the figures the app draws, as text: without them its HTML is the title, one sentence and the
+// shared link list, which search engines read as a thin copy of every other section page.
+const frNum = (v, n = 1) => (Math.round(v * 10 ** n) / 10 ** n).toFixed(n).replace(".", ",");
+const candNameOf = (slug) => candidates.find((c) => c.slug === slug)?.name ?? slug;
+
+// fact-checks (public/data/verifications, src/views/verifications.ts)
+const VERDICT_FR = { vrai: "Vrai", "plutot-vrai": "Plutôt vrai", trompeur: "Trompeur", faux: "Faux", inverifiable: "Invérifiable", proposition: "Proposition" };
+const VERDICT_SCORE = { vrai: 4, "plutot-vrai": 3, trompeur: 2, faux: 1 };
+const PROG_FR = { conforme: "Conforme à son programme", contredit: "Contredit son programme", nouveau: "Absent de son programme" };
+const checkIndex = tryJson("verifications/index.json")?.checks ?? [];
+const checks = checkIndex.map((s) => tryJson(`verifications/${s.id}.json`)).filter((c) => c?.claims?.length);
+const checkCands = [...new Set(checks.map((c) => c.candidate))].filter((s) => candidates.some((c) => c.slug === s));
+const tallyText = (claims) => Object.keys(VERDICT_FR).map((v) => [v, claims.filter((c) => c.verdict === v).length]).filter(([, n]) => n).map(([v, n]) => `${VERDICT_FR[v].toLowerCase()} : ${n}`).join(", ");
+const showOf = (c) => `${c.appearance?.show ?? ""}${c.appearance?.outlet ? ` (${c.appearance.outlet})` : ""}`;
+const claimHtml = (k) => `<li><p><b>« ${esc(k.quote)} »</b> : ${esc(VERDICT_FR[k.verdict] ?? k.verdict)}.</p>${k.explain?.fr ? `<p>${esc(k.explain.fr)}</p>` : ""}${k.programme?.status && PROG_FR[k.programme.status] ? `<p>${esc(PROG_FR[k.programme.status])}${k.programme.note?.fr ? ` : ${esc(k.programme.note.fr.replace(/^[^:]*:\s*/, ""))}` : ""}</p>` : ""}${k.sources?.length ? `<p>Sources : ${k.sources.map((s) => `<a href="${esc(s.url)}">${esc(s.outlet ?? s.title)}</a>`).join(", ")}</p>` : ""}</li>`;
+function checksIntro() {
+  return `<p>Nous retenons les affirmations vérifiables des candidats (chiffres, dates, votes, ce que dit une loi ou un programme), citées mot pour mot d’après la rediffusion de l’émission ou un article qui la cite. Chacune reçoit un verdict (vrai, plutôt vrai, trompeur, faux, invérifiable) avec ses sources ; une proposition est comparée au programme du candidat.</p>`;
+}
+
+/** /verifications: every candidate's tally, and the latest checks as text */
+function verificationsText() {
+  if (!checks.length) return [];
+  const all = checks.flatMap((c) => c.claims);
+  const byCand = checkCands.map((s) => [s, checks.filter((c) => c.candidate === s)]).sort((a, b) => b[1].length - a[1].length);
+  return [
+    ["La méthode", `${checksIntro()}<p>${nf(all.length)} affirmations vérifiées dans ${checks.length} émissions, du ${frDate(checks.at(-1).date)} au ${frDate(checks[0].date)}.</p>`],
+    ["Par candidat", linkList(byCand.map(([s, list]) => { const cl = list.flatMap((c) => c.claims); return [`${candNameOf(s)} : ${cl.length} affirmations vérifiées`, `/verifications/${s}`, tallyText(cl)]; }))],
+    ["Les dernières vérifications", checks.slice(0, 8).map((c) => `<h3>${esc(candNameOf(c.candidate))}, ${esc(showOf(c))}, ${frDate(c.date)}${c.reviewed ? "" : " (provisoire)"}</h3><ul>${c.claims.filter((k) => k.verdict !== "proposition").slice(0, 3).map(claimHtml).join("")}</ul><p><a href="/verifications/${esc(c.candidate)}">Toutes les vérifications ${esc(de(candNameOf(c.candidate)))}</a></p>`).join("")],
+  ];
+}
+
+/** /verifications/<candidate>: each appearance and every claim, with ClaimReview markup for the rated ones */
+function checksPages() {
+  for (const s of checkCands) {
+    const list = checks.filter((c) => c.candidate === s);
+    const name = candNameOf(s);
+    const claims = list.flatMap((c) => c.claims);
+    const url = `${ORIGIN}/verifications/${s}`;
+    // only checks the editor has reviewed carry a verdict in the markup; the others are on the page, marked provisional
+    const reviews = list.filter((c) => c.reviewed).flatMap((c) => c.claims.filter((k) => VERDICT_SCORE[k.verdict]).map((k) => ({
+      "@type": "ClaimReview", url, claimReviewed: k.quote, datePublished: c.checkedAt ?? c.date, inLanguage: "fr",
+      author: { "@type": "Organization", name: "Third Estate", url: ORIGIN + "/" },
+      reviewRating: { "@type": "Rating", ratingValue: VERDICT_SCORE[k.verdict], bestRating: 4, worstRating: 1, alternateName: VERDICT_FR[k.verdict] },
+      itemReviewed: { "@type": "Claim", datePublished: c.date, author: { "@type": "Person", name, url: `${ORIGIN}/candidat/${s}` }, ...(c.appearance?.url ? { appearance: { "@type": "CreativeWork", url: c.appearance.url, name: showOf(c) } } : {}) },
+    })));
+    page({
+      path: `/verifications/${s}`, title: `${name} : ses déclarations vérifiées`, h1: `Ce que dit ${name}, vérifié`,
+      desc: `${claims.length} affirmations ${de(name)} en matinale, en entretien et en débat, vérifiées une à une avec leurs sources (${tallyText(claims)}) et comparées à son programme pour 2027.`,
+      trail: [["Accueil", "/"], ["Ce que disent les candidats, vérifié", "/verifications"]],
+      lead: checksIntro(),
+      sections: [
+        ...list.map((c) => [`${frDate(c.date)} : ${showOf(c)}`, `${c.reviewed ? "" : `<p>Provisoire : pas encore relue par la rédaction.</p>`}${c.appearance?.url ? `<p><a href="${esc(c.appearance.url)}">Voir l’émission</a></p>` : ""}<ul>${c.claims.map(claimHtml).join("")}</ul>`]),
+        [name, linkList([[`La fiche ${de(name)}`, `/candidat/${s}`], ...(programmes.some((x) => x.slug === s) ? [[`Le programme ${de(name)}`, `/programmes/${s}`]] : []), ["Toutes les vérifications", "/verifications"]])],
+      ],
+      ld: reviews, group: "pages", priority: 0.6, lastmod: list[0].checkedAt ?? list[0].date,
+    });
+  }
+}
+
+/** /programmes/theme/<id>: what every candidate proposes on one subject (src/views/programmes-hub.ts) */
+const compare = tryJson("programmes/compare.json");
+const themeList = () => (compare?.themes ?? []).filter((t) => compare.candidates.some((c) => c.measures.some((m) => m.theme === t.id && m.status !== "dropped")));
+function themePages() {
+  const others = themeList();
+  for (const t of others) {
+    const rows = programmes.map((p) => [p, (compare.candidates.find((c) => c.slug === p.slug)?.measures ?? []).filter((m) => m.theme === t.id && m.status !== "dropped")]);
+    const withM = rows.filter(([, ms]) => ms.length);
+    const none = rows.filter(([, ms]) => !ms.length).map(([p]) => p.candidate);
+    const theme = t.fr.toLowerCase();
+    page({
+      path: `/programmes/theme/${t.id}`, title: `${t.fr} : les propositions des candidats à la présidentielle 2027`, h1: `${t.fr} : qui propose quoi`,
+      desc: `${t.fr} : les mesures de ${withM.length} candidats à la présidentielle 2027 côte à côte, d’après leurs programmes, avec leur coût quand il est chiffré.`,
+      trail: [["Accueil", "/"], ["Les programmes", "/programmes"]],
+      sections: [
+        ...withM.map(([p, ms]) => [`${p.candidate}${p.party ? ` (${p.party})` : ""}`, `<ul>${ms.map((m) => `<li>${esc(m.label?.fr ?? m.text)}${m.cost != null ? ` (coût : ${frNum(m.cost)} Md€ par an)` : ""}</li>`).join("")}</ul><p><a href="/programmes/${esc(p.slug)}">Le programme complet ${esc(de(p.candidate))}</a></p>`]),
+        ...(none.length ? [["Rien de relevé", `<p>Sur ce thème (${esc(theme)}), rien n’est relevé dans le programme de : ${esc(none.join(", "))}.</p>`]] : []),
+        ["Les autres thèmes", linkList(others.filter((o) => o.id !== t.id).map((o) => [o.fr, `/programmes/theme/${o.id}`]))],
+      ],
+      group: "pages", priority: 0.7,
+    });
+  }
+}
+
+const SECTION_TEXT = {
+  "/verifications": verificationsText,
+  "/programmes": () => (themeList().length ? [["Comparer par thème", linkList(themeList().map((t) => [t.fr, `/programmes/theme/${t.id}`]))]] : []),
+  "/simulateur": () => (POLL ? [["Les intentions de vote du premier tour", pollSummaryHtml()]] : []),
+  "/2027/calendrier": () => {
+    const c = tryJson("2027/calendar.json");
+    if (!c?.items?.length) return [];
+    return [["Les dates clés", `${c.decree?.fr ? `<p>${esc(c.decree.fr)}</p>` : ""}<ul>${c.items.map((i) => `<li><time datetime="${esc(i.date)}">${frDate(i.date)}</time> : ${esc(i.fr)}${i.status && i.status !== "confirmed" ? " (prévu)" : ""}${i.source?.url ? ` (<a href="${esc(i.source.url)}">${esc(i.source.publisher ?? "source")}</a>)` : ""}</li>`).join("")}</ul>`]];
+  },
+  "/sondages/instituts": () => {
+    const f = tryJson("polls/pollsters.json");
+    const list = (f?.pollsters ?? []).filter((p) => p.grade).sort((a, b) => (a.score ?? 0) - (b.score ?? 0));
+    if (!list.length) return [];
+    return [["Les notes", `<ol>${list.map((p) => `<li>${esc(p.name)} : ${esc(p.grade)}${p.mae != null ? `, erreur moyenne ${frNum(p.mae, 2)} point${p.mae >= 2 ? "s" : ""}` : ""}${p.elections ? ` sur ${p.elections} élection${p.elections > 1 ? "s" : ""}` : ""}${p.polls ? ` (${p.polls} sondages)` : ""}</li>`).join("")}</ol>${f.method?.fr ? `<p>${esc(f.method.fr)}</p>` : ""}`]];
+  },
+  "/assemblee/composition": () => {
+    const g = new Map();
+    for (const d of deputes) { const k = d.groupe?.abrev ?? "?"; g.set(k, { lib: d.groupe?.libelle ?? k, n: (g.get(k)?.n ?? 0) + 1, f: (g.get(k)?.f ?? 0) + (fem(d) ? 1 : 0) }); }
+    const women = deputes.filter(fem).length;
+    const ages = deputes.map((d) => ageOf(d.naissance)).filter((a) => a != null);
+    return [["Les groupes", `<p>${deputes.length} députés en fonction, dont ${women} femmes (${frNum(women / deputes.length * 100)} %)${ages.length ? `, âgés en moyenne de ${Math.round(ages.reduce((s, a) => s + a, 0) / ages.length)} ans` : ""}.</p><ol>${[...g].sort((a, b) => b[1].n - a[1].n).map(([k, v]) => `<li>${esc(v.lib)} (${esc(k)}) : ${v.n} député${v.n > 1 ? "s" : ""}, dont ${v.f} femme${v.f > 1 ? "s" : ""}</li>`).join("")}</ol>`]];
+  },
+  "/chiffres": () => {
+    const e = tryJson("economy.json");
+    if (!e?.kpis?.length) return [];
+    const LABEL = { debt_eur: ["Dette publique", (v) => `${frNum(v / 1e9, 0)} milliards d’euros`], debt_pct: ["Dette publique", (v) => `${frNum(v)} % du PIB`], deficit: ["Déficit public", (v) => `${frNum(Math.abs(v))} % du PIB`], growth_y: ["Croissance annuelle", (v) => `${frNum(v)} %`], growth_q: ["Croissance trimestrielle", (v) => `${frNum(v)} %`], inflation: ["Inflation sur un an", (v) => `${frNum(v)} %`], unemployment: ["Taux de chômage", (v) => `${frNum(v)} %`], employment: ["Taux d’emploi des 15-64 ans", (v) => `${frNum(v)} %`], spending: ["Dépenses publiques", (v) => `${frNum(v)} % du PIB`], tax: ["Prélèvements obligatoires", (v) => `${frNum(v)} % du PIB`] };
+    const rows = e.kpis.filter((k) => LABEL[k.id] && Number.isFinite(k.value)).map((k) => [LABEL[k.id][0], `${LABEL[k.id][1](k.value)} (${k.period})`]);
+    return rows.length ? [["Les derniers chiffres", `${factList(rows)}<p>Sources : Insee, Eurostat, Banque de France.</p>`]] : [];
+  },
+};
+
 for (const [p, t, d, pr] of SECTIONS) {
   let sections = [["Ailleurs sur Third Estate", sectionLinks]];
   if (p === "/assemblee" || p === "/assemblee/deputes") sections = [["Les députés", linkList([...deputes].sort((a, b) => a.alpha.localeCompare(b.alpha, "fr")).map((m) => [`${m.prenom} ${m.nom}`, `/depute/${m.id}`, `${m.groupe?.abrev ?? ""}, ${m.departement ?? ""}`]))], ...sections];
@@ -251,7 +366,10 @@ for (const [p, t, d, pr] of SECTIONS) {
   if (p === "/classements") sections = [["Les classements", linkList(RANKINGS().map(([slug, t]) => [t, `/classements/${slug}`]))], ...sections];
   let ld = [];
   if ((p === "/sondages" || p === "/2027") && POLL) { sections = [["La moyenne des sondages du premier tour", pollSummaryHtml()], ...sections]; ld = pollDatasetLd(); }
-  if (p === "/2027/voter") { sections = [["Questions fréquentes", VOTE_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")], ...sections]; ld = [{ "@type": "FAQPage", mainEntity: VOTE_FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }]; }
+  const extra = SECTION_TEXT[p]?.();
+  if (extra?.length) sections = [...extra, ...sections];
+  if (p === "/verifications") ld = [{ "@type": "CollectionPage", name: t, url: `${ORIGIN}${p}` }];
+  if (p === "/2027/voter") { sections =[["Questions fréquentes", VOTE_FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")], ...sections]; ld = [{ "@type": "FAQPage", mainEntity: VOTE_FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }]; }
   page({ path: p, title: t, desc: d, sections, ld, priority: pr, lastmod: LASTMOD[p] });
 }
 
@@ -541,6 +659,9 @@ ${articleIndex.slice(0, 30).map((x) => `<item><title>${xmlEsc(x.title.fr)}</titl
 </channel></rss>
 `);
 
+checksPages();
+themePages();
+
 // ---------------------------------------------------------------- past elections
 const pct2 = (v) => `${String(Math.round(v * 100) / 100).replace(".", ",")} %`;
 function electionText(e) {
@@ -552,7 +673,7 @@ function electionText(e) {
 }
 for (const e of elections) {
   page({
-    path: `/histoire/${e.id}`, title: `Résultats de l’élection présidentielle de ${e.year}`, h1: e.title.fr, sections: electionText(e),
+    path: `/histoire/${e.id}`, title: `Résultats de l’élection présidentielle de ${elections.filter((x) => x.year === e.year).length > 1 ? (e.rounds?.[0]?.date ? `${MONTHS[Number(String(e.rounds[0].date).slice(5, 7)) - 1]} ` : "") : ""}${e.year}`, h1: e.title.fr, sections: electionText(e),
     desc: `${e.title.fr}${e.winner?.name ? ` : élection ${de(e.winner.name)}` : ""}. Les résultats${e.direct ? " tour par tour, la carte, la participation" : ""}, le contexte. ${e.method?.fr ?? ""}.`.replace(/\s+/g, " "),
     trail: [["Accueil", "/"], ["Toutes les élections depuis 1848", "/resultats"]],
     group: "pages", priority: 0.5,

@@ -4,6 +4,8 @@
 # The sync bots commit polls, markets, the forecast, the red/blue feed and local news many times a day.
 # The site reads those files live from GitHub (src/data.ts → fetchJson), so a commit that touches only
 # them doesn't need a new ~360 MB deployment. Anything else (code, other data) builds as usual.
+# Articles and fact-checks are NOT skipped: each needs its own prerendered page (scripts/prerender.mjs) to be
+# indexed, and the app shell that would serve them otherwise is noindex. The morning task commits them once a day.
 # If the previous deployed commit isn't in Vercel's shallow clone, git diff fails and we build (safe).
 
 prev="$VERCEL_GIT_PREVIOUS_SHA"
@@ -16,8 +18,6 @@ if git diff --quiet "$prev" HEAD -- . \
   ':(exclude)public/data/feed' \
   ':(exclude)public/data/news' \
   ':(exclude)public/data/daily' \
-  ':(exclude)public/data/articles' \
-  ':(exclude)public/data/verifications' \
   ':(exclude)public/data/weather.json' \
   ':(exclude)data/feed' \
   ':(exclude)data/usage' 2>/dev/null; then
