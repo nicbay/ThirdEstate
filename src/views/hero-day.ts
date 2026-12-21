@@ -82,9 +82,14 @@ export function heroHead() {
       <p class="hday-count"><b>J-${daysToGo}</b><span>${L("avant le premier tour, le", "to the first round,")} <time datetime="${ELECTION_DAY}">${fmtDate(ELECTION_DAY)}</time></span></p>
       <h1 id="hday-title">${bandTitle(home)}</h1>
     </div>
+    <div class="hday-map" id="hday-map" hidden>
+      <p class="hday-map-k">${L("Chaque point est une commune · couleur : 1er tour des législatives 2024, de la gauche (rouge) à la droite (bleu) · la molette zoome, un clic revendique", "Each dot is a town · colour: 2024 legislative first round, left (red) to right (blue) · scroll to zoom, click to claim")}</p>
+      <div class="dmap" id="dmap"></div>
+    </div>
     <div class="hday-town">
       <div class="hday-town-me" id="hday-me" aria-live="polite">${mineHtml(home, home?.code ? myMp(home.code) : null)}</div>
       <div class="hday-find" hidden>${searchBox(L("Votre commune ou votre code postal", "Your town or postcode"))}</div>
+      <div class="hday-facts" id="hday-facts" aria-live="polite"></div>
     </div>
   </section>
   <div class="hday-top">

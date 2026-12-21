@@ -322,6 +322,37 @@
   .hday-band .town-notes { position: relative; padding: 0 var(--hx) 0.3rem; text-align: left; }
 }
 
+/* Wide screens (2026-12-21): France in dots replaces the town drawing (lib/dot-map.ts, mounted by views/home.ts
+   drawMap). The headline, then the map under it; the town card and the claimed town's figures on the right. */
+.hday-map[hidden] { display: none; }
+@media (min-width: 761px) {
+  .hday-band.has-map { padding-bottom: 1.4rem; grid-template-rows: auto 1fr; }
+  .hday-band.has-map > .town-strip { display: none; }
+  .hday-band.has-map .hday-band-title { grid-column: 1; grid-row: 1; }
+  .hday-band.has-map .hday-map { grid-column: 1; grid-row: 2; }
+  .hday-band.has-map .hday-town { grid-column: 2; grid-row: 1 / span 2; }
+}
+.hday-map-k { margin: 0.2rem 0 0.4rem; font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.04em; color: var(--night-label); }
+.dmap { position: relative; height: clamp(420px, 58vh, 620px); overflow: hidden; border: 1px solid var(--night-rule); background: radial-gradient(ellipse at 50% 45%, #111529 0%, var(--night) 70%); }
+.dmap canvas { display: block; touch-action: none; }
+.dmap canvas.is-dragging { cursor: grabbing !important; }
+.dmap-tip { position: absolute; left: 0; top: 0; margin: 0; padding: 0.25rem 0.5rem; max-width: 160px; font: 500 0.75rem/1.3 var(--mono); color: var(--night); background: var(--night-text); pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dmap-tip[hidden] { display: none; }
+.dmap-tools { position: absolute; right: 0.6rem; bottom: 0.6rem; display: flex; flex-direction: column; gap: 4px; }
+.dmap-tools button { width: 32px; height: 32px; font: 600 1rem/1 var(--mono); color: var(--night-text); background: var(--night-2); border: 1px solid var(--night-rule-2, #3a3f5a); cursor: pointer; }
+.dmap-tools button:hover, .dmap-tools button:focus-visible { background: var(--night-panel); border-color: var(--night-text-2); }
+/* the claimed town's figures: its arms in pixels, its department, six numbers that each lead into its page */
+.hday-facts:empty { display: none; }
+.hday-facts { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--night-rule); }
+.hday-facts-id { display: flex; align-items: center; gap: 0.8rem; }
+.hday-facts-id p { margin: 0; font: 500 0.75rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--night-label); }
+.hday-facts-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 0.8rem 0 0; background: var(--night-rule); border: 1px solid var(--night-rule); }
+.hday-facts-list a { display: block; padding: 0.55rem 0.65rem; background: var(--night); color: var(--night-text); text-decoration: none; }
+.hday-facts-list a:hover, .hday-facts-list a:focus-visible { background: var(--night-2); }
+.hday-facts-list dt { font: 500 0.7rem/1.3 var(--mono); color: var(--night-label); }
+.hday-facts-list dd { margin: 0.15rem 0 0; font: 700 1.05rem/1.2 var(--display); }
+.hday-facts-list dd small { font: 400 0.7rem var(--mono); color: var(--night-text-3); }
+
 /* the note of the day's headline, beside the board: the day, the headline, our analysis's first lines, the way down */
 .hday-teaser { --box-line: var(--night-rule-2, #3a3f5a); --box-bg: color-mix(in srgb, var(--night-2) 88%, transparent); display: grid; gap: 0.7rem; align-content: start; min-width: 0; padding: 1.1rem 1.2rem calc(1.2rem + var(--box-bar-h)); color: var(--night-text); }
 .hday-teaser-k { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0; padding-bottom: 0.45rem; border-bottom: 1px solid var(--night-rule-2, #3a3f5a); }

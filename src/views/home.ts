@@ -5,9 +5,9 @@
 // the shift map. Order of loading: the words and doors first; the markets, the note and the town's drawing next;
 // the polls (forecast line), the maps and the shift data last. The parts are built in views/hero-day.ts.
 import { loadMarkets, loadPolls } from "../data";
-import { L } from "../i18n";
+import { L, fmtNum } from "../i18n";
 import { registerParties } from "../lib/candidates";
-import { getHome, onHome } from "../lib/cloud";
+import { getHome, onHome, setHome } from "../lib/cloud";
 import { latestPollDate } from "../lib/polls";
 import { colon } from "../lib/format";
 import { esc, safeUrl } from "../util";
@@ -65,6 +65,7 @@ export async function renderHome(app: HTMLElement) {
   // the town's drawing at once (it is the top of the page), the polls next; the articles, the maps and the debt strip
   // only when the reader comes near them (the maps' outlines and the shift data are the page's heaviest files)
   const alive = () => document.body.contains(app.querySelector(".hday"));
+  void drawMap(app); // first: on wide screens it takes the drawing's place, and drawTown then stays out
   void drawTown(app);
   void drawPolls(app);
   whenNear(app.querySelector("#quiz-teaser"), () => void drawTeaser(app.querySelector<HTMLElement>("#quiz-teaser")!));
@@ -127,7 +128,7 @@ async function drawWeek(box: HTMLElement) {
  *  when they claim, change or forget their town. The renderer and its art load only now, after the page is up. */
 async function drawTown(app: HTMLElement) {
   const host = app.querySelector<HTMLElement>("#town-strip");
-  if (!host) return;
+  if (!host || app.querySelector(".hday-band.has-map")) return; // the map is up: no drawing, and no heavy town file
   let current: { stop: () => void; notes: HTMLElement } | null = null;
   const paint = async () => {
     const home = getHome();
@@ -163,6 +164,66 @@ async function drawTown(app: HTMLElement) {
   };
   await paint();
   const off = onHome(() => { if (!document.body.contains(host)) { current?.stop(); return off(); } void paint(); });
+}
+
+/** Wide screens: France in dots in the band (lib/dot-map.ts). A click claims the commune under the pointer; once a town
+ *  is claimed the map flies to it and its figures show under the town card, with its coat of arms in pixels. Phones
+ *  keep the town drawing (no wheel to zoom, and the page must scroll). */
+async function drawMap(app: HTMLElement) {
+  const box = app.querySelector<HTMLElement>("#hday-map"), host = app.querySelector<HTMLElement>("#dmap"), facts = app.querySelector<HTMLElement>("#hday-facts");
+  if (!box || !host || !facts || !matchMedia("(min-width: 761px) and (pointer: fine)").matches) return;
+  box.hidden = false;
+  app.querySelector(".hday-band")?.classList.add("has-map");
+  let map: import("../lib/dot-map").DotMap;
+  try {
+    const m = await import("../lib/dot-map");
+    map = await m.mountDotMap(host, {
+      label: L("Carte de France, une commune par point, colorée selon le premier tour des législatives 2024", "Map of France, one dot per town, coloured by the 2024 legislative first round"),
+      onPick: async (code) => {
+        const c = await fetchJson<CommuneFile>(`/data/communes/${code}.json`).catch(() => null);
+        if (!c) return;
+        setHome({ dep: depOf(code), depName: c.department?.name ?? depOf(code), commune: c.name, code });
+        track("primary_cta_click", { action: "map_claim" });
+      },
+    });
+  } catch { box.hidden = true; app.querySelector(".hday-band")?.classList.remove("has-map"); void drawTown(app); return; }
+  const paint = (animate: boolean) => {
+    const home = getHome();
+    map.select(home?.code ?? null, animate);
+    if (home?.code) void drawFacts(facts, home.code); else facts.innerHTML = "";
+  };
+  paint(false);
+  const off = onHome(() => { if (!document.body.contains(host)) { map.stop(); return off(); } paint(true); });
+}
+
+type CommuneFile = {
+  name: string; department?: { name: string }; population?: { value: number; year: number };
+  elected?: { mayor?: { status: string; name?: string } };
+  property?: { status: string; house?: { medianPerM2?: number }; apartment?: { medianPerM2?: number } };
+  broadband?: { ftth?: { status: string; share?: number } };
+  health?: { gpAccess?: { status: string; value?: number; national?: number } };
+  assets?: { monuments?: { status: string; count?: number } };
+};
+
+/** The claimed town's figures under its card: its arms flying in pixels, then a few numbers, each a door into its page. */
+async function drawFacts(box: HTMLElement, code: string) {
+  box.dataset.code = code;
+  const dep = depOf(code);
+  const [c, arms] = await Promise.all([fetchJson<CommuneFile>(`/data/communes/${code}.json`).catch(() => null), loadCommuneArms(dep)]);
+  if (!c || box.dataset.code !== code) return;
+  const price = c.property?.status === "ok" ? c.property.house?.medianPerM2 ?? c.property.apartment?.medianPerM2 : undefined;
+  const gp = c.health?.gpAccess?.status === "ok" ? c.health.gpAccess : undefined;
+  const rows: [string, string, string][] = [
+    [L("Habitants", "Residents"), c.population ? fmtNum(c.population.value) : "—", "chiffres"],
+    [L("Maire", "Mayor"), c.elected?.mayor?.status === "ok" ? esc(c.elected.mayor.name ?? "—") : "—", "elus"],
+    [L("Maison, prix au m²", "House, price per m²"), price ? `${fmtNum(price)} €` : "—", "chiffres"],
+    [L("Fibre", "Fibre"), c.broadband?.ftth?.status === "ok" && c.broadband.ftth.share != null ? `${fmtNum(Math.round(c.broadband.ftth.share))} %` : "—", "chiffres"],
+    [L("Accès aux généralistes", "Access to GPs"), gp?.value != null ? `${fmtNum(gp.value)}${gp.national != null ? ` <small>(${L("France", "France")} ${fmtNum(gp.national)})</small>` : ""}` : "—", "chiffres"],
+    [L("Monuments historiques", "Listed monuments"), c.assets?.monuments?.status === "ok" ? fmtNum(c.assets.monuments.count ?? 0) : "—", "chiffres"],
+  ];
+  box.innerHTML = `<div class="hday-facts-id">${armsSlot(arms[code], L(`Armoiries : ${c.name}`, `Coat of arms: ${c.name}`), "l", `#/ville/${code}`)}<p>${esc(c.department?.name ?? dep)}</p></div>
+    <dl class="hday-facts-list">${rows.map(([k, v, a]) => `<a href="#/ville/${code}#${a}"><dt>${k}</dt><dd>${v}</dd></a>`).join("")}</dl>`;
+  paintArms(box);
 }
 
 const SKY: Record<string, [string, string]> = {
