@@ -302,6 +302,15 @@ function checksPages() {
 /** /programmes/theme/<id>: what every candidate proposes on one subject (src/views/programmes-hub.ts) */
 const compare = tryJson("programmes/compare.json");
 const themeList = () => (compare?.themes ?? []).filter((t) => compare.candidates.some((c) => c.measures.some((m) => m.theme === t.id && m.status !== "dropped")));
+/** the measure's label, or its text when the label was cut short: whole words, at most two sentences */
+const measureText = (m) => {
+  const label = m.label?.fr ?? "", text = String(m.text ?? label).replace(/\s+/g, " ").trim();
+  if (label && !text.startsWith(label.slice(0, 40)) ) return label;
+  if (label && label.length < 100 && text.length <= label.length + 1) return label;
+  const two = text.match(/^(.+?[.!?»])(\s|$)(.+?[.!?»])?/);
+  const t = two ? (two[1] + (two[3] && (two[1] + two[3]).length < 240 ? " " + two[3] : "")) : text;
+  return clip(t, 240);
+};
 function themePages() {
   const others = themeList();
   for (const t of others) {
@@ -314,7 +323,7 @@ function themePages() {
       desc: `${t.fr} : les mesures de ${withM.length} candidats à la présidentielle 2027 côte à côte, d’après leurs programmes, avec leur coût quand il est chiffré.`,
       trail: [["Accueil", "/"], ["Les programmes", "/programmes"]],
       sections: [
-        ...withM.map(([p, ms]) => [`${p.candidate}${p.party ? ` (${p.party})` : ""}`, `<ul>${ms.map((m) => `<li>${esc(m.label?.fr ?? m.text)}${m.cost != null ? ` (coût : ${frNum(m.cost)} Md€ par an)` : ""}</li>`).join("")}</ul><p><a href="/programmes/${esc(p.slug)}">Le programme complet ${esc(de(p.candidate))}</a></p>`]),
+        ...withM.map(([p, ms]) => [`${p.candidate}${p.party ? ` (${p.party})` : ""}`, `<ul>${ms.map((m) => `<li>${esc(measureText(m))}${m.cost != null && m.cost !== 0 ? ` (effet sur le budget : ${m.cost > 0 ? "+" : "−"}${frNum(Math.abs(m.cost))} Md€ par an)` : ""}</li>`).join("")}</ul><p><a href="/programmes/${esc(p.slug)}">Le programme complet ${esc(de(p.candidate))}</a></p>`]),
         ...(none.length ? [["Rien de relevé", `<p>Sur ce thème (${esc(theme)}), rien n’est relevé dans le programme de : ${esc(none.join(", "))}.</p>`]] : []),
         ["Les autres thèmes", linkList(others.filter((o) => o.id !== t.id).map((o) => [o.fr, `/programmes/theme/${o.id}`]))],
       ],
