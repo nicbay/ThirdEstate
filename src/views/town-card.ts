@@ -5,15 +5,15 @@
 // "Retour à la carte" brings the map back to pick another; "Comparer" opens the comparison page with this town in it.
 // Looking at a town changes nothing for the reader; "C’est ma commune" makes it theirs (kept in their browser, or in
 // their account).
-import { fetchJson } from "../data";
+import { fetchJson, loadDeputes } from "../data";
 import { L, colon } from "../i18n";
 import { armsSlot, loadCommuneArms, paintArms } from "../lib/arms";
 import { getHome, onHome, setHome } from "../lib/cloud";
-import { myMp, resolveMyMp } from "../lib/my-mp";
 import { pixelIcon } from "../lib/pixel-icons";
 import { loadTownCards, crimeStat, qualityStat, schoolStat, townFacts, townLine, type Stat, type TownCards, type TownRow } from "../lib/town-stats";
 import { track } from "../lib/track";
-import { esc } from "../util";
+import { esc, safeColor } from "../util";
+import { photoUrl } from "./deputes";
 import { depOf, titleCase } from "./explore";
 
 export interface TownCard {
@@ -50,21 +50,44 @@ export function statsHtml(code: string, t: TownRow, d: TownCards) {
     <p class="tw-src">${L("Insee, Géorisques, DGFiP", "INSEE, Géorisques, DGFiP")}${colon()}<a href="#/sources">${L("sources et dates", "sources and dates")}</a></p>` : ""}`;
 }
 
-/** Its foot: claim it, compare it (with the reader's own town when it is another), open its page; once claimed, the
- *  reader's MP and the way to forget it. */
+/** Its foot: claim it, compare it (with the reader's own town when it is another), open its page; once claimed, the way
+ *  to forget it. */
 function footHtml(code: string) {
   const home = getHome(), mine = home?.code === code;
   const compare = home?.code && !mine
     ? `<a class="tw-compare" href="#/comparer/${code}/${home.code}" data-cta="map_compare">${L("Comparer avec", "Compare with")} ${esc(home.commune ?? L("ma commune", "my town"))}</a>`
-    : `<a class="tw-compare" href="#/comparer/${code}" data-cta="map_compare">${L("Comparer avec une autre commune", "Compare with another town")}</a>`;
-  const mp = mine ? myMp(code) : null;
-  const who = !mine ? "" : mp?.id
-    ? `<a href="#/depute/${mp.id}" data-cta="my_mp">${L("Votre député", "Your MP")}${colon()}${esc(mp.name ?? "")}</a>`
-    : `<a href="#/ville/${code}#elus" data-cta="my_mp">${L("Vos députés", "Your MPs")}</a>`;
-  return `${mine ? `<b class="tw-mine">${L("Votre commune", "Your town")}</b>${who}` : `<button type="button" class="tw-claim" data-tw="claim" title="${L("Votre choix reste dans ce navigateur.", "Your choice stays in this browser.")}">${L("C’est ma commune", "This is my town")}</button>`}
+    : `<a class="tw-compare" href="#/comparer/${code}" data-cta="map_compare">${mine ? L("Comparer à une autre", "Compare with another") : L("Comparer avec une autre commune", "Compare with another town")}</a>`;
+  return `${mine ? `<b class="tw-mine">${L("Votre commune", "Your town")}</b>` : `<button type="button" class="tw-claim" data-tw="claim" title="${L("Votre choix reste dans ce navigateur.", "Your choice stays in this browser.")}">${L("C’est ma commune", "This is my town")}</button>`}
     ${compare}
     <a href="#/ville/${code}">${L("Toute la commune", "The whole town")}</a>
     ${mine ? `<button type="button" data-tw="forget">${L("Oublier", "Forget it")}</button>` : ""}`;
+}
+
+/** Up to this many MPs, the box beside the town names each; a bigger city shows all their faces, so none is picked out. */
+const REPS = 3;
+/** Who votes the laws for the open town: its MPs, the one with the largest part of the town first, and any seat that has
+ *  no sitting MP. */
+export function mountTownReps(box: HTMLElement) {
+  let ticket = 0;
+  return async (code: string | null) => {
+    const my = ++ticket;
+    const [d, deputes] = code ? await Promise.all([loadTownCards(depOf(code)), loadDeputes().catch(() => [])]) : [null, []];
+    if (my !== ticket || !document.body.contains(box)) return;
+    const t = code ? d?.towns[code] : undefined;
+    const seats = (t?.e ?? []).map((c) => ({ n: Number(c.slice(-2)), m: deputes.find((x) => x.circo === c) }));
+    const mps = seats.flatMap((s) => (s.m ? [s.m] : []));
+    box.hidden = !mps.length;
+    if (!t || !mps.length) { box.innerHTML = ""; return; }
+    const nth = (n: number) => (n === 1 ? L("1re circonscription", "constituency 1") : L(`${n}e circonscription`, `constituency ${n}`));
+    const face = (m: (typeof mps)[number], alt = "") => `<img src="${photoUrl(m.id)}" alt="${esc(alt)}" width="48" height="48" loading="lazy" referrerpolicy="no-referrer" data-hide-broken/>`;
+    const link = (m: (typeof mps)[number], tip = "") => `<a href="#/depute/${esc(m.id)}" data-cta="my_mp"${tip ? ` title="${esc(tip)}"` : ""} style="--c:${safeColor(m.groupe?.couleur, "#8d949a")}">`;
+    box.innerHTML = `<h2 class="hp-k" id="hp-reps-h">${L("À l’Assemblée, pour", "In the Assembly, for")} ${esc(t.n)}</h2>
+      ${seats.length > REPS
+        ? `<ul class="is-many">${mps.map((m) => { const who = `${m.prenom} ${m.nom}, ${m.groupe?.abrev ?? ""}`; return `<li>${link(m, who)}${face(m, who)}</a></li>`; }).join("")}</ul>
+      <a class="hp-more" href="#/ville/${code}#elus" data-cta="my_mp">${L(`Ses ${mps.length} députés et leurs votes`, `Its ${mps.length} MPs and their votes`)}</a>`
+        : `<ul${seats.length === 1 ? ` class="is-one"` : ""}>${seats.map(({ n, m }) => `<li>${m ? `${link(m)}${face(m)}<span><b>${esc(`${m.prenom} ${m.nom}`)}</b><small>${esc([m.groupe?.libelle, nth(n)].filter(Boolean).join(", "))}</small></span><i>${L("Ses votes", "Their votes")}</i></a>`
+          : `<p>${L(`${nth(n)} : aucun député en exercice`, `${nth(n)}: no sitting MP`)}</p>`}</li>`).join("")}</ul>`}`;
+  };
 }
 
 /** `onChange` runs when a town opens (its code) and when the reader goes back to the map (null); `onBack` after the latter. */
@@ -84,7 +107,7 @@ export function mountTownCard(box: HTMLElement, o: { onChange(code: string | nul
       host.after(next);
       const [thumb, file, author, licence] = t.i ?? [];
       const s = await m.mountTownStrip(next, { code: c, dep, pop: t.p, centroid: t.g }, {
-        low: true, arms,
+        low: true, arms, clear: () => (box.querySelector<HTMLElement>(".tw-id")?.offsetHeight ?? 0) - 28, // a spire may reach the last line above
         photo: thumb ? { thumb, file: file ?? "", author, licence, page: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent((file ?? "").replace(/ /g, "_"))}` } : null,
       });
       if (my !== ticket) { s.stop(); next.remove(); return; }
@@ -114,8 +137,6 @@ export function mountTownCard(box: HTMLElement, o: { onChange(code: string | nul
     const foot = box.querySelector<HTMLElement>(".tw-foot");
     if (!code || !foot) return;
     foot.innerHTML = footHtml(code);
-    const c = code;
-    if (getHome()?.code === c && !myMp(c)) void resolveMyMp(c).then((mp) => { if (mp && code === c && getHome()?.code === c && foot.isConnected) foot.innerHTML = footHtml(c); });
   };
 
   const open = async (c: string, { focus = false } = {}) => {

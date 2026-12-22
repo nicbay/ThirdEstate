@@ -13,7 +13,7 @@ export interface TownRow {
   q?: [score: number, rank: number, parts: Partial<Record<Part, number>>];
   c?: [key: string, count: number, rate: number][]; w?: 1;
   s?: Summary; l?: Summary; a?: [string, number][]; x?: 1; k?: [near: number, km: number];
-  h?: number; v?: number[]; d?: 0 | [orders: number, year: number, risk?: string]; t?: number;
+  h?: number; v?: number[]; d?: 0 | [orders: number, year: number, risk?: string]; t?: number; e?: string[];
 }
 export interface TownCards {
   dep: string; name: string; year: number; crime: Record<string, number>; ips: number; ranked: number;

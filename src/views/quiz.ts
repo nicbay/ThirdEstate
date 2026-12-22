@@ -6,6 +6,9 @@
 // Two lengths:
 //   Express:  SHORT_V votes and SHORT_M measures (one from each quarter of the left–right order), about three minutes.
 //   Complete: LONG_V votes and PER_CAND measures from every candidate, about ten minutes; its results add the deal breakers.
+// Every question is a short proposal: for or against (or abstaining, on a vote). Under "for" and "against" a second
+// button gives the same vote and says it troubles the reader morally: the vote counts in full, and the results show
+// those answers apart, with who would come first had the reader followed their conscience.
 // Both end on the same screens: the candidates ranked by weighted agreement, your place on the left–right axis
 // (overall, then subject by subject), who proposed what, your closest MPs and groups.
 // Data: public/data/an/quiz.json (scripts/build-quiz.mjs, which documents how the pool is chosen).
@@ -28,10 +31,10 @@ import { track } from "../lib/track";
 type Pos = "P" | "C" | "A";
 type Mode = "s" | "l";
 type Two = { fr: string; en: string };
-interface QuizQuestion { id: string; n: number; d: string; theme: string; hook: boolean; fr: { q: string; c: string }; en: { q: string; c: string } }
+interface QuizQuestion { id: string; n: number; d: string; theme: string; hook: boolean; inv?: boolean; fr: { q: string; c: string }; en: { q: string; c: string } }
 interface QuizGroup { libelle: string; couleur: string; n: number; line: string }
 interface QuizCand { slug: string; name: string; pollName: string; photo: string | null; party: Two; groups: string[]; note: Two | null }
-interface QuizMeasure { slug: string; id: string; theme: string; fr: string; en: string; text: string; src: { kind: "programme" | "statement"; year: number } }
+interface QuizMeasure { slug: string; id: string; theme: string; fr: string; en: string; /** how things stand today: fr, en */ c?: [string, string]; text: string; src: { kind: "programme" | "statement"; year: number } }
 /** [id, name, group, département, positions (one char per vote: P/C/A/-), …] */
 type QuizMp = [string, string, string, string, string, string, string[]];
 interface QuizData {
@@ -39,7 +42,7 @@ interface QuizData {
   questions: QuizQuestion[]; measures: QuizMeasure[]; candidates: QuizCand[];
   themes: { id: string; fr: string; en: string }[]; groups: Record<string, QuizGroup>; mps: QuizMp[];
 }
-/** An answer: the position ("X": none, only a concern with the question), "very important", and why (WHY ids). */
+/** An answer: the position ("X": none, only a concern with the question), "very important", and a remark (WHY ids). */
 interface Ans { p: Pos | "X"; w: boolean; r?: string }
 type Answers = Map<string, Ans>;
 
@@ -58,15 +61,15 @@ const MIN_COMPARED = 3;
 const PRIOR = 1;
 const VAL: Record<Pos, number> = { P: 1, A: 0, C: -1 };
 
-// ---------- why: a reason for an answer, or a concern with the question ----------
-// After agreeing or disagreeing the reader may say why, in one tap; or flag a problem with the question itself.
-// A reason of principle or of values counts in full; a reason about the terms (the cost, the timing, the method, for
-// lack of better) halves the answer's strength; a question flagged as loaded, lacking context or mixing two
-// subjects leaves the score; "I don't know enough" halves its weight. The order is the share code's: append only.
+// ---------- a remark on an answer: a vote that troubles the reader morally, or a problem with the question ----------
+// "conscience" goes with a vote for or against: the vote counts in full, as cast (see `followConscience`). A question
+// flagged as loaded, lacking context or mixing two subjects leaves the score.
+// Until December 2026 the quiz also asked why, after each answer: those reasons (the ones up to "methode", and
+// "connais") are no longer offered, but links and saved results that carry them still read the same way: a reservation
+// about the terms (cost, timing, method) halves the answer's strength, "I don't know enough" halves its weight.
+// The order is the share code's: append only.
 type Eff = "full" | "half" | "out" | "unsure";
 interface Why { id: string; eff: Eff; agree?: [string, string]; disagree?: [string, string]; concern?: [string, string] }
-// The same families of reasons on both sides (principle, fairness, results; then cost, timing, method), so no camp
-// gets words the other lacks, and none assumes the question proposes state action.
 const WHY: Why[] = [
   { id: "principe", eff: "full", agree: ["Sur le principe", "On principle"], disagree: ["Sur le principe", "On principle"] },
   { id: "justice", eff: "full", agree: ["C’est plus juste", "It is fairer"], disagree: ["C’est injuste", "It is unfair"] },
@@ -78,7 +81,13 @@ const WHY: Why[] = [
   { id: "contexte", eff: "out", concern: ["Il manque du contexte", "Context is missing"] },
   { id: "deux", eff: "out", concern: ["Elle mélange deux sujets", "It mixes two issues"] },
   { id: "connais", eff: "unsure", concern: ["Je ne connais pas assez le sujet", "I don’t know the topic well enough"] },
+  { id: "conscience", eff: "full", agree: ["mais ça me gêne moralement", "but it troubles me morally"], disagree: ["mais ça me gêne moralement", "but it troubles me morally"] },
 ];
+const TORN = "conscience";
+/** A vote for or against that the reader says sits badly with them morally. */
+const isTorn = (x: Ans) => x.r === TORN && (x.p === "P" || x.p === "C");
+/** The same answers had the reader followed their conscience: the votes that trouble them, the other way round. */
+const followConscience = (a: Answers): Answers => new Map([...a].map(([k, x]) => [k, isTorn(x) ? { p: x.p === "P" ? "C" as const : "P" as const, w: x.w } : x]));
 const whyOf = (id?: string) => (id ? WHY.find((x) => x.id === id) : undefined);
 /** How much an answer weighs: 0 when it has no position or the question was flagged, ½ when the reader doesn't know
  *  the subject well enough, doubled when marked very important. */
@@ -170,7 +179,7 @@ function question(d: QuizData, key: string): Q {
   const k = Number(key.slice(1));
   if (key[0] === "v") { const v = d.questions[k]; return { key, kind: "v", k, theme: v.theme, q: L(v.fr.q, v.en.q), ctx: L(v.fr.c, v.en.c), vote: v }; }
   const m = d.measures[k];
-  return { key, kind: "m", k, theme: m.theme, q: L(m.fr, m.en), ctx: "", measure: m };
+  return { key, kind: "m", k, theme: m.theme, q: L(m.fr, m.en), ctx: m.c ? L(...m.c) : "", measure: m };
 }
 
 // ---------- scoring ----------
@@ -444,14 +453,12 @@ function go(stage: HTMLElement, d: QuizData, delta: 1 | -1) {
 }
 
 /** Where a question comes from, as shown on its card. */
-function origin(q: Q): { cls: string; label: string; more: string; note: string } {
-  if (q.kind === "v") return { cls: "v", label: L("Vote à l’Assemblée", "Assembly vote"), more: fmtDate(q.vote!.d), note: "" };
-  const src = q.measure!.src, hidden = L("Son auteur est révélé avec vos résultats.", "Its author is revealed with your results.");
-  if (src.kind === "statement") return { cls: "s", label: L("Annonce publique", "Public announcement"), more: L("d’un candidat", "by a candidate"),
-    note: `${L("Position annoncée publiquement par un des candidats (discours, entretien, annonce de campagne), reformulée en termes neutres.", "A position one of the candidates has announced publicly (speech, interview, campaign announcement), reworded in neutral terms.")} ${hidden}` };
+function origin(q: Q): { cls: string; label: string; more: string } {
+  if (q.kind === "v") return { cls: "v", label: L("Vote à l’Assemblée", "Assembly vote"), more: fmtDate(q.vote!.d) };
+  const src = q.measure!.src;
+  if (src.kind === "statement") return { cls: "s", label: L("Annonce publique", "Public announcement"), more: L("d’un candidat", "by a candidate") };
   const old = src.year < 2026 ? ` ${src.year}` : "";
-  return { cls: "p", label: L(`Programme${old}`, `${old ? `${src.year} program` : "Program"}`), more: L("d’un candidat", "of a candidate"),
-    note: `${L(`Mesure tirée du programme${old} d’un des candidats, reformulée en termes neutres.`, `A measure taken from one candidate’s${old} program, reworded in neutral terms.`)} ${hidden}` };
+  return { cls: "p", label: L(`Programme${old}`, `${old ? `${src.year} program` : "Program"}`), more: L("d’un candidat", "of a candidate") };
 }
 
 function draw(stage: HTMLElement, d: QuizData, dir: 1 | -1) {
@@ -489,7 +496,7 @@ function draw(stage: HTMLElement, d: QuizData, dir: 1 | -1) {
       <div class="qz-stage"></div>
       <div class="qz-under">
         <button type="button" class="qz-now" hidden>${L("Voir mes résultats maintenant", "See my results now")} <i aria-hidden="true">→</i></button>
-        <p class="qz-keys muted small">${L("Clavier : 1, 2, 3 pour répondre, Entrée pour continuer, I pour « important », 0 pour passer, ← pour revenir.", "Keyboard: 1, 2, 3 to answer, Enter to go on, I for “important”, 0 to skip, ← to go back.")}</p>
+        <p class="qz-keys muted small">${L("Clavier : 1, 2, 3 pour répondre, 4 et 5 pour voter malgré une gêne morale, I pour « important », 0 pour passer, ← pour revenir.", "Keyboard: 1, 2, 3 to answer, 4 and 5 to vote despite moral unease, I for “important”, 0 to skip, ← to go back.")}</p>
       </div>
     </div>${intro ? introBelow(d) : ""}`;
     run = stage.querySelector<HTMLElement>(".qz-run")!;
@@ -511,27 +518,37 @@ function draw(stage: HTMLElement, d: QuizData, dir: 1 | -1) {
   run.querySelector<HTMLElement>(".qz-now")!.hidden = !(s.a.size >= MIN_NOW && s.step < total - 1);
 
   // the question card
-  const opt = (p: Pos, n: number, label: string, icon: string) =>
-    `<button type="button" class="qz-ans qz-ans-${p}" data-a="${p}" aria-pressed="${ans?.p === p}"><span class="qz-ans-i" aria-hidden="true">${icon}</span><span class="qz-ans-l">${label}</span><kbd aria-hidden="true">${n}</kbd></button>`;
+  const main = (p: Pos, n: number, label: string, icon: string) =>
+    `<button type="button" class="qz-ans qz-ans-${p}" data-a="${p}"><span class="qz-ans-i" aria-hidden="true">${icon}</span><span class="qz-ans-l">${label}</span><kbd aria-hidden="true">${n}</kbd></button>`;
+  // a vote, and attached under it the same vote with a troubled conscience
+  const opt = (p: "P" | "C", n: number, label: string, icon: string) => {
+    const w = L(...whyOf(TORN)!.agree!);
+    return `<div class="qz-opt">${main(p, n, label, icon)}<button type="button" class="qz-torn qz-ans-${p}" data-a="${p}" aria-label="${esc(`${label}, ${w}`)}"><span aria-hidden="true">≠</span> <span>${esc(w)}</span><kbd aria-hidden="true">${n + 3}</kbd></button></div>`;
+  };
   const from = origin(q);
   const card = document.createElement("div");
   card.className = "qz-card";
   card.innerHTML = `
       <p class="qz-kicker"><span class="qz-src qz-src-${from.cls}">${from.label}</span><span>${from.more}</span><span class="qz-kt"><i style="background:${THEME_COLOR[q.theme] ?? "var(--other)"}"></i>${esc(themeName(d, q.theme))}</span></p>
       <h2 class="qz-q" tabindex="-1"><span class="sr-only">${L(`Question ${s.step + 1} sur ${total} : `, `Question ${s.step + 1} of ${total}: `)}</span>${esc(q.q)}</h2>
-      <p class="qz-ctx">${isVote
-        ? `${esc(q.ctx)} <a href="https://www.assemblee-nationale.fr/dyn/17/scrutins/${q.vote!.n}" target="_blank" rel="noopener">${L(`Scrutin n° ${q.vote!.n}`, `Vote no. ${q.vote!.n}`)} ↗</a>`
-        : from.note}</p>
-      <div class="qz-answers${isVote ? "" : " is-two"}" role="group" aria-label="${L("Votre position", "Your position")}">
-        ${isVote ? opt("P", 1, L("Pour", "For"), "✓") + opt("C", 2, L("Contre", "Against"), "✕") + opt("A", 3, L("Abstention", "Abstain"), "–")
-          : opt("P", 1, L("D’accord", "Agree"), "✓") + opt("C", 2, L("Pas d’accord", "Disagree"), "✕")}
+      <p class="qz-ctx">${esc(q.ctx)} ${isVote
+        ? `<a href="https://www.assemblee-nationale.fr/dyn/17/scrutins/${q.vote!.n}" target="_blank" rel="noopener">${L(`Scrutin n° ${q.vote!.n}`, `Vote no. ${q.vote!.n}`)} ↗</a>${q.vote!.inv ? ` <small>${L("Les députés votaient sur le rejet du texte : leurs votes sont remis dans le sens de la question.", "MPs were voting on rejecting the text: their votes are turned round to match the question.")}</small>` : ""}`
+        : `<small>${L("Le candidat est révélé avec vos résultats.", "The candidate is revealed with your results.")}</small>`}</p>
+      <div class="qz-ask"><span>${L("Votre vote", "Your vote")}</span><button type="button" class="qz-weight" aria-pressed="false"><span aria-hidden="true">★</span> ${L("C’est très important pour moi", "This matters a lot to me")} <kbd aria-hidden="true">I</kbd></button></div>
+      <div class="qz-answers${isVote ? "" : " is-two"}" role="group" aria-label="${L("Votre vote", "Your vote")}">
+        ${opt("P", 1, L("Pour", "For"), "✓") + opt("C", 2, L("Contre", "Against"), "✕") + (isVote ? main("A", 3, L("Abstention", "Abstain"), "–") : "")}
       </div>
       <div class="qz-why" hidden aria-live="polite"></div>
       <div class="qz-foot">
-        <button type="button" class="qz-weight" aria-pressed="false"><span aria-hidden="true">★</span> ${L("C’est très important pour moi", "This matters a lot to me")} <kbd aria-hidden="true">I</kbd></button>
         <button type="button" class="qz-skip">${L("Sans avis · passer", "No opinion · skip")} <kbd aria-hidden="true">0</kbd></button>
+        ${ans ? `<button type="button" class="qz-next">${L("Garder et continuer", "Keep and go on")} <i aria-hidden="true">→</i> <kbd aria-hidden="true">↵</kbd></button>` : ""}
         <button type="button" class="qz-flagq linkish" aria-expanded="false">${L("Un problème avec cette question ?", "A problem with this question?")}</button>
       </div>`;
+  const paint = () => {
+    const cur = s.a.get(q.key);
+    card.querySelectorAll<HTMLElement>("[data-a]").forEach((b) => b.setAttribute("aria-pressed", String(!!cur && cur.p === b.dataset.a && (!b.classList.contains("qz-torn") || isTorn(cur)))));
+  };
+  paint();
 
   // the "important" toggle applies to the answer about to be given, or to the one already there
   s.w = ans?.w ?? false;
@@ -541,64 +558,46 @@ function draw(stage: HTMLElement, d: QuizData, dir: 1 | -1) {
   let busy = false;
   // a short beat on the picked answer, so the choice is seen before the next question slides in
   const next = (wait: number) => { busy = true; setTimeout(() => go(stage, d, 1), reduced() ? 60 : wait); };
-  // after agreeing or disagreeing: why, in one optional tap (it changes how much the answer counts), then on
   const whyBox = card.querySelector<HTMLElement>(".qz-why")!;
-  const chips = (list: Why[], side: "agree" | "disagree" | "concern", cur?: string) => list.map((w) => { const t = w[side]!; return `<button type="button" class="qz-chip" data-why="${w.id}" aria-pressed="${cur === w.id}">${esc(L(t[0], t[1]))}</button>`; }).join("");
-  const showWhy = (p: Pos) => {
-    const side = p === "P" ? "agree" : "disagree";
-    whyBox.hidden = false;
-    whyBox.innerHTML = `<p class="qz-why-k">${L("Pourquoi cette réponse ?", "Why this answer?")} <span>${L("Facultatif : une précision sur le coût, le calendrier ou la méthode compte pour moitié.", "Optional: a reservation about the cost, the timing or the method counts for half.")}</span></p>
-      <div class="qz-chips" role="group" aria-label="${L("Pourquoi cette réponse", "Why this answer")}">${chips(WHY.filter((w) => w[side]), side, s.a.get(q.key)?.r)}</div>
-      <button type="button" class="qz-next">${L("Question suivante", "Next question")} <i aria-hidden="true">→</i> <kbd aria-hidden="true">↵</kbd></button>`;
-    whyBox.querySelectorAll<HTMLButtonElement>(".qz-chip").forEach((b) => b.addEventListener("click", () => {
-      const cur = s.a.get(q.key);
-      if (!cur || busy) return;
-      cur.r = cur.r === b.dataset.why ? undefined : b.dataset.why;
-      whyBox.querySelectorAll(".qz-chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b && !!cur.r)));
-      if (cur.r) next(260);
-    }));
-    whyBox.querySelector(".qz-next")!.addEventListener("click", () => { if (!busy) next(0); });
-    // the keyboard lands on "next": Enter moves on, Tab goes back to the reasons
-    card.querySelector(".qz-flagq")!.setAttribute("aria-expanded", "false");
-    whyBox.querySelector<HTMLElement>(".qz-next")!.focus({ preventScroll: true });
-  };
-  // a problem with the question itself: it leaves the score (or counts for half when the reader doesn't know the
-  // subject well enough), and the editors get an anonymous count of which question and what kind of problem
+  // a problem with the question itself: it leaves the score, and the editors get an anonymous count of which question
+  // and what kind of problem
   const showConcern = () => {
+    const cur = s.a.get(q.key)?.r;
     whyBox.hidden = false;
-    whyBox.innerHTML = `<p class="qz-why-k">${L("Qu’est-ce qui ne va pas ?", "What is wrong with it?")} <span>${L("Une question orientée, incomplète ou double sort de votre calcul ; « je ne connais pas assez » la fait compter pour moitié. Votre réponse est gardée : répondez à nouveau pour annuler. Nous relisons les questions signalées.", "A loaded, incomplete or double question leaves your score; “I don’t know enough” makes it count for half. Your answer is kept: answer again to undo. We review flagged questions.")}</span></p>
-      <div class="qz-chips" role="group" aria-label="${L("Le problème", "The problem")}">${chips(WHY.filter((w) => w.concern), "concern", s.a.get(q.key)?.r)}</div>`;
+    whyBox.innerHTML = `<p class="qz-why-k">${L("Qu’est-ce qui ne va pas ?", "What is wrong with it?")} <span>${L("La question sort de votre calcul, et nous la relisons. Pour annuler, revenez en arrière et votez.", "The question leaves your score, and we review it. To undo, go back and vote.")}</span></p>
+      <div class="qz-chips" role="group" aria-label="${L("Le problème", "The problem")}">${WHY.filter((w) => w.eff === "out").map((w) => `<button type="button" class="qz-chip" data-why="${w.id}" aria-pressed="${cur === w.id}">${esc(L(...w.concern!))}</button>`).join("")}</div>`;
     card.querySelector(".qz-flagq")!.setAttribute("aria-expanded", "true");
     whyBox.querySelector<HTMLElement>(".qz-chip")!.focus({ preventScroll: true });
     whyBox.querySelectorAll<HTMLButtonElement>(".qz-chip").forEach((b) => b.addEventListener("click", () => {
       if (busy) return;
-      const cur = s.a.get(q.key), r = b.dataset.why!;
-      s.a.set(q.key, cur ? { ...cur, r } : { p: "X", w: false, r });
+      const r = b.dataset.why!;
+      s.a.set(q.key, { p: "X", w: false, r });
+      paint();
       whyBox.querySelectorAll(".qz-chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       track("quiz_concern", { q: idOf(d, q.key).toLowerCase(), why: r });
       next(320);
     }));
   };
-  const pick = (p: Pos) => {
+  const pick = (p: Pos, torn = false) => {
     if (busy || (!isVote && p === "A")) return;
-    const old = s.a.get(q.key);
-    s.a.set(q.key, { p, w: !!s.w, ...(old?.p === p && old.r ? { r: old.r } : {}) });
-    card.querySelectorAll<HTMLElement>(".qz-ans").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.a === p)));
-    if (p === "A") { whyBox.hidden = true; next(220); return; }
-    showWhy(p);
+    s.a.set(q.key, { p, w: !!s.w, ...(torn ? { r: TORN } : {}) });
+    paint();
+    next(torn ? 420 : 240);
   };
-  if (ans && (ans.p === "P" || ans.p === "C")) showWhy(ans.p);
   card.querySelector(".qz-flagq")!.addEventListener("click", showConcern);
   const skip = () => { if (busy) return; s.a.delete(q.key); next(80); };
-  card.querySelectorAll<HTMLButtonElement>(".qz-ans").forEach((b) => b.addEventListener("click", () => pick(b.dataset.a as Pos)));
+  card.querySelectorAll<HTMLButtonElement>("[data-a]").forEach((b) => b.addEventListener("click", () => pick(b.dataset.a as Pos, b.classList.contains("qz-torn"))));
+  card.querySelector(".qz-next")?.addEventListener("click", () => { if (!busy) next(0); });
   wb.addEventListener("click", toggleW);
   card.querySelector(".qz-skip")!.addEventListener("click", skip);
   bindKeys(stage, (e) => {
     if (busy) return;
-    if (e.key === "1") pick("P");
-    else if (e.key === "2") pick("C");
-    else if (e.key === "3") pick("A");
-    else if (e.key === "0") skip();
+    // the key's place, not its character: on a French keyboard the digits need Shift
+    const n = /^(?:Digit|Numpad)([0-5])$/.exec(e.code)?.[1] ?? e.key;
+    if (n === "1" || n === "4") pick("P", n === "4");
+    else if (n === "2" || n === "5") pick("C", n === "5");
+    else if (n === "3") pick("A");
+    else if (n === "0") skip();
     else if ((e.key === "Enter" && !(e.target as HTMLElement | null)?.closest?.("button, a")) || e.key === "ArrowRight") { if (s.a.has(q.key)) next(0); else if (e.key === "ArrowRight") skip(); else return; }
     else if (e.key === "i" || e.key === "I" || e.key === "*") toggleW();
     else if (e.key === "ArrowLeft" && s.step > 0) go(stage, d, -1);
@@ -713,7 +712,7 @@ function introBelow(d: QuizData) {
 
 // ---------- results ----------
 const pctS = (x: number) => fmtPct(100 * x, 0);
-const posWord = (q: Q, p: string): string => (q.kind === "m" ? (p === "P" ? L("D’accord", "Agree") : L("Pas d’accord", "Disagree")) : p === "P" ? L("Pour", "For") : p === "C" ? L("Contre", "Against") : p === "A" ? L("Abstention", "Abstain") : p.split("/").map((x) => posWord(q, x)).join(" / "));
+const posWord = (p: string): string => (p === "P" ? L("Pour", "For") : p === "C" ? L("Contre", "Against") : p === "A" ? L("Abstention", "Abstain") : p.split("/").map(posWord).join(" / "));
 const face = (c: QuizCand, size: number, cls = "") => (c.photo
   ? `<img class="qz-ph ${cls}" src="${esc(safeUrl(c.photo))}" alt="" width="${size}" height="${size}" data-hide-broken>`
   : `<span class="qz-ph qz-ph-none ${cls}" style="width:${size}px;height:${size}px"></span>`);
@@ -733,11 +732,10 @@ function results(stage: HTMLElement, d: QuizData) {
   }
   if (!s.shared) track("quiz_completed"); // a count only: never the answers, the score or the matched candidate
   const order = [...d.candidates].sort((x, y) => spectrumRank(x.pollName) - spectrumRank(y.pollName));
-  const scored = d.candidates.map((c) => scoreCand(d, c, a, ownWeight(s.mode)));
-  const ranked = scored.filter((r): r is CandScore & { s: number } => r.s != null).sort((x, y) => y.s - x.s || y.n - x.n);
-  const unranked = scored.filter((r) => r.s == null);
-  const top = ranked[0];
-  const ties = top ? ranked.filter((r) => Math.abs(r.s - top.s) < 0.005) : [];
+  const rank = (x: Answers) => d.candidates.map((c) => scoreCand(d, c, x, ownWeight(s.mode))).filter((r): r is CandScore & { s: number } => r.s != null).sort((p, q) => q.s - p.s || q.n - p.n);
+  const firsts = (rs: (CandScore & { s: number })[]) => rs.filter((r) => Math.abs(r.s - rs[0].s) < 0.005);
+  const ranked = rank(a), top = ranked[0], ties = firsts(ranked);
+  const unranked = d.candidates.filter((c) => !ranked.some((r) => r.c === c));
   const nImportant = [...a.values()].filter((x) => x.w).length;
   const nQualified = [...a.values()].filter((x) => x.p !== "X" && whyOf(x.r)?.eff === "half").length;
   const nContested = [...a.values()].filter((x) => x.p === "X" || whyOf(x.r)?.eff === "out").length;
@@ -750,7 +748,7 @@ function results(stage: HTMLElement, d: QuizData) {
   const itemLi = (c: QuizCand, i: Item) => `<li>
       <p>${i.important ? `<span class="qz-star" title="${L("Important pour vous", "Important to you")}">★</span> ` : ""}${esc(i.q.q)}</p>
       ${i.q.kind === "m" ? `<p class="qz-quote" lang="fr">« ${esc(i.q.measure!.text.length > 240 ? `${i.q.measure!.text.slice(0, 240)}…` : i.q.measure!.text)} »</p>` : ""}
-      <p class="qz-vs"><span class="qz-pos qz-pos-${i.u}">${L("Vous", "You")}${colon()}${posWord(i.q, i.u)}${i.why ? ` <small>(${esc(i.why.toLowerCase())})</small>` : ""}</span>${i.q.kind === "v" ? `<span class="qz-pos qz-pos-${i.theirs.length === 1 ? i.theirs : "X"}">${esc(c.groups.join(" + "))}${colon()}${posWord(i.q, i.theirs)}</span>` : `<span class="qz-pos qz-pos-own">${L("Sa mesure", "Their measure")}</span>`}
+      <p class="qz-vs"><span class="qz-pos qz-pos-${i.u}">${L("Vous", "You")}${colon()}${posWord(i.u)}${i.why ? ` <small>(${esc(i.why.toLowerCase())})</small>` : ""}</span>${i.q.kind === "v" ? `<span class="qz-pos qz-pos-${i.theirs.length === 1 ? i.theirs : "X"}">${esc(c.groups.join(" + "))}${colon()}${posWord(i.theirs)}</span>` : `<span class="qz-pos qz-pos-own">${L("Sa mesure", "Their measure")}</span>`}
       ${i.q.kind === "m" ? `<a class="small" href="#/programmes/${esc(c.slug)}#m-${esc(i.q.measure!.id)}">${L("La mesure dans son programme", "The measure in their program")} →</a>` : `<a class="small" href="https://www.assemblee-nationale.fr/dyn/17/scrutins/${i.q.vote!.n}" target="_blank" rel="noopener">${L(`Scrutin n° ${i.q.vote!.n}`, `Vote no. ${i.q.vote!.n}`)} ↗</a>`}</p></li>`;
   const own = (x: Item, y: Item) => Number(y.q.kind === "m") - Number(x.q.kind === "m") || Number(y.important) - Number(x.important);
   const list = (c: QuizCand, items: Item[], max = 6) => `<ul class="qz-items">${items.slice(0, max).map((i) => itemLi(c, i)).join("")}</ul>${items.length > max ? `<p class="muted small">${L(`et ${items.length - max} autres`, `and ${items.length - max} more`)}</p>` : ""}`;
@@ -832,6 +830,26 @@ function results(stage: HTMLElement, d: QuizData) {
       <p class="qz-spec-note">${L(`Comment c’est calculé : les ${order.length} candidats sont rangés à intervalles égaux, dans l’ordre gauche-droite utilisé partout sur le site. Chaque vote qui les départage vous place à la moyenne des candidats de votre camp ; chaque mesure que vous approuvez, à la place de son auteur. Votre position est la moyenne de ces ${placed.length} placements (les réponses très importantes comptent double). Un seul axe simplifie : il range sur une ligne des désaccords qui ne sont pas tous de même nature.`, `How this is computed: the ${order.length} candidates stand at equal intervals, in the left–right order used across the site. Each vote that splits them puts you at the average of the candidates on your side; each measure you agree with, at its author’s place. Your position is the mean of these ${placed.length} placements (very important answers count double). A single axis simplifies: it puts on one line disagreements that are not all of the same kind.`)}</p>
     </section>`;
 
+  // ----- the votes that trouble the reader, and who comes first if they follow their conscience -----
+  const torn = [...a].filter(([, v]) => isTorn(v)).map(([k, v]) => ({ q: question(d, k), u: v }));
+  let conscience = "";
+  if (torn.length && top) {
+    const n = torn.length, b = followConscience(a), firstB = firsts(rank(b)), xB = mean(placements(d, order, b));
+    const same = firstB.length === ties.length && firstB.every((r) => ties.some((t) => t.c === r.c));
+    const names = (rs: CandScore[]) => rs.slice(0, 3).map((r) => r.c.name).join(L(" et ", " and "));
+    const move = x == null || xB == null || Math.abs(xB - x) < 0.02 ? "" : xB < x ? L("Sur l’axe gauche-droite, vous seriez plus à gauche.", "On the left–right axis, you would be further left.") : L("Sur l’axe gauche-droite, vous seriez plus à droite.", "On the left–right axis, you would be further right.");
+    const side = (k: string, rs: (CandScore & { s: number })[]) => `<div class="qz-co-side"><p>${k}</p><div>${rs.slice(0, 3).map((r) => face(r.c, 56)).join("")}<span><b>${esc(names(rs))}</b><small>${L(`${pctS(rs[0].s)} d’accord`, `${pctS(rs[0].s)} agreement`)}</small></span></div></div>`;
+    conscience = `<section class="card qz-co">
+      <header class="card-head"><h2>${L(n > 1 ? `Vos ${n} cas de conscience` : "Votre cas de conscience", n > 1 ? `Your ${n} cases of conscience` : "Your case of conscience")}</h2></header>
+      <p class="prog-lede">${n > 1 ? L("Vous avez voté dans un sens, tout en disant que cela vous gêne moralement. Ces votes comptent en entier dans votre résultat.", "You voted one way while saying it troubles you morally. These votes count in full in your result.")
+        : L("Vous avez voté dans un sens, tout en disant que cela vous gêne moralement. Ce vote compte en entier dans votre résultat.", "You voted one way while saying it troubles you morally. This vote counts in full in your result.")}</p>
+      <ul class="qz-co-list">${torn.map(({ q, u }) => `<li><p>${u.w ? `<span class="qz-star" title="${L("Important pour vous", "Important to you")}">★</span> ` : ""}${esc(q.q)}</p>
+        <p class="qz-vs"><span class="qz-pos qz-pos-${u.p}">${L("Votre vote", "Your vote")}${colon()}${posWord(u.p)}</span><b aria-hidden="true">≠</b><span class="qz-pos qz-co-${u.p === "P" ? "C" : "P"}">${L("Votre conscience", "Your conscience")}${colon()}${posWord(u.p === "P" ? "C" : "P")}</span></p></li>`).join("")}</ul>
+      <div class="qz-co-two">${side(L("Selon vos votes", "By your votes"), ties)}${side(L("Selon votre conscience", "By your conscience"), firstB)}</div>
+      <p class="qz-co-end">${same ? L("En suivant votre conscience, le résultat ne change pas.", "Following your conscience, the result does not change.") : L("En suivant votre conscience, le résultat changerait.", "Following your conscience, the result would change.")} ${move} <span class="muted">${L(n > 1 ? `Calcul refait en inversant ces ${n} réponses.` : "Calcul refait en inversant cette réponse.", n > 1 ? `Worked out again with these ${n} answers reversed.` : "Worked out again with this answer reversed.")}</span></p>
+    </section>`;
+  }
+
   // ----- who proposed what -----
   const reveal = ts.filter((t) => t[0] === "m" && a.has(t) && a.get(t)!.p !== "X").map((t) => { const q = question(d, t), c = d.candidates.find((k) => k.slug === q.measure!.slug)!; return { q, c, u: a.get(t)! }; });
 
@@ -847,7 +865,7 @@ function results(stage: HTMLElement, d: QuizData) {
   const mineDiff = mine ? [...a].filter(([k, x]) => k[0] === "v" && weightOf(x) > 0 && x.p !== "X" && x.p !== "A").map(([k, x]) => ({ q: question(d, k), u: x.p as Pos, m: mine[4][Number(k.slice(1))] })).filter((r) => (r.m === "P" || r.m === "C") && r.m !== r.u) : [];
   const mineHtml = mine ? `<div class="qz-mymp"><p class="qz-why-k">${L("Votre député", "Your MP")}</p>
       <p><a href="#/depute/${esc(mine[0])}"><b>${esc(mine[1])}</b></a> <span class="chip" style="--c:${gcol(mine[2])}">${esc(mine[2])}</span> ${mineSc ? `<b>${pctS(mineSc.s)}</b> <span class="muted small">${L(`d’accord, sur ${mineSc.n} vote${mineSc.n > 1 ? "s" : ""}`, `agreement, on ${mineSc.n} vote${mineSc.n > 1 ? "s" : ""}`)}</span>` : `<span class="muted small">${L("n’a pas voté sur assez de ces scrutins pour être comparé.", "did not vote on enough of these to be compared.")}</span>`}</p>
-      ${mineDiff.length ? `<p class="small">${L("Là où vous divergez :", "Where you differ:")}</p><ul class="qz-items">${mineDiff.slice(0, 5).map((r) => `<li><p>${esc(r.q.q)}</p><p class="qz-vs"><span class="qz-pos qz-pos-${r.u}">${L("Vous", "You")}${colon()}${posWord(r.q, r.u)}</span><span class="qz-pos qz-pos-${r.m}">${esc(mine[1])}${colon()}${posWord(r.q, r.m)}</span></p></li>`).join("")}</ul>` : ""}</div>`
+      ${mineDiff.length ? `<p class="small">${L("Là où vous divergez :", "Where you differ:")}</p><ul class="qz-items">${mineDiff.slice(0, 5).map((r) => `<li><p>${esc(r.q.q)}</p><p class="qz-vs"><span class="qz-pos qz-pos-${r.u}">${L("Vous", "You")}${colon()}${posWord(r.u)}</span><span class="qz-pos qz-pos-${r.m}">${esc(mine[1])}${colon()}${posWord(r.m)}</span></p></li>`).join("")}</ul>` : ""}</div>`
     : `<p class="small muted">${L("Votre député n’apparaît pas ici : ", "Your MP isn’t shown here: ")}<a href="#/explorer">${L("indiquez votre commune", "set your town")}</a>${L(" pour le comparer à vos réponses.", " to compare them with your answers.")}</p>`;
 
   // a results link someone shared shows their answers: only a run played here becomes the reader's own result
@@ -876,6 +894,8 @@ function results(stage: HTMLElement, d: QuizData) {
       <span class="qz-copied muted small" role="status"></span>
     </div>
 
+    ${conscience}
+
     ${!s.shared && cloudEnabled() && !signedInUser() ? `<section class="card ac-signup qz-keep" aria-labelledby="ac-s-h">${signupHtml(true)}</section>` : ""}
 
     ${axis}
@@ -886,14 +906,14 @@ function results(stage: HTMLElement, d: QuizData) {
         ? L("Ouvrez un candidat pour voir vos points de rupture (désaccords sur ce que vous jugez très important) et ce qui pourrait être compatible.", "Open a candidate to see your deal breakers (disagreements on what you marked as very important) and what could be compatible.")
         : L("Version express : le score repose surtout sur les votes du groupe parlementaire qui représente chaque candidat. Ouvrez un candidat pour voir accords et désaccords.", "Express version: the score rests mostly on the votes of the parliamentary group standing for each candidate. Open a candidate to see where you agree and differ.")}</p>
       <ol class="qz-rank">${ranked.map(row).join("")}</ol>
-      ${unranked.length ? `<p class="muted small">${L(`Pas assez de questions comparables (moins de ${MIN_COMPARED}) pour classer`, `Not enough comparable questions (fewer than ${MIN_COMPARED}) to rank`)} ${unranked.map((r) => esc(r.c.name)).join(", ")}.</p>` : ""}
+      ${unranked.length ? `<p class="muted small">${L(`Pas assez de questions comparables (moins de ${MIN_COMPARED}) pour classer`, `Not enough comparable questions (fewer than ${MIN_COMPARED}) to rank`)} ${unranked.map((c) => esc(c.name)).join(", ")}.</p>` : ""}
       <p class="muted small">${L(`Score : part d’accord pondérée. Une question marquée très importante compte double ; une mesure du candidat compte ${long ? "double d’un vote de son groupe" : "comme un vote de son groupe"} ; un demi-point neutre évite qu’un score repose sur trois réponses. * : parti sans député, représenté par le ou les groupes les plus proches.`, `Score: weighted share of agreement. A question marked very important counts double; a candidate’s own measure counts ${long ? "double a vote of their group" : "as one vote of their group"}; a neutral half-point stops a score resting on three answers. *: party with no MPs, represented by the nearest group or groups.`)}</p>
     </section>
 
     ${reveal.length ? `<section class="card">
       <header class="card-head"><h2>${L("Qui proposait quoi", "Who proposed what")}</h2></header>
       <ul class="qz-reveal">${reveal.map((r) => `<li style="--c:${colorOf(r.c)}">
-        <span class="qz-pos qz-pos-${r.u.p}">${r.u.w ? "★ " : ""}${posWord(r.q, r.u.p)}</span>
+        <span class="qz-pos qz-pos-${r.u.p}">${r.u.w ? "★ " : ""}${posWord(r.u.p)}${isTorn(r.u) ? ` <span aria-hidden="true">≠</span><span class="sr-only">, ${esc(whyLabel(r.u))}</span>` : ""}</span>
         <span class="qz-rq">${esc(r.q.q)} <small class="qz-rsrc">${origin(r.q).label}</small></span>
         <a class="qz-rc" href="#/programmes/${esc(r.c.slug)}#m-${esc(r.q.measure!.id)}">${face(r.c, 28)}<b>${esc(r.c.name)}</b></a></li>`).join("")}</ul>
       <p class="muted small">${long ? L("Chaque candidat a le même nombre de mesures dans la version complète.", "Every candidate has the same number of measures in the complete version.") : L("La version express tire une mesure dans chaque quart de l’éventail gauche-droite ; la version complète en pose deux de chaque candidat.", "The express version draws one measure from each quarter of the left–right range; the complete one asks two from every candidate.")} ${L("D’autres candidats peuvent défendre une mesure voisine : seul son auteur est compté.", "Other candidates may back a similar measure: only its author is counted.")}</p>
@@ -981,13 +1001,13 @@ function methodNote(d: QuizData) {
     <div class="prose">
       <p>${L(`<b>Les votes.</b> ${d.questions.length} scrutins publics de la 17e législature ont été retenus parmi les plus clivants, un ou deux par sujet, en variant le camp gagnant ; chaque question décrit ce que fait le texte et renvoie au scrutin officiel. Quand le vote portait sur la suppression du texte, les positions sont inversées pour que « Pour » signifie toujours pour la proposition. Chaque candidat y prend la position du ou des groupes de son parti.`,
         `<b>The votes.</b> ${d.questions.length} public votes of the 17th legislature were kept from among the most divisive, one or two per subject, varying which side won; each question describes what the text does and links to the official record. When the vote was on deleting the text, positions are flipped so that “For” always means for the proposal. Each candidate takes the position of their party’s group or groups.`)}</p>
-      <p>${L(`<b>Les programmes et les annonces.</b> ${nM} mesures : ${nM / nC} pour chacun des ${nC} candidats, choisies dans le relevé de leur programme pour être des propositions concrètes, sur des sujets variés. Quand un candidat n’a pas encore publié de programme, ce sont ses annonces publiques (discours, entretiens, annonces de campagne) : ${nS} mesures sont dans ce cas, et la question l’indique. Toutes sont reformulées en termes neutres et posées sans nom d’auteur ; le texte du candidat et sa source sont donnés avec les résultats. Seul l’auteur d’une mesure est compté : nous ne supposons pas ce que les autres en pensent.`,
-        `<b>Programs and announcements.</b> ${nM} measures: ${nM / nC} for each of the ${nC} candidates, chosen from the record of their program to be concrete proposals on varied subjects. When a candidate has not yet published a program, they are public announcements (speeches, interviews, campaign announcements): ${nS} measures are, and the question says so. All are reworded in neutral terms and asked without their author’s name; the candidate’s own wording and source come with the results. Only a measure’s author is counted: we do not assume what the others think of it.`)}</p>
+      <p>${L(`<b>Les programmes et les annonces.</b> ${nM} mesures : ${nM / nC} pour chacun des ${nC} candidats, choisies dans le relevé de leur programme pour être des propositions concrètes, sur des sujets variés. Quand une mesure en réunit plusieurs, la question en retient une. La ligne sous la question dit ce qui existe aujourd’hui. Quand un candidat n’a pas encore publié de programme, ce sont ses annonces publiques (discours, entretiens, annonces de campagne) : ${nS} mesures sont dans ce cas, et la question l’indique. Toutes sont reformulées en termes neutres et posées sans nom d’auteur ; le texte du candidat et sa source sont donnés avec les résultats. Seul l’auteur d’une mesure est compté : nous ne supposons pas ce que les autres en pensent.`,
+        `<b>Programs and announcements.</b> ${nM} measures: ${nM / nC} for each of the ${nC} candidates, chosen from the record of their program to be concrete proposals on varied subjects. When a measure strings several together, the question takes one of them. The line under the question says how things stand today. When a candidate has not yet published a program, they are public announcements (speeches, interviews, campaign announcements): ${nS} measures are, and the question says so. All are reworded in neutral terms and asked without their author’s name; the candidate’s own wording and source come with the results. Only a measure’s author is counted: we do not assume what the others think of it.`)}</p>
       <p>${L(`<b>Le tirage.</b> Chaque partie tire ses questions au sort. La version express en pose ${nShort} : ${SHORT_V} votes (parmi seize tirages au hasard, celui qui départage le mieux les candidats) et ${SHORT_M} mesures, une d’un candidat tiré dans chaque quart de l’éventail gauche-droite. La version complète en pose ${nLong} : ${LONG_V} votes et ${PER_CAND} mesures de chaque candidat. L’ordre est tiré au sort lui aussi ; une partie s’ouvre sur un vote connu et évite de poser deux fois de suite le même sujet.`,
         `<b>The draw.</b> Each run draws its questions at random. The express version asks ${nShort}: ${SHORT_V} votes (of sixteen random draws, the one that best tells the candidates apart) and ${SHORT_M} measures, one from a candidate drawn in each quarter of the left–right range. The complete version asks ${nLong}: ${LONG_V} votes and ${PER_CAND} measures from every candidate. The order is random too; a run opens on a well-known vote and avoids the same subject twice in a row.`)}</p>
-      <p>${L(`<b>Le calcul.</b> Sur un vote : 1 point si votre position est celle du groupe du candidat, ½ si l’un de vous s’abstient, 0 si elles s’opposent. Sur une mesure du candidat : 1 si vous êtes d’accord, 0 sinon. Une question marquée « très importante » compte double. Dans la version complète, où chaque candidat a le même nombre de mesures, une mesure compte deux fois plus qu’un vote de son groupe, parce que c’est son propre engagement ; dans la version express, où seuls ${SHORT_M} candidats en ont une, elle compte comme un vote. Le score est la part d’accord ainsi pondérée, avec un demi-point neutre ; il faut au moins ${MIN_COMPARED} questions comparables pour être classé. Un « point de rupture » est un désaccord complet sur une question que vous avez marquée très importante. Les députés et les groupes sont classés sur les seuls votes.`,
-        `<b>The scoring.</b> On a vote: 1 point if your position is that of the candidate’s group, ½ if one of you abstains, 0 if opposite. On one of the candidate’s measures: 1 if you agree, 0 if not. A question marked “very important” counts double. In the complete version, where every candidate has the same number of measures, a measure counts double a vote of their group, because it is their own commitment; in the express version, where only ${SHORT_M} candidates have one, it counts as one vote. The score is that weighted share of agreement, with a neutral half-point; at least ${MIN_COMPARED} comparable questions are needed to be ranked. A “deal breaker” is a complete disagreement on a question you marked very important. MPs and groups are ranked on the votes alone.`)}</p>
-      <p>${L("<b>Pourquoi, et les questions signalées.</b> Après « D’accord » ou « Pas d’accord », vous pouvez dire pourquoi. Une raison de principe, de justice ou d’efficacité compte pleinement ; une réserve sur le coût, le calendrier ou la méthode fait compter la réponse pour moitié (à mi-chemin entre votre position et l’abstention), et vous déplace deux fois moins sur l’axe. Une question que vous signalez comme orientée, incomplète ou mêlant deux sujets sort de votre calcul ; « je ne connais pas assez le sujet » la fait compter pour moitié. Seul un décompte anonyme (quelle question, quel problème, jamais votre réponse) nous parvient, pour relire les questions signalées.", "<b>Why, and flagged questions.</b> After “Agree” or “Disagree” you may say why. A reason of principle, fairness or results counts in full; a reservation about the cost, the timing or the method makes the answer count for half (halfway between your position and abstaining), and moves you half as far on the axis. A question you flag as loaded, incomplete or mixing two subjects leaves your score; “I don’t know the subject well enough” makes it count for half. Only an anonymous count (which question, what problem, never your answer) reaches us, so we can review flagged questions.")}</p>
+      <p>${L(`<b>Le calcul.</b> Sur un vote : 1 point si votre position est celle du groupe du candidat, ½ si l’un de vous s’abstient, 0 si elles s’opposent. Sur une mesure du candidat : 1 si vous êtes pour, 0 si vous êtes contre. Une question marquée « très importante » compte double. Dans la version complète, où chaque candidat a le même nombre de mesures, une mesure compte deux fois plus qu’un vote de son groupe, parce que c’est son propre engagement ; dans la version express, où seuls ${SHORT_M} candidats en ont une, elle compte comme un vote. Le score est la part d’accord ainsi pondérée, avec un demi-point neutre ; il faut au moins ${MIN_COMPARED} questions comparables pour être classé. Un « point de rupture » est un désaccord complet sur une question que vous avez marquée très importante. Les députés et les groupes sont classés sur les seuls votes.`,
+        `<b>The scoring.</b> On a vote: 1 point if your position is that of the candidate’s group, ½ if one of you abstains, 0 if opposite. On one of the candidate’s measures: 1 if you are for, 0 if you are against. A question marked “very important” counts double. In the complete version, where every candidate has the same number of measures, a measure counts double a vote of their group, because it is their own commitment; in the express version, where only ${SHORT_M} candidates have one, it counts as one vote. The score is that weighted share of agreement, with a neutral half-point; at least ${MIN_COMPARED} comparable questions are needed to be ranked. A “deal breaker” is a complete disagreement on a question you marked very important. MPs and groups are ranked on the votes alone.`)}</p>
+      <p>${L("<b>Les cas de conscience.</b> Sous « Pour » et « Contre », un second bouton donne le même vote en disant qu’il vous gêne moralement. Ce vote compte en entier. Vos résultats montrent ces réponses à part, et refont le calcul en les inversant, pour voir qui serait le plus proche de vous si vous aviez suivi votre conscience. <b>Les questions signalées.</b> Une question que vous signalez comme orientée, incomplète ou mêlant deux sujets sort de votre calcul. Seul un décompte anonyme (quelle question, quel problème, jamais votre réponse) nous parvient, pour la relire. Les liens de résultats créés avant le 22 décembre 2026 peuvent contenir une réserve sur le coût, le calendrier ou la méthode : elle fait toujours compter la réponse pour moitié.", "<b>Cases of conscience.</b> Under “For” and “Against”, a second button casts the same vote while saying it troubles you morally. That vote counts in full. Your results show those answers apart, and work the score out again with them reversed, to see who would be closest to you had you followed your conscience. <b>Flagged questions.</b> A question you flag as loaded, incomplete or mixing two subjects leaves your score. Only an anonymous count (which question, what problem, never your answer) reaches us, so we can review it. Results links made before 22 December 2026 may carry a reservation about the cost, the timing or the method: it still makes the answer count for half.")}</p>
       <p>${L(`<b>Les limites.</b> Un candidat n’est pas son groupe parlementaire : les votes sont ceux des députés de son parti, ou des groupes les plus proches quand il n’en a pas, ce qui est signalé. La version express est un premier aperçu : ${nShort} questions classent moins sûrement que ${nLong}, et deux tirages peuvent donner des classements voisins mais différents. Quelques dizaines de questions ne résument ni un programme ni une personne ; les programmes évoluent pendant la campagne. Sur une motion de censure seuls les votes pour existent : un député en fonction qui n’a pas voté pour est compté contre. Ce n’est ni un sondage ni une consigne de vote.`,
         `<b>Limits.</b> A candidate is not their parliamentary group: the votes are those of their party’s MPs, or of the nearest groups when it has none, which is flagged. The express version is a first look: ${nShort} questions rank less reliably than ${nLong}, and two draws can give close but different rankings. A few dozen questions sum up neither a program nor a person; programs change during the campaign. On a censure motion only votes for exist: a sitting MP who did not vote for it counts as against. This is neither a poll nor voting advice.`)}</p>
       <p>${L("<b>Vos réponses</b> ne quittent pas votre navigateur : tout est calculé sur votre appareil, rien n’est envoyé. Une partie en cours est gardée dans cet onglet seulement, pour survivre à un rechargement, et effacée dès qu’elle est finie. Le lien de partage contient vos réponses, codées dans l’adresse après le #, que les navigateurs ne transmettent pas aux serveurs.", "<b>Your answers</b> never leave your browser: everything is computed on your device, nothing is sent. A run in progress is kept in this tab only, to survive a reload, and erased as soon as it is finished. The share link holds your answers, encoded in the address after the #, which browsers do not send to servers.")}</p>

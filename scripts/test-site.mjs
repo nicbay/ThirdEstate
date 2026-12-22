@@ -99,6 +99,17 @@ test("analytics: only allowed properties and values are sent", async () => {
   assert.equal(u("https://www.thirdestate.fr/candidat/lisnard#votes"), "https://www.thirdestate.fr/candidat/lisnard");
 });
 
+test("quiz: every question is a proposal to be for or against, with a line on how things stand today, in both languages", () => {
+  const d = JSON.parse(readFileSync("public/data/an/quiz.json", "utf8"));
+  const all = [...d.questions.flatMap((q) => [[q.id, q.fr.q, q.fr.c], [q.id, q.en.q, q.en.c]]), ...d.measures.flatMap((m) => [[m.id, m.fr, m.c[0]], [m.id, m.en, m.c[1]]])];
+  for (const [id, q, c] of all) {
+    assert.ok(q && !/[?.]$/.test(q) && !/^(Faut-il|Should) /.test(q), `${id}: "${q}" reads as a question`);
+    assert.ok(q.length <= 125 && c?.length >= 20 && c.length <= 220, `${id}: too long, or no line under it`);
+  }
+  // the figures abroad are coded question by question, by place: they only count for this very set
+  assert.equal(JSON.parse(readFileSync("public/data/quiz-abroad.json", "utf8")).rev, d.rev);
+});
+
 test("town strips: every department, landmark and landscape the mapping can pick exists in the atlas", async () => {
   const atlas = JSON.parse(readFileSync("src/art/towns-atlas.json", "utf8"));
   const out = await build({ entryPoints: ["src/lib/town-style.ts"], bundle: true, format: "esm", platform: "neutral", write: false, logLevel: "silent" });

@@ -263,6 +263,9 @@ Each keeps its styles in its own file under `src/styles/`, imported by its view.
   stand beside the title on wide screens, below the question on narrow ones. Each run draws its questions at
   random from Assembly votes, programme measures and public announcements (unnamed until the results): express
   (8 votes + 4 measures) or complete (14 votes + 2 measures per candidate). The three kinds of source are told
-  apart by line (solid, outlined, dashed), never by hue. Deal breakers and compatibles per candidate; the
+  apart by line (solid, outlined, dashed), never by hue. A question is a short proposal in everyday words, with one
+  line on how things stand today, answered for or against. One tap answers and moves on; there is no "why" step.
+  Attached under each of the two votes, a second button casts it "but it troubles me morally": the vote counts in
+  full, and the results show those answers apart with who would come first had the reader followed their conscience. Deal breakers and compatibles per candidate; the
   reader's place on the left–right axis, overall and subject by subject. Proximity, never voting advice.
 - **Town photos** are the plain Wikimedia Commons photograph, credited under the picture. No pixel treatment.

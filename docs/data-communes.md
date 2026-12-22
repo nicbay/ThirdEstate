@@ -39,7 +39,7 @@ Suggested cadence: monthly (RNE is updated a few times a year, ARCEP quarterly, 
 | `public/data/communes/<code>.json` | git-ignored, so not on the site; one file per commune / arrondissement (`"84007"`, `"2A004"`, `"97101"`, `"75104"`) |
 | `public/data/communes/index.json` | compact search index (rows of `columns`) |
 | `public/data/communes/sources.json` | source registry (`sources[key]`: name, url, file, licence, year/period, method) and indicator `definitions` (crime labels, spending items…), build `coverage` and `failures` |
-| `public/data/town-cards/<dep>.json` | what the homepage card shows for each commune of a department (quality rank, crime, IPS, photo credit, and residents since 1968, shops, natural-disaster orders and property tax from `scripts/village-facts.mjs`, which downloads its four sources into `.cache/village`); built by `node scripts/build-town-cards.mjs` from the bundles, the district profiles and `public/data/quality`. Run it after any of them changes |
+| `public/data/town-cards/<dep>.json` | what the homepage card shows for each commune of a department (quality rank, crime, IPS, photo credit, and residents since 1968, shops, natural-disaster orders and property tax from `scripts/village-facts.mjs`, which downloads its four sources into `.cache/village`; `e`: its constituencies, the one covering most of the town first, for the MPs beside the card); built by `node scripts/build-town-cards.mjs` from the bundles, the district profiles and `public/data/quality`. Run it after any of them changes |
 
 ## Principles
 

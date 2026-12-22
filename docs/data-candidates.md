@@ -43,7 +43,8 @@ Every block says so in one line when there is nothing to show; none of them need
    another politician), set `newsMatch`, e.g. `["Édouard Philippe"]`.
 5. Quiz: leave `"groups": []` (with a `note`) until a parliamentary group represents the candidate.
    Giving groups means `scripts/build-quiz.mjs` also needs the same number of programme measures
-   for them as for everyone else (its `MEASURES` list), then `npm run build:quiz`.
+   for them as for everyone else (its `MEASURES` list), then `npm run build:quiz`. Word each one as a short
+   proposal one can be for or against, one idea at a time, with a line on how things stand today, in both languages.
 6. Programme (optional): `public/data/programmes/<slug>.json` (see `scripts/build-programme.mjs`), then
    `node scripts/build-programmes-index.mjs`. The candidate page finds it by slug or name.
 7. Run `npm run check:candidates`: it validates every source and rewrites `index.json`. Fix errors,

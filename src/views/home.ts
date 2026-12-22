@@ -24,7 +24,7 @@ import { isReturning, mountDayUpdates } from "./day-updates";
 import { mountFox } from "../lib/fox-pet";
 import { track } from "../lib/track";
 import { mountBoard } from "./hero-board";
-import { mountTownCard } from "./town-card";
+import { mountTownCard, mountTownReps } from "./town-card";
 import { CLOCK, DECREE, dayMonth, fillCalendar } from "../lib/election-clock";
 import { electionState, now, raceOpen } from "../lib/election-state";
 import { voteBox } from "../lib/quiet-text";
@@ -107,8 +107,10 @@ function startMap(app: HTMLElement) {
   let map: import("../lib/dot-map").DotMap | null = null;
   // on a phone the town is taller than the screen: bring it, or the map after it, to the top
   const toMap = () => { if (matchMedia("(max-width: 899px)").matches) stage.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); };
+  const reps = mountTownReps(app.querySelector<HTMLElement>("#town-reps")!);
   const card = mountTownCard(app.querySelector<HTMLElement>("#town-card")!, {
     onChange(code) {
+      void reps(code);
       stage.classList.toggle("has-town", !!code);
       if (code) map?.mark(code);
       history.replaceState({ ...history.state, town: code }, ""); // the browser's Back returns to this town (from the comparison, its page)

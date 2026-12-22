@@ -210,8 +210,9 @@ export interface TownPhoto { thumb: string; file: string; author?: string; licen
 const PHOTO_H = [92, 100, 112, 126, 136], PHOTO_H_LOW = [62, 68, 76, 84, 90];
 
 /** Puts the strip of a commune (or, with no town, a village of France) into `host`, and keeps it the right width.
- *  `photo` and `arms` are the town's picture and coat of arms on Wikimedia Commons, when it has them. */
-export async function mountTownStrip(host: HTMLElement, town: TownFacts, extra: { photo?: TownPhoto | null; arms?: string | null; low?: boolean } = {}) {
+ *  `photo` and `arms` are the town's picture and coat of arms on Wikimedia Commons, when it has them. In the town card
+ *  (`low`) the town is drawn a size larger when that fits under what stands above it, `clear` pixels tall. */
+export async function mountTownStrip(host: HTMLElement, town: TownFacts, extra: { photo?: TownPhoto | null; arms?: string | null; low?: boolean; clear?: () => number } = {}) {
   const art = await loadArt();
   const look = townLook(town, Object.keys(A.styles));
   const late = <T,>(p: Promise<T>, ms: number) => Promise.race([p, new Promise<null>((ok) => setTimeout(() => ok(null), ms))]);
@@ -237,12 +238,15 @@ export async function mountTownStrip(host: HTMLElement, town: TownFacts, extra: 
   };
   label();
   host.dataset.style = look.style;
-  let lastW = -1;
+  let lastW = -1, scale = 0;
+  const paint = (w: number, to: number) => { scale = to; drawStrip(canvas, art, look, w, to, { photo, flag, low: extra.low }); };
   const draw = () => {
-    const w = host.clientWidth;
-    if (!w || w === lastW) return;
-    lastW = w;
-    drawStrip(canvas, art, look, w, w >= 1600 ? 3 : 2, { photo, flag, low: extra.low });
+    const w = host.clientWidth, base = w >= 1600 ? 3 : 2;
+    if (!w) return;
+    if (w !== lastW) { lastW = w; paint(w, base); }
+    if (!extra.clear) return;
+    const tall = parseFloat(canvas.style.height) / scale, want = tall * (base + 1) <= host.clientHeight - extra.clear() ? base + 1 : base;
+    if (want !== scale) paint(w, want);
   };
   draw();
   const ro = new ResizeObserver(() => requestAnimationFrame(draw));

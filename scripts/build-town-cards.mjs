@@ -28,8 +28,9 @@
 //       h: residents in 1968,                      with it, p is the count of facts.pop (else the bundle's, older)
 //       v: [bakeries, grocers and supermarkets, GPs, pharmacies, schools, restaurants],
 //       d: [orders, year of the last event, risk], natural-disaster orders since 1982 (0: none)
-//       t: rate } } }                              property tax on buildings, %; a district of Paris, Lyon or Marseille
+//       t: rate,                                   property tax on buildings, %; a district of Paris, Lyon or Marseille
 //                                                  has its city's d and t
+//       e: [constituency, …] } }                   the ones it votes in, the largest part of the town first
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { villageFacts } from "./village-facts.mjs";
 
@@ -89,7 +90,7 @@ const text = (s) => String(s ?? "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ")
 const meta = await read("quality/meta.json");
 const facts = await villageFacts();
 await mkdir(new URL("town-cards/", ROOT), { recursive: true });
-const n = { towns: 0, photo: 0, ranked: 0, crime: 0, pop: 0, shops: 0, orders: 0, tax: 0, own: 0, away: 0, bytes: 0, far: 0 };
+const n = { towns: 0, photo: 0, ranked: 0, crime: 0, pop: 0, shops: 0, orders: 0, tax: 0, own: 0, away: 0, circos: 0, bytes: 0, far: 0 };
 for (const f of (await readdir(new URL("communes-dep/", ROOT))).filter((x) => /^\w{2,3}\.json$/.test(x))) {
   const bundle = await read(`communes-dep/${f}`), quality = await read(`quality/${f}`).catch(() => ({}));
   const near = [], index = new Map(), towns = {};
@@ -125,6 +126,8 @@ for (const f of (await readdir(new URL("communes-dep/", ROOT))).filter((x) => /^
     if (shops) { row.v = shops; n.shops++; }
     row.d = facts.disasters.get(whole) ?? 0; if (row.d) n.orders++;
     if (tax) { row.t = tax; n.tax++; }
+    const circos = [...(t.districts ?? [])].sort((a, b) => b.share - a.share).map((x) => x.code);
+    if (circos.length) { row.e = circos; n.circos++; }
     towns[code] = row; n.towns++;
   }
   const body = JSON.stringify({ dep: f.slice(0, -5), name, year, crime, ips: nat.schools.ipsCollege, ranked: meta.n, facts: facts.head, near, towns });

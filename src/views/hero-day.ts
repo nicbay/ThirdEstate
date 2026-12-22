@@ -1,6 +1,6 @@
 // Homepage parts. heroHead(): the first screen, drawn at once with no data to wait for. On the left the countdown, the
 // headline and France in dots (lib/dot-map.ts; a click brings up a town's card, views/town-card.ts) with the town search
-// at its foot; on the right the scoreboard, then the quiz. On a phone the scoreboard and the quiz come before the map.
+// at its foot; on the right the scoreboard, then the quiz and, while a town is open, its MPs. On a phone the scoreboard and the quiz come before the map.
 // doorsHtml(): the three doors into the rest of the site. heroWidgets(): the parts that need maps and lists, loaded
 // after the first screen is up: the readers' live map and a small shift map (how each district moved between the
 // last two legislative elections, with the national change at every election since 1848).
@@ -71,7 +71,6 @@ export function heroHead() {
     <div class="hp-side">
       ${open ? boardHtml() : quietNotice({ cls: "is-home", skip: "#/quiz" })}
       <a class="hp-quiz" href="#/quiz" data-cta="quiz"><span><b>${L("De qui êtes-vous proche ?", "Who are you closest to?")}</b><small>${L("Leurs votes et leurs programmes face à vos réponses, 3 min", "Their votes and programmes against your answers, 3 min")}</small></span><span class="hp-go">${L("Faire le quiz", "Take the quiz")}</span></a>
-      <p class="hp-trust"><a href="#/sources">${L("Sources publiques et méthode", "Public sources and method")}</a><span id="hday-fresh"></span></p>
     </div>
     <div class="hp-map" id="hday-map">
       <p class="hp-hint">${L("Un point par commune. Choisissez la vôtre : son dessin, son rang, sa sécurité, ses collèges.", "One dot per town. Pick yours: its drawing, its rank, its safety, its schools.")}</p>
@@ -84,6 +83,8 @@ export function heroHead() {
         </div>
       </div>
     </div>
+    <section class="hp-reps" id="town-reps" aria-labelledby="hp-reps-h" hidden></section>
+    <p class="hp-trust"><a href="#/sources">${L("Sources publiques et méthode", "Public sources and method")}</a><span id="hday-fresh"></span></p>
   </div>
   <div class="hp-line" aria-hidden="true"></div>`;
 }

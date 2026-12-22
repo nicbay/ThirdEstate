@@ -4,9 +4,9 @@
 // own figure, the line since the history began, and the doors to the candidate's page and programme.
 // First paint: the board's frame and five empty rows (no layout shift). Then markets.json (11 KB, hourly), then
 // the daily history (one snapshot a day of the polls and both markets) for the week's move and the lines.
-import { fetchJson, loadMarkets, type Market } from "../data";
+import { fetchJson, loadMarkets, loadPolls, type Market } from "../data";
 import { L, fmtDate } from "../i18n";
-import { candidateSlug, meta } from "../lib/candidates";
+import { candidateSlug, meta, registerParties } from "../lib/candidates";
 import { combineOdds, platformShare, winShare } from "../lib/markets";
 import { esc } from "../util";
 import { track } from "../lib/track";
@@ -146,6 +146,7 @@ export function mountBoard(root: HTMLElement, onTap: () => void) {
   };
 
   const draw = () => {
+    if (tab === "markets" && !markets) return; // the odds are still on their way: keep the rows waiting
     const rs = rows(tab);
     cap.innerHTML = caption();
     if (more) {
@@ -227,6 +228,9 @@ export function mountBoard(root: HTMLElement, onTap: () => void) {
     .then((d) => { markets = d.markets; fetchedAt = d.fetchedAt; })
     .catch(() => { markets = []; })
     .then(() => { if (alive()) draw(); });
+  // party names and colours come with the polls (lib/candidates.ts): a board drawn before them is drawn again, or only
+  // the candidates whose own file names a party would have one
+  void loadPolls("2027").then((p) => { registerParties(p.parties); if (alive()) draw(); }).catch(() => {});
   // the history after the first paint: it is the heaviest file the board reads
   setTimeout(() => {
     void fetchJson<{ days: Snap[] }>("/data/daily/history.json")
