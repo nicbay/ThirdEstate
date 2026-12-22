@@ -4042,6 +4042,27 @@
    "iv": true,
    "presidential": true,
    "legislative": true
+  },
+  "2470": {
+   "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf",
+   "fieldwork": [
+    "2026-12-15",
+    "2026-12-17"
+   ],
+   "samples": [
+    2059,
+    2388,
+    2000,
+    6162,
+    1347,
+    1345,
+    1341,
+    1135,
+    1103
+   ],
+   "iv": true,
+   "presidential": true,
+   "legislative": false
   }
  },
  "lookups": {
@@ -4107,8 +4128,7 @@
    "url": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf"
   },
   "presidential|harris|2026-12-15|2026-12-17": {
-   "url": null,
-   "checked": "2026-12-21"
+   "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf"
   },
   "presidential|ifop|2021-04-02|2021-04-08": {
    "url": "https://www.commission-des-sondages.fr/files/notices/2021/avril/9113-p-ifop-jddpdf.pdf"
