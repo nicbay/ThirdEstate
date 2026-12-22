@@ -18,7 +18,9 @@ import { BLOCS, meta, registerParties, spectrumRank, type Bloc } from "../lib/ca
 import { average, duelAverages, referenceLineup } from "../lib/polls";
 import { defaultTransfer } from "../lib/forecast";
 import { SURVEY_SOURCE, TRANSFER_PRESETS, rnSide, transferFor, type Side, type Transfer, type TransferPreset } from "../lib/transfers";
-import { cloudEnabled, currentUser, deleteScenario, listScenarios, onAuth, saveScenario, sendLoginLink, signOut, type SavedScenario } from "../lib/cloud";
+import { cloudEnabled, currentUser, deleteScenario, listScenarios, onAuth, saveScenario, sendLoginLink, type SavedScenario } from "../lib/cloud";
+import { askToLeave } from "../lib/leave-dialog";
+import { heldAccount } from "../lib/profile";
 import { esc, safeColor } from "../util";
 import "../styles/simulator.css";
 import { track } from "../lib/track";
@@ -1070,6 +1072,7 @@ export async function renderSimulator(app: HTMLElement, shared?: string) {
     const user = await currentUser().catch(() => null);
     const list = await listScenarios<Scenario>().catch(() => [] as SavedScenario<Scenario>[]);
     if (!box.isConnected) return;
+    const held = user ? null : heldAccount(); // signed in, but not yet accepted in this browser: scenarios stay here
     const items = list.map((x) => ({ x, sc: sanitizeScenario(x.data) })).filter((r): r is { x: SavedScenario<Scenario>; sc: Scenario } => !!r.sc);
     for (const id of [...compare]) if (id !== "now" && !items.some((r) => r.x.id === id)) compare.delete(id);
     const mini = (sc: Scenario) => {
@@ -1079,7 +1082,7 @@ export async function renderSimulator(app: HTMLElement, shared?: string) {
     };
     box.innerHTML = `
       <header class="card-head"><h2>${L("Mes scénarios", "My scenarios")}</h2>
-        <span class="small muted">${user ? `${L("Connecté", "Signed in")}${colon()}${esc(user.email ?? "")} <button type="button" class="linkish" id="logout">${L("Se déconnecter", "Sign out")}</button>` : L("Enregistrés dans ce navigateur", "Saved in this browser")}</span></header>
+        <span class="small muted">${user ? `${L("Connecté", "Signed in")}${colon()}${esc(user.email ?? "")} <button type="button" class="linkish" id="logout">${L("Se déconnecter", "Sign out")}</button>` : `${L("Enregistrés dans ce navigateur", "Saved in this browser")}${held ? `. ${L("Une session attend votre réponse :", "A session is waiting for your answer:")} <a href="#/compte">${L("Mon profil", "My profile")}</a>` : ""}`}</span></header>
       <div class="sim-saverow">
         <label class="sim-grow"><span class="sim-lab">${L("Nom", "Name")}</span><input id="save-name" class="sim-input" type="text" maxlength="80" value="${esc(`${surname(s.finalists[0])} – ${surname(s.finalists[1])}`)}"/></label>
         <button type="button" class="sim-btn ink" id="save">${L("Enregistrer", "Save")}</button>
@@ -1095,7 +1098,7 @@ export async function renderSimulator(app: HTMLElement, shared?: string) {
           <div class="sim-saved-a"><button type="button" class="sim-btn sm" data-load="${i}">${L("Ouvrir", "Open")}</button><button type="button" class="sim-btn sm" data-link="${i}">${L("Lien", "Link")}</button><button type="button" class="sim-x" data-del="${i}" aria-label="${esc(L(`Supprimer ${x.name}`, `Delete ${x.name}`))}">×</button></div>
         </li>`).join("")}</ul>` : `<p class="muted small">${L("Aucun scénario enregistré pour l’instant. Enregistrez-en deux ou trois pour les comparer.", "No saved scenarios yet. Save two or three to compare them.")}</p>`}
       <div id="sim-compare"></div>
-      ${cloudEnabled() && !user ? `<form class="sim-saverow" id="login"><label class="sim-grow"><span class="sim-lab">${L("Créez un compte pour retrouver vos scénarios sur tous vos appareils", "Create an account to get your scenarios on every device")}</span><input id="email" class="sim-input" type="email" required placeholder="vous@exemple.fr" autocomplete="email"/></label><button class="sim-btn" type="submit">${L("Recevoir un lien de connexion", "Email me a sign-in link")}</button></form>` : ""}`;
+      ${cloudEnabled() && !user && !held ? `<form class="sim-saverow" id="login"><label class="sim-grow"><span class="sim-lab">${L("Créez un compte pour retrouver vos scénarios sur tous vos appareils", "Create an account to get your scenarios on every device")}</span><input id="email" class="sim-input" type="email" required placeholder="vous@exemple.fr" autocomplete="email"/></label><button class="sim-btn" type="submit">${L("Recevoir un lien de connexion", "Email me a sign-in link")}</button></form>` : ""}`;
     const msg = (t: string) => (box.querySelector("#save-msg")!.textContent = t);
     const drawCompare = () => {
       const picked = [
@@ -1141,7 +1144,7 @@ export async function renderSimulator(app: HTMLElement, shared?: string) {
     box.querySelectorAll<HTMLButtonElement>("[data-link]").forEach((b) => b.addEventListener("click", () => copy(shareUrl(items[Number(b.dataset.link)].sc))));
     box.querySelectorAll<HTMLButtonElement>("[data-load]").forEach((b) => b.addEventListener("click", () => { state = structuredClone(items[Number(b.dataset.load)].sc); renderSimulator(app).then(() => app.querySelector("#sim-app")?.scrollIntoView()); }));
     box.querySelectorAll<HTMLButtonElement>("[data-del]").forEach((b) => b.addEventListener("click", async () => { const it = items[Number(b.dataset.del)]; compare.delete(it.x.id); await deleteScenario(it.x); drawSaves(); }));
-    box.querySelector("#logout")?.addEventListener("click", async () => { await signOut(); drawSaves(); });
+    box.querySelector("#logout")?.addEventListener("click", async () => { if (await askToLeave("signout")) drawSaves(); });
     box.querySelector<HTMLFormElement>("#login")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       try { await sendLoginLink(box.querySelector<HTMLInputElement>("#email")!.value); msg(L("Lien envoyé, vérifiez votre boîte mail.", "Link sent, check your inbox.")); } catch (err) { msg(/signups? not allowed/i.test((err as Error).message) ? L("Aucun compte à cette adresse. Créez-en un sur la page « Mon profil ».", "No account for this address. Create one on the “My profile” page.") : String((err as Error).message)); }

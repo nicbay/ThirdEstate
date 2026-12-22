@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "node scripts/check-candidates.mjs && node scripts/build-programmes-index.mjs && node scripts/build-editions.mjs && tsc && vite build && node scripts/prerender.mjs",
     "check:candidates": "node scripts/check-candidates.mjs",
-    "test": "node --test scripts/test-lib.mjs scripts/test-site.mjs",
+    "test": "node --test scripts/test-lib.mjs scripts/test-account.mjs scripts/test-site.mjs",
     "preview": "vite preview",
     "sync:an": "node scripts/sync-assemblee.mjs",
     "sync:interventions": "node scripts/sync-interventions.mjs",

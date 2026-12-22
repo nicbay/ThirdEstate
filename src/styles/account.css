@@ -44,7 +44,14 @@
 .ac-msg { min-height: 1.2em; margin: 0.4rem 0 0; color: var(--ink-2); }
 .ac-sent { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center; }
 .ac-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-.ac-danger { color: #b3261e; border-color: currentColor; }
+.ac-held { margin: 1rem 0 1.6rem; border-top-color: var(--accent); }
+.ac-held h2 { font-size: clamp(1.25rem, 3.4vw, 1.6rem); line-height: 1.25; margin: 0 0 0.6rem; }
+.ac-mail { overflow-wrap: anywhere; }
+/* .qz-btn comes from quiz.css, which this page does not load */
+.ac-actions button { min-height: 48px; margin: 0; }
+.ac-actions .qz-btn { padding: 0 1rem; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font: 700 0.92rem var(--text); cursor: pointer; }
+.ac-actions .qz-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ac-actions .ac-danger { color: #b3261e; border-color: currentColor; }
 
 @media (max-width: 560px) {
   .ac-rank { grid-template-columns: 1fr; text-align: left; }

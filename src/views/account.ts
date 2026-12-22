@@ -4,12 +4,13 @@
 // account settings: political-data consent, export, sign-out, deletion.
 import "../styles/account.css";
 import { L } from "../i18n";
-import { cloudEnabled, getHome, listScenarios, signOut } from "../lib/cloud";
+import { cloudEnabled, getHome, listScenarios } from "../lib/cloud";
 import { foxSvg } from "../lib/fox";
+import { askToLeave } from "../lib/leave-dialog";
 import { pixelIcon, type PixelIcon } from "../lib/pixel-icons";
 import {
-  deleteAccount, exportAccount, getHousehold, getMyCandidate, getMyMp, getQuizResult, onProfile, politicalConsent,
-  sendSignupLink, setPoliticalConsent, signedInUser, syncState,
+  acceptHeld, exportAccount, getHousehold, getMyCandidate, getMyMp, getQuizResult, heldAccount, onProfile, politicalConsent,
+  refuseHeld, sendSignupLink, setPoliticalConsent, signedInUser, syncState,
 } from "../lib/profile";
 import { toast } from "../lib/toast";
 import { esc } from "../util";
@@ -32,7 +33,7 @@ async function quests(): Promise<Quest[]> {
   const scenarios = await listScenarios().catch(() => []);
   return [
     { id: "town", icon: "home", xp: 15, done: !!home?.code, title: ["Votre commune", "Your town"], done_: [home?.commune ?? "", home?.commune ?? ""], todo: ["Dites où vous habitez : maire, conseil, écoles, sécurité.", "Say where you live: mayor, council, schools, safety."], href: home?.code ? `#/ville/${home.code}` : "#/explorer" },
-    { id: "account", icon: "shield", xp: 20, done: !!signedInUser(), title: ["Votre compte", "Your account"], done_: [signedInUser()?.email ?? "", signedInUser()?.email ?? ""], todo: ["Gardez votre commune, votre quiz et vos scénarios sur tous vos appareils.", "Keep your town, your quiz and your scenarios on every device."], href: "#signup" },
+    { id: "account", icon: "shield", xp: 20, done: !!signedInUser(), title: ["Votre compte", "Your account"], done_: [signedInUser()?.email ?? "", signedInUser()?.email ?? ""], todo: heldAccount() ? ["Une session est ouverte : répondez à la question en haut de la page.", "A session is open: answer the question at the top of the page."] : ["Gardez votre commune, votre quiz et vos scénarios sur tous vos appareils.", "Keep your town, your quiz and your scenarios on every device."], href: "#signup" },
     { id: "mp", icon: "parliament", xp: 10, done: !!mp, title: ["Votre député", "Your MP"], done_: [mp?.name ?? "", mp?.name ?? ""], todo: ["Découvrez qui vous représente, et comment il ou elle vote.", "Find out who represents you, and how they vote."], href: mp ? `#/depute/${mp.id}` : home?.code ? `#/ville/${home.code}` : "#/assemblee/deputes" },
     { id: "quiz", icon: "ballot", xp: 20, done: !!quiz, title: ["Le quiz", "The quiz"], done_: quiz?.top ? [`Plus proche : ${quiz.top.name}, ${Math.round(100 * quiz.top.score)} %`, `Closest: ${quiz.top.name}, ${Math.round(100 * quiz.top.score)}%`] : ["Fait", "Done"], todo: ["Quel candidat vous ressemble ? Une vingtaine de questions.", "Which candidate is closest to you? About twenty questions."], href: quiz ? `#/quiz#r=${quiz.code}` : "#/quiz" },
     { id: "cand", icon: "star", xp: 15, done: !!cand, title: ["Un candidat à suivre", "A candidate to follow"], done_: [cand?.name ?? "", cand?.name ?? ""], todo: ["Choisissez qui suivre : ses sondages et son programme en un coup d’œil.", "Pick someone to follow: their polls and program at a glance."], href: cand ? `#/candidat/${cand.slug}` : "#/2027" },
@@ -55,7 +56,7 @@ export async function renderAccount(app: HTMLElement) {
   const old = seen();
   const fresh = qs.filter((q) => q.done && !old.has(q.id)).map((q) => q.id);
   markSeen(qs.filter((q) => q.done).map((q) => q.id));
-  const user = signedInUser();
+  const user = signedInUser(), held = heldAccount();
   const nextQuest = qs.find((q) => !q.done && q.id !== "account") ?? qs.find((q) => !q.done);
 
   app.innerHTML = `
@@ -65,6 +66,7 @@ export async function renderAccount(app: HTMLElement) {
         <h1>${user ? L("Votre profil citoyen", "Your civic profile") : L("Jusqu’où irez-vous ?", "How far will you go?")}</h1>
         <p class="dek">${L("Sept choses à faire sur Third Estate, de votre commune à votre second tour. Chacune rapporte des points ; le compte garde tout sur vos appareils.", "Seven things to do on Third Estate, from your town to your own runoff. Each one earns points; an account keeps it all on your devices.")}</p>
       </div>
+      ${held ? `<section class="card ac-held" id="signup" aria-labelledby="ac-held-h">${heldHtml(held)}</section>` : ""}
 
       <section class="card ac-rank" aria-labelledby="ac-rank-h">
         <div class="ac-fox">${foxSvg(72, false)}</div>
@@ -88,9 +90,9 @@ export async function renderAccount(app: HTMLElement) {
           </a></li>`).join("")}</ol>
       </section>
 
-      <section class="card ac-signup" id="signup" aria-labelledby="ac-s-h">
+      ${held ? "" : `<section class="card ac-signup" id="signup" aria-labelledby="ac-s-h">
         ${user ? signedInHtml() : signupHtml()}
-      </section>
+      </section>`}
     </section>`;
 
   if (fresh.length && old.size) toast(L(`${fresh.length} étape${fresh.length > 1 ? "s" : ""} franchie${fresh.length > 1 ? "s" : ""} depuis votre dernière visite.`, `${fresh.length} step${fresh.length > 1 ? "s" : ""} completed since your last visit.`), { uniqueID: "ac-fresh" });
@@ -106,8 +108,25 @@ export async function renderAccount(app: HTMLElement) {
 let offProfile: (() => void) | null = null;
 let redraw = 0;
 
+/** Signed in to an account nobody asked for in this browser (a link opened on another device, or one sent by someone
+ *  else): nothing is exchanged with it until the reader answers. */
+function heldHtml(h: NonNullable<ReturnType<typeof heldAccount>>) {
+  return `
+    <h2 id="ac-held-h">${L("Session ouverte avec", "You are signed in as")} <span class="ac-mail">${esc(h.email)}</span>. ${L("Utiliser ce compte dans ce navigateur ?", "Use this account in this browser?")}</h2>
+    <p>${L("Rien de ce navigateur n’a été envoyé à ce compte. Si vous n’avez pas demandé de lien de connexion à cette adresse, déconnectez-vous.", "Nothing in this browser has been sent to this account. If you did not ask for a sign-in link at this address, sign out.")}</p>
+    <p class="small muted">${h.other
+      ? L("Ce navigateur garde les données d’un autre compte. Si vous répondez oui, elles seront effacées d’ici, sans être copiées dans celui-ci.", "This browser holds another account’s data. If you say yes, it will be erased from here, and not copied to this one.")
+      : L("Si vous répondez oui, votre commune et vos chiffres de budget y seront enregistrés, ainsi que votre résultat au quiz et le candidat que vous suivez si ce compte garde les opinions politiques.", "If you say yes, your town and budget figures will be saved to it, along with your quiz result and the candidate you follow if this account keeps political opinions.")}</p>
+    <div class="ac-actions">
+      <button type="button" class="button" data-held="yes">${L("Oui", "Yes")}</button>
+      <button type="button" class="qz-btn" data-held="no">${L("Se déconnecter", "Sign out")}</button>
+    </div>`;
+}
+
 /** The sign-up form: on the account page, or under a quiz result (`quiz`), where it offers to keep the result. */
 export function signupHtml(quiz = false) {
+  const held = heldAccount();
+  if (held) return `<h2 id="ac-s-h">${L("Une session attend votre réponse", "A session is waiting for your answer")}</h2><p>${L("Session ouverte avec", "You are signed in as")} <b class="ac-mail">${esc(held.email)}</b>. ${L("Votre résultat n’est pas envoyé à ce compte tant que vous n’avez pas dit oui.", "Your result is not sent to this account until you say yes.")}</p><p><a class="button" href="#/compte">${L("Répondre", "Answer")}</a></p>`;
   if (!cloudEnabled()) return `<h2 id="ac-s-h">${L("Les comptes arrivent", "Accounts are coming")}</h2><p class="muted">${L("La création de compte n’est pas disponible pour le moment. Votre progression reste gardée dans ce navigateur.", "Accounts are not available right now. Your progress stays in this browser.")}</p>`;
   return `
     <h2 id="ac-s-h">${quiz ? L("Gardez votre résultat sur tous vos appareils", "Keep your result on every device") : L("Retrouvez votre suivi sur tous vos appareils", "Get your tracking back on every device")}</h2>
@@ -145,6 +164,12 @@ function signedInHtml() {
 
 function bind(app: HTMLElement) {
   bindSignup(app);
+  app.querySelectorAll<HTMLButtonElement>("[data-held]").forEach((b) => b.addEventListener("click", async () => {
+    app.querySelectorAll<HTMLButtonElement>("[data-held]").forEach((x) => (x.disabled = true));
+    if (b.dataset.held === "no") { await refuseHeld(); toast(L("Déconnexion faite. Rien n’a été envoyé à ce compte.", "Signed out. Nothing was sent to that account.")); return; }
+    if (await acceptHeld()) { location.reload(); return; } // another account's data was erased: none may stay in memory
+    toast(L("Ce compte est maintenant utilisé dans ce navigateur.", "This account is now used in this browser."));
+  }));
   app.querySelector<HTMLInputElement>("#ac-pol-toggle")?.addEventListener("change", (e) => void setPoliticalConsent((e.target as HTMLInputElement).checked));
   bindActions(app);
 }
@@ -174,17 +199,12 @@ export function bindSignup(root: HTMLElement) {
 function bindActions(app: HTMLElement) {
   app.querySelectorAll<HTMLButtonElement>("[data-ac]").forEach((b) => b.addEventListener("click", async () => {
     const act = b.dataset.ac;
-    if (act === "signout") { await signOut(); toast(L("Déconnecté. Vos données restent dans ce navigateur.", "Signed out. Your data stays in this browser.")); }
+    if (act === "signout" || act === "delete") await askToLeave(act);
     if (act === "export") {
       const url = URL.createObjectURL(await exportAccount());
       const a = Object.assign(document.createElement("a"), { href: url, download: "third-estate-mes-donnees.json" });
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
-    }
-    if (act === "delete") {
-      if (!confirm(L("Supprimer votre compte ? Votre profil et vos scénarios enregistrés seront effacés définitivement. Ce qui est dans ce navigateur reste.", "Delete your account? Your profile and saved scenarios will be erased for good. What is in this browser stays."))) return;
-      try { await deleteAccount(); toast(L("Compte supprimé.", "Account deleted.")); }
-      catch { toast(L("La suppression a échoué. Écrivez à contact@thirdestate.fr.", "Deletion failed. Write to contact@thirdestate.fr.")); }
     }
   }));
 }

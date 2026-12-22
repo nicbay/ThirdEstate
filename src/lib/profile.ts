@@ -8,8 +8,13 @@
 //
 // Browser storage stays the source while signed out. On sign-in the two are merged field by field: a field edited
 // in this browser since the account was last saved wins; otherwise the account fills the browser.
+//
+// Two rules keep these data out of someone else's account (account-gate.ts):
+//   - an account this browser did not ask for is held: nothing is read or saved until the reader says yes (acceptHeld);
+//   - leaving an account erases the data here, unless the reader ticks "keep" (leaveAccount).
 import type { User } from "@supabase/supabase-js";
-import { cloud, currentUser, getCloud, getHome, onAuth, onHome, setHome, type Home } from "./cloud";
+import { askedHere, claim, dropStaleAsk, release, rememberAsked, verdict } from "./account-gate";
+import { cloud, currentUser, getCloud, getHome, LOCAL_KEY, localScenarioCount, onAuth, onHome, setHome, signOut, type Home } from "./cloud";
 
 export interface MyCandidate { slug: string; name: string; at: string }
 export interface QuizResult { code: string; top: { slug: string; name: string; score: number } | null; n: number; at: string }
@@ -69,10 +74,15 @@ let user: User | null = null;
 let row: Row | null = null;
 let saving: Promise<void> | null = null;
 let saveTimer = 0;
+let held: { user: User; other: boolean } | null = null;
+let leaving = false;
 export type SyncState = "off" | "saving" | "saved" | "error";
 let state: SyncState = "off";
 export const syncState = () => state;
+/** The reader whose account is in use. Null while an account is held. */
 export const signedInUser = () => user;
+/** An account signed in here that nobody asked for in this browser. `other`: the data here belongs to another account. */
+export const heldAccount = () => held && { id: held.user.id, email: held.user.email ?? "", other: held.other };
 export const politicalConsent = () => !!row?.consent_political_at;
 
 function snapshot(): Row {
@@ -86,11 +96,14 @@ function queueSave() {
 }
 async function save() {
   if (!cloud || !user) return;
+  const id = user.id;
   await saving;
+  if (user?.id !== id) return; // signed out while waiting: what is left here must not overwrite the account
   state = "saving"; emit();
   const body = { user_id: user.id, ...snapshot() };
   saving = (async () => {
     const { data, error } = await cloud!.from("profiles").upsert(body).select().single();
+    if (user?.id !== id) return;
     if (error) { state = "error"; console.warn("profile save", error.message); }
     else { row = data as Row; state = "saved"; }
     emit();
@@ -103,6 +116,7 @@ async function merge(u: User) {
   if (!cloud) return;
   user = u;
   const { data, error } = await cloud.from("profiles").select("*").eq("user_id", u.id).maybeSingle();
+  if (user?.id !== u.id) return; // signed out meanwhile: the account's data must not come back to this browser
   if (error) { state = "error"; emit(); return; }
   if (!data) {
     // a new account: the political consent chosen on the sign-up form (kept in the browser, and in the
@@ -113,6 +127,7 @@ async function merge(u: User) {
     await save();
     return;
   }
+  write(SIGNUP_CONSENT, null); // an account that exists has its own answer
   row = data as Row;
   const edits = read<Record<string, string>>(EDIT_KEY) ?? {};
   const since = row.updated_at ?? "";
@@ -147,6 +162,7 @@ export async function sendSignupLink(email: string, political: boolean) {
     options: { emailRedirectTo: `${location.origin}/compte`, data: political ? { political_consent: new Date().toISOString() } : {} },
   });
   if (error) throw error;
+  rememberAsked(email);
 }
 
 /** Everything the account holds, as a file the reader keeps (GDPR right of access and portability). */
@@ -157,18 +173,91 @@ export async function exportAccount(): Promise<Blob> {
   return new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
 }
 
-export async function deleteAccount() {
-  if (!cloud || !user) return;
-  const { error } = await cloud.rpc("delete_my_account");
-  if (error) throw error;
-  row = null;
-  await cloud.auth.signOut();
+// ---------- an account nobody asked for here ----------
+/** This browser takes the account: its data and the account's are brought together. */
+async function adopt(u: User, asked = askedHere(u)) {
+  // a consent ticked on the sign-up form goes with the address typed there, not with any other account
+  if (!asked) write(SIGNUP_CONSENT, null);
+  claim(u);
+  held = null;
+  await merge(u);
+}
+/** "Yes, use this account in this browser." True when another account's data had to be erased from here first. */
+export async function acceptHeld(): Promise<boolean> {
+  if (!held) return false;
+  const { user: u, other } = held, asked = askedHere(u);
+  if (other) forgetReader();
+  await adopt(u, asked);
+  return other;
+}
+/** "Sign out": the session ends in this browser only, and this browser's data, which was never the account's, stays. */
+export async function refuseHeld() {
+  if (!held) return;
+  write(SIGNUP_CONSENT, null);
+  await signOut("local");
+  held = null;
+  emit();
+}
+
+// ---------- leaving an account ----------
+/** Everything here that says something about the reader. Never call it while `user` is set: the emptied fields would be
+ *  saved over the account. (Settings stay: language, theme, the fox, the date of the last visit.) */
+function forgetReader() {
+  for (const k of [HH_KEY, CAND_KEY, QUIZ_KEY, "te-my-mp", "te-search-recent", "te-quests-seen", "pv-visit-day", LOCAL_KEY]) write(k, null);
+  try { for (const k of ["te-quiz-run", "te-picked"]) sessionStorage.removeItem(k); } catch { /* private mode */ }
+  setHome(null); // tells the pages that show the town; it marks the field as edited, so the edits go last
+  write(EDIT_KEY, null);
+  release(true);
+}
+/** What leaving would lose for good, because the account has no copy. */
+export const onlyHere = () => ({
+  opinions: !politicalConsent() && !!(getMyCandidate() || getQuizResult()),
+  scenarios: localScenarioCount(),
+  unsaved: state === "error",
+});
+
+/** Signs out, or deletes the account, and erases the reader's data from this browser unless `keepHere`.
+ *  The order matters: first nothing can be saved any more, then the session ends, then this browser is emptied. */
+export async function leaveAccount(keepHere: boolean, opts: { deleteIt?: boolean } = {}) {
+  if (!user || leaving) return;
+  const was = { user, row, state };
+  leaving = true; // a session renewed on the way out must not sign the reader in again
+  clearTimeout(saveTimer);
+  user = null; row = null; state = "off";
+  try {
+    if (opts.deleteIt) {
+      try {
+        const { error } = await cloud!.rpc("delete_my_account");
+        if (error) throw error;
+      } catch (e) { // the account is still there: carry on as before
+        ({ user, row, state } = was);
+        queueSave();
+        throw e;
+      }
+    }
+    await signOut();
+    write(SIGNUP_CONSENT, null);
+    if (keepHere) release(!!opts.deleteIt); // the data stays that account's, unless the account is gone
+    else forgetReader();
+  } finally {
+    leaving = false;
+    emit();
+  }
 }
 
 export function initProfile() {
+  dropStaleAsk();
   onHome(() => touch("home"));
   onAuth((u) => {
-    if (u && u.id !== user?.id) void merge(u);
-    if (!u) { user = null; row = null; state = "off"; emit(); }
+    if (leaving) return;
+    if (!u) { user = null; row = null; held = null; state = "off"; emit(); return; }
+    if (u.id === user?.id) return;
+    const v = verdict(u);
+    if (v === "own") { void adopt(u); return; }
+    if (u.id === held?.user.id) return;
+    clearTimeout(saveTimer);
+    user = null; row = null; state = "off";
+    held = { user: u, other: v === "other" };
+    emit();
   });
 }

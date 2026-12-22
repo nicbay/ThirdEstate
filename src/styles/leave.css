@@ -1,0 +1,18 @@
+/* Sign out / delete my account: the question (src/lib/leave-dialog.ts), on the account page and in the simulator */
+.leave { width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-top: 3px solid var(--ink); background: var(--paper); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+.leave::backdrop { background: rgba(10, 11, 14, 0.62); }
+.leave form { padding: 1.1rem 1.35rem 1.35rem; }
+.leave h2 { margin: 0 0 0.6rem; font-size: 1.5rem; line-height: 1.15; }
+.leave p { margin: 0 0 0.6rem; line-height: 1.5; }
+.leave [hidden] { display: none; }
+.leave-lost { margin: 0 0 0.6rem; padding: 0.6rem 0.8rem 0.6rem 1.7rem; background: color-mix(in srgb, var(--ink) 7%, transparent); font-size: 0.92rem; line-height: 1.45; }
+.leave-keep { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: start; margin: 0.9rem 0 0; padding: 0.4rem 0; cursor: pointer; }
+.leave-keep input { width: 1.15rem; height: 1.15rem; margin-top: 0.15rem; accent-color: var(--accent); }
+.leave-keep small { display: block; margin-top: 0.1rem; color: var(--ink-2); font-size: 0.86rem; }
+.leave .leave-msg { min-height: 1.4em; margin: 0.3rem 0; font-size: 0.9rem; }
+.leave-acts { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.leave-acts button { flex: 1 1 auto; min-height: 48px; padding: 0 1rem; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font: 700 0.95rem var(--text); cursor: pointer; }
+.leave-acts .leave-go { background: var(--ink); color: var(--paper); }
+.leave-acts .leave-go.is-danger { background: #b3261e; border-color: #b3261e; color: #fff; }
+.leave-acts button:disabled { opacity: 0.55; cursor: default; }
+.leave-acts button:focus-visible, .leave-keep input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }

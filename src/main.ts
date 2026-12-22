@@ -27,7 +27,7 @@ import { currentRoute, hrefKey, prettifyLinks, prettyHref } from "./lib/url";
 import { applyPageMeta } from "./lib/page-meta";
 import { myMp, resolveMyMp } from "./lib/my-mp";
 import { track } from "./lib/track";
-import { getMyCandidate, initProfile, onProfile, setMyCandidate, signedInUser } from "./lib/profile";
+import { getMyCandidate, heldAccount, initProfile, onProfile, setMyCandidate, signedInUser } from "./lib/profile";
 
 let app = document.getElementById("app")!; // a fresh element per navigation, see freshHost()
 const nav = document.getElementById("nav")!;
@@ -774,6 +774,15 @@ prettifyLinks(document);
 onHome(() => renderChrome(split().path));
 initProfile();
 onProfile(() => renderChrome(split().path));
+// signed in to an account this browser did not ask for: say so once, wherever the reader is; the question is on /compte
+let heldSaid = "";
+onProfile(() => {
+  const h = heldAccount();
+  if (!h || h.id === heldSaid) return;
+  heldSaid = h.id;
+  if (split().path !== "#/compte") toast(L(`Session ouverte avec ${h.email}. Utiliser ce compte dans ce navigateur ?`, `You are signed in as ${h.email}. Use this account in this browser?`), { uniqueID: "held", duration: 15000, action: { label: L("Répondre", "Answer"), href: "/compte" } });
+});
+try { if (sessionStorage.getItem("te-left")) void import("./lib/leave-dialog").then((m) => m.sayLeft()); } catch { /* storage blocked */ }
 const candPainter = new MutationObserver(() => paintMyCand(app));
 const paintMyCand = (root: ParentNode = document) => {
   const mine = getMyCandidate()?.slug;

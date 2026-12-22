@@ -6,6 +6,7 @@
 // away only when a sign-in is under way or remembered, otherwise once the page has settled. `cloud` is the loaded
 // client (a live binding: null until then); code reached only after a sign-in can use it directly.
 import type { SupabaseClient, User } from "@supabase/supabase-js";
+import { rememberAsked, verdict } from "./account-gate";
 
 const env = import.meta.env;
 const url = (env.VITE_SUPABASE_URL ?? env.NEXT_PUBLIC_SUPABASE_URL) as string | undefined;
@@ -20,10 +21,12 @@ export function getCloud(): Promise<SupabaseClient | null> {
     .catch(() => { loading = null; return null; }));
 }
 export const cloudEnabled = () => configured;
+/** Where the library keeps the session. */
+const SESSION_KEY = /^sb-.+-auth-token$/;
 /** A sign-in link being opened, or a session kept from a previous visit: the account is needed at once. */
 const authPending = () => {
   if (/access_token=|[?&]code=|error_description=/.test(location.href)) return true;
-  try { return Object.keys(localStorage).some((k) => /^sb-.+-auth-token$/.test(k)); } catch { return false; }
+  try { return Object.keys(localStorage).some((k) => SESSION_KEY.test(k)); } catch { return false; }
 };
 /** Runs fn once the page has settled (or at once when an account is involved). */
 const whenSettled = (fn: () => void) => {
@@ -168,10 +171,13 @@ export function onPresence(fn: (c: Counts, total: number, towns: TownCounts) => 
 }
 
 // ---------- accounts ----------
+/** The signed-in reader, or null: also null while the account is held, that is signed in but not known to be this
+ *  browser's (account-gate.ts), so that no caller can save to it or read from it. */
 export async function currentUser(): Promise<User | null> {
   const cloud = await getCloud();
   if (!cloud) return null;
-  return (await cloud.auth.getUser()).data.user;
+  const u = (await cloud.auth.getUser()).data.user;
+  return u && verdict(u) === "own" ? u : null;
 }
 /** For readers who already have an account: a new one is made on the account page only, where its terms are accepted.
  *  The link comes back to the account page, so the address never carries the reader's scenario. */
@@ -180,15 +186,22 @@ export async function sendLoginLink(email: string) {
   if (!cloud) throw new Error("offline");
   const { error } = await cloud.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: `${location.origin}/compte` } });
   if (error) throw error;
+  rememberAsked(email);
 }
-export const signOut = async () => (await getCloud())?.auth.signOut();
+/** Ends the session: everywhere, or in this browser only ("local"). Leaving an account for good is leaveAccount (profile.ts). */
+export async function signOut(scope: "global" | "local" = "global") {
+  await (await getCloud())?.auth.signOut({ scope }).catch(() => {});
+  // when the library could not renew an expired session first (offline), it keeps it: on a shared computer it has to go
+  try { for (const k of Object.keys(localStorage)) if (SESSION_KEY.test(k)) localStorage.removeItem(k); } catch { /* storage blocked: nothing was kept */ }
+}
+/** The account signed in, whoever it belongs to: only profile.ts decides whether to use it. */
 export const onAuth = (fn: (u: User | null) => void) => {
   if (configured) whenSettled(() => void getCloud().then((c) => c?.auth.onAuthStateChange((_e, s) => fn(s?.user ?? null))));
 };
 
 // ---------- scenarios: cloud when signed in, browser storage otherwise ----------
 export interface SavedScenario<T = unknown> { id: string; name: string; data: T; updated_at: string; cloud: boolean }
-const LOCAL_KEY = "pv-scenarios";
+export const LOCAL_KEY = "pv-scenarios";
 const readLocal = (): SavedScenario[] => {
   try {
     return JSON.parse(localStorage.getItem(LOCAL_KEY) ?? "[]");
@@ -204,6 +217,8 @@ const writeLocal = (list: SavedScenario[]) => {
   }
 };
 
+/** Scenarios saved in this browser only: no account has a copy. */
+export const localScenarioCount = () => { const l = readLocal(); return Array.isArray(l) ? l.length : 0; };
 export async function listScenarios<T>(): Promise<SavedScenario<T>[]> {
   const local = readLocal() as SavedScenario<T>[];
   const user = await currentUser();
