@@ -12,7 +12,7 @@ const bundle = async (contents) => (await build({
   define: { "import.meta.env": JSON.stringify({ VITE_SUPABASE_URL: "http://fake.invalid", VITE_SUPABASE_ANON_KEY: "fake", PROD: false }) },
   plugins: [{ name: "fake-supabase", setup(b) {
     b.onResolve({ filter: /^@supabase\/supabase-js$/ }, () => ({ path: "fake", namespace: "fake" }));
-    b.onLoad({ filter: /.*/, namespace: "fake" }, () => ({ contents: "export const createClient = () => globalThis.fakeClient;" }));
+    b.onLoad({ filter: /.*/, namespace: "fake" }, () => ({ contents: "export const createClient = () => fakeClient;" }));
   } }],
 })).outputFiles[0].text;
 const SITE = await bundle(`export * from "./profile"; export { currentUser, listScenarios, saveScenario, sendLoginLink, getHome, setHome } from "./cloud";`);
@@ -84,12 +84,13 @@ function client(srv, store, on = {}) {
   };
   return c;
 }
-/** Opens the site in a browser: new page, new memory, same storage. */
-let pages = 0;
+/** Opens the site in a browser: new page, new memory, same storage. Each page keeps its own window, storage and client:
+ *  a page of an earlier test may still have a save waiting, and must not write in the browser of the next one. */
+const pages = (globalThis.pages = []);
 async function open(srv, store, on) {
-  Object.assign(globalThis, { window: fastWindow, localStorage: store, sessionStorage: store.session ?? new Store(), location: { href: "http://localhost/compte", origin: "http://localhost" } });
-  globalThis.fakeClient = client(srv, store, on);
-  const site = { ...await import(`data:text/javascript;base64,${Buffer.from(`${SITE}\n// page ${++pages}`).toString("base64")}`), client: globalThis.fakeClient };
+  const page = { window: fastWindow, localStorage: store, sessionStorage: store.session ?? new Store(), location: { href: "http://localhost/compte", origin: "http://localhost" }, fakeClient: client(srv, store, on) };
+  const own = `const { ${Object.keys(page)} } = globalThis.pages[${pages.push(page) - 1}];\n`;
+  const site = { ...await import(`data:text/javascript;base64,${Buffer.from(own + SITE).toString("base64")}`), client: page.fakeClient };
   site.initProfile();
   await settle();
   return site;
@@ -297,6 +298,18 @@ test("a slow load, and an edit during it: the save waits for the account", async
   for (const w of srv.writes) assert.deepEqual([w.household, w.candidate, w.quiz, w.consent_political_at], [was.household, was.candidate, was.quiz, was.consent_political_at]);
   assert.deepEqual(site.getHousehold(), was.household);
   assert.equal(site.getMyCandidate().slug, "attal");
+});
+
+test("signing out while one save waits for another: the waiting one is dropped", async () => {
+  let saved, out; const save = new Promise((r) => (saved = r)), signOut = new Promise((r) => (out = r));
+  const { srv, was, site } = await newDevice({ save: () => save, signOut: () => signOut });
+  site.setHome(VILLEURBANNE); await wait(SAVE); // sent, not answered yet
+  site.setHome(LYON); await wait(SAVE); // waits for the first
+  const left = site.leaveAccount(true);
+  saved(); await settle(); // the session is still open here: a save would go through
+  out(); await left;
+  assert.equal(srv.writes.length, 1);
+  assert.deepEqual(held(srv.rows.anna), held({ ...was, home: VILLEURBANNE }), "the account keeps its opinions");
 });
 
 test("the consent box, when the account was not read: it changes the consent and nothing else", async () => {
