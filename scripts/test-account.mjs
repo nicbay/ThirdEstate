@@ -1,4 +1,5 @@
-// Accounts: a reader's data never reaches an account this browser did not ask for, and does not outlive a sign-out.
+// Accounts: a reader's data never reaches an account this browser did not ask for, does not outlive a sign-out, and is
+// never overwritten by a browser that has not read it.
 //   node --test scripts/test-account.mjs
 // The site's own code (src/lib/profile.ts, cloud.ts, account-gate.ts) runs against a fake browser store and a fake
 // Supabase client. Nothing leaves this machine: no address, no key, no account.
@@ -66,7 +67,7 @@ function client(srv, store, on = {}) {
     channel: () => ({ on() { return this; }, subscribe() { return this; }, track() {} }),
     from: (table) => ({
       select: () => ({ eq: (_c, id) => ({
-        maybeSingle: async () => { const data = sameUser(id) ? structuredClone(srv.rows[id] ?? null) : null; await on.load?.(); return { data, error: null }; }, // `load` delays the answer, not the question
+        maybeSingle: async () => { const data = sameUser(id) ? structuredClone(srv.rows[id] ?? null) : null; return (await on.load?.()) ?? { data, error: null }; }, // `load` delays the answer, not the question, or replaces it
         order: async () => ({ data: srv.scenarios.filter((s) => s.user_id === id && sameUser(id)) }),
       }) }),
       upsert: (body) => ({ select: () => ({ single: async () => {
@@ -244,6 +245,106 @@ test("a consent ticked for one address does not open political data to another a
   await wait(SAVE);
   assert.ok(srv.writes.length > 0);
   for (const w of srv.writes) assert.deepEqual([w.candidate, w.quiz, w.consent_political_at], [null, null, null]);
+});
+
+// ---------- an account that could not be read yet ----------
+const VILLEURBANNE = { ...LYON, commune: "Villeurbanne", code: "69266" };
+const FULL = { consent_political_at: "2026-12-01", candidate: { slug: "attal", name: "Gabriel Attal", at: "2026-12-01" }, quiz: data()["te-quiz-result"] };
+/** Anna on a new device, where the browser has none of her data. */
+async function newDevice(on, o = {}) {
+  const srv = server({ anna: row("anna", { ...FULL, ...o }) }), store = new Store({ ...settings, [G.OWNER_KEY]: '"anna"' });
+  signIn(store, ANNA);
+  return { srv, store, was: structuredClone(srv.rows.anna), site: await open(srv, store, on) };
+}
+const down = { data: null, error: { message: "Failed to fetch" } };
+/** What the account holds, without the date of the last save. */
+const held = ({ updated_at, ...r }) => r;
+
+test("a failed load, then an edit: the account is read before anything is saved, and keeps the rest", async () => {
+  let online = false, loads = 0;
+  const { srv, store, was, site } = await newDevice({ load: () => { loads++; return online ? null : down; } });
+  assert.equal(site.signedInUser().id, "anna");
+  assert.equal(site.syncState(), "error");
+  site.setHome(VILLEURBANNE);
+  await wait(SAVE);
+  assert.deepEqual([srv.writes, srv.rows.anna], [[], was], "still offline: nothing is saved over the account");
+  assert.deepEqual([loads, site.syncState()], [2, "error"], "the page says saving is retried on the next change: it was");
+  assert.equal(site.getHome().commune, "Villeurbanne", "the edit stays in this browser");
+  online = true;
+  site.setMyCandidate(null);
+  await wait(SAVE);
+  assert.equal(site.syncState(), "saved");
+  assert.deepEqual(held(srv.rows.anna), held({ ...was, home: VILLEURBANNE, candidate: null }), "both edits, and nothing else");
+  for (const w of srv.writes) assert.deepEqual([w.household, w.quiz, w.consent_political_at], [was.household, was.quiz, was.consent_political_at], "not lost for a moment either");
+  assert.deepEqual(site.getHousehold(), was.household, "the browser gets the account's data");
+  assert.equal(site.getMyCandidate(), null, "a candidate no longer followed does not come back");
+  assert.equal(loads, 3, "once read, the account is not read again");
+});
+
+test("a slow load, and an edit during it: the save waits for the account", async () => {
+  let go, loads = 0; const gate = new Promise((r) => (go = r));
+  // the account was saved by a device whose clock is ahead: the edit made here is still the latest
+  const { srv, store, was, site } = await newDevice({ load: async () => { loads++; await gate; } }, { updated_at: "2999-01-01T00:00:00Z" });
+  site.setHome(VILLEURBANNE);
+  await wait(SAVE);
+  site.setHome({ ...VILLEURBANNE, commune: "Bron", code: "69029" });
+  await wait(SAVE);
+  assert.deepEqual(srv.writes, []);
+  assert.deepEqual([loads, site.syncState()], [1, "saving"], "one load, and the page does not claim the edit is saved");
+  go(); await wait(SAVE);
+  assert.equal(site.syncState(), "saved");
+  assert.equal(srv.rows.anna.home.commune, "Bron");
+  for (const w of srv.writes) assert.deepEqual([w.household, w.candidate, w.quiz, w.consent_political_at], [was.household, was.candidate, was.quiz, was.consent_political_at]);
+  assert.deepEqual(site.getHousehold(), was.household);
+  assert.equal(site.getMyCandidate().slug, "attal");
+});
+
+test("the consent box, when the account was not read: it changes the consent and nothing else", async () => {
+  let online = false;
+  const { srv, was, site } = await newDevice({ load: () => (online ? null : down) });
+  await site.setPoliticalConsent(true);
+  assert.deepEqual([srv.writes, srv.rows.anna, site.politicalConsent()], [[], was, false], "offline: the box stays as it was");
+  online = true;
+  await site.setPoliticalConsent(true);
+  assert.equal(site.politicalConsent(), true);
+  assert.deepEqual({ ...held(srv.rows.anna), consent_political_at: was.consent_political_at }, held(was));
+  await site.setPoliticalConsent(false);
+  assert.deepEqual([srv.rows.anna.candidate, srv.rows.anna.quiz, srv.rows.anna.household], [null, null, was.household]);
+  await wait(SAVE);
+});
+
+test("a new account whose first load failed is created at the next edit, with the consent given on the form", async () => {
+  let online = false;
+  const srv = server(), store = new Store({ ...settings, ...data(), "te-signup-political": '"2026-12-20"', [G.ASKED_KEY]: JSON.stringify({ email: ANNA.email, at: Date.now() }) });
+  signIn(store, ANNA);
+  const site = await open(srv, store, { load: () => (online ? null : down) });
+  await wait(SAVE);
+  assert.deepEqual(srv.rows, {});
+  online = true;
+  site.setHome(VILLEURBANNE);
+  await wait(SAVE);
+  const r = srv.rows.anna;
+  assert.deepEqual([r.home.commune, r.candidate.slug, r.consent_political_at], ["Villeurbanne", "attal", "2026-12-20"]);
+  assert.deepEqual(r.household, data()["te-household"]);
+});
+
+test("leaving an account that was not read: nothing is saved to it, and a failed deletion can still save later", async () => {
+  let online = false;
+  const a = await newDevice({ load: () => (online ? null : down) });
+  a.site.setHome(VILLEURBANNE); // a retry is due
+  await a.site.leaveAccount(false);
+  online = true;
+  await wait(SAVE);
+  assert.deepEqual([a.srv.writes, a.srv.rows.anna], [[], a.was]);
+  nothingPersonal(a.store);
+
+  let go; const gate = new Promise((r) => (go = r));
+  const b = await newDevice({ load: () => gate, delete: async () => { go(); await settle(); return { error: new Error("down") }; } });
+  b.site.setHome(VILLEURBANNE);
+  await assert.rejects(b.site.leaveAccount(false, { deleteIt: true }), /down/); // the account answers meanwhile: too late
+  await wait(SAVE);
+  assert.equal(b.site.syncState(), "saved");
+  assert.deepEqual(held(b.srv.rows.anna), held({ ...b.was, home: VILLEURBANNE }));
 });
 
 // ---------- leaving ----------

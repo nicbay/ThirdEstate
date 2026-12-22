@@ -12,6 +12,8 @@
 // Two rules keep these data out of someone else's account (account-gate.ts):
 //   - an account this browser did not ask for is held: nothing is read or saved until the reader says yes (acceptHeld);
 //   - leaving an account erases the data here, unless the reader ticks "keep" (leaveAccount).
+// And one keeps the account's data from being lost: nothing is saved until the account has been read (save), because
+// what this browser lacks would be saved as empty. If reading fails, the next edit tries again.
 import type { User } from "@supabase/supabase-js";
 import { askedHere, claim, dropStaleAsk, release, rememberAsked, verdict } from "./account-gate";
 import { cloud, currentUser, getCloud, getHome, LOCAL_KEY, localScenarioCount, onAuth, onHome, setHome, signOut, type Home } from "./cloud";
@@ -71,7 +73,11 @@ export function touch(f: Field) {
 // ---------- the account copy ----------
 interface Row { home: Home | null; household: Record<string, unknown> | null; candidate: MyCandidate | null; quiz: QuizResult | null; consent_political_at: string | null; updated_at?: string; created_at?: string }
 let user: User | null = null;
+/** The account's copy. Null until it has been read: nothing may be saved before. */
 let row: Row | null = null;
+/** When this account came into use here, by this device's clock (as the edits are). */
+let signedInAt = "";
+let loading: { by: User; done: Promise<void> } | null = null;
 let saving: Promise<void> | null = null;
 let saveTimer = 0;
 let held: { user: User; other: boolean } | null = null;
@@ -96,14 +102,15 @@ function queueSave() {
 }
 async function save() {
   if (!cloud || !user) return;
-  const id = user.id;
+  if (!row) return load(user); // it saves this edit once the account has been read
+  const u = user;
   await saving;
-  if (user?.id !== id) return; // signed out while waiting: what is left here must not overwrite the account
+  if (user !== u || !row) return; // signed out while waiting: what is left here must not overwrite the account
   state = "saving"; emit();
-  const body = { user_id: user.id, ...snapshot() };
+  const body = { user_id: u.id, ...snapshot() };
   saving = (async () => {
     const { data, error } = await cloud!.from("profiles").upsert(body).select().single();
-    if (user?.id !== id) return;
+    if (user !== u) return;
     if (error) { state = "error"; console.warn("profile save", error.message); }
     else { row = data as Row; state = "saved"; }
     emit();
@@ -111,12 +118,20 @@ async function save() {
   await saving;
 }
 
+/** Reads the account and merges it with this browser, once at a time. Still without a `row` afterwards: it failed. */
+function load(u: User): Promise<void> {
+  if (loading?.by !== u) {
+    const mine: NonNullable<typeof loading> = { by: u, done: merge(u).finally(() => { if (loading === mine) loading = null; }) };
+    loading = mine;
+  }
+  return loading!.done;
+}
 /** Sign-in: bring the account and this browser together. */
 async function merge(u: User) {
   if (!cloud) return;
-  user = u;
+  state = "saving";
   const { data, error } = await cloud.from("profiles").select("*").eq("user_id", u.id).maybeSingle();
-  if (user?.id !== u.id) return; // signed out meanwhile: the account's data must not come back to this browser
+  if (user !== u) return; // signed out meanwhile: the account's data must not come back to this browser
   if (error) { state = "error"; emit(); return; }
   if (!data) {
     // a new account: the political consent chosen on the sign-up form (kept in the browser, and in the
@@ -131,7 +146,9 @@ async function merge(u: User) {
   row = data as Row;
   const edits = read<Record<string, string>>(EDIT_KEY) ?? {};
   const since = row.updated_at ?? "";
-  const localWins = (f: Field, local: unknown) => local != null && (edits[f] ?? "") > since;
+  // an edit made while the account was not read yet wins in every case, even one that empties the field (a candidate
+  // no longer followed): filling it again would undo what the reader just did
+  const localWins = (f: Field, local: unknown) => (edits[f] ?? "") >= signedInAt || (local != null && (edits[f] ?? "") > since);
   let push = false;
   if (localWins("home", getHome())) push = true; else if (row.home) setHome(row.home);
   if (localWins("household", getHousehold())) push = true; else if (row.household) write(HH_KEY, row.household);
@@ -146,7 +163,10 @@ async function merge(u: User) {
 
 export async function setPoliticalConsent(on: boolean) {
   if (!cloud || !user) return;
-  row = { ...(row ?? snapshot()), consent_political_at: on ? new Date().toISOString() : null };
+  const u = user;
+  if (!row) await load(u);
+  if (user !== u || !row) return; // the account could not be read: the box goes back to what it was
+  row = { ...row, consent_political_at: on ? new Date().toISOString() : null };
   await save(); // without consent, the snapshot leaves candidate and quiz out: the account copy is cleared
 }
 
@@ -180,7 +200,9 @@ async function adopt(u: User, asked = askedHere(u)) {
   if (!asked) write(SIGNUP_CONSENT, null);
   claim(u);
   held = null;
-  await merge(u);
+  user = u;
+  signedInAt = new Date().toISOString();
+  await load(u);
 }
 /** "Yes, use this account in this browser." True when another account's data had to be erased from here first. */
 export async function acceptHeld(): Promise<boolean> {
