@@ -13,7 +13,7 @@ on:
     # does nothing (no API call) when today's brief is already on the branch, so only the first one to run writes it.
     - cron: "35 7 * * *"
     - cron: "5 9 * * *"
-  workflow_dispatch: # a manual run always writes the brief
+  workflow_dispatch: # a manual run always writes the brief, while the campaign lasts
 
 permissions:
   contents: read
@@ -30,13 +30,28 @@ jobs:
     timeout-minutes: 5
     outputs:
       done: ${{ steps.today.outputs.done }}
+      campaign: ${{ steps.election.outputs.campaign }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
           ref: ${{ github.ref_name }} # the branch now, not the commit the run was queued on
-          sparse-checkout: public/data/daily/latest.json
+          sparse-checkout: |
+            public/data/daily/latest.json
+            scripts/election-guard.mjs
+            scripts/lib/election.mjs
+            src/lib/election-clock.ts
           sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 24 # reads the clock's TypeScript as it is
+
+      # The brief comments on the polls and the forecast: none on the eve and day of a round (law of 19 July 1977,
+      # art. 11), and none once the first round is voted, not even by hand. The dates: src/lib/election-clock.ts.
+      - name: Election calendar
+        id: election
+        run: node scripts/election-guard.mjs >> "$GITHUB_OUTPUT"
 
       - id: today
         env:
@@ -54,7 +69,7 @@ jobs:
 
   brief:
     needs: check
-    if: needs.check.outputs.done != 'true'
+    if: needs.check.outputs.done != 'true' && needs.check.outputs.campaign == 'true'
     permissions:
       contents: write # push the refreshed data
     runs-on: ubuntu-latest

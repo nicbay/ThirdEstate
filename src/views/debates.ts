@@ -7,7 +7,7 @@ import { L, colon, fmtDay } from "../i18n";
 import { meta as metaOf, registerParties, spectrumRank } from "../lib/candidates";
 import { broadcasts, secs, stack, type Broadcast, type CheckRef } from "../lib/debates";
 import { esc } from "../util";
-import { VERDICT, claimHtml, playAt, posterHtml, type Check, type Claim, type Verdict } from "./verifications";
+import { VERDICT, claimHtml, claimsCut, playAt, pollClaim, posterHtml, type Check, type Claim, type Verdict } from "./verifications";
 
 const TOPIC: Record<string, [string, string]> = {
   securite: ["Sécurité", "Security"], immigration: ["Immigration", "Immigration"], sante: ["Santé", "Health"], social: ["Solidarités et famille", "Welfare and family"],
@@ -66,7 +66,8 @@ export async function renderDebate(app: HTMLElement, id: string) {
     while (used.has(key)) key += "b";
     used.add(key);
     return { c, slug: f.candidate, id: key, at: c.t ? secs(c.t) : null };
-  })).sort((x, y) => (x.at ?? 1e9) - (y.at ?? 1e9));
+  })).filter((l) => !pollClaim(l.c)).sort((x, y) => (x.at ?? 1e9) - (y.at ?? 1e9)); // after the ids, which must not move
+  const nCut = files.reduce((s, f) => s + f.claims.length, 0) - lines.length;
   const timed = lines.filter((l) => l.at != null), untimed = lines.filter((l) => l.at == null);
   // same order for everyone, everywhere on the page: the left-right range used across the site
   const people = [...new Set(files.map((f) => f.candidate))].sort((x, y) => spectrumRank(who(x).name) - spectrumRank(who(y).name));
@@ -87,6 +88,7 @@ export async function renderDebate(app: HTMLElement, id: string) {
         <h1>${esc(nameOf(b))}${L(" du ", ", ")}${esc(long(b.date))}${L(" : ce qui a été dit, vérifié", ": what was said, checked")}</h1>
         <p class="dek">${L(`${lines.length} phrases de ${people.length} candidats, dans l’ordre où elles ont été dites. Chacune a son verdict et ses sources ; ▶ la joue au bon moment dans la vidéo de la chaîne.`, `${lines.length} lines by ${people.length} candidates, in the order they were said. Each has its verdict and sources; ▶ plays it at the right moment in the broadcaster’s video.`)}</p>
         ${drafts ? `<p class="vf-draft-note">${L("<b>Provisoire.</b> Une partie de ces vérifications n’a pas encore été relue par la rédaction.", "<b>Provisional.</b> Some of these checks have not yet been reviewed by the editors.")}</p>` : ""}
+        ${claimsCut(nCut)}
         ${missing ? `<p class="vf-draft-note">${L("Les phrases d’un ou plusieurs candidats n’ont pas pu être chargées. Rechargez la page pour les voir.", "One or more candidates’ lines could not be loaded. Reload the page to see them.")}</p>` : ""}
       </div>
       <div class="db-cols">

@@ -1,0 +1,20 @@
+/* The notice that stands in for the polls and the forecast (views/quiet.ts): a panel block opened by an ink rule. */
+.quiet { display: grid; gap: 0.6rem; padding: 1rem 1.1rem 1.1rem; background: var(--panel); border-top: 3px solid var(--ink); color: var(--ink); }
+.quiet h2 { margin: 0; font: 800 1.3rem/1.15 var(--display); font-stretch: 85%; text-wrap: balance; }
+.quiet p { margin: 0; max-width: var(--measure); font-size: 0.95rem; line-height: 1.5; }
+.quiet a { color: var(--link); }
+/* on the homepage it takes the scoreboard's place and its shape (styles/home.css, .sb) */
+.quiet.is-home { padding: 1.1rem 1.35rem 1rem; background: var(--paper); border-top: 0; clip-path: var(--px-clip); }
+.quiet-links { list-style: none; margin: 0.2rem 0 0; padding: 0; display: grid; }
+.quiet-links li { border-top: 1px solid var(--rule); }
+.quiet-links a { display: flex; justify-content: space-between; gap: 1rem; min-height: 44px; align-items: center; font: 700 1rem var(--text); color: var(--ink); text-decoration: none; }
+.quiet-links a:hover, .quiet-links a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.quiet-cands { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 0 1.6rem; }
+.quiet-cands li { border-top: 1px solid var(--rule); }
+.quiet-cands a { display: grid; gap: 0.1rem; padding: 0.65rem 0; color: var(--ink); text-decoration: none; }
+.quiet-cands a:hover b, .quiet-cands a:focus-visible b { text-decoration: underline; }
+.quiet-cands span { font: 500 0.78rem var(--mono); color: var(--ink-2); }
+/* the line that says some passages of an article or a fact-check are left out */
+.quiet-cut { margin: 0.8rem 0; padding: 0.7rem 0.9rem; background: var(--panel); border-top: 3px solid var(--ink); font-size: 0.92rem; line-height: 1.5; color: var(--ink); max-width: var(--measure); }
+/* the static copy of a page that talks of polls, once written for another moment (public/theme-boot.js, before first paint) */
+.is-outdated .prerendered[data-polls] { display: none; }

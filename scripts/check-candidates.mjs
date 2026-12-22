@@ -149,7 +149,8 @@ for (const f of files) {
 
   // `display` is read by src/lib/candidates.ts (bundled), so poll colours and blocs follow the files
   const display = disp ? Object.fromEntries(Object.entries({ party: disp.party, color: disp.color, bloc: disp.bloc }).filter(([k]) => k in disp)) : undefined;
-  index.push({ slug: d.slug, name: d.name, pollName: d.pollName, photo: ph?.src, party: { fr: d.party?.fr, en: d.party?.en }, role: { fr: d.role?.fr, en: d.role?.en }, verified: d.verified, ...(display ? { display } : {}) });
+  // the poll table's party code, so that a page has the candidate's colour without reading the polls (off the eve and day of a round)
+  index.push({ slug: d.slug, name: d.name, pollName: d.pollName, ...(polls.parties?.[d.pollName] ? { pollParty: polls.parties[d.pollName] } : {}), photo: ph?.src, party: { fr: d.party?.fr, en: d.party?.en }, role: { fr: d.role?.fr, en: d.role?.en }, verified: d.verified, ...(display ? { display } : {}) });
 }
 // names in the last 30 days of polls with no file: they render with a card but no page (not an error)
 const newest = polls.firstRound.map((p) => p.end).filter(Boolean).sort().at(-1) ?? "";

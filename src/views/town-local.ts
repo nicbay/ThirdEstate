@@ -6,6 +6,7 @@ import { fetchJson } from "../data";
 import { L, colon, fmtDate, fmtNum, getLang, plural } from "../i18n";
 import { esc, safeColor, safeUrl } from "../util";
 import { loadSenateurs, senPhoto } from "./senat";
+import { hush } from "./quiet";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Any = any;
@@ -44,7 +45,7 @@ export async function renderTownLocal(box: HTMLElement, code: string, dep: strin
   const famName = (f?: string) => (f && F[f] && f !== "unclassified" ? (fr ? F[f].fr : F[f].en) : L("sans étiquette attribuée", "no label assigned"));
   const arr = arrs?.arrondissements?.[code];
   const c = muni?.communes?.[code] ?? arr;
-  const items: Any[] = news?.communes?.[code] ?? [];
+  const items: Any[] = (news?.communes?.[code] ?? []).filter((n: Any) => !hush(n.title, n.summary)); // no headline on polls the eve and day of a round
   const mySens = (sens as Any[]).filter((s) => s.numDepartement === dep || s.codeCirconscription === dep);
   const parts: string[] = [];
 

@@ -22,14 +22,14 @@ import type { Market } from "../data";
 import { meta, type Bloc } from "./candidates";
 import { combineOdds, winShare } from "./markets";
 import { average, duelAverages, houseEffects, pollWeight, pollsInWindow, pollsterName, pollsterRating, referenceLineup, trend, type Duel, type Poll } from "./polls";
+import { CLOCK } from "./election-clock";
 import primaryData from "../../public/data/2027/primary.json";
 import rejectionData from "../../public/data/2027/rejection.json";
 import candidateIndex from "../../public/data/candidates/index.json";
 
 
-/** First round of the 2027 presidential election: Sunday 18 April 2027 (run-off 2 May), as chosen at the Council
- *  of Ministers of 1 July 2026. The convening decree, due at least 10 weeks before, makes it official. */
-export const ELECTION_DAY = "2027-04-18";
+/** First round of the 2027 presidential election (src/lib/election-clock.ts holds the dates). */
+export const ELECTION_DAY = CLOCK.firstRound;
 export const MARKET_WEIGHT = 0.5;
 const RUNS = 20000;
 

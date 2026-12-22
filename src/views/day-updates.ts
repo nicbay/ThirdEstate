@@ -12,6 +12,9 @@ import { L, colon, fmtDate, fmtNum } from "../i18n";
 import { meta, registerParties } from "../lib/candidates";
 import { changesSince, forgetVisits, peekVisit, recordVisit, rememberVisits, type Seen, type Snapshot } from "../lib/last-visit";
 import { average, latestPollDate, type Poll } from "../lib/polls";
+import { now, raceOpen } from "../lib/election-state";
+import { parisDay } from "../lib/election-clock";
+import { hush } from "./quiet";
 import { track } from "../lib/track";
 import { esc, safeUrl } from "../util";
 
@@ -19,12 +22,12 @@ type T = { fr: string; en: string };
 type ProgUpdate = { date: string; slug: string; candidate: string; fr: string; en: string; url?: string };
 type EdLite = { date: string; insight?: { surprise?: { fr: string; en: string } | null } | null };
 type Check = { id: string; date: string; candidate: string; outlet: string; n: number };
-type Art = { slug: string; date: string; title: T };
+type Art = { slug: string; date: string; title: T; dek?: T; tags?: string[] };
 
 const DAY = 86400000;
-const daysAgo = (iso: string) => Math.floor((Date.now() - Date.parse(iso)) / DAY);
+const daysAgo = (iso: string) => Math.floor((now() - Date.parse(iso)) / DAY);
 const short = (iso: string) => fmtDate(iso).replace(/\s\d{4}$/, "");
-const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Paris" });
+const today = () => parisDay(now());
 const pollId = (p: Poll) => `${p.pollster}|${p.end}`;
 const progId = (u: ProgUpdate) => `${u.slug}|${u.date}|${u.fr.slice(0, 60)}`;
 
@@ -46,12 +49,15 @@ export const isReturning = () => peekVisit().kind === "since";
 export async function mountDayUpdates(box: HTMLElement) {
   const early = peekVisit();
   if (early.kind === "since") box.innerHTML = frame(visitDay(early.base), "", `<p class="hday-small">${L("On regarde ce qui a changé…", "Checking what has changed…")}</p>`);
+  // polls off (lib/election-state.ts): no poll row, no move of the average, no surprise of the day; what the box leaves out
+  // of the snapshot keeps the value of the visit before, so nothing is lost for the next one
+  const open = raceOpen();
   const [polls, progs, idx, checks, arts] = await Promise.all([
-    loadPolls("2027").catch(() => null),
-    fetchJson<{ updates: ProgUpdate[] }>("/data/programmes/updates.json").then((d) => d.updates).catch(() => null),
-    fetchJson<{ date: string }[]>("/data/daily/editions/index.json").catch(() => null),
+    open ? loadPolls("2027").catch(() => null) : null,
+    fetchJson<{ updates: ProgUpdate[] }>("/data/programmes/updates.json").then((d) => d.updates.filter((u) => !hush(u.fr, u.en))).catch(() => null),
+    open ? fetchJson<{ date: string }[]>("/data/daily/editions/index.json").catch(() => null) : null,
     fetchJson<{ checks: Check[] }>("/data/verifications/index.json").then((d) => d.checks).catch(() => null),
-    fetchJson<{ articles: Art[] }>("/data/articles/index.json").then((d) => d.articles).catch(() => null),
+    fetchJson<{ articles: Art[] }>("/data/articles/index.json").then((d) => d.articles.filter((a) => !hush(a.title, a.dek, a.tags))).catch(() => null),
   ]);
   const ed = idx?.length ? await fetchJson<EdLite>(`/data/daily/editions/${idx.at(-1)!.date}.json`).catch(() => null) : null;
   if (!document.body.contains(box)) return;
@@ -84,10 +90,11 @@ export async function mountDayUpdates(box: HTMLElement) {
       nc ? row(L("Vérifié", "Fact-checks"), `<b>${nc} ${L(nc > 1 ? "nouvelles vérifications" : "nouvelle vérification", nc > 1 ? "new fact-checks" : "new fact-check")}</b> · ${few(newChecks.map((x) => `<a href="#/verifications/${esc(x.candidate)}">${esc(x.outlet)}</a> <span class="du-d">${esc(short(x.date))}</span>`), 3, ", ")} · <a href="#/verifications">${L("Toutes", "All")}</a>`) : "",
       na ? row(L("Articles", "Articles"), few(newArts.map((a) => `<a href="#/articles/${esc(a.slug)}">${esc(L(a.title.fr, a.title.en))}</a>`), 3, "<br>")) : "",
     ].filter(Boolean);
-    const unknown = !c.polls || !c.programmes || !c.checks || !c.articles;
+    const unknown = (open && !c.polls) || !c.programmes || !c.checks || !c.articles;
     const body = rows.length ? `<ul class="du-list">${rows.join("")}${rows.length < 4 ? surprise : ""}</ul>`
       : `<p class="hday-small">${unknown ? L("Une partie des données n’a pas pu être lue : nous ne savons pas dire ce qui est nouveau. Rechargez la page pour réessayer.", "Some data could not be read, so we cannot tell what is new. Reload the page to try again.")
-        : L("Pas de nouveau sondage, programme, vérification ni article.", "No new poll, program, fact-check or article.")} <a href="#/2027/calendrier">${L("Les prochaines dates", "The next dates")}</a></p>`;
+        : open ? L("Pas de nouveau sondage, programme, vérification ni article.", "No new poll, program, fact-check or article.")
+          : L("Pas de nouveau programme, vérification ni article.", "No new program, fact-check or article.")} <a href="#/2027/calendrier">${L("Les prochaines dates", "The next dates")}</a></p>`;
     box.innerHTML = frame(visitDay(visit.base), "", body, `<p class="hday-small du-foot">${L("La date de votre visite reste dans ce navigateur.", "The date of your visit stays in this browser.")} <button type="button" class="du-forget">${L("Ne plus la retenir", "Stop keeping it")}</button></p>`);
     box.addEventListener("click", (e) => { if ((e.target as Element).closest("a")) track("primary_cta_click", { action: "since_visit" }); });
     memory(box, snap);

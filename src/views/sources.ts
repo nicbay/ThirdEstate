@@ -133,7 +133,7 @@ export async function renderSources(app: HTMLElement) {
         <h2>${L("Origine socio-professionnelle", "Socio-professional background")}</h2>
         <p>${L("Catégorie INSEE de la profession déclarée par le député à l’Assemblée. Le parcours détaillé et les intérêts déclarés sont sur la fiche HATVP de chaque député.", "INSEE category of the occupation the MP declared to the Assemblée. Detailed career and declared interests are on each MP’s HATVP page.")}</p>
         <h2>${L("Cadre légal", "Legal note")}</h2>
-        <p>${L("La loi interdit la publication de nouveaux sondages la veille et le jour du scrutin, ainsi que de résultats avant 20 h le jour du vote.", "French law bans publishing new polls the day before and on election day, and any results before 8 pm on election day.")}</p>
+        <p>${L("La veille et le jour de chaque tour, jusqu’à 20 h, la loi interdit de publier ou de commenter des sondages électoraux (loi du 19 juillet 1977, article 11), et tout résultat, même partiel, avant 20 h le jour du vote. Pendant ce temps, le site retire la moyenne, la prévision, le simulateur, les cotes des marchés et les passages qui citent des sondages.", "On the eve and day of each round, until 8 pm, French law bans publishing or commenting on election polls (law of 19 July 1977, article 11), and any result, even a partial one, before 8 pm on election day. During that time the site takes down the average, the forecast, the simulator, the market odds and the passages that quote polls.")}</p>
       </article>
     </section>`;
 }

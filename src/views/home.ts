@@ -5,7 +5,7 @@
 // the readers' live map and the shift map. Order of loading: the words and the board first; the map, the note and the
 // dates next; the articles, the widgets and the reader's town when they come near. Parts: views/hero-day.ts.
 import { loadMarkets, loadPolls } from "../data";
-import { L } from "../i18n";
+import { L, getLang } from "../i18n";
 import { registerParties } from "../lib/candidates";
 import { getHome, onHome } from "../lib/cloud";
 import { latestPollDate } from "../lib/polls";
@@ -25,8 +25,14 @@ import { mountFox } from "../lib/fox-pet";
 import { track } from "../lib/track";
 import { mountBoard } from "./hero-board";
 import { mountTownCard } from "./town-card";
+import { CLOCK, DECREE, dayMonth, fillCalendar } from "../lib/election-clock";
+import { electionState, now, raceOpen } from "../lib/election-state";
+import { voteBox } from "../lib/quiet-text";
+import { hush, parisToday, say } from "./quiet";
 
 export async function renderHome(app: HTMLElement) {
+  // the eve and day of a round, and once a round is voted: no board, no note of the day, no forecast (lib/election-state.ts)
+  const open = raceOpen(), box = open ? null : voteBox(electionState(), parisToday());
   app.innerHTML = `
     <section class="page home">
       <section class="hero-x hday is-plain" aria-labelledby="hday-title">
@@ -35,7 +41,11 @@ export async function renderHome(app: HTMLElement) {
 
       <div class="hp-paper">
         <div class="hp-pair">
-          <section class="hp-card hday-teaser" id="hday-teaser" aria-labelledby="hday-teaser-h" aria-busy="true"><p class="hp-k" id="hday-teaser-h">${L("La note du jour", "Note of the day")}</p></section>
+          ${open ? `<section class="hp-card hday-teaser" id="hday-teaser" aria-labelledby="hday-teaser-h" aria-busy="true"><p class="hp-k" id="hday-teaser-h">${L("La note du jour", "Note of the day")}</p></section>` : ""}
+          ${box ? `<section class="hp-card hday-teaser" aria-labelledby="hday-teaser-h"><p class="hp-k">${L("Voter", "Voting")}</p>
+            <h2 id="hday-teaser-h">${esc(say(box.title))}</h2>
+            <p class="hday-teaser-text">${esc(say(box.text))}</p>
+            <a class="hp-more" href="#/2027/voter" data-cta="how_to_vote">${L("Comment voter, étape par étape", "How to vote, step by step")}</a></section>` : ""}
           <section class="hp-card" id="hp-dates" aria-labelledby="hp-dates-h"><h2 class="hp-k" id="hp-dates-h">${L("Les prochaines dates", "The next dates")}</h2></section>
         </div>
         <section class="hday-week" id="hday-week" aria-labelledby="hday-week-k" hidden>
@@ -43,9 +53,9 @@ export async function renderHome(app: HTMLElement) {
           <div class="hday-arts"></div>
         </section>
         <section id="day-updates" class="ed ed-updates" aria-label="${L("Du nouveau aujourd’hui", "What’s new today")}"></section>
-        <div class="ed-wrap"><div class="ed-perch"></div>
+        ${open ? `<div class="ed-wrap"><div class="ed-perch"></div>
         <section id="edition" class="ed" aria-label="${L("L’édition du jour", "The day’s edition")}"></section></div>
-        <p class="ed-follow">${L("Une nouvelle note chaque matin vers 7 h.", "A new note every morning around 7 a.m.")} <a href="/articles/feed.xml">${L("Flux RSS", "RSS feed")}</a></p>
+        <p class="ed-follow">${L("Une nouvelle note chaque matin vers 7 h.", "A new note every morning around 7 a.m.")} <a href="/articles/feed.xml">${L("Flux RSS", "RSS feed")}</a></p>` : ""}
         <section class="ed ed-teaser" id="quiz-teaser" aria-labelledby="qt-k"><p class="hday-small" id="qt-k">${L("Le quiz en une question…", "The quiz in one question…")}</p></section>
         ${doorsHtml()}
       </div>
@@ -62,15 +72,17 @@ export async function renderHome(app: HTMLElement) {
   if (isReturning()) $(".hp-pair").before($("#day-updates"));
   startHead(app);
   measureHome(app);
-  mountBoard(app, firstTap);
   startMap(app);
-  void mountEditionTeaser($("#hday-teaser"));
   void drawDates($("#hp-dates"));
   void mountDayUpdates($("#day-updates"));
-  void mountEdition($("#edition"));
-  // the fox lives on the note of the day's top edge (its own perch, so changing day doesn't redraw it)
-  mountFox($(".ed-perch"));
-  void drawPolls(app);
+  if (open) {
+    mountBoard(app, firstTap);
+    void mountEditionTeaser($("#hday-teaser"));
+    void mountEdition($("#edition"));
+    // the fox lives on the note of the day's top edge (its own perch, so changing day doesn't redraw it)
+    mountFox($(".ed-perch"));
+    void drawPolls(app);
+  }
   // the rest only when the reader comes near it (the maps' outlines, the shift data and the town's own file are the
   // page's heaviest)
   const near = (sel: string, go: () => void) => whenNear(app.querySelector(sel), () => { if (alive()) go(); });
@@ -128,21 +140,23 @@ function startMap(app: HTMLElement) {
   }, "15% 0px");
 }
 
-/** The next dates of the campaign (public/data/2027/calendar.json), always with the first round. */
+/** The next dates of the campaign (public/data/2027/calendar.json, its days filled by the election clock), always with the
+ *  round to come. A round is over when its last polling stations close, not at midnight. */
 async function drawDates(box: HTMLElement) {
-  type Item = { date: string; end?: string; round?: number; fr: string; en: string };
-  const cal = await fetchJson<{ decree?: { published: boolean }; items: Item[] }>("/data/2027/calendar.json").catch(() => null);
+  type Item = { date: string; end?: string; kind: string; round?: 1 | 2; fr: string; en: string };
+  const cal = await fetchJson<{ items: Item[] }>("/data/2027/calendar.json").then((c) => fillCalendar(c)).catch(() => null);
   if (!document.body.contains(box)) return;
-  const now = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Paris" });
-  const next = [...(cal?.items ?? [])].filter((i) => (i.end ?? i.date) >= now).sort((a, b) => a.date.localeCompare(b.date));
+  const today = parisToday();
+  const past = (i: Item) => (i.kind === "vote" && i.round ? now() >= CLOCK.silence[i.round - 1].end : (i.end ?? i.date) < today);
+  const next = (cal?.items ?? []).filter((i) => !past(i)); // fillCalendar puts them in order
   if (!cal || !next.length) { box.remove(); return; }
-  const first = next.find((i) => i.round === 1), shown = next.slice(0, 5);
-  if (first && !shown.includes(first)) shown[shown.length - 1] = first;
-  const day = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString(L("fr-FR", "en-GB"), { day: "numeric", month: "long" });
+  const { phase, round } = electionState();
+  const vote = phase === "over" ? undefined : next.find((i) => i.kind === "vote" && i.round === round), shown = next.slice(0, 5);
+  if (vote && !shown.includes(vote)) shown[shown.length - 1] = vote;
   // the calendar's own words, up to the first full stop, bracket or semicolon: the rest is on its page
   const short = (t: string) => t.split(/\. | \(| ?; /)[0];
-  box.insertAdjacentHTML("beforeend", `<dl class="hp-dates">${shown.map((i) => `<div><dt><time datetime="${esc(i.date)}">${esc(day(i.date))}</time></dt><dd>${esc(short(L(i.fr, i.en)))}</dd></div>`).join("")}</dl>
-    ${cal.decree && !cal.decree.published ? `<p class="hp-note">${L("Dates prévues : le décret officiel n’est pas encore paru, elles peuvent changer.", "Expected dates: the official decree is not out yet, they may change.")}</p>` : ""}
+  box.insertAdjacentHTML("beforeend", `<dl class="hp-dates">${shown.map((i) => `<div><dt><time datetime="${esc(i.date)}">${esc(dayMonth(i.date, getLang()))}</time></dt><dd>${esc(short(L(i.fr, i.en)))}</dd></div>`).join("")}</dl>
+    ${!DECREE && raceOpen() ? `<p class="hp-note">${L("Dates prévues : le décret officiel n’est pas encore paru, elles peuvent changer.", "Expected dates: the official decree is not out yet, they may change.")}</p>` : ""}
     <a class="hp-more" href="#/2027/calendrier">${L("Tout le calendrier", "The full calendar")}</a>`);
 }
 
@@ -183,7 +197,7 @@ async function drawPolls(app: HTMLElement) {
 /** The week's articles, the three latest with their pixel pictures (public/data/articles/index.json, read live). */
 async function drawWeek(box: HTMLElement) {
   const d = await fetchJson<{ articles: ArticleSummary[] }>("/data/articles/index.json").catch(() => null);
-  const list = [...(d?.articles ?? [])].sort((x, y) => y.date.localeCompare(x.date)).slice(0, 3);
+  const list = [...(d?.articles ?? [])].filter((a) => !hush(a.title, a.dek, a.tags)).sort((x, y) => y.date.localeCompare(x.date)).slice(0, 3);
   if (!list.length || !document.body.contains(box)) return;
   const day = (iso: string) => new Date(iso).toLocaleDateString(L("fr-FR", "en-GB"), { day: "numeric", month: "short", timeZone: "Europe/Paris" });
   box.querySelector(".hday-arts")!.innerHTML = list.map((a) => `<a class="box hday-art" href="#/articles/${esc(a.slug)}" data-cta="week_article">

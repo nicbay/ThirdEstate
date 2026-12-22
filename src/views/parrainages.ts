@@ -6,6 +6,8 @@
 import "../styles/parrainages.css";
 import { fetchJson } from "../data";
 import { L, fmtDate, fmtDay, fmtNum, fmtPct, getLang, plural } from "../i18n";
+import { CLOCK, DECREE, addDays, parisDay } from "../lib/election-clock";
+import { now as clockNow } from "../lib/election-state";
 import { esc, safeUrl } from "../util";
 
 interface Candidate {
@@ -142,14 +144,14 @@ function bars(id: string, list: Candidate[], who: (c: Candidate) => string, opts
 function openView(d: File2027, who: (c: Candidate) => string) {
   const t = d.totals!;
   const pubs = d.publications ?? [];
-  const now = Date.now();
-  const left = Math.ceil((Date.parse(d.window.deadline) - now) / DAY);
+  const deadline = CLOCK.sponsorshipDeadline;
+  const left = Math.ceil((Date.parse(deadline) - clockNow()) / DAY);
   return `<article class="card pg-card">
     <header class="card-head"><h2>${L("Parrainages validés", "Validated sponsorships")}</h2></header>
     <p class="pg-when"><span class="px-tag">${L("Collecte en cours", "Collection open")}</span>
       ${d.updatedAt ? `${L("Publication du Conseil constitutionnel du", "Conseil constitutionnel publication of")} ${esc(longDate(d.updatedAt))}` : ""}
       ${pubs.length ? ` · ${pubs.length} ${plural(pubs.length, ["publication", "publications"], ["publication", "publications"])}` : ""}
-      · ${left > 0 ? L(`clôture le ${longDate(d.window.deadline)} à 18 h (J−${left})`, `closes ${longDate(d.window.deadline)} at 6 pm (${left} days left)`) : L("collecte close", "collection closed")}</p>
+      · ${left > 0 ? L(`clôture le ${longDate(deadline)} à 18 h (J−${left})`, `closes ${longDate(deadline)} at 6 pm (${left} days left)`) : L("collecte close", "collection closed")}</p>
     <div class="kpis pg-kpis">
       <div><span class="muted">${L("Parrainages validés", "Validated sponsorships")}</span><strong>${fmtNum(t.sponsorships)}</strong></div>
       <div><span class="muted">${L("Personnes parrainées", "People sponsored")}</span><strong>${fmtNum(t.candidates)}</strong></div>
@@ -166,12 +168,13 @@ function openView(d: File2027, who: (c: Candidate) => string) {
 
 // ---------------------------------------------------------------------------------------------------------
 function notOpenView(d: File2027 | null) {
-  const w = d?.window;
-  const today = new Date().toISOString().slice(0, 10);
+  // the election's own dates come from the clock, whatever day the file was last written
+  const w = d?.window && { ...d.window, firstRound: CLOCK.firstRound, secondRound: CLOCK.secondRound, deadline: CLOCK.sponsorshipDeadline, listBy: CLOCK.listBy, opens: DECREE ? addDays(DECREE, 1) : d.window.opens };
+  const today = parisDay(clockNow());
   const steps: { date: string | null; when?: string; label: string; note?: string }[] = w
     ? [
-      { date: w.roundsDecided, label: L("Dates des deux tours fixées en Conseil des ministres", "Election dates set by the Council of Ministers") },
-      { date: w.opens, when: L("Fin janvier – début février 2027", "Late January – early February 2027"), label: L("Ouverture de la collecte des parrainages", "Sponsorship collection opens"), note: L(w.opensExpected.fr, w.opensExpected.en) },
+      { date: w.roundsDecided, label: L("Premières dates des deux tours annoncées en Conseil des ministres", "First dates for the two rounds announced at the Council of Ministers") },
+      { date: w.opens, when: L("Fin janvier – début février 2027", "Late January – early February 2027"), label: L("Ouverture de la collecte des parrainages", "Sponsorship collection opens"), note: w.opens ? undefined : L(w.opensExpected.fr, w.opensExpected.en) },
       { date: null, when: L("Février – mars 2027", "February – March 2027"), label: L("Le Conseil constitutionnel publie les parrainages validés, au moins deux fois par semaine", "The Conseil constitutionnel publishes the validated sponsorships, at least twice a week"), note: L("Cette page se met à jour automatiquement à chaque publication.", "This page updates automatically with each publication.") },
       { date: w.deadline, label: L("Date limite de réception des parrainages, à 18 h", "Deadline for sponsorships, 6 pm") },
       { date: w.listBy, label: L("Liste officielle des candidats, au plus tard", "Official list of candidates, at the latest"), note: L("En 2022, elle avait été publiée le 7 mars, trois jours après la clôture.", "In 2022 it came out on 7 March, three days after the deadline.") },

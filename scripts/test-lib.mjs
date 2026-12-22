@@ -194,3 +194,138 @@ test("town card: the four facts say what is there, what is missing, and whose fi
   assert.deepEqual(say("75119", { d: [16, 2018, "flood"], t: 21.21 }), ["16 arrêtés depuis 1982, le dernier pour une inondation en 2018 (toute la ville)", "21,2 % en 2025 (toute la ville) ; la moitié des communes dépassent 40,3 %"]);
   assert.deepEqual(S.townFacts("68351", { n: "X", t: 25 }, {}), []); // a file from before the facts
 });
+
+// ---------------------------------------------------------------- the election clock and the silence (docs/election-clock.md)
+const E = await load("src/lib/election-clock.ts");
+const utc = (t) => new Date(t).toISOString().slice(0, 16) + "Z";
+
+test("election clock: every date follows from the first round, on both sets of dates", () => {
+  const dates = (c) => [c.secondRound, c.registration, c.sponsorshipDeadline, c.listBy, c.fairnessEnd, c.campaignStart, c.campaignEnd, c.proxy2, c.decree, c.accounts];
+  assert.deepEqual(dates(E.makeClock("2027-04-18")), ["2027-05-02", "2027-03-12", "2027-03-12T18:00:00+01:00", "2027-03-26", "2027-04-04", "2027-04-05", "2027-04-16", "2027-04-30", "2027-02-07", "2027-07-02"]);
+  assert.deepEqual(dates(E.makeClock("2027-04-11")), ["2027-04-25", "2027-03-05", "2027-03-05T18:00:00+01:00", "2027-03-19", "2027-03-28", "2027-03-29", "2027-04-09", "2027-04-23", "2027-01-31", "2027-06-25"]);
+  // the dates the election can really be held on: Sundays, two weeks apart
+  for (const c of [E.CLOCK, E.OTHER_CLOCK].filter(Boolean)) for (const d of [c.firstRound, c.secondRound]) assert.equal(new Date(d).getUTCDay(), 0, d);
+});
+
+test("election silence: Saturday 00:00 to Sunday 20:00 in Paris, for each round, on both sets of dates", () => {
+  const windows = (first) => E.makeClock(first).silence.map((w) => [w.round, utc(w.start), utc(w.end)]);
+  assert.deepEqual(windows("2027-04-18"), [[1, "2027-04-16T22:00Z", "2027-04-18T18:00Z"], [2, "2027-04-30T22:00Z", "2027-05-02T18:00Z"]]);
+  assert.deepEqual(windows("2027-04-11"), [[1, "2027-04-09T22:00Z", "2027-04-11T18:00Z"], [2, "2027-04-23T22:00Z", "2027-04-25T18:00Z"]]);
+  // winter time is one hour from UTC, summer time two: the change of 28 March 2027, to the second
+  assert.equal(utc(E.parisTime("2027-03-27", 20)), "2027-03-27T19:00Z");
+  assert.equal(utc(E.parisTime("2027-03-28", 20)), "2027-03-28T18:00Z");
+  assert.equal(E.parisDay(Date.parse("2027-04-16T21:59:59Z")), "2027-04-16");
+  assert.equal(E.parisDay(Date.parse("2027-04-16T22:00:00Z")), "2027-04-17");
+});
+
+test("election states: each one starts and ends at the second, and the page knows when to look again", () => {
+  for (const first of ["2027-04-18", "2027-04-11"]) {
+    const c = E.makeClock(first);
+    const at = (t) => { const s = E.stateAt(t, c); return `${s.phase} ${s.round}`; };
+    const [a, b] = c.silence;
+    assert.deepEqual([a.start - 1, a.start, a.end - 1, a.end, b.start - 1, b.start, b.end - 1, b.end].map(at),
+      ["campaign 1", "silence 1", "silence 1", "between 2", "between 2", "silence 2", "silence 2", "over 2"], first);
+    assert.deepEqual([0, a.start, a.end, b.start, b.end].map((t) => E.nextChange(t, c)), [a.start, a.end, b.start, b.end, null]);
+    // a build made on the Friday from noon is already the silent one; on the Sunday after 20:00 it says the round is over
+    const built = (t) => E.stateAt(E.buildMoment(t, c), c).phase;
+    assert.deepEqual([a.start - 13 * H, a.start - 11 * H, a.end - H, a.end, b.start - 13 * H, b.start - 11 * H, b.end].map(built), ["campaign", "silence", "silence", "between", "between", "silence", "over"]);
+  }
+  for (const name of ["campaign", "silence", "between", "silence2", "over"]) assert.equal(E.stateAt(E.momentOf(name)).phase, name.replace("2", ""), name);
+  assert.equal(E.momentOf("nonsense"), null);
+});
+
+test("election clock: the same windows whatever the time zone of the device", async () => {
+  const code = await bundleText("src/lib/election-clock.ts");
+  const runs = ["America/Guadeloupe", "Europe/Paris", "Pacific/Noumea", "Asia/Kolkata"].map((TZ) => {
+    const run = spawnSync(process.execPath, ["--input-type=module", "-e", `${code}\nconsole.log(JSON.stringify([makeClock("2027-04-18"), makeClock("2027-04-11"), parisDay(1808000000000)]));`], { env: { ...process.env, TZ }, encoding: "utf8" });
+    assert.equal(run.status, 0, run.stderr.slice(0, 300));
+    return run.stdout.trim();
+  });
+  assert.equal(new Set(runs).size, 1);
+  assert.deepEqual(JSON.parse(runs[0])[0], JSON.parse(JSON.stringify(E.makeClock("2027-04-18"))));
+});
+
+test("election calendar: its dates come from the clock, in words and in order, on both sets of dates", () => {
+  const raw = JSON.parse(readFileSync("public/data/2027/calendar.json", "utf8"));
+  for (const [first, second, eves] of [["2027-04-18", "2027-05-02", "17 avril"], ["2027-04-11", "2027-04-25", "10 avril"]]) {
+    const cal = E.fillCalendar(raw, E.makeClock(first));
+    const text = JSON.stringify(cal);
+    assert.doesNotMatch(text, /\{(firstRound|secondRound|registration|listBy|eve\d|decree|proxy\d|campaign\w+|fairnessEnd|accounts)\}/, "a name was left unfilled");
+    const days = cal.items.map((i) => i.date);
+    assert.ok(days.includes(first) && days.includes(second), first);
+    assert.deepEqual(days, [...days].sort());
+    assert.ok(text.includes(eves), eves);
+  }
+  // the decree is out: what followed from it is confirmed, a proposal stays one
+  const out = E.fillCalendar(raw, E.makeClock("2027-04-18"), "2027-02-03").items;
+  assert.ok(out.filter((i) => raw.items.some((r) => r.fr === i.fr && r.date.startsWith("{"))).every((i) => i.status === "confirmed"));
+  assert.match(out.find((i) => i.round === 1).basis.fr, /publié le 3 février 2027/);
+  assert.ok(out.some((i) => i.status === "proposed"));
+  assert.throws(() => E.fillCalendar({ items: [{ date: "{nope}" }] }), /unknown date/);
+  assert.equal(E.twoDays("2027-04-17", "2027-05-01", "fr", true), "17 avril et 1er mai 2027");
+  assert.equal(E.twoDays("2027-04-11", "2027-04-25", "en"), "11 and 25 April");
+});
+
+test("election dates are written in one place: src/lib/election-clock.ts", () => {
+  // only the two dates being discussed, in the forms the code would use; news, archives and this file may name them
+  const DATES = /2027-04-(18|11)|2027-05-02|2027-04-25|\b(18|11) (avril|April)( 2027)?\b|\b2 (mai|May) 2027\b|April (18|11)\b/;
+  const FINE = new Set(["src/lib/election-clock.ts", "src/lib/election-state.ts", "src/i18n.ts"]); // the clock; two examples in comments
+  const files = [];
+  const walk = (d) => { for (const f of readdirSync(d, { withFileTypes: true })) { const p = `${d}/${f.name}`; if (f.isDirectory()) walk(p); else if (/\.(ts|mjs|js|yml|css)$/.test(p) && !/scripts\/test-/.test(p)) files.push(p); } };
+  for (const d of ["src", "scripts", ".github/workflows"]) walk(d);
+  files.push("public/theme-boot.js", "index.html");
+  const found = files.filter((f) => !FINE.has(f)).flatMap((f) => readFileSync(f, "utf8").split("\n").map((l, i) => [f, i + 1, DATES.exec(l)?.[0]]).filter((x) => x[2])).map((x) => x.join(":"));
+  assert.deepEqual(found, []);
+  // in the calendar, the days themselves; its past entries may say which dates were picked in July 2026
+  const cal = JSON.parse(readFileSync("public/data/2027/calendar.json", "utf8"));
+  assert.deepEqual(cal.items.filter((i) => DATES.test(i.date)), []);
+});
+
+test("silence: what talks of polls, odds or who is ahead is recognised, the rest is left alone", async () => {
+  const P = await load("src/lib/poll-talk.ts");
+  for (const t of ["Le Pen à 32 % dans un sondage Ifop", "crédité de 12 % des intentions de vote", "Marine Le Pen en tête", "a new Elabe poll", "Kalshi lui donne 40 %", "les marchés prédictifs", "the front-runner", "il est donné favori", "polling at 12%", "Cluster 17"]) assert.ok(P.talksPolls(t), t);
+  for (const t of ["Votre bureau de vote ferme à 19 h", "your polling station closes at 7 pm", "La réforme des retraites", "la pollution de l’air", "Il a voté contre le budget", "un marché de Noël", "metropolitan France", null, 12]) assert.ok(!P.talksPolls(t), String(t));
+  assert.ok(P.talksPolls({ fr: "rien", en: ["x", { deep: "Polymarket" }] }), "looks inside objects and lists");
+  const { blocks, cut } = P.withoutPolls([{ p: "Un" }, { h2: "Les sondages" }, { h2: "Dans l’opinion" }, { p: "Un sondage Elabe" }, { h2: "La suite" }, { list: ["a", "selon Ipsos", "b"] }, { h2: "Fin" }]);
+  assert.deepEqual(blocks, [{ p: "Un" }, { h2: "La suite" }, { list: ["a", "b"] }]);
+  assert.equal(cut, 3);
+});
+
+test("silence: the texts shown instead name no candidate and no figure of the race, and each state has its own", async () => {
+  const T = await load("src/lib/quiet-text.ts");
+  const names = JSON.parse(readFileSync("public/data/candidates/index.json", "utf8")).candidates.map((c) => c.name.split(" ").at(-1));
+  const c = E.CLOCK;
+  const cases = [["silence", 1, c.eve1], ["silence", 1, c.firstRound], ["between", 2, E.addDays(c.firstRound, 3)], ["silence", 2, c.eve2], ["silence", 2, c.secondRound], ["over", 2, E.addDays(c.secondRound, 1)]];
+  for (const [phase, round, today] of cases) {
+    const s = { phase, round };
+    const all = JSON.stringify([T.quietText(s, today), T.countdown(s, today), T.voteTitle(s, today), T.voteBox(s, today)]);
+    for (const n of names) assert.ok(!all.includes(n), `${phase}: ${n}`);
+    assert.doesNotMatch(all, /\d ?%/);
+    assert.equal(T.quietText(s, today).results, phase !== "silence", "no link to results before 20:00");
+  }
+  const tag = (phase, round, today) => T.countdown({ phase, round }, today).tag.fr;
+  assert.deepEqual([tag("campaign", 1, E.addDays(c.firstRound, -30)), tag("silence", 1, c.eve1), tag("silence", 1, c.firstRound), tag("between", 2, c.firstRound), tag("silence", 2, c.secondRound), tag("over", 2, c.accounts)], ["J-30", "J-1", "Jour J", "J-14", "Jour J", "2027"]);
+});
+
+test("silence: the workflows' guard and the loader agree on when nothing may go out", async () => {
+  const guard = (at) => { const r = spawnSync(process.execPath, ["scripts/election-guard.mjs"], { env: { ...process.env, ELECTION_AT: at }, encoding: "utf8" }); return r.status === 0 ? r.stdout.trim().split("\n").join(" ") : r.stderr; };
+  assert.equal(guard("campaign"), "silent=false campaign=true");
+  assert.equal(guard("silence"), "silent=true campaign=false");
+  assert.equal(guard("between"), "silent=false campaign=false");
+  assert.equal(guard("silence2"), "silent=true campaign=false");
+  assert.match(guard("not a date"), /neither a state nor a date/);
+  // every step that publishes polls, odds or a comment on them asks the guard first
+  const live = readFileSync(".github/workflows/sync-live.yml", "utf8");
+  for (const step of ["Polls", "Markets"]) assert.match(live, new RegExp(`- name: ${step}\\n        if: steps.election.outputs.silent == 'false'`), step);
+  assert.match(live, /- name: Forecast history\n        if: steps.election.outputs.campaign == 'true'/);
+  assert.match(readFileSync(".github/workflows/sync-daily.yml", "utf8"), /if: needs\.check\.outputs\.done != 'true' && needs\.check\.outputs\.campaign == 'true'/);
+  const X = await load("src/lib/election-state.ts");
+  const real = Date.now;
+  try {
+    Date.now = () => E.momentOf("silence");
+    for (const u of ["polls/2027.json", "markets.json", "forecast/history.json", "daily/latest.json", "daily/editions/2027-04-16.json"]) assert.ok(X.refusedNow(`/data/${u}`), u);
+    for (const u of ["polls/2022.json", "programmes/index.json", "weather.json", "candidates/index.json"]) assert.ok(!X.refusedNow(`/data/${u}`), u);
+    Date.now = () => E.momentOf("between");
+    assert.ok(!X.refusedNow("/data/polls/2027.json"));
+  } finally { Date.now = real; }
+});

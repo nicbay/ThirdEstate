@@ -23,6 +23,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { parseCsv } from "./lib/csv.mjs";
 import { UA } from "./lib/http-cache.mjs";
+import { CLOCK, DECREE, election } from "./lib/election.mjs";
 
 const OUT_DIR = new URL("../public/data/2027/", import.meta.url);
 const OUT = new URL("parrainages.json", OUT_DIR);
@@ -38,15 +39,16 @@ const GUESS_2027 = "https://presidentielle2027.conseil-constitutionnel.fr/telech
 
 const RULES = { threshold: 500, minDepartments: 30, maxShare: 0.1 };
 
-// What is known of the 2027 calendar (checked 2026-11-13; docs/data-parrainages.md lists the sources).
+// What is known of the 2027 calendar (checked 2026-11-13; docs/data-parrainages.md lists the sources). The dates that
+// follow from the first round come from src/lib/election-clock.ts, as everywhere on the site.
 const WINDOW_2027 = {
-  firstRound: "2027-04-18",
-  secondRound: "2027-05-02",
+  firstRound: CLOCK.firstRound,
+  secondRound: CLOCK.secondRound,
   roundsDecided: "2026-07-01", // Conseil des ministres
-  opens: null, // the day after the decree convening the voters is published (not published yet)
+  opens: DECREE ? election.addDays(DECREE, 1) : null, // the day after the decree convening the voters is published
   opensExpected: { fr: "fin janvier ou début février 2027, le lendemain de la publication du décret de convocation des électeurs", en: "late January or early February 2027, the day after the decree convening the voters is published" },
-  deadline: "2027-03-12T18:00:00+01:00", // sixth Friday before the first round, 18:00 (loi de 1962, art. 3)
-  listBy: "2027-03-26", // the list of candidates is published at the latest on the fourth Friday before the first round
+  deadline: CLOCK.sponsorshipDeadline, // sixth Friday before the first round, 18:00 (loi de 1962, art. 3)
+  listBy: CLOCK.listBy, // the list of candidates is published at the latest on the fourth Friday before the first round
 };
 const WINDOW_2022 = { opened: "2022-01-27", deadline: "2022-03-04T18:00:00+01:00", list: "2022-03-07", firstRound: "2022-04-10" };
 

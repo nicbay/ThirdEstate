@@ -10,7 +10,9 @@ import { geoConicConformal, geoPath } from "d3-geo";
 import { getHome, onHome, onPresence, weeklyReaders, type Home } from "../lib/cloud";
 import { loadDepartements, loadShifts, loadShiftsLatest, type ShiftPair } from "../data";
 import { L, fmtDate, getLang } from "../i18n";
-import { ELECTION_DAY } from "../lib/forecast";
+import { electionState, raceOpen } from "../lib/election-state";
+import { dayMonth } from "../lib/election-clock";
+import { countdown, voteTitle } from "../lib/quiet-text";
 import { colon, pct, signed } from "../lib/format";
 import { rewind } from "../lib/map";
 import { esc } from "../util";
@@ -22,6 +24,7 @@ import { arrowPaths, legend, preselectShift, unitsPerPx } from "./shifts";
 import { meta } from "../lib/candidates";
 import { track } from "../lib/track";
 import { boardHtml } from "./hero-board";
+import { parisToday, quietNotice, say } from "./quiet";
 import type { Forecast } from "../lib/forecast";
 
 /** Our forecast in one line, under the scoreboard. */
@@ -30,10 +33,8 @@ export function forecastLine(fc: Forecast) {
   return fav ? `<a href="#/2027" data-cta="race">${L("Notre prévision", "Our forecast")}${colon()}${esc(meta(fav.name).surname)}, ${pct(fav.win, 0)}</a>` : "";
 }
 
-const DAY = 86400000;
 /** The readers' map shows from this many readers (this week, or online now without the weekly figure). */
 const READERS_MIN = 5;
-const today = () => new Date().toISOString().slice(0, 10);
 
 /** Three doors into the rest of the site. */
 const NEXT: { href: string; cta: string; art: string; w: number; h: number; fr: [string, string]; en: [string, string] }[] = [
@@ -41,6 +42,8 @@ const NEXT: { href: string; cta: string; art: string; w: number; h: number; fr: 
   { href: "#/resultats/bascules", cta: "history", art: envelopeUrl, w: 65, h: 50, fr: ["Chaque élection depuis 1848", "Résultats, cartes, où la France a basculé"], en: ["Every election since 1848", "Results, maps, where France swung"] },
   { href: "#/simulateur", cta: "second_round", art: urneUrl, w: 60, h: 64, fr: ["Votre second tour", "Le simulateur des reports de voix"], en: ["Your second round", "The vote transfer simulator"] },
 ];
+/** The third door while the simulator is off (lib/election-state.ts). */
+const PROGRAMMES_DOOR: (typeof NEXT)[number] = { href: "#/programmes", cta: "programmes", art: urneUrl, w: 60, h: 64, fr: ["Les programmes", "Mesure par mesure, et par sujet"], en: ["The programmes", "Measure by measure, and by subject"] };
 
 /** "La course 2027, aujourd’hui", or seen from the reader's town once they have claimed one ("vue de Colmar",
  *  "vue d’Arles", "vue du Havre", "vue des Ulis"). */
@@ -52,19 +55,21 @@ export function bandTitle(home: Home | null) {
   return L(`La course 2027, vue ${from}`, `The 2027 race, from ${esc(n)}`);
 }
 
-export const doorsHtml = () => `<nav class="hday-next" aria-label="${L("Ailleurs sur Third Estate", "Elsewhere on Third Estate")}">${NEXT.map((d) => `<a href="${d.href}" data-cta="${d.cta}"><span class="hday-next-art"><img src="${d.art}" alt="" width="${d.w}" height="${d.h}" decoding="async"/></span><span class="hday-next-text"><b>${L(d.fr[0], d.en[0])}</b><span>${L(d.fr[1], d.en[1])}</span></span></a>`).join("")}</nav>`;
+const doors = () => (raceOpen() ? NEXT : [...NEXT.filter((d) => d.href !== "#/simulateur"), PROGRAMMES_DOOR]);
+export const doorsHtml = () => `<nav class="hday-next" aria-label="${L("Ailleurs sur Third Estate", "Elsewhere on Third Estate")}">${doors().map((d) => `<a href="${d.href}" data-cta="${d.cta}"><span class="hday-next-art"><img src="${d.art}" alt="" width="${d.w}" height="${d.h}" decoding="async"/></span><span class="hday-next-text"><b>${L(d.fr[0], d.en[0])}</b><span>${L(d.fr[1], d.en[1])}</span></span></a>`).join("")}</nav>`;
 
-/** The first screen, drawn at once (the same markup is prerendered: scripts/prerender.mjs, `hero`). */
+/** The first screen, drawn at once. When the polls are off (lib/election-state.ts) the headline speaks of the vote and the
+ *  notice stands in the board's place (the same markup is prerendered: scripts/prerender.mjs, `hero`). */
 export function heroHead() {
-  const daysToGo = Math.max(0, Math.round((Date.parse(ELECTION_DAY) - Date.parse(today())) / DAY));
-  const day = new Date(`${ELECTION_DAY}T12:00:00`).toLocaleDateString(L("fr-FR", "en-GB"), { day: "numeric", month: "long" });
+  const open = raceOpen(), s = electionState(), today = parisToday();
+  const count = countdown(s, today);
   return `<div class="hp">
     <div class="hp-title">
-      <p class="hday-count"><b>J-${daysToGo}</b><span>${L("avant le premier tour, le", "to the first round,")} <time datetime="${ELECTION_DAY}">${day}</time></span></p>
-      <h1 id="hday-title">${bandTitle(getHome())}</h1>
+      <p class="hday-count"><b>${say(count.tag)}</b><span>${say(count.text)} <time datetime="${count.date}">${dayMonth(count.date, getLang())}</time></span></p>
+      <h1 id="hday-title">${open ? bandTitle(getHome()) : esc(say(voteTitle(s, today)))}</h1>
     </div>
     <div class="hp-side">
-      ${boardHtml()}
+      ${open ? boardHtml() : quietNotice({ cls: "is-home", skip: "#/quiz" })}
       <a class="hp-quiz" href="#/quiz" data-cta="quiz"><span><b>${L("De qui êtes-vous proche ?", "Who are you closest to?")}</b><small>${L("Leurs votes et leurs programmes face à vos réponses, 3 min", "Their votes and programmes against your answers, 3 min")}</small></span><span class="hp-go">${L("Faire le quiz", "Take the quiz")}</span></a>
       <p class="hp-trust"><a href="#/sources">${L("Sources publiques et méthode", "Public sources and method")}</a><span id="hday-fresh"></span></p>
     </div>
@@ -86,7 +91,7 @@ export function heroHead() {
 /** Wires the head: the headline follows the reader's town, and the doors are counted. */
 export function startHead(root: HTMLElement) {
   const title = root.querySelector<HTMLElement>("#hday-title");
-  const off = onHome(() => { if (!title || !document.body.contains(title)) return off(); title.innerHTML = bandTitle(getHome()); });
+  const off = onHome(() => { if (!title || !document.body.contains(title)) return off(); if (raceOpen()) title.innerHTML = bandTitle(getHome()); });
   root.querySelector(".page.home")?.addEventListener("click", (e) => {
     if ((e.target as Element).closest("[data-go='edition']")) root.querySelector<HTMLElement>(".ed-wrap")?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     const cta = (e.target as Element).closest<HTMLElement>("[data-cta]")?.dataset.cta;

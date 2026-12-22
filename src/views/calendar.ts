@@ -1,10 +1,13 @@
 // Campaign calendar (#/2027/calendrier): a timeline of public/data/2027/calendar.json, with a countdown to
 // the first round, the next item highlighted and past items muted. "expected" = announced by the government
-// or derived from the law, pending the decree calling voters; "confirmed" = happened or legally fixed.
+// or derived from the law, pending the decree calling voters; "confirmed" = happened or legally fixed. The dates
+// that depend on the election's are names in the file ("{registration}"), filled from src/lib/election-clock.ts.
 // "proposed" = floated by a candidate or party, not agreed (e.g. the centre and right primary).
 import "../styles/civic.css";
 import { fetchJson } from "../data";
 import { L, colon, fmtNum, plural } from "../i18n";
+import { CLOCK, DECREE, OTHER_CLOCK, fillCalendar, parisDay } from "../lib/election-clock";
+import { electionState, now } from "../lib/election-state";
 import { esc, safeUrl } from "../util";
 
 type Kind = "deadline" | "vote" | "debate" | "official" | "other";
@@ -21,7 +24,8 @@ interface Item {
 }
 interface Calendar {
   updated: string;
-  decree?: { published: boolean; fr: string; en: string };
+  /** what the page says until the decree calling the voters is out (DECREE in src/lib/election-clock.ts) */
+  decree?: { fr: string; en: string; change?: { fr: string; en: string } };
   items: Item[];
 }
 
@@ -32,11 +36,8 @@ const KINDS: [Kind, () => string][] = [
   ["debate", () => L("Débats", "Debates")],
 ];
 
-/** Local calendar date as YYYY-MM-DD (not UTC: a reader in France at 00:30 is already on the next day). */
-const todayIso = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-};
+/** Today in France, as YYYY-MM-DD: the election's days are Paris days, for readers everywhere. */
+const todayIso = () => parisDay(now());
 const dayNum = (iso: string) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86400000;
 const daysBetween = (from: string, to: string) => Math.round(dayNum(to) - dayNum(from));
 const longDate = (iso: string) =>
@@ -47,21 +48,23 @@ export async function renderCalendar(app: HTMLElement) {
   app.innerHTML = `<section class="page narrow cv-page"><p class="muted">${L("Chargement du calendrier…", "Loading the calendar…")}</p></section>`;
   let cal: Calendar;
   try {
-    cal = await fetchJson<Calendar>("/data/2027/calendar.json");
+    cal = fillCalendar(await fetchJson<Calendar>("/data/2027/calendar.json"));
   } catch {
     app.innerHTML = `<section class="page narrow cv-page"><p>${L("Le calendrier n’a pas pu être chargé. Réessayez dans un instant.", "The calendar could not be loaded. Please try again shortly.")}</p></section>`;
     return;
   }
-  const items = [...cal.items].sort((a, b) => a.date.localeCompare(b.date));
+  const items = cal.items;
   const today = todayIso();
-  const isPast = (it: Item) => (it.end ?? it.date) < today;
+  // a round is over when its last polling stations close, not at midnight
+  const isPast = (it: Item) => (it.kind === "vote" && it.round ? now() >= CLOCK.silence[it.round - 1].end : (it.end ?? it.date) < today);
   const next = items.find((it) => !isPast(it));
-  const first = items.find((it) => it.kind === "vote" && it.round === 1);
-  const days = first ? daysBetween(today, first.date) : null;
+  const { phase, round } = electionState();
+  const vote = phase === "over" ? undefined : items.find((it) => it.kind === "vote" && it.round === round);
+  const days = vote ? daysBetween(today, vote.date) : null;
   const sources = [...new Map(items.map((it) => [it.source.url, it.source])).values()];
 
-  const countdown = first && days !== null && days >= 0
-    ? `<div class="cv-count-box"><span>${L("Premier tour dans", "First round in")}</span><b>${days === 0 ? L("Aujourd’hui", "Today") : `${fmtNum(days)} ${plural(days, ["jour", "jours"], ["day", "days"])}`}</b><span>${esc(longDate(first.date))}${first.status === "expected" ? ` · ${L("date prévue", "expected date")}` : ""}</span></div>`
+  const countdown = vote && days !== null && days >= 0
+    ? `<div class="cv-count-box"><span>${round === 1 ? L("Premier tour", "First round") : L("Second tour", "Runoff")}${days ? L(" dans", " in") : ""}</span><b>${days === 0 ? L("Aujourd’hui", "Today") : `${fmtNum(days)} ${plural(days, ["jour", "jours"], ["day", "days"])}`}</b><span>${esc(longDate(vote.date))}${vote.status === "expected" ? ` · ${L("date prévue", "expected date")}` : ""}</span></div>`
     : "";
   const nextBox = next
     ? `<div class="cv-count-box next"><span>${L("Prochaine étape", "Next up")} · ${esc(range(next))}</span><b>${esc(L(next.fr, next.en))}</b></div>`
@@ -99,7 +102,7 @@ export async function renderCalendar(app: HTMLElement) {
 
       <div class="cv-count">${countdown}${nextBox}</div>
 
-      ${cal.decree && !cal.decree.published ? `<p class="cv-note"><b>${L("Dates prévues, pas encore officielles.", "Expected dates, not yet official.")}</b> ${esc(L(cal.decree.fr, cal.decree.en))}</p>` : ""}
+      ${cal.decree && !DECREE && phase === "campaign" ? `<p class="cv-note"><b>${L("Dates prévues, pas encore officielles.", "Expected dates, not yet official.")}</b> ${esc(L(cal.decree.fr, cal.decree.en))}${cal.decree.change && OTHER_CLOCK ? ` ${esc(L(cal.decree.change.fr, cal.decree.change.en))}` : ""}</p>` : ""}
 
       <section class="card">
         <header class="card-head"><h2>${L("Chronologie", "Timeline")}</h2></header>

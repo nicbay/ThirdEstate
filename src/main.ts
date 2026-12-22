@@ -27,6 +27,8 @@ import { currentRoute, hrefKey, prettifyLinks, prettyHref } from "./lib/url";
 import { applyPageMeta } from "./lib/page-meta";
 import { myMp, resolveMyMp } from "./lib/my-mp";
 import { track } from "./lib/track";
+import { isSilent, onElectionChange, raceOpen, servedTooOld, SilenceError } from "./lib/election-state";
+import { renderQuiet } from "./views/quiet";
 import { getMyCandidate, heldAccount, initProfile, onProfile, setMyCandidate, signedInUser } from "./lib/profile";
 
 let app = document.getElementById("app")!; // a fresh element per navigation, see freshHost()
@@ -155,6 +157,17 @@ async function findMyMp(code: string) {
 type Item = { href: string; match: RegExp; fr: string; en: string; note?: string; desc?: [string, string]; group?: [string, string]; minor?: boolean; sub?: [string, string]; hi?: boolean };
 type Section = Item & { key: string; icon: PixelIcon; short: [string, string]; blurb: [string, string]; children: Item[] };
 const NEVER = /$^/;
+/** The 2027 pages when the polls are off (lib/election-state.ts): the simulator, the pollsters' grades and the day's brief
+ *  leave the menus, the polls page stays and says why it is empty. */
+function quietItems(items: Item[]): Item[] {
+  if (raceOpen()) return items;
+  const off = ["#/simulateur", "#/sondages#point", "#/fil", ...(isSilent() ? ["#/sondages/instituts"] : [])];
+  const desc: Record<string, [string, string]> = {
+    "#/2027": ["Les candidats et leurs fiches", "The candidates and their profiles"],
+    "#/sondages": isSilent() ? ["En pause, comme la loi le demande", "Paused, as the law requires"] : ["Arrêtés depuis le premier tour", "Stopped since the first round"],
+  };
+  return items.filter((i) => !off.includes(i.href)).map((i) => (desc[i.href] ? { ...i, desc: desc[i.href] } : i));
+}
 function sections(): Section[] {
   const home = getHome();
   const mine = homeHref();
@@ -166,8 +179,9 @@ function sections(): Section[] {
   return [
     {
       key: "2027", icon: "ballot", short: ["2027", "2027"], href: "#/2027", match: /^#\/(2027|sondages|simulateur|fil|quiz|candidat|programmes|articles|verifications|debats)/, fr: "Présidentielle 2027", en: "2027 election",
-      blurb: ["La présidentielle : qui est en tête, ce qu’ils proposent, comment voter.", "The presidential race: who leads, what they propose, how to vote."],
-      children: [
+      blurb: raceOpen() ? ["La présidentielle : qui est en tête, ce qu’ils proposent, comment voter.", "The presidential race: who leads, what they propose, how to vote."]
+        : ["La présidentielle : les candidats, ce qu’ils proposent, comment voter.", "The presidential race: the candidates, what they propose, how to vote."],
+      children: quietItems([
         { group: RACE, hi: true, href: "#/2027", match: /^#\/(2027$|candidat)/, fr: "La course", en: "The race", desc: ["La prévision, les candidats, leurs fiches", "The forecast, the candidates, their profiles"] },
         { group: RACE, hi: true, href: "#/articles", match: /^#\/articles/, fr: "Articles", en: "Articles", desc: ["Ce qui s’est passé dans la campagne, et pourquoi cela compte", "What happened in the campaign, and why it matters"] },
         { group: RACE, href: "#/verifications", match: /^#\/(verifications|debats)/, fr: "Vérifié", en: "Fact-checks", desc: ["Ce que disent les candidats en matinale et en débat, vérifié", "What the candidates say on air, checked"] },
@@ -186,7 +200,7 @@ function sections(): Section[] {
         { group: VOTE, hi: true, href: "#/quiz", match: /^#\/quiz/, fr: "Le quiz : qui vous ressemble ?", en: "The quiz: who is closest to you?", sub: ["Le quiz", "The quiz"], desc: ["Le député et le candidat les plus proches de vos réponses", "The MP and candidate closest to your answers"] },
         { group: SIM, hi: true, href: "#/simulateur", match: /^#\/simulateur/, fr: "Simulateur de second tour", en: "Second-round simulator", sub: ["Simulateur de second tour", "Runoff simulator"], desc: ["Composez votre second tour, report de voix par report", "Build your own runoff, vote transfer by transfer"] },
         { group: SIM, href: "#/programmes/melenchon/simulateur", match: /^#\/programmes\/[\w-]+\/simulateur/, fr: "Votre budget selon un programme", en: "Your budget under a program", sub: ["Votre budget", "Your budget"], desc: ["L’effet d’un programme sur le budget de votre foyer", "A program’s effect on your household budget"] },
-      ],
+      ]),
     },
     {
       key: "chez-vous", icon: "home", short: ["Ma commune", "My town"], href: mine, match: /^#\/(explorer|ville|comparer|classements)/, fr: "Ma commune", en: "My town",
@@ -229,13 +243,15 @@ function sections(): Section[] {
 function nextSteps(path: string) {
   const home = getHome();
   const mine = home?.code ? { href: `#/ville/${home.code}`, fr: `Votre commune, ${home.commune ?? ""}`, en: `Your town, ${home.commune ?? ""}` } : { href: "#/explorer", fr: "Trouver votre commune", en: "Find your town" };
-  const race = { href: "#/2027", fr: "Où en est la présidentielle 2027", en: "Where the 2027 race stands" };
-  const sim = { href: "#/simulateur", fr: "Le simulateur de second tour", en: "The second-round simulator" };
+  const open = raceOpen(); // no way in to the polls or the simulator while they are off
+  const race = open ? { href: "#/2027", fr: "Où en est la présidentielle 2027", en: "Where the 2027 race stands" } : { href: "#/2027", fr: "Les candidats à la présidentielle 2027", en: "The candidates in the 2027 presidential election" };
+  const simulator = { href: "#/simulateur", fr: "Le simulateur de second tour", en: "The second-round simulator" };
   const budget = { href: "#/programmes/melenchon/simulateur", fr: "Votre budget selon un programme", en: "Your budget under a program" };
   const vote = { href: "#/2027/voter", fr: "Comment voter en 2027", en: "How to vote in 2027" };
   const how = { href: "#/2027/comment-ca-marche", fr: "Comment marche la présidentielle", en: "How the presidential election works" };
   const cal = { href: "#/2027/calendrier", fr: "Le calendrier de la campagne", en: "The campaign calendar" };
-  const polls = { href: "#/sondages", fr: "Tous les sondages et les marchés", en: "Every poll and market" };
+  const polls = open ? { href: "#/sondages", fr: "Tous les sondages et les marchés", en: "Every poll and market" } : vote;
+  const sim = open ? simulator : cal;
   const mps = { href: "#/assemblee", fr: "Les députés et leurs votes", en: "The MPs and their votes" };
   const words = { href: "#/assemblee/themes", fr: "Ce que disent les députés en séance", en: "What MPs say in the chamber" };
   const hist = { href: "#/resultats", fr: "Toutes les élections depuis 1848", en: "Every election since 1848" };
@@ -641,7 +657,16 @@ function reloadForNewVersion(err: unknown) {
 }
 window.addEventListener("vite:preloadError", (e) => { if (reloadForNewVersion((e as Event & { payload?: unknown }).payload)) e.preventDefault(); });
 /** The page served for this address (scripts/prerender.mjs), until the app has drawn its own. */
-const servedPage = () => app.querySelector<HTMLElement>(":scope > .prerendered");
+const servedPage = () => {
+  const p = app.querySelector<HTMLElement>(":scope > .prerendered");
+  return p && "polls" in p.dataset && servedTooOld() ? null : p; // what it says of the polls is out of date (hidden by styles/quiet.css)
+};
+/** The addresses whose whole content is off for now, and the title of what stands there instead (views/quiet.ts). */
+function quietPage(path: string) {
+  if (raceOpen()) return null;
+  return path === "#/2027" ? "race" : path === "#/sondages" ? "polls" : /^#\/simulateur/.test(path) ? "simulator"
+    : !isSilent() ? null : path === "#/sondages/instituts" ? "pollsters" : path === "#/fil" ? "feed" : null;
+}
 let renderSeq = 0;
 async function render(path: string, anchor: string | undefined) {
   // A view transition runs its update on the next painted frame, so a quick second navigation (or a
@@ -658,14 +683,16 @@ async function render(path: string, anchor: string | undefined) {
       if (!servedPage()) { freshHost(); app.innerHTML = loaderHtml(); }
       foxBusy(true);
       try {
-        await fn(m);
+        const quiet = quietPage(path);
+        // a page that asks for poll figures during a silence and has nothing else to show gets the notice too
+        await (quiet ? renderQuiet(app, quiet) : Promise.resolve(fn(m)).catch((err) => { if (err instanceof SilenceError) return renderQuiet(app, "polls"); throw err; }));
         if (seq !== renderSeq) return; // a newer navigation took over while this one loaded
         foxVisit(); // now and then the fox drops by (the homepage mounts its own)
         paintDepArms(app); // a department's arms beside an MP, a district, a senator
         const page = app.querySelector(":scope > .page");
         if (page && !page.querySelector(".next-steps")) page.insertAdjacentHTML("beforeend", nextSteps(path));
         applyPageMeta(app, path);
-        if (path === "#/2027") track("forecast_opened");
+        if (path === "#/2027" && !quiet) track("forecast_opened");
         else if (path === "#/sources") track("source_opened");
         if (returnTo != null) backTo(returnTo);
         else if (anchor && !anchor.startsWith("r=")) document.getElementById(anchor)?.scrollIntoView();
@@ -801,6 +828,17 @@ document.addEventListener("click", (e) => {
   if (!on) toast(L(`Vous suivez ${b.dataset.name}.`, `You’re following ${b.dataset.name}.`), { uniqueID: "my-cand", action: { label: L("Voir mon profil", "See my profile"), href: "/compte" } });
 });
 candPainter.observe(app, { childList: true, subtree: false });
+// The eve of a round begins, or 20:00 comes, while a page is open: the menus follow, and the page is drawn again if it
+// shows polls, odds, press headlines or a countdown. The others (a quiz under way, a household budget) are left alone.
+const FOLLOWS_CLOCK = /^#\/($|2027|sondages|simulateur|fil$|articles|verifications|debats|candidat|ville|sources$)/;
+onElectionChange(() => {
+  document.documentElement.classList.toggle("is-outdated", servedTooOld());
+  const { path } = split();
+  if (!FOLLOWS_CLOCK.test(path)) return renderChrome(path);
+  lastPath = "";
+  returnTo = scrollY;
+  void route();
+});
 setLang(getLang());
 initTooltip();
 initInfoTips();

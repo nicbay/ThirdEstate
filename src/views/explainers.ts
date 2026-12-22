@@ -3,6 +3,7 @@
 // Council, Arcom, the CNCCFP or vie-publique.fr. Checked 13 Nov 2026.
 import "../styles/civic.css";
 import { L, colon } from "../i18n";
+import { CLOCK, dayMonth } from "../lib/election-clock";
 
 const U = {
   constitution: "https://www.conseil-constitutionnel.fr/le-bloc-de-constitutionnalite/texte-integral-de-la-constitution-du-4-octobre-1958-en-vigueur",
@@ -48,7 +49,7 @@ export function renderExplainers(app: HTMLElement) {
           <h2>${L("500 parrainages pour être sur le bulletin", "500 sponsorships to get on the ballot")}</h2>
           <p>${L("Pour être candidat, il faut être présenté par au moins 500 élus : maires, parlementaires, conseillers régionaux et départementaux, députés européens élus en France, présidents d’intercommunalité, entre autres. Plus de 40 000 élus peuvent parrainer.", "To stand, a candidate must be put forward by at least 500 elected officials: mayors, members of parliament, regional and departmental councillors, French MEPs, heads of inter-municipal bodies, among others. More than 40,000 officials can sponsor.")}</p>
           <p>${L("Ces signatures doivent venir d’au moins 30 départements ou collectivités d’outre-mer, et pas plus d’un dixième (50) d’un même département. Chaque élu ne parraine qu’un candidat, et ne peut pas retirer sa signature.", "The signatures must come from at least 30 departments or overseas territories, with no more than a tenth (50) from any one department. Each official sponsors only one candidate and cannot withdraw.")}</p>
-          <p>${L("Les parrainages arrivent au Conseil constitutionnel, qui publie au moins deux fois par semaine le nom des élus et le candidat qu’ils soutiennent. Date limite : le sixième vendredi avant le premier tour à 18 h, soit le 12 mars 2027 si le premier tour a bien lieu le 18 avril. Le Conseil arrête ensuite la liste officielle des candidats.", "Sponsorships go to the Constitutional Council, which publishes at least twice a week the names of the officials and whom they back. Deadline: 6 pm on the sixth Friday before the first round, so 12 March 2027 if the first round is held on 18 April as planned. The Council then draws up the official list of candidates.")}</p>
+          <p>${L(`Les parrainages arrivent au Conseil constitutionnel, qui publie au moins deux fois par semaine le nom des élus et le candidat qu’ils soutiennent. Date limite : le sixième vendredi avant le premier tour à 18 h, soit le ${dayMonth(CLOCK.registration, "fr", true)} si le premier tour a bien lieu le ${dayMonth(CLOCK.firstRound, "fr")}. Le Conseil arrête ensuite la liste officielle des candidats.`, `Sponsorships go to the Constitutional Council, which publishes at least twice a week the names of the officials and whom they back. Deadline: 6 pm on the sixth Friday before the first round, so ${dayMonth(CLOCK.registration, "en", true)} if the first round is held on ${dayMonth(CLOCK.firstRound, "en")} as planned. The Council then draws up the official list of candidates.`)}</p>
           ${srcs([U.law, LAW], [U.ccParrainages, L("Conseil constitutionnel, présidentielle 2022 : les contrôles des parrainages", "Constitutional Council, 2022 election: how sponsorships are checked")])}
         </article>
 

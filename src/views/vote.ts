@@ -1,9 +1,10 @@
 // Voting in 2027 (#/2027/voter): am I registered, the deadline, how to register, proxy votes, polling
 // station, ID, voting from abroad. Every fact links to its official page (service-public.gouv.fr, Légifrance).
-// Checked 13 Nov 2026 (proxy deadline: 22 Dec 2026, decree 2026-1137 of 9 December 2026). The round dates come from the Council of Ministers of 1 July 2026; the decree calling
-// voters is not out yet, so the dates are "expected" (see public/data/2027/calendar.json).
+// Checked 13 Nov 2026 (proxy deadline: 22 Dec 2026, decree 2026-1137 of 9 December 2026). Every date comes from
+// src/lib/election-clock.ts; the decree calling voters is not out yet, so the dates are "expected".
 import "../styles/civic.css";
 import { L, colon } from "../i18n";
+import { CLOCK, DECREE, OTHER_CLOCK, dayMonth, twoDays } from "../lib/election-clock";
 
 const SP = "https://www.service-public.gouv.fr/particuliers/vosdroits/";
 const S = {
@@ -25,6 +26,17 @@ const S = {
 const ext = (url: string, label: string) => `<a href="${url}" target="_blank" rel="noopener">${label}</a>`;
 const src = (url: string, label: string) => `<p class="cv-src">Source${colon()}${ext(url, label)}</p>`;
 
+/** The other dates being discussed (src/lib/election-clock.ts, ALTERNATIVE), while they are. */
+const mayChange = (o: NonNullable<typeof OTHER_CLOCK>) => `<b>${L("Elles peuvent encore changer : ", "They may still change: ")}</b>${L(
+  `le 20 décembre, le ministre de l’Intérieur a annoncé une décision « dans les jours qui viennent » sur un vote avancé d’une semaine, les ${twoDays(o.firstRound, o.secondRound, "fr")}. L’inscription se terminerait alors le ${dayMonth(o.registration, "fr")}. `,
+  `on 20 December the interior minister said a decision would come within days on voting a week earlier, on ${twoDays(o.firstRound, o.secondRound, "en")}. Registration would then close on ${dayMonth(o.registration, "en")}. `,
+)}<a href="https://www.franceinfo.fr/elections/la-decision-de-changer-les-dates-de-la-presidentielle-sera-prise-dans-les-jours-qui-viennent-selon-laurent-nunez_8337624.html" target="_blank" rel="noopener">franceinfo</a> · `;
+/** A date of the clock in words: d("registration") → "12 mars", with the year: "12 mars 2027" */
+const inWords = (iso: string, year = false) => L(dayMonth(iso, "fr", year), dayMonth(iso, "en", year));
+/** A sentence that names dates, in both languages: ${d("firstRound")} inside the text of each */
+const said = (fr: (d: (iso: string, year?: boolean) => string) => string, en: (d: (iso: string, year?: boolean) => string) => string) =>
+  L(fr((iso, year) => dayMonth(iso, "fr", year)), en((iso, year) => dayMonth(iso, "en", year)));
+
 export function renderVote(app: HTMLElement) {
   app.innerHTML = `
     <section class="page narrow cv-page">
@@ -36,11 +48,11 @@ export function renderVote(app: HTMLElement) {
       </div>
 
       <div class="cv-key" role="note">
-        <div><span>${L("Inscription", "Registration")}</span><b>${L("12 mars 2027", "12 March 2027")}</b></div>
-        <div><span>${L("1er tour", "1st round")}</span><b>${L("18 avril 2027", "18 April 2027")}</b></div>
-        <div><span>${L("2d tour", "Runoff")}</span><b>${L("2 mai 2027", "2 May 2027")}</b></div>
+        <div><span>${L("Inscription", "Registration")}</span><b>${inWords(CLOCK.registration, true)}</b></div>
+        <div><span>${L("1er tour", "1st round")}</span><b>${inWords(CLOCK.firstRound, true)}</b></div>
+        <div><span>${L("2d tour", "Runoff")}</span><b>${inWords(CLOCK.secondRound, true)}</b></div>
       </div>
-      <p class="muted small cv-under">${L("Dates retenues par le gouvernement le 1er juillet 2026 ; elles seront officielles à la parution du décret de convocation, attendu au plus tard le 7 février 2027. ", "Dates chosen by the government on 1 July 2026; they become official when the decree calling voters is published, due by 7 February 2027 at the latest. ")}<b>${L("Elles peuvent encore changer : ", "They may still change: ")}</b>${L("le 20 décembre, le ministre de l’Intérieur a annoncé une décision « dans les jours qui viennent » sur un vote avancé d’une semaine, les 11 et 25 avril. L’inscription se terminerait alors le 5 mars. ", "on 20 December the interior minister said a decision would come within days on voting a week earlier, on 11 and 25 April. Registration would then close on 5 March. ")}<a href="https://www.franceinfo.fr/elections/la-decision-de-changer-les-dates-de-la-presidentielle-sera-prise-dans-les-jours-qui-viennent-selon-laurent-nunez_8337624.html" target="_blank" rel="noopener">franceinfo</a> · <a href="#/2027/calendrier">${L("Tout le calendrier", "Full calendar")}</a></p>
+      <p class="muted small cv-under">${DECREE ? said((d) => `Dates officielles, fixées par le décret de convocation des électeurs publié le ${d(DECREE!, true)}. `, (d) => `Official dates, set by the decree calling voters published on ${d(DECREE!, true)}. `) : said((d) => `Dates annoncées par le gouvernement ; elles seront officielles à la parution du décret de convocation, attendu au plus tard le ${d(CLOCK.decree, true)}. `, (d) => `Dates announced by the government; they become official when the decree calling voters is published, due by ${d(CLOCK.decree, true)} at the latest. `)}${OTHER_CLOCK ? mayChange(OTHER_CLOCK) : ""}<a href="#/2027/calendrier">${L("Tout le calendrier", "Full calendar")}</a></p>
 
       <div class="cv-grid">
         <article class="cv-card" id="inscrit">
@@ -54,8 +66,8 @@ export function renderVote(app: HTMLElement) {
 
         <article class="cv-card" id="date-limite">
           <p class="cv-num">2</p>
-          <h2>${L("Date limite : vendredi 12 mars 2027", "Deadline: Friday 12 March 2027")}</h2>
-          <p>${L("La règle : s’inscrire au plus tard le sixième vendredi avant le premier tour. Pour un premier tour le 18 avril, c’est le 12 mars. Elle vaut en ligne, en mairie et par courrier (le courrier doit être arrivé).", "The rule: register by the sixth Friday before the first round. With a first round on 18 April, that’s 12 March. It applies online, at the town hall and by post (the letter must have arrived).")}</p>
+          <h2>${said((d) => `Date limite : vendredi ${d(CLOCK.registration, true)}`, (d) => `Deadline: Friday ${d(CLOCK.registration, true)}`)}</h2>
+          <p>${said((d) => `La règle : s’inscrire au plus tard le sixième vendredi avant le premier tour. Pour un premier tour le ${d(CLOCK.firstRound)}, c’est le ${d(CLOCK.registration)}. Elle vaut en ligne, en mairie et par courrier (le courrier doit être arrivé).`, (d) => `The rule: register by the sixth Friday before the first round. With a first round on ${d(CLOCK.firstRound)}, that’s ${d(CLOCK.registration)}. It applies online, at the town hall and by post (the letter must have arrived).`)}</p>
           <p>${L("Exceptions jusqu’au 10e jour avant le scrutin, en mairie ou par courrier : vous avez 18 ans après la date limite, vous déménagez pour raison professionnelle, vous êtes naturalisé ou retrouvez le droit de vote.", "Exceptions until the 10th day before the vote, at the town hall or by post: you turn 18 after the deadline, you move for work, you are naturalised or get your voting rights back.")}</p>
           ${src(S.sameYear, L("S’inscrire et voter la même année, service-public.gouv.fr", "Registering and voting in the same year, service-public.gouv.fr"))}
         </article>
@@ -81,7 +93,7 @@ export function renderVote(app: HTMLElement) {
             <li>${L("Ou entièrement en ligne si vous avez une identité numérique certifiée ", "Or fully online if you have a certified digital identity with ")}${ext(S.franceId, "France Identité")}.</li>
             <li>${L("Ou avec le formulaire papier, déposé au commissariat, à la gendarmerie ou au tribunal.", "Or with the paper form, handed in at a police station, gendarmerie or court.")}</li>
           </ul>
-          <p>${L("Date limite : <b>le vendredi avant chaque tour, à minuit</b>, soit le 16 avril 2027 pour le premier tour et le 30 avril pour le second, aux dates prévues. Mieux vaut la faire bien avant. Une procuration peut couvrir un tour, les deux tours, ou une durée jusqu’à un an. Une personne ne peut détenir qu’une seule procuration établie en France.", "Deadline: <b>midnight on the Friday before each round</b>, so 16 April 2027 for the first round and 30 April for the runoff, on the expected dates. It is safer to do it well before. A proxy can cover one round, both rounds, or a period of up to a year. One person can hold only one proxy made in France.")}</p>
+          <p>${said((d) => `Date limite : <b>le vendredi avant chaque tour, à minuit</b>, soit le ${d(CLOCK.proxy1, true)} pour le premier tour et le ${d(CLOCK.proxy2)} pour le second, aux dates prévues. Mieux vaut la faire bien avant. Une procuration peut couvrir un tour, les deux tours, ou une durée jusqu’à un an. Une personne ne peut détenir qu’une seule procuration établie en France.`, (d) => `Deadline: <b>midnight on the Friday before each round</b>, so ${d(CLOCK.proxy1, true)} for the first round and ${d(CLOCK.proxy2)} for the runoff, on the expected dates. It is safer to do it well before. A proxy can cover one round, both rounds, or a period of up to a year. One person can hold only one proxy made in France.`)}</p>
           ${src(S.proxy, L("Vote par procuration, service-public.gouv.fr", "Voting by proxy, service-public.gouv.fr"))}
           ${src(S.proxyDeadline, L("Date limite des procurations (décret du 9 décembre 2026), service-public.gouv.fr", "Proxy deadline (decree of 9 December 2026), service-public.gouv.fr"))}
         </article>
@@ -111,7 +123,7 @@ export function renderVote(app: HTMLElement) {
           <p class="cv-num">+</p>
           <h2>${L("Vous vivez à l’étranger", "You live abroad")}</h2>
           <p>${L("Inscrivez-vous sur la liste électorale consulaire, en ligne (", "Register on the consular electoral roll, online (")}${ext(S.consular, L("registre des Français de l’étranger", "register of French nationals abroad"))}${L(") ou au consulat. Ensuite, deux façons de voter à la présidentielle : en personne, au bureau ouvert par votre ambassade ou consulat, ou par procuration. Le vote par internet ne s’applique pas à la présidentielle.", ") or at the consulate. Then two ways to vote in the presidential election: in person at the polling station set up by your embassy or consulate, or by proxy. Internet voting does not apply to the presidential election.")}</p>
-          <p>${L("Sur le continent américain, on vote le samedi : 17 avril et 1er mai.", "In the Americas, voting is on the Saturday: 17 April and 1 May.")}</p>
+          <p>${L(`Sur le continent américain, on vote le samedi : ${twoDays(CLOCK.eve1, CLOCK.eve2, "fr")}.`, `In the Americas, voting is on the Saturday: ${twoDays(CLOCK.eve1, CLOCK.eve2, "en")}.`)}</p>
           ${src(S.abroad, L("Vote d’un Français installé à l’étranger, service-public.gouv.fr", "Voting as a French national living abroad, service-public.gouv.fr"))}
         </article>
       </div>

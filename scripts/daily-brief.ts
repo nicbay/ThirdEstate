@@ -27,6 +27,7 @@ import { average, pollValue, pollsterName, type Poll, type PollFile } from "../s
 import { DAY, POLY_SLUG, iso, kalshiDaily, polymarketDaily, type Daily } from "./lib/market-history";
 import { marketMove } from "./lib/noise.mjs";
 import { broken } from "./lib/note-rules.mjs";
+import { CLOCK } from "../src/lib/election-clock";
 
 const DIR = new URL("../public/data/daily/", import.meta.url);
 // poll answers that are not candidates: abstention, blank vote, don't know, other
@@ -282,10 +283,9 @@ const researchStories = (research?.news ?? []).map((n) => ({ title: n.title, las
 // ---------- the same point in past races: the polling average as many days before the first round, against the result
 // (public/data/polls/history/pres-<year>-r1.json, the same average as today's). Computed here, never by the model;
 // the note shows it as it is, and the model may cite it.
-const ELECTION_DAY = "2027-04-18"; // as src/lib/forecast.ts
 const PAST_ROUNDS: [string, string][] = [["2022", "2022-04-10"], ["2017", "2017-04-23"], ["2012", "2012-04-22"], ["2007", "2007-04-22"], ["2002", "2002-04-21"]];
 interface PastRace { year: string; asOf: string; polls: number; top: { name: string; poll: number; result: number | null }[]; runoffThen: string[]; runoffActual: string[] }
-const daysOut = Math.round((Date.parse(ELECTION_DAY) - Date.parse(today)) / DAY);
+const daysOut = Math.round((Date.parse(CLOCK.firstRound) - Date.parse(today)) / DAY);
 const pastRaces: PastRace[] = [];
 if (daysOut > 0) for (const [year, day] of PAST_ROUNDS) {
   const h = await read<{ result: Probs; polls: (Poll & { values: Probs })[] }>(`../public/data/polls/history/pres-${year}-r1.json`).catch(() => null);

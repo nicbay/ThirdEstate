@@ -1,9 +1,12 @@
 {
   "updated": "2026-12-22",
   "decree": {
-    "published": false,
-    "fr": "Le décret de convocation des électeurs n’est pas encore paru au Journal officiel (au 22 décembre 2026). Les dates des tours ont été retenues en Conseil des ministres le 1er juillet 2026 ; les autres échéances en découlent par les règles de la loi. Tant que le décret n’est pas publié, elles sont marquées « prévues ». Les dates peuvent encore changer : le 20 décembre, le ministre de l’Intérieur a annoncé une décision « dans les jours qui viennent » sur un vote avancé d’une semaine, les 11 et 25 avril (franceinfo). Les autres échéances avanceraient d’autant.",
-    "en": "The decree calling voters to the polls has not yet appeared in the Journal officiel (as of 22 December 2026). The round dates were chosen by the Council of Ministers on 1 July 2026; the other deadlines follow from them under the law. Until the decree is published, they are marked ‘expected’. The dates may still change: on 20 December the interior minister said a decision would come within days on voting a week earlier, on 11 and 25 April (franceinfo). The other deadlines would move with them."
+    "fr": "Le décret de convocation des électeurs n’est pas encore paru au Journal officiel (au 22 décembre 2026). Les dates des tours sont celles annoncées par le gouvernement ; les autres échéances en découlent par les règles de la loi. Tant que le décret n’est pas publié, elles sont marquées « prévues ».",
+    "en": "The decree calling voters to the polls has not yet appeared in the Journal officiel (as of 22 December 2026). The round dates are those announced by the government; the other deadlines follow from them under the law. Until the decree is published, they are marked ‘expected’.",
+    "change": {
+      "fr": "Retenues en Conseil des ministres le 1er juillet 2026, les dates peuvent encore changer : le 20 décembre, le ministre de l’Intérieur a annoncé une décision « dans les jours qui viennent » sur un vote avancé d’une semaine, les 11 et 25 avril (franceinfo). Les autres échéances avanceraient d’autant.",
+      "en": "Chosen by the Council of Ministers on 1 July 2026, the dates may still change: on 20 December the interior minister said a decision would come within days on voting a week earlier, on 11 and 25 April (franceinfo). The other deadlines would move with them."
+    }
   },
   "items": [
     {
@@ -80,7 +83,7 @@
       }
     },
     {
-      "date": "2027-02-07",
+      "date": "{decree}",
       "kind": "official",
       "status": "expected",
       "fr": "Au plus tard : publication du décret de convocation des électeurs. La collecte des parrainages s’ouvre avec lui",
@@ -96,7 +99,7 @@
       }
     },
     {
-      "date": "2027-03-12",
+      "date": "{registration}",
       "kind": "deadline",
       "status": "expected",
       "fr": "Dernier jour pour s’inscrire sur les listes électorales (en ligne, en mairie ou par courrier)",
@@ -112,7 +115,7 @@
       }
     },
     {
-      "date": "2027-03-12",
+      "date": "{registration}",
       "kind": "deadline",
       "status": "expected",
       "fr": "18 h : fin de la collecte des 500 parrainages, qui doivent être arrivés au Conseil constitutionnel",
@@ -128,7 +131,7 @@
       }
     },
     {
-      "date": "2027-03-26",
+      "date": "{listBy}",
       "kind": "official",
       "status": "expected",
       "fr": "Au plus tard : publication de la liste officielle des candidats, établie par le Conseil constitutionnel",
@@ -144,15 +147,15 @@
       }
     },
     {
-      "date": "2027-03-26",
-      "end": "2027-04-04",
+      "date": "{listBy}",
+      "end": "{fairnessEnd}",
       "kind": "official",
       "status": "expected",
       "fr": "Temps de parole : équité entre candidats à la radio et à la télévision, de la publication de la liste à la veille de la campagne",
       "en": "Airtime: fairness between candidates on radio and TV, from the publication of the list to the eve of the campaign",
       "basis": {
-        "fr": "Loi du 6 novembre 1962, art. 3, I bis ; l’Arcom doit préciser les règles de 2027 dans une recommandation, pas encore publiée. La période commence dès la publication de la liste, au plus tard le 26 mars",
-        "en": "Law of 6 November 1962, art. 3, I bis; Arcom must set the 2027 details in a recommendation, not yet published. The period starts as soon as the list is out, 26 March at the latest"
+        "fr": "Loi du 6 novembre 1962, art. 3, I bis ; l’Arcom doit préciser les règles de 2027 dans une recommandation, pas encore publiée. La période commence dès la publication de la liste, au plus tard le {listBy}",
+        "en": "Law of 6 November 1962, art. 3, I bis; Arcom must set the 2027 details in a recommendation, not yet published. The period starts as soon as the list is out, {listBy} at the latest"
       },
       "source": {
         "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000684037",
@@ -161,8 +164,8 @@
       }
     },
     {
-      "date": "2027-04-05",
-      "end": "2027-04-16",
+      "date": "{campaignStart}",
+      "end": "{campaignEnd}",
       "kind": "official",
       "status": "expected",
       "fr": "Campagne officielle du premier tour : affiches, clips officiels, et égalité stricte du temps de parole",
@@ -178,15 +181,15 @@
       }
     },
     {
-      "date": "2027-04-18",
+      "date": "{firstRound}",
       "kind": "vote",
       "status": "expected",
       "round": 1,
-      "fr": "Premier tour (samedi 17 avril aux Antilles, en Guyane, à Saint-Pierre-et-Miquelon, Saint-Barthélemy, Saint-Martin, en Polynésie et dans les consulats du continent américain)",
-      "en": "First round (Saturday 17 April in the French Caribbean, French Guiana, Saint-Pierre-et-Miquelon, Saint-Barthélemy, Saint-Martin, French Polynesia and consulates in the Americas)",
+      "fr": "Premier tour (samedi {eve1} aux Antilles, en Guyane, à Saint-Pierre-et-Miquelon, Saint-Barthélemy, Saint-Martin, en Polynésie et dans les consulats du continent américain)",
+      "en": "First round (Saturday {eve1} in the French Caribbean, French Guiana, Saint-Pierre-et-Miquelon, Saint-Barthélemy, Saint-Martin, French Polynesia and consulates in the Americas)",
       "basis": {
-        "fr": "Date retenue en Conseil des ministres le 1er juillet 2026, en attente du décret",
-        "en": "Date chosen by the Council of Ministers on 1 July 2026, awaiting the decree"
+        "fr": "Date annoncée par le gouvernement, en attente du décret",
+        "en": "Date announced by the government, awaiting the decree"
       },
       "source": {
         "url": "https://www.service-public.gouv.fr/particuliers/actualites/A15053",
@@ -195,15 +198,15 @@
       }
     },
     {
-      "date": "2027-05-02",
+      "date": "{secondRound}",
       "kind": "vote",
       "status": "expected",
       "round": 2,
-      "fr": "Second tour entre les deux candidats arrivés en tête, sauf majorité absolue au premier tour (samedi 1er mai dans les mêmes territoires)",
-      "en": "Run-off between the top two candidates, unless someone wins an outright majority in the first round (Saturday 1 May in the same territories)",
+      "fr": "Second tour entre les deux candidats arrivés en tête, sauf majorité absolue au premier tour (samedi {eve2} dans les mêmes territoires)",
+      "en": "Run-off between the top two candidates, unless someone wins an outright majority in the first round (Saturday {eve2} in the same territories)",
       "basis": {
-        "fr": "Date retenue en Conseil des ministres le 1er juillet 2026, en attente du décret",
-        "en": "Date chosen by the Council of Ministers on 1 July 2026, awaiting the decree"
+        "fr": "Date annoncée par le gouvernement, en attente du décret",
+        "en": "Date announced by the government, awaiting the decree"
       },
       "source": {
         "url": "https://www.service-public.gouv.fr/particuliers/actualites/A15053",
@@ -228,7 +231,7 @@
       }
     },
     {
-      "date": "2027-07-02",
+      "date": "{accounts}",
       "kind": "deadline",
       "status": "expected",
       "fr": "18 h : les candidats déposent leur compte de campagne à la CNCCFP",

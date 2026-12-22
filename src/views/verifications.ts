@@ -9,6 +9,7 @@ import { L, getLang } from "../i18n";
 import { meta as metaOf, registerParties } from "../lib/candidates";
 import { broadcasts, secs, type CheckRef } from "../lib/debates";
 import { esc, safeUrl } from "../util";
+import { cutNote, hush } from "./quiet";
 
 type T2 = { fr: string; en: string };
 export type Verdict = "vrai" | "plutot-vrai" | "trompeur" | "faux" | "inverifiable" | "proposition";
@@ -53,6 +54,10 @@ export function playAt(player: HTMLElement, t: number) {
 }
 export const posterHtml = (yt: string) => `<div class="vf-player" data-yt="${esc(yt)}"><button type="button" class="vf-poster" data-t="0" style="background-image:url(https://i.ytimg.com/vi/${esc(yt)}/hqdefault.jpg)"><span>▶ ${L("Lire l’émission", "Play the show")}</span></button></div>`;
 
+/** A claim that quotes polls, or whose explanation does: left out the eve and day of a round. */
+export const pollClaim = (c: Claim) => hush(c.quote, c.explain, c.programme?.note, c.sources.map((s) => s.title));
+export const claimsCut = (n: number) => cutNote(n, { fr: "phrase sur les sondages est masquée", en: "line about polls is hidden" }, { fr: "phrases sur les sondages sont masquées", en: "lines about polls are hidden" });
+
 export async function renderVerifications(app: HTMLElement, who?: string) {
   const [idx, cands, polls] = await Promise.all([
     fetchJson<{ checks: Summary[] }>("/data/verifications/index.json").catch(() => ({ checks: [] as Summary[] })),
@@ -65,7 +70,9 @@ export async function renderVerifications(app: HTMLElement, who?: string) {
   const visible = idx.checks;
   const mine = who ? visible.filter((c) => c.candidate === who) : visible;
   const files = await Promise.all(mine.slice(0, 40).map((c) => fetchJson<Check>(`/data/verifications/${c.id}.json`).catch(() => null)));
-  const checks = files.filter((x): x is Check => !!x);
+  const read = files.filter((x): x is Check => !!x);
+  const checks = read.map((x) => ({ ...x, claims: x.claims.filter((c) => !pollClaim(c)) }));
+  const nCut = read.reduce((s, x) => s + x.claims.length, 0) - checks.reduce((s, x) => s + x.claims.length, 0);
   const people = [...new Set(visible.map((c) => c.candidate))].sort((a, b) => meta(a).surname.localeCompare(meta(b).surname, "fr"));
   const all = checks.flatMap((c) => c.claims);
   const count = (v: Verdict) => all.filter((c) => c.verdict === v).length;
@@ -99,6 +106,7 @@ export async function renderVerifications(app: HTMLElement, who?: string) {
       ${shows.length ? `<p class="vf-debates"><b>${L("Les débats, phrase par phrase", "The debates, line by line")}</b> ${shows.slice(0, 3).map((b) => `<a href="#/debats/${esc(b.id)}">${esc(b.outlet)}, ${esc(day(b.date))}</a>`).join(" · ")} · <a href="#/debats">${L("Tous les débats", "All the debates")}</a></p>` : ""}
       ${all.length ? `<p class="vf-tally">${(Object.keys(VERDICT) as Verdict[]).map((v) => `<span class="vf-verdict ${VERDICT[v].cls}">${esc(L(VERDICT[v].fr, VERDICT[v].en))} <b>${count(v)}</b></span>`).join("")}${contra ? `<span class="vf-verdict v-contra">${L("Contredit son programme", "Contradicts programme")} <b>${contra}</b></span>` : ""}</p>
         <p class="muted small">${L(`${all.length} affirmations dans ${checks.length} émissions. Un décompte compare des émissions différentes : il dit ce qui a été vérifié, pas qui dit vrai le plus souvent.`, `${all.length} claims in ${checks.length} shows. A count compares different shows: it says what was checked, not who is right most often.`)}</p>` : ""}
+      ${claimsCut(nCut)}
       ${drafts ? `<p class="vf-draft-note">${L(`<b>Provisoire.</b> ${drafts === checks.length ? "Ces vérifications n’ont" : `${drafts} de ces ${checks.length} vérifications n’ont`} pas encore été relues par la rédaction. Les sources sont en lien : une erreur ? contact@thirdestate.fr.`, `<b>Provisional.</b> ${drafts === checks.length ? "These checks have" : `${drafts} of these ${checks.length} checks have`} not yet been reviewed by the editors. Sources are linked: an error? contact@thirdestate.fr.`)}</p>` : ""}
       ${checks.length ? checks.map(checkHtml).join("") : `<p class="muted">${L("Aucune vérification publiée pour l’instant.", "No check published yet.")}</p>`}
       <details class="card vf-method"><summary>${L("Méthode", "Method")}</summary><div class="prose">

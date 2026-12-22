@@ -53,6 +53,29 @@ test("robots.txt and llms.txt agree with what is published", () => {
   assert.ok(!existsSync(join(DIST, "ville")), "town pages were written");
 });
 
+// Runs on a build made for any moment of the election: npm run build, or ELECTION_AT=silence npm run build
+test("polls: a page that quotes them carries its end date, and a build made for a silence quotes none", async () => {
+  const { talksPolls } = await import(`data:text/javascript;base64,${Buffer.from((await build({ entryPoints: ["src/lib/poll-talk.ts"], bundle: true, write: false, format: "esm" })).outputFiles[0].text).toString("base64")}`);
+  const FIGURES = /moyenne des sondages de Third Estate|intentions? de vote|\bIfop\b|\bElabe\b|\bIpsos\b|Kalshi|Polymarket/i;
+  const home = read("index.html");
+  const until = /<html lang="fr" data-until="([^"]+)">/.exec(home)?.[1];
+  const silent = !existsSync(join(DIST, "data/polls/2027.json"));
+  const pages = [...readdirSync(DIST).filter((f) => /^sitemap-(pages|articles)/.test(f)).flatMap((f) => [...read(f).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].slice(ORIGIN.length)))];
+  assert.ok(pages.length > 60);
+  const text = (html) => html.replace(/<script(?! type="application\/ld)[^>]*>[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ");
+  const quoting = pages.filter((p) => FIGURES.test(text(read(p === "/" ? "index.html" : `${p.slice(1)}.html`))));
+  if (silent) {
+    // the tables of past elections and the page on our sources may name an institute; nothing else may
+    assert.deepEqual(quoting.filter((p) => !/^\/(resultats|histoire|sources)/.test(p)), []);
+    for (const f of ["llms.txt", "articles/feed.xml"]) assert.doesNotMatch(read(f), FIGURES, f);
+    for (const [, t] of read("articles/feed.xml").matchAll(/<(?:title|description)>([^<]+)</g)) assert.ok(!talksPolls(t), t);
+    for (const f of ["markets.json", "forecast", "daily/editions", "daily/latest.json"]) assert.ok(!existsSync(join(DIST, "data", f)), f);
+  } else if (until) {
+    assert.ok(Date.parse(until) > 0);
+    for (const p of quoting.filter((p) => !/^\/(resultats|histoire|sources)/.test(p))) assert.match(read(p === "/" ? "index.html" : `${p.slice(1)}.html`), /class="page pad prerendered" data-path="[^"]+" data-polls>/, `${p} quotes polls and is not marked`);
+  }
+});
+
 test("app shell: kept out of the index", () => {
   assert.match(read("app.html"), /<meta name="robots" content="noindex, follow"/);
   assert.doesNotMatch(read("app.html"), /rel="canonical"/);

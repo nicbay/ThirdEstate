@@ -3,6 +3,8 @@
 // The prerendered copies of the pages (scripts/prerender.mjs) carry the same tags before any script runs.
 import { currentPath, prettyHref, routeKeyOf } from "./url";
 import { L } from "../i18n";
+import { servedTooOld } from "./election-state";
+import { talksPolls } from "./poll-talk";
 
 // The page this tab opened on was served prerendered: its tags were written for search results and share cards,
 // so they stay as they are for that page; pages reached by following links get tags from what they show.
@@ -51,7 +53,8 @@ export const fallbackDescription = (path: string) => { const f = FALLBACK.find((
 
 /** Title, description, share-card text, canonical address: all set on every page, from what the page shows. */
 export function applyPageMeta(app: HTMLElement, path: string) {
-  if (path === PRERENDERED_PATH) {
+  // the served tags may quote the polls: once they were written for another moment of the election, the page gives its own
+  if (path === PRERENDERED_PATH && !(servedTooOld() && talksPolls(LANDING))) {
     document.title = LANDING.title;
     setMeta("name", "description", LANDING.desc);
     setMeta("property", "og:title", LANDING.ogTitle);

@@ -61,12 +61,12 @@ let extraParties: Record<string, string> = {};
 export const registerParties = (p: Record<string, string>) => (extraParties = { ...extraParties, ...p });
 
 /** What the candidate files say about display, keyed by poll name (see `display` in docs/data-candidates.md). */
-interface FileMeta { slug: string; party: string | null; color: string | null; bloc: Bloc | null | undefined }
-type IndexRow = { slug: string; pollName: string; display?: { party?: string | null; color?: string | null; bloc?: number | null } };
+interface FileMeta { slug: string; party: string | null; pollParty: string | null; color: string | null; bloc: Bloc | null | undefined }
+type IndexRow = { slug: string; pollName: string; pollParty?: string; display?: { party?: string | null; color?: string | null; bloc?: number | null } };
 const FILES = new Map<string, FileMeta>(
   ((candidateIndex as { candidates?: IndexRow[] }).candidates ?? []).map((c) => [
     c.pollName,
-    { slug: c.slug, party: c.display?.party ?? null, color: c.display?.color ?? null, bloc: c.display && "bloc" in c.display ? ((c.display.bloc ?? null) as Bloc | null) : undefined },
+    { slug: c.slug, party: c.display?.party ?? null, pollParty: c.pollParty ?? null, color: c.display?.color ?? null, bloc: c.display && "bloc" in c.display ? ((c.display.bloc ?? null) as Bloc | null) : undefined },
   ]),
 );
 /** Slug of the candidate page (#/candidat/<slug>) for a poll name, or null when there is no file yet. */
@@ -76,7 +76,7 @@ export const candidateSlug = (name: string) => FILES.get(name)?.slug ?? null;
  *  a name known nowhere gets a neutral grey and no bloc. */
 export function meta(name: string): CandidateMeta {
   const f = FILES.get(name);
-  const party = f?.party ?? extraParties[name] ?? null;
+  const party = f?.party ?? extraParties[name] ?? f?.pollParty ?? null; // the last one: the polls file as it was at build time
   const p = party ? PARTY[party] : undefined;
   const bloc = f?.bloc !== undefined ? f.bloc : (p?.bloc ?? null);
   return { name, surname: surname(name), party, color: (f?.color && safeColor(f.color, "")) || p?.color || neutralColor(name), bloc };

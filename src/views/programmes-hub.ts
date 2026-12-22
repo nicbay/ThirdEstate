@@ -9,6 +9,7 @@ import { fetchJson, loadPolls } from "../data";
 import { L, fmtDate, fmtNum } from "../i18n";
 import { meta, registerParties, spectrumRank } from "../lib/candidates";
 import { applyPageMeta } from "../lib/page-meta";
+import { raceOpen } from "../lib/election-state";
 import { pixelIcon, type PixelIcon } from "../lib/pixel-icons";
 import { esc, safeColor, safeUrl } from "../util";
 
@@ -142,8 +143,8 @@ ${fmtNum(c[k])} (${Math.round((100 * c[k]) / tot)} %)`)}"></span>` : "");
         <h1 id="ph-h1">${themed ? esc(heading()) : L("Les programmes 2027, mesure par mesure", "The 2027 programs, measure by measure")}</h1>
         ${themed ? `<p class="dek" id="ph-dek"></p>` : ""}
         <p class="dek"${themed ? " hidden" : ""}>${L(
-          `Ce que proposent les ${rows.length} candidats testés dans les sondages, sur les mêmes sujets et avec la même grille : ce qui a changé depuis leur dernière campagne, ce que ça coûte selon eux et selon les instituts indépendants, ce que la Constitution et le droit européen permettent.`,
-          `What the ${rows.length} candidates tested in the polls propose, on the same subjects and by the same yardstick: what changed since their last campaign, what it costs according to them and to independent institutes, and what the Constitution and EU law allow.`)}</p>
+          `Ce que proposent les ${rows.length} candidats${raceOpen() ? " testés dans les sondages" : ""}, sur les mêmes sujets et avec la même grille : ce qui a changé depuis leur dernière campagne, ce que ça coûte selon eux et selon les instituts indépendants, ce que la Constitution et le droit européen permettent.`,
+          `What the ${rows.length} candidates${raceOpen() ? " tested in the polls" : ""} propose, on the same subjects and by the same yardstick: what changed since their last campaign, what it costs according to them and to independent institutes, and what the Constitution and EU law allow.`)}</p>
         <p class="dek ph-tally"${themed ? " hidden" : ""}>${L(
           `En tout, <b>${rows.length}</b> candidats et <b>${fmtNum(all.length)}</b> mesures pour 2027 (les mesures abandonnées ne comptent pas), dont <b>${fmtNum(nCosted)}</b> chiffrées et <b>${fmtNum(nObstacle)}</b> qui se heurtent à un obstacle juridique sérieux.`,
           `In all, <b>${rows.length}</b> candidates and <b>${fmtNum(all.length)}</b> measures for 2027 (dropped ones are not counted), <b>${fmtNum(nCosted)}</b> of them costed and <b>${fmtNum(nObstacle)}</b> facing a serious legal obstacle.`)}</p>

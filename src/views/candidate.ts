@@ -16,6 +16,8 @@ import { pct, signed } from "../lib/format";
 import { estimatePay, UNPRICED, type Mandate, type PayScales } from "../lib/public-pay";
 import { esc, FEED_ON, safeUrl } from "../util";
 import { shiftDays } from "./home";
+import { raceOpen } from "../lib/election-state";
+import { hush } from "./quiet";
 import "../styles/candidate.css";
 import { deFr } from "../lib/scenario-odds";
 
@@ -91,39 +93,42 @@ const OFFICE_GROUP: Record<string, Bi> = {
 const groupOf = (o: string) => (/ministre|secretaire-etat/.test(o) ? "gov" : /depute|senateur|mep/.test(o) ? "parl" : /fonctionnaire|other/.test(o) ? "other" : "local");
 
 export async function renderCandidate(app: HTMLElement, slug: string) {
+  // polls, forecast and odds are off the eve and day of a round, and once a round is voted (lib/election-state.ts): the
+  // page then has no "race" card, for any candidate, and says nothing of who is still in
+  const open = raceOpen();
   const [d, scales, polls, markets, progs, feed] = await Promise.all([
     fetchJson<CandidateFile>(`/data/candidates/${encodeURIComponent(slug)}.json`),
     fetchJson<PayScales>("/data/candidates/pay-scales.json"),
-    loadPolls("2027"),
-    loadMarkets().catch(() => null),
+    open ? loadPolls("2027") : null,
+    open ? loadMarkets().catch(() => null) : null,
     fetchJson<{ programmes: ProgEntry[] }>("/data/programmes/index.json").catch(() => null),
     loadFeed().catch(() => null),
   ]);
-  registerParties(polls.parties);
+  if (polls) registerParties(polls.parties);
   const m = meta(d.pollName);
-  const latest = polls.firstRound[0]?.end ?? new Date().toISOString().slice(0, 10);
-  const now = average(polls.firstRound, latest);
+  const firstRound = polls?.firstRound ?? [];
+  const latest = firstRound[0]?.end ?? new Date().toISOString().slice(0, 10);
+  const now = average(firstRound, latest);
   const row = now.find((r) => r.name === d.pollName);
   const rank = row ? now.indexOf(row) + 1 : null;
-  const prev = average(polls.firstRound, shiftDays(latest, -30), undefined, 0).find((r) => r.name === d.pollName)?.avg;
+  const prev = average(firstRound, shiftDays(latest, -30), undefined, 0).find((r) => r.name === d.pollName)?.avg;
   const delta = row && prev != null ? Math.round(10 * row.avg) / 10 - Math.round(10 * prev) / 10 : null;
-  const fc = scenarioForecast(polls, markets, []);
-  const fr = fc.rows.find((r) => r.name === d.pollName);
+  const fr = polls ? scenarioForecast(polls, markets, []).rows.find((r) => r.name === d.pollName) : undefined;
   const odds = combineOdds(markets?.markets ?? []).filter((o) => o.win);
   const mk = winShare(odds, oddsFor(odds, d.pollName));
-  const nPolls = pollsInWindow(polls.firstRound, latest).length;
+  const nPolls = pollsInWindow(firstRound, latest).length;
   const fmtChance = (v: number | null | undefined) => (v == null ? "–" : v < 1 ? `<1${L(" %", "%")}` : v > 99 ? `>99${L(" %", "%")}` : `${Math.round(v)}${L(" %", "%")}`);
 
   const pay = estimatePay(d.mandates, scales, d.verified);
   const ph = d.photo;
   const cands = [...d.candidacies].sort((a, b) => b.date.localeCompare(a.date));
   const elected = cands.filter((c) => c.elected).length;
-  const polled = polls.firstRound.some((p) => p.hyps.some((h) => d.pollName in h));
+  const polled = firstRound.some((p) => p.hyps.some((h) => d.pollName in h));
   const prog = findProgramme(d, progs?.programmes ?? []);
-  const news = headlines(d, feed?.stories ?? [], feed?.outlets ?? []);
+  const news = headlines(d, feed?.stories ?? [], feed?.outlets ?? []).filter((x) => !hush(x.title));
   const hasCampaign = !!(d.background || d.supporters?.length || d.campaign?.length);
   const toc: [string, string][] = [
-    ["c-course", L("Course", "Race")],
+    ...(open ? [["c-course", L("Course", "Race")] as [string, string]] : []),
     ...(hasCampaign ? [["c-campagne", L("Campagne", "Campaign")] as [string, string]] : []),
     ["c-programme", L("Programme", "Manifesto")], ["c-parlement", L("Parlement", "Parliament")], ["c-actu", L("Actualité", "News")], ["c-quiz", L("Quiz", "Quiz")],
     ["c-patrimoine", L("Patrimoine", "Assets")], ["c-justice", L("Justice", "Courts")], ["c-candidatures", L("Candidatures", "Elections")], ["c-argent", L("Argent public", "Public pay")], ["c-parcours", L("Parcours", "Career")], ["c-liens", L("Liens", "Links")],
@@ -150,7 +155,7 @@ export async function renderCandidate(app: HTMLElement, slug: string) {
         ${toc.map(([id, t]) => `<a href="#/candidat/${esc(d.slug)}#${id}">${esc(t)}</a>`).join("")}
       </nav>
 
-      <section class="card" id="c-course">
+      ${!open ? "" : `<section class="card" id="c-course">
         <header class="card-head"><h2>${L("Dans la course", "In the race")}</h2><a href="#/2027#prevision">${L("Prévision", "Forecast")}</a></header>
         ${!row && !fr && mk == null
           ? `<p class="cand-none">${polled ? L("Pas dans la moyenne récente", "Not in the recent average") : L("Pas encore testé", "Not polled yet")}</p>
@@ -171,7 +176,7 @@ export async function renderCandidate(app: HTMLElement, slug: string) {
         )}${row ? "" : ` ${L("Pas testé dans les sondages des trois dernières semaines.", "Not tested in the polls of the last three weeks.")}`}</p>`}
         <div id="cand-trend"></div>
         <p class="small"><a href="#/sondages">${L("Tous les sondages et les marchés", "Every poll and market")}</a> · <a href="#/simulateur">${L("Simuler le second tour", "Simulate the runoff")}</a></p>
-      </section>
+      </section>`}
 
       ${hasCampaign ? campaignCard(d) : ""}
 
@@ -275,7 +280,7 @@ export async function renderCandidate(app: HTMLElement, slug: string) {
       <p class="source">${L("Fiche établie à la main à partir de sources publiques citées ligne par ligne ; vérifiée le", "Hand-built from the public sources cited line by line; checked")} ${esc(when(d.verified))}. ${L("Une erreur ? Les sources de chaque ligne permettent de la vérifier.", "Spotted an error? Each line’s sources let you check it.")}</p>
     </section>`;
 
-  drawTrend(app, polls.firstRound, d.pollName, m.color, latest);
+  if (open) drawTrend(app, firstRound, d.pollName, m.color, latest);
   drawPay(app, pay.years);
   drawGantt(app, d.mandates, d.verified);
   void fillParliament(app, d);
@@ -321,7 +326,7 @@ function programmeCard(d: CandidateFile, p: ProgEntry | null) {
 }
 
 function campaignCard(d: CandidateFile) {
-  const events = [...(d.campaign ?? [])].sort((a, b) => b.date.localeCompare(a.date));
+  const events = (d.campaign ?? []).filter((x) => !hush(x.fr, x.en)).sort((a, b) => b.date.localeCompare(a.date));
   return `<section class="card" id="c-campagne">
     <header class="card-head"><h2>${L("Campagne 2027", "2027 campaign")}</h2></header>
     ${d.background ? `<p>${esc(tr(d.background))}</p>${src(d.background.sources)}` : ""}

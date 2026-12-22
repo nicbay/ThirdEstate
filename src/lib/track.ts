@@ -12,7 +12,7 @@ export type EventName =
 
 /** The only properties each event may carry, and the only values each may take (a list, or a pattern). */
 const ALLOWED: Record<EventName, Record<string, readonly string[] | RegExp>> = {
-  primary_cta_click: { action: ["race", "quiz", "town", "my_mp", "assembly", "how_to_vote", "history", "second_round", "daily_note", "quiz_teaser", "board_markets", "board_polls", "board_row", "board_candidate", "board_programme", "board_all_polls", "note", "week_article", "map_claim", "map_town", "map_compare", "since_visit"] },
+  primary_cta_click: { action: ["race", "quiz", "town", "my_mp", "assembly", "how_to_vote", "history", "second_round", "programmes", "daily_note", "quiz_teaser", "board_markets", "board_polls", "board_row", "board_candidate", "board_programme", "board_all_polls", "note", "week_article", "map_claim", "map_town", "map_compare", "since_visit"] },
   town_search_started: { where: ["home", "explorer", "compare", "other"] },
   town_selected: { where: ["home", "explorer", "compare", "other"] },
   forecast_opened: {},

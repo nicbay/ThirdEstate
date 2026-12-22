@@ -7,12 +7,19 @@
 //   app.html            the bare app, served (vercel.json) for any other address (a simulator link, a comparison)
 //   sitemap.xml + sitemap-*.xml, robots.txt
 //
+// Polls and the election calendar (src/lib/election-clock.ts, docs/election-clock.md): these pages are plain text and
+// cannot switch by themselves. A page that talks of polls is marked (data-polls) and carries the moment it goes out of
+// date (data-until): the browser hides it from then on (public/theme-boot.js). A build made from the Friday noon before
+// a round leaves out everything about polls, for the readers and robots that run no script; a build after 20:00 on the
+// Sunday says the round is over. ELECTION_AT=silence npm run build shows such a build before its time.
+//
 // Everything comes from the data already in public/data. Pages are in French, the site's default language.
-import { mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { buildSync } from "esbuild";
 import { pngOf } from "./pixel/png.mjs";
+import { CLOCK, DECREE, NOW, OTHER_CLOCK, election } from "./lib/election.mjs";
 
 const ORIGIN = "https://www.thirdestate.fr";
 const DIST = "dist";
@@ -41,6 +48,30 @@ if (template.includes('<main id="app" tabindex="-1"></main>')) { mkdirSync(".cac
 else if (existsSync(SHELL)) template = readFileSync(SHELL, "utf8");
 if (!template.includes('<main id="app" tabindex="-1"></main>')) throw new Error("prerender: dist/index.html has no empty <main id=\"app\">");
 
+// ---------------------------------------------------------------- where the election stands
+buildSync({ entryPoints: ["src/lib/poll-talk.ts"], bundle: true, platform: "node", format: "esm", outfile: ".cache/poll-talk.mjs", logLevel: "warning" });
+buildSync({ entryPoints: ["src/lib/quiet-text.ts"], bundle: true, platform: "node", format: "esm", outfile: ".cache/quiet-text.mjs", logLevel: "warning" });
+const { talksPolls, withoutPolls } = await import(pathToFileURL(".cache/poll-talk.mjs").href + `?t=${Date.now()}`);
+const Q = await import(pathToFileURL(".cache/quiet-text.mjs").href + `?t=${Date.now()}`);
+const AT = election.buildMoment(NOW);
+const STATE = election.stateAt(AT);
+const until = election.nextChange(AT);
+/** the campaign: polls, average and forecast are on */
+const OPEN = STATE.phase === "campaign";
+/** the eve and day of a round: no poll, and no mention of one */
+const SILENT = STATE.phase === "silence";
+const hush = (...v) => SILENT && talksPolls(...v);
+// said as on the Saturday: true for the whole silence, whichever day the page is read
+const quiet = OPEN ? null : Q.quietText(STATE, STATE.round === 1 ? CLOCK.eve1 : CLOCK.eve2);
+const quietHtml = () => `<p>${esc(quiet.text.fr)}${quiet.results ? ` <a href="${Q.OFFICIAL_RESULTS}">Les résultats officiels, ministère de l’Intérieur</a>` : ""}</p>`;
+const day = (iso, year = false) => election.dayMonth(iso, "fr", year);
+// the moment from which the browser hides the marked pages, read before the first paint by public/theme-boot.js
+if (!template.includes('<html lang="fr">')) throw new Error('prerender: dist/index.html has no <html lang="fr">');
+if (until) template = template.replace('<html lang="fr">', `<html lang="fr" data-until="${new Date(until).toISOString()}">`);
+/** Does this page quote polls or odds? The names of our own pages, in links, do not count. */
+const quotesPolls = (html) => talksPolls(html.replace(sectionLinks, " ").replace(/<a [^>]*href="\/(sondages|simulateur|2027|resultats|programmes|articles)[^"]*"[^>]*>[^<]*<\/a>/g, (a, dir) => (dir === "articles" ? a : " ")).replace(/<[^>]+>/g, " "));
+const marked = [];
+
 /** @type {{ loc: string, group: string, priority: number, lastmod?: string }[]} */
 const urls = [];
 
@@ -61,7 +92,9 @@ function htmlFor({ path, title, desc, body, ld, image, head = "", ogType }) {
   if (ogType) h = h.replace(/(<meta property="og:type" content=")[^"]*"/, (_, a) => `${a}${ogType}"`);
   const lds = (ld ?? []).map((o) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...o }).replace(/</g, "\\u003c")}</script>`).join("");
   h = h.replace("</head>", () => `    ${head}${lds}\n  </head>`);
-  return h.replace('<main id="app" tabindex="-1"></main>', () => `<main id="app" tabindex="-1"><div class="page pad prerendered" data-path="${esc(path)}">${body}</div></main>`);
+  const polls = quotesPolls(`${title} ${desc} ${body}`);
+  if (polls) marked.push(path);
+  return h.replace('<main id="app" tabindex="-1"></main>', () => `<main id="app" tabindex="-1"><div class="page pad prerendered" data-path="${esc(path)}"${polls ? " data-polls" : ""}>${body}</div></main>`);
 }
 
 function crumbsHtml(trail) {
@@ -97,8 +130,11 @@ const meps = json("pe/meps.json").filter((m) => m.current !== false);
 const candidates = json("candidates/index.json").candidates;
 const programmes = json("programmes/index.json").programmes;
 const elections = json("history/presidential/index.json").elections;
-// articles (public/data/articles, docs/data-articles.md), newest first
-const articleIndex = tryJson("articles/index.json")?.articles ?? [];
+// articles (public/data/articles, docs/data-articles.md), newest first; during a silence, those about the polls are not
+// listed, and their page says why it is empty
+const allArticles = tryJson("articles/index.json")?.articles ?? [];
+const aboutPolls = (a) => hush(a.title, a.dek, a.tags);
+const articleIndex = allArticles.filter((a) => !aboutPolls(a));
 const articleDate = (iso) => frDate(String(iso).slice(0, 10));
 const articleLinks = (list) => linkList(list.map((x) => [x.title.fr, `/articles/${x.slug}`, articleDate(x.date)]));
 // Sitemap <lastmod>: only where the data says when the page's content last changed. The latest first-round poll
@@ -122,7 +158,7 @@ buildSync({ entryPoints: ["src/lib/debates.ts"], bundle: true, platform: "node",
 const { broadcasts, secs } = await import(pathToFileURL(".cache/debates.mjs").href + `?t=${Date.now()}`);
 const PA = await import(pathToFileURL(".cache/programme-analysis.mjs").href + `?t=${Date.now()}`);
 const POLL = (() => {
-  if (!pollFile?.firstRound?.length) return null;
+  if (!OPEN || !pollFile?.firstRound?.length) return null; // the average is about a first round to come
   const latest = P.latestPollDate(pollFile.firstRound);
   const rows = P.average(pollFile.firstRound, latest).filter((r) => r.avg >= 0.5);
   const n = P.pollsInWindow(pollFile.firstRound, latest).length;
@@ -207,28 +243,44 @@ const SECTIONS = [
   ["/mentions-legales", "Mentions légales et contact", "Mentions légales, données personnelles, et comment écrire à Third Estate (contact@thirdestate.fr) : signaler une erreur, demander une rectification, presse et recherche.", 0.3],
   ["/contributeurs", "Les contributeurs", "Les personnes qui ont contribué à Third Estate : données, corrections, relectures et code du site.", 0.2],
 ];
+// outside the campaign these pages have no poll left to show: another name, and no link to the ones that are off
+const RENAMED = OPEN ? {} : {
+  "/2027": ["Présidentielle 2027 : les candidats et le vote", "Les candidats à la présidentielle 2027, leurs fiches, leurs programmes, et comment voter."],
+  "/sondages": [null, quiet.text.fr], "/simulateur": [null, quiet.text.fr], ...(SILENT ? { "/sondages/instituts": [null, quiet.text.fr] } : {}),
+};
+for (const s of SECTIONS) if (RENAMED[s[0]]) { const [name, desc] = RENAMED[s[0]]; s[1] = name ?? s[1]; s[2] = desc; }
+const isOff = (p) => !!RENAMED[p] && !RENAMED[p][0];
+const LISTED = SECTIONS.filter(([p]) => !isOff(p));
 // /2027/voter as questions and answers, the same facts as the page (src/views/vote.ts), for the FAQ rich result
 const VOTE_FAQ = [
-  ["Quelles sont les dates de la présidentielle 2027 ?", "Le premier tour est prévu le dimanche 18 avril 2027 et le second tour le dimanche 2 mai 2027, dates retenues par le gouvernement le 1er juillet 2026. Elles deviennent officielles avec le décret de convocation des électeurs, attendu au plus tard le 7 février 2027. Elles peuvent encore changer : le 20 décembre 2026, le ministre de l’Intérieur a annoncé une décision prochaine sur un vote avancé d’une semaine, les 11 et 25 avril."],
-  ["Jusqu’à quand peut-on s’inscrire sur les listes électorales pour la présidentielle 2027 ?", "Jusqu’au vendredi 12 mars 2027, le sixième vendredi avant le premier tour, en ligne, en mairie ou par courrier (le courrier doit être arrivé). Exceptions jusqu’au 10e jour avant le scrutin, en mairie ou par courrier : avoir 18 ans après la date limite, déménager pour raison professionnelle, être naturalisé ou retrouver le droit de vote."],
+  ["Quelles sont les dates de la présidentielle 2027 ?", DECREE ? `Le premier tour a lieu le dimanche ${day(CLOCK.firstRound, true)} et le second tour le dimanche ${day(CLOCK.secondRound, true)}, dates fixées par le décret de convocation des électeurs publié le ${day(DECREE, true)}.` : `Le premier tour est prévu le dimanche ${day(CLOCK.firstRound, true)} et le second tour le dimanche ${day(CLOCK.secondRound, true)}, dates annoncées par le gouvernement. Elles deviennent officielles avec le décret de convocation des électeurs, attendu au plus tard le ${day(CLOCK.decree, true)}.${OTHER_CLOCK ? ` Elles peuvent encore changer : le 20 décembre 2026, le ministre de l’Intérieur a annoncé une décision prochaine sur un vote avancé d’une semaine, les ${election.twoDays(OTHER_CLOCK.firstRound, OTHER_CLOCK.secondRound, "fr")}.` : ""}`],
+  ["Jusqu’à quand peut-on s’inscrire sur les listes électorales pour la présidentielle 2027 ?", `Jusqu’au vendredi ${day(CLOCK.registration, true)}, le sixième vendredi avant le premier tour, en ligne, en mairie ou par courrier (le courrier doit être arrivé). Exceptions jusqu’au 10e jour avant le scrutin, en mairie ou par courrier : avoir 18 ans après la date limite, déménager pour raison professionnelle, être naturalisé ou retrouver le droit de vote.`],
   ["Comment s’inscrire sur les listes électorales ?", "En ligne sur service-public.gouv.fr avec une pièce d’identité et un justificatif de domicile de moins de 3 mois, en mairie avec les mêmes pièces et le formulaire cerfa n° 12669, ou par courrier à sa mairie. Après un déménagement, il faut se réinscrire dans sa nouvelle commune. À 18 ans, l’inscription est automatique après le recensement citoyen."],
-  ["Comment voter par procuration ?", "On choisit un électeur de confiance, qui vote à sa place dans son bureau de vote. La demande se fait sur Maprocuration puis se valide en personne au commissariat ou à la gendarmerie, ou entièrement en ligne avec France Identité, ou avec le formulaire papier. La date limite est le vendredi avant chaque tour, à minuit : le 16 avril 2027 pour le premier tour et le 30 avril pour le second, aux dates prévues (décret du 9 décembre 2026). Mieux vaut la faire bien avant."],
+  ["Comment voter par procuration ?", `On choisit un électeur de confiance, qui vote à sa place dans son bureau de vote. La demande se fait sur Maprocuration puis se valide en personne au commissariat ou à la gendarmerie, ou entièrement en ligne avec France Identité, ou avec le formulaire papier. La date limite est le vendredi avant chaque tour, à minuit : le ${day(CLOCK.proxy1, true)} pour le premier tour et le ${day(CLOCK.proxy2)} pour le second, aux dates prévues (décret du 9 décembre 2026). Mieux vaut la faire bien avant.`],
   ["Quels sont les horaires des bureaux de vote ?", "Les bureaux de vote ouvrent à 8 h et ferment à 19 h, jusqu’à 20 h au plus tard dans certaines villes selon l’arrêté du préfet. Le bureau de chacun figure sur sa carte électorale et sur le service de vérification de l’inscription."],
   ["Quelle pièce d’identité faut-il pour voter ?", "Elle est obligatoire dans les communes de 1 000 habitants et plus, en original : carte d’identité ou passeport valide ou périmé depuis moins de 5 ans, permis de conduire valide, carte Vitale avec photo, ou une autre carte officielle avec photo. La carte électorale n’est pas obligatoire et ne remplace pas une pièce d’identité."],
-  ["Comment voter à la présidentielle quand on vit à l’étranger ?", "En s’inscrivant sur la liste électorale consulaire, en ligne ou au consulat, puis en votant en personne au bureau ouvert par l’ambassade ou le consulat, ou par procuration. Le vote par internet ne s’applique pas à la présidentielle. Sur le continent américain, on vote le samedi : 17 avril et 1er mai 2027."],
+  ["Comment voter à la présidentielle quand on vit à l’étranger ?", `En s’inscrivant sur la liste électorale consulaire, en ligne ou au consulat, puis en votant en personne au bureau ouvert par l’ambassade ou le consulat, ou par procuration. Le vote par internet ne s’applique pas à la présidentielle. Sur le continent américain, on vote le samedi : ${election.twoDays(CLOCK.eve1, CLOCK.eve2, "fr", true)}.`],
 ];
-const sectionLinks = linkList(SECTIONS.slice(0, 30).map(([p, t]) => [t, p]));
+const sectionLinks = linkList(SECTIONS.slice(0, 30).filter(([p]) => !isOff(p)).map(([p, t]) => [t, p]));
 
 // ---------------------------------------------------------------- home
+// the two parts of the first screen that every state shows
+const QUIZ_CARD = `<a class="hp-quiz" href="/quiz"><span><b>De qui êtes-vous proche ?</b><small>Leurs votes et leurs programmes face à vos réponses, 3 min</small></span><span class="hp-go">Faire le quiz</span></a>`;
+const MAP_FRAME = `<div class="hp-map"><p class="hp-hint">Un point par commune. Choisissez la vôtre : son dessin, son rang, sa sécurité, ses collèges.</p><div class="hp-stage"><div class="dmap"></div><div class="hp-find"><p class="hp-key"><span aria-hidden="true"></span>Législatives 2024, de la gauche à la droite</p><form class="town-search" role="search"><input type="search" placeholder="Votre commune" aria-label="Votre commune" disabled/><button type="submit" class="town-go" disabled>Voir chez moi</button></form></div></div></div>`;
+/** The homepage's first screen when the polls are off (src/views/hero-day.ts heroHead). */
+function quietHero() {
+  const round = STATE.round === 1 ? CLOCK.firstRound : CLOCK.secondRound;
+  return `<section class="hero-x hday is-plain" aria-labelledby="hday-title"><div class="hp"><div class="hp-title"><p class="hday-count"><b style="visibility:hidden">J-00</b><span><time datetime="${round}">${election.dayMonth(round, "fr")}</time></span></p><h1 id="hday-title">${esc(Q.voteTitle(STATE, STATE.round === 1 ? CLOCK.eve1 : CLOCK.eve2).fr)}</h1></div><div class="hp-side"><section class="quiet is-home"><h2>${esc(quiet.title.fr)}</h2>${quietHtml()}<ul class="quiet-links">${[["Comment voter", "/2027/voter"], ["Les programmes, sujet par sujet", "/programmes"], ["Le calendrier", "/2027/calendrier"]].map(([t, h]) => `<li><a href="${h}">${esc(t)}<span aria-hidden="true">→</span></a></li>`).join("")}</ul></section>${QUIZ_CARD}<p class="hp-trust"><a href="/sources">Sources publiques et méthode</a></p></div>${MAP_FRAME}</div><div class="hp-line" aria-hidden="true"></div></section>`;
+}
 page({
   path: "/",
   title: "Third Estate — Élections et vie publique en France",
   h1: "La politique française, chiffres à l’appui",
-  desc: "Sondages, prévisions, programmes, votes des élus et données de votre commune, de la présidentielle 2027 à chaque élection depuis 1848. Chaque chiffre sourcé, chaque méthode expliquée.",
+  desc: (OPEN ? "Sondages, prévisions, programmes" : "Programmes") + ", votes des élus et données de votre commune, de la présidentielle 2027 à chaque élection depuis 1848. Chaque chiffre sourcé, chaque méthode expliquée.",
   // the hero as the app draws it (src/views/hero-day.ts heroHead, the board frame from views/hero-board.ts boardHtml):
   // painted with the first CSS at its final size, so nothing moves when the app takes over; the countdown is filled by
   // the app (a build-time figure would be stale by the next morning), its room kept
-  hero: `<section class="hero-x hday is-plain" aria-labelledby="hday-title"><div class="hp"><div class="hp-title"><p class="hday-count"><b style="visibility:hidden">J-000</b><span>avant le premier tour, le <time datetime="2027-04-18">18 avril</time></span></p><h1 id="hday-title">La course 2027, aujourd’hui</h1></div><div class="hp-side"><section class="sb" aria-labelledby="sb-k"><div class="sb-head"><h2 class="sb-k" id="sb-k">Qui va gagner ?</h2><div class="sb-tabs" role="tablist" aria-label="Source"><button type="button" role="tab" aria-selected="true">Marchés</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Sondages</button></div></div><p class="sb-cap">Chances de victoire selon les marchés de paris Kalshi et Polymarket</p><ol class="sb-list">${`<li class="sb-wait"><i></i></li>`.repeat(5)}</ol><p class="sb-foot"><span></span><a href="/2027">Tous les candidats</a></p></section><a class="hp-quiz" href="/quiz"><span><b>De qui êtes-vous proche ?</b><small>Leurs votes et leurs programmes face à vos réponses, 3 min</small></span><span class="hp-go">Faire le quiz</span></a><p class="hp-trust"><a href="/sources">Sources publiques et méthode</a></p></div><div class="hp-map"><p class="hp-hint">Un point par commune. Choisissez la vôtre : son dessin, son rang, sa sécurité, ses collèges.</p><div class="hp-stage"><div class="dmap"></div><div class="hp-find"><p class="hp-key"><span aria-hidden="true"></span>Législatives 2024, de la gauche à la droite</p><form class="town-search" role="search"><input type="search" placeholder="Votre commune" aria-label="Votre commune" disabled/><button type="submit" class="town-go" disabled>Voir chez moi</button></form></div></div></div></div><div class="hp-line" aria-hidden="true"></div></section>`,
+  hero: !OPEN ? quietHero() : `<section class="hero-x hday is-plain" aria-labelledby="hday-title"><div class="hp"><div class="hp-title"><p class="hday-count"><b style="visibility:hidden">J-000</b><span>avant le premier tour, le <time datetime="${CLOCK.firstRound}">${election.dayMonth(CLOCK.firstRound, "fr")}</time></span></p><h1 id="hday-title">La course 2027, aujourd’hui</h1></div><div class="hp-side"><section class="sb" aria-labelledby="sb-k"><div class="sb-head"><h2 class="sb-k" id="sb-k">Qui va gagner ?</h2><div class="sb-tabs" role="tablist" aria-label="Source"><button type="button" role="tab" aria-selected="true">Marchés</button><button type="button" role="tab" aria-selected="false" tabindex="-1">Sondages</button></div></div><p class="sb-cap">Chances de victoire selon les marchés de paris Kalshi et Polymarket</p><ol class="sb-list">${`<li class="sb-wait"><i></i></li>`.repeat(5)}</ol><p class="sb-foot"><span></span><a href="/2027">Tous les candidats</a></p></section>${QUIZ_CARD}<p class="hp-trust"><a href="/sources">Sources publiques et méthode</a></p></div>${MAP_FRAME}</div><div class="hp-line" aria-hidden="true"></div></section>`,
   sections: [
     ...(POLL ? [["Les sondages de la présidentielle 2027", pollSummaryHtml()]] : []),
     ...(articleIndex.length ? [["Derniers articles", articleLinks(articleIndex.slice(0, 10))]] : []),
@@ -236,7 +288,7 @@ page({
     ["Rubriques", sectionLinks],
   ],
   ld: [
-    { "@type": "WebSite", name: "Third Estate", url: ORIGIN + "/", inLanguage: "fr", description: "Élections et vie publique en France : sondages, prévisions, résultats, élus, communes." },
+    { "@type": "WebSite", name: "Third Estate", url: ORIGIN + "/", inLanguage: "fr", description: `Élections et vie publique en France : ${OPEN ? "sondages, prévisions, " : ""}résultats, élus, communes.` },
     { "@type": "Organization", name: "Third Estate", url: ORIGIN + "/", logo: ORIGIN + "/favicon.svg", email: "contact@thirdestate.fr", publishingPrinciples: ORIGIN + "/sources", sameAs: ["https://github.com/nicbay/ThirdEstate"], contactPoint: { "@type": "ContactPoint", email: "contact@thirdestate.fr", contactType: "customer support", availableLanguage: ["fr", "en"] } },
     ...pollDatasetLd(),
   ],
@@ -255,7 +307,8 @@ const VERDICT_FR = { vrai: "Vrai", "plutot-vrai": "Plutôt vrai", trompeur: "Tro
 const VERDICT_SCORE = { vrai: 4, "plutot-vrai": 3, trompeur: 2, faux: 1 };
 const PROG_FR = { conforme: "Conforme à son programme", contredit: "Contredit son programme", nouveau: "Absent de son programme" };
 const checkIndex = tryJson("verifications/index.json")?.checks ?? [];
-const checks = checkIndex.map((s) => tryJson(`verifications/${s.id}.json`)).filter((c) => c?.claims?.length);
+const checks = checkIndex.map((s) => tryJson(`verifications/${s.id}.json`)).filter(Boolean)
+  .map((c) => ({ ...c, claims: (c.claims ?? []).filter((k) => !hush(k.quote, k.explain, k.programme?.note, k.sources?.map((s) => s.title))) })).filter((c) => c.claims.length);
 const checkCands = [...new Set(checks.map((c) => c.candidate))].filter((s) => candidates.some((c) => c.slug === s));
 const tallyText = (claims) => Object.keys(VERDICT_FR).map((v) => [v, claims.filter((c) => c.verdict === v).length]).filter(([, n]) => n).map(([v, n]) => `${VERDICT_FR[v].toLowerCase()} : ${n}`).join(", ");
 const showOf = (c) => `${c.appearance?.show ?? ""}${c.appearance?.outlet ? ` (${c.appearance.outlet})` : ""}`;
@@ -364,13 +417,15 @@ const SECTION_TEXT = {
   "/verifications": verificationsText,
   "/debats": () => [["Débats et grandes émissions", linkList(debates.map((b) => [`${debateName(b)}, ${frDate(b.date)}`, `/debats/${b.id}`, `${b.n} phrases vérifiées : ${b.checks.map((c) => candNameOf(c.candidate)).join(", ")}`]))], ["La méthode", checksIntro()]],
   "/programmes": () => (themeList().length ? [["Comparer par thème", linkList(themeList().map((t) => [t.fr, `/programmes/theme/${t.id}`]))]] : []),
-  "/simulateur": () => (POLL ? [["Les intentions de vote du premier tour", pollSummaryHtml()]] : []),
+  "/simulateur": () => (!OPEN ? [[quiet.title.fr, quietHtml()]] : POLL ? [["Les intentions de vote du premier tour", pollSummaryHtml()]] : []),
   "/2027/calendrier": () => {
-    const c = tryJson("2027/calendar.json");
-    if (!c?.items?.length) return [];
-    return [["Les dates clés", `${c.decree?.fr ? `<p>${esc(c.decree.fr)}</p>` : ""}<ul>${c.items.map((i) => `<li><time datetime="${esc(i.date)}">${frDate(i.date)}</time> : ${esc(i.fr)}${i.status && i.status !== "confirmed" ? " (prévu)" : ""}${i.source?.url ? ` (<a href="${esc(i.source.url)}">${esc(i.source.publisher ?? "source")}</a>)` : ""}</li>`).join("")}</ul>`]];
+    const raw = tryJson("2027/calendar.json");
+    if (!raw?.items?.length) return [];
+    const c = election.fillCalendar(raw); // its dates come from the clock
+    return [["Les dates clés", `${c.decree?.fr && !DECREE ? `<p>${esc([c.decree.fr, OTHER_CLOCK && c.decree.change?.fr].filter(Boolean).join(" "))}</p>` : ""}<ul>${c.items.map((i) => `<li><time datetime="${esc(i.date)}">${frDate(i.date)}</time> : ${esc(i.fr)}${i.status && i.status !== "confirmed" ? " (prévu)" : ""}${i.source?.url ? ` (<a href="${esc(i.source.url)}">${esc(i.source.publisher ?? "source")}</a>)` : ""}</li>`).join("")}</ul>`]];
   },
   "/sondages/instituts": () => {
+    if (SILENT) return [[quiet.title.fr, quietHtml()]];
     const f = tryJson("polls/pollsters.json");
     const list = (f?.pollsters ?? []).filter((p) => p.grade).sort((a, b) => (a.score ?? 0) - (b.score ?? 0));
     if (!list.length) return [];
@@ -404,6 +459,7 @@ for (const [p, t, d, pr] of SECTIONS) {
   if (p === "/classements") sections = [["Les classements", linkList(RANKINGS().map(([slug, t]) => [t, `/classements/${slug}`]))], ...sections];
   let ld = [];
   if ((p === "/sondages" || p === "/2027") && POLL) { sections = [["La moyenne des sondages du premier tour", pollSummaryHtml()], ...sections]; ld = pollDatasetLd(); }
+  if ((p === "/sondages" || p === "/2027") && !OPEN) sections = [[quiet.title.fr, quietHtml()], ...sections];
   const extra = SECTION_TEXT[p]?.();
   if (extra?.length) sections = [...extra, ...sections];
   if (p === "/verifications") ld = [{ "@type": "CollectionPage", name: t, url: `${ORIGIN}${p}` }];
@@ -564,8 +620,8 @@ for (const c of candidates) {
   const full = tryJson(`candidates/${c.slug}.json`);
   const prog = programmes.find((p) => p.slug === c.slug);
   page({
-    path: `/candidat/${c.slug}`, title: `${c.name} 2027 : sondages, programme, parcours`, h1: c.name,
-    desc: `${c.name} (${c.party?.fr ?? ""}) : ${c.role?.fr ?? "candidat à la présidentielle 2027"}. Sondages, programme, parcours, patrimoine déclaré, mandats.`,
+    path: `/candidat/${c.slug}`, title: `${c.name} 2027 : ${OPEN ? "sondages, " : ""}programme, parcours`, h1: c.name,
+    desc: `${c.name} (${c.party?.fr ?? ""}) : ${c.role?.fr ?? "candidat à la présidentielle 2027"}. ${OPEN ? "Sondages, programme" : "Programme"}, parcours, patrimoine déclaré, mandats.`,
     trail: [["Accueil", "/"], ["Présidentielle 2027", "/2027"]],
     sections: [
       ["En bref", factList([
@@ -576,7 +632,7 @@ for (const c of candidates) {
       ...(full?.mandates?.length ? [["Mandats", `<ul>${full.mandates.slice(0, 12).map((x) => `<li>${esc(x.label?.fr ?? x.office ?? "")}${x.from ? ` (${x.from.slice(0, 4)}–${x.to ? x.to.slice(0, 4) : "en cours"})` : ""}</li>`).join("")}</ul>`]] : []),
       ...(full?.candidacies?.length ? [["Candidatures passées", `<ul>${full.candidacies.slice(0, 12).map((x) => `<li>${esc(`${x.date?.slice(0, 4) ?? ""} · ${x.office?.fr ?? x.type ?? ""}${x.place ? `, ${x.place}` : ""}${x.pct != null ? ` : ${String(x.pct).replace(".", ",")} %` : ""}${x.elected ? " (élu·e)" : ""}`)}</li>`).join("")}</ul>`]] : []),
       ...((arts) => (arts.length ? [[`Les articles sur ${c.name}`, articleLinks(arts)]] : []))(articleIndex.filter((x) => x.candidates?.includes(c.slug)).slice(0, 10)),
-      ["À lire", linkList([...(prog ? [[`Le programme ${de(c.name)}`, `/programmes/${c.slug}`]] : []), ["Les sondages de la présidentielle", "/sondages"], ["Le quiz : quel candidat vous ressemble ?", "/quiz"], ...candidates.filter((o) => o.slug !== c.slug).map((o) => [o.name, `/candidat/${o.slug}`, o.party?.fr])])],
+      ["À lire", linkList([...(prog ? [[`Le programme ${de(c.name)}`, `/programmes/${c.slug}`]] : []), ...(OPEN ? [["Les sondages de la présidentielle", "/sondages"]] : []), ["Le quiz : quel candidat vous ressemble ?", "/quiz"], ...candidates.filter((o) => o.slug !== c.slug).map((o) => [o.name, `/candidat/${o.slug}`, o.party?.fr])])],
     ],
     ...(/^https:\/\/(commons|upload)\.wikimedia\.org\//.test(c.photo ?? "") ? { image: c.photo } : {}),
     ld: [{ "@type": "Person", name: c.name, ...(c.photo ? { image: c.photo } : {}), ...(c.party?.fr ? { affiliation: { "@type": "Organization", name: c.party.fr } } : {}), ...(full?.born?.date ? { birthDate: full.born.date } : {}), ...(full?.wikidata ? { sameAs: [`https://www.wikidata.org/wiki/${full.wikidata}`] } : {}), url: ORIGIN + `/candidat/${c.slug}` }],
@@ -639,9 +695,20 @@ const RSS_LINK = `<link rel="alternate" type="application/rss+xml" title="Third 
 mkdirSync(join(DIST, "articles", "img"), { recursive: true });
 const candName = new Map(candidates.map((c) => [c.slug, c.name]));
 const words = (blocks) => blocks.map((b) => b.p ?? b.h2 ?? b.quote ?? (b.list ?? []).join(" ")).join(" ").split(/\s+/).filter(Boolean).length;
-for (const s of articleIndex) {
+for (const s of allArticles) {
   const a = tryJson(`articles/${s.slug}.json`);
   if (!a?.body?.fr) continue;
+  if (aboutPolls(s)) { // its address keeps answering, without its text
+    page({ path: `/articles/${a.slug}`, title: "Un article sur les sondages, masqué pour l’instant", desc: quiet.text.fr, trail: [["Accueil", "/"], ["Articles", "/articles"]], sections: [[quiet.title.fr, quietHtml()], ["Les autres articles", articleLinks(articleIndex.slice(0, 5))]], group: "articles", priority: 0.7 });
+    continue;
+  }
+  let cut = 0;
+  if (SILENT) {
+    ({ blocks: a.body.fr, cut } = withoutPolls(a.body.fr));
+    if (a.keyPoints) a.keyPoints.fr = a.keyPoints.fr.filter((x) => !talksPolls(x));
+    a.sources = a.sources.filter((x) => !talksPolls(x.title));
+    a.related = a.related?.filter((r) => !talksPolls(r.fr));
+  }
   const html = a.body.fr.map((b) => b.h2 ? `<h2>${inlineMd(b.h2)}</h2>` : b.p ? `<p>${inlineMd(b.p)}</p>` : b.list ? `<ul>${b.list.map((x) => `<li>${inlineMd(x)}</li>`).join("")}</ul>` : b.quote ? `<blockquote><p>${inlineMd(b.quote)}</p><footer>${inlineMd(b.who ?? "")}</footer></blockquote>` : "").join("");
   // the share image: the pixel picture as a 1280×720 PNG (link previews, Google Discover, the article's structured data)
   const img = a.image ? `${ORIGIN}/articles/img/${a.slug}.png` : null;
@@ -650,6 +717,7 @@ for (const s of articleIndex) {
   const lead = `<p class="eyebrow"><time datetime="${esc(a.date)}">${esc(articleDate(a.date))}</time> · Rédaction Third Estate</p>`
     + (a.image ? `<figure>${pixelSvg(a.image, a.image.alt?.fr ?? "")}</figure>` : "")
     + (points.length ? `<aside><h2>L’essentiel</h2><ul>${points.map((x) => `<li>${inlineMd(x)}</li>`).join("")}</ul></aside>` : "")
+    + (cut ? `<p class="quiet-cut">${cut > 1 ? `${cut} passages citant des sondages sont masqués` : "Un passage citant des sondages est masqué"} jusqu’à dimanche 20 h, comme la loi le demande la veille et le jour du vote.</p>` : "")
     + `<div class="ar-body">${html}</div>`;
   const score = (x) => (x.candidates ?? []).filter((c) => a.candidates?.includes(c)).length * 2 + (x.tags ?? []).filter((t) => a.tags?.includes(t)).length;
   const more = articleIndex.filter((x) => x.slug !== a.slug).map((x) => [x, score(x)]).sort((p, q) => q[1] - p[1] || q[0].date.localeCompare(p[0].date)).slice(0, 5).map((p) => p[0]);
@@ -844,13 +912,13 @@ if (recent.length) {
 writeFileSync(join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${files.map((f) => `<sitemap><loc>${ORIGIN}/${f.name}</loc>${f.lastmod ? `<lastmod>${f.lastmod}</lastmod>` : ""}</sitemap>`).join("\n")}\n</sitemapindex>\n`);
 writeFileSync(join(DIST, "llms.txt"), `# Third Estate
 
-> Données électorales et civiques françaises, de la commune à l’Élysée : sondages et prévision de la présidentielle 2027, programmes des candidats, résultats de chaque élection depuis 1848, les 577 députés, 348 sénateurs et eurodéputés français avec leurs votes, et une page par département. Dans l’application, chacune des 34 920 communes a aussi sa fiche (maire, municipales 2026, sécurité, prix de l’immobilier, services), mais ces fiches ne sont pas publiées comme pages statiques et restent hors de l’index (robots.txt). Sources publiques, citées sur chaque page. Pages publiées en français ; l’anglais est une langue d’affichage de l’application, sans adresses propres.
+> Données électorales et civiques françaises, de la commune à l’Élysée : ${OPEN ? "sondages et prévision de la présidentielle 2027, " : ""}programmes des candidats, résultats de chaque élection depuis 1848, les 577 députés, 348 sénateurs et eurodéputés français avec leurs votes, et une page par département. Dans l’application, chacune des 34 920 communes a aussi sa fiche (maire, municipales 2026, sécurité, prix de l’immobilier, services), mais ces fiches ne sont pas publiées comme pages statiques et restent hors de l’index (robots.txt). Sources publiques, citées sur chaque page. Pages publiées en français ; l’anglais est une langue d’affichage de l’application, sans adresses propres.
 
 Citer : « Source : Third Estate (thirdestate.fr) » avec un lien vers la page.
 ${POLL ? `\n## En ce moment\n${pollSentence()} Le détail : ${ORIGIN}/sondages\n` : ""}
 ## Présidentielle 2027
 - [Articles](${ORIGIN}/articles): l’actualité de la campagne présidentielle 2027, en synthèses sourcées
-${SECTIONS.filter(([p]) => /^\/(2027|sondages|programmes|quiz|simulateur)/.test(p)).map(([p, t, d]) => `- [${t}](${ORIGIN}${p}): ${d}`).join("\n")}
+${LISTED.filter(([p]) => /^\/(2027|sondages|programmes|quiz|simulateur)/.test(p)).map(([p, t, d]) => `- [${t}](${ORIGIN}${p}): ${d}`).join("\n")}
 ${candidates.map((c) => `- [${c.name}](${ORIGIN}/candidat/${c.slug}): ${c.party?.fr ?? ""}`).join("\n")}
 
 ${articleIndex.length ? `## Derniers articles\n${articleIndex.slice(0, 10).map((x) => `- [${x.title.fr}](${ORIGIN}/articles/${x.slug}): ${x.dek.fr}`).join("\n")}\n- [Flux RSS des articles](${ORIGIN}/articles/feed.xml)\n\n` : ""}## Élus
@@ -876,4 +944,8 @@ writeFileSync(join(DIST, "robots.txt"), [
   `Sitemap: ${ORIGIN}/sitemap.xml\n`,
 ].join("\n"));
 
+// The data files with polls, odds and comments on them are served from dist too: a quiet build leaves them out. (On the
+// live site the app reads them from GitHub, where the workflows stop writing them: scripts/election-guard.mjs.)
+if (SILENT) for (const f of ["polls/2027.json", "polls/pollsters.json", "markets.json", "forecast", "daily/latest.json", "daily/history.json", "daily/editions", "daily/headlines"]) rmSync(join(DIST, "data", f), { recursive: true, force: true });
+console.log(`prerender: election ${STATE.phase}, round ${STATE.round} · ${marked.length} pages quote polls${SILENT ? `: ${marked.join(", ") || "none"}` : ""}`);
 console.log(`prerender: ${urls.length} pages (${towns} towns), ${files.length} sitemaps`);

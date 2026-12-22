@@ -33,16 +33,26 @@ jobs:
 
       - run: npm ci --ignore-scripts
 
+      # The eve and day of each round, nothing about polls or markets is published (law of 19 July 1977, art. 11), and
+      # this repository is public: those steps are skipped. The forecast stops for good with the first round.
+      # The dates are in src/lib/election-clock.ts. If this step fails, the job stops: nothing goes out by mistake.
+      - name: Election calendar
+        id: election
+        run: node scripts/election-guard.mjs >> "$GITHUB_OUTPUT"
+
       - name: Polls
+        if: steps.election.outputs.silent == 'false'
         run: npm run sync:polls
 
       - name: Markets
+        if: steps.election.outputs.silent == 'false'
         run: npm run sync:markets
         continue-on-error: true # keep the last good file if every market source is down
 
       # Today's forecast (polls + markets) into the daily record; also backfills past days with
       # Polymarket price history, which this US runner can reach and a French machine can't.
       - name: Forecast history
+        if: steps.election.outputs.campaign == 'true'
         run: npm run sync:forecast
         continue-on-error: true
 
@@ -69,4 +79,5 @@ jobs:
       # day or two late, and failing the hourly sync kept it red for days, mostly on opinion polls). Add the poll by
       # hand if it lingers; false alarms: add the story id to public/data/polls/coverage-ignore.json.
       - name: Check no reported poll is missing
+        if: steps.election.outputs.silent == 'false'
         run: node scripts/check-polls-coverage.mjs

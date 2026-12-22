@@ -11,6 +11,7 @@ import { searchPlaces } from "../views/explore";
 import { loadSenateurs, type Senateur } from "../views/senat";
 import { openWordByText } from "../views/speeches";
 import { pixelIcon } from "./pixel-icons";
+import { isSilent, raceOpen } from "./election-state";
 
 type Kind = "page" | "town" | "mp" | "senator" | "word";
 interface Hit { kind: Kind; label: string; context: string; href?: string; word?: string; color?: string; score: number }
@@ -93,12 +94,16 @@ function remember(h: Hit) {
   } catch { /* private mode */ }
 }
 
+/** Pages that are off for now (lib/election-state.ts) are not offered; the polls page stays, it says why. */
+const offNow = (href?: string) => !raceOpen() && (/^#\/(simulateur|fil$)/.test(href ?? "") || (isSilent() && href === "#/sondages/instituts"));
+
 // ---------- matching ----------
 async function localHits(raw: string): Promise<Hit[]> {
   const q = norm(raw);
   if (!q) return [];
   const hits: Hit[] = [];
   for (const p of PAGES) {
+    if (offNow(p.href)) continue;
     const s = Math.max(score(q, norm(p.fr)), score(q, norm(p.en)), score(q, norm(p.k ?? "")) * 0.8);
     if (s) hits.push({ kind: "page", label: L(p.fr, p.en), context: p.href.replace(/^#/, ""), href: p.href, score: s });
   }
@@ -211,7 +216,7 @@ function draw(hits: Hit[], note = "", pending = false) {
   dlg!.querySelector("#cmdk-status")!.textContent = pending ? "" : L(`${items.length} résultats`, `${items.length} results`);
 }
 function drawEmpty() {
-  const recent = getRecent();
+  const recent = getRecent().filter((h) => !offNow(h.href));
   if (recent.length) return draw(recent.map((h, n) => ({ ...h, score: 10 - n })), L("Recherches récentes", "Recent searches"));
   draw(["#/2027", "#/assemblee", "#/explorer", "#/quiz"].map((href, n) => { const p = PAGES.find((x) => x.href === href)!; return { kind: "page" as Kind, label: L(p.fr, p.en), context: href.slice(1), href, score: 5 - n }; }), L("Par exemple : « Panot », « 75011 », « palliatifs », « simulateur »", "For example: “Panot”, “75011”, “palliative”, “simulator”"));
 }

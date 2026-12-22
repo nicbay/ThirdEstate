@@ -1,6 +1,8 @@
 // Data access. Election results are queried live from the data.gouv.fr tabular API;
 // Assemblée nationale data is read from files produced by `npm run sync:an`.
 
+import { SilenceError, refusedNow } from "./lib/election-state";
+
 const TABULAR = "https://tabular-api.data.gouv.fr/api/resources";
 
 export interface Election {
@@ -182,7 +184,11 @@ export const loadCircoGeo = (dep: string) => fetchJson<GeoJSON.FeatureCollection
 
 // ---------- polls, markets, legislative results ----------
 import type { PollFile } from "./lib/polls";
-export const loadPolls = (key: "2027" | "2022" | "legislatives-2024") => (pollCache[key] ??= fetchJson<PollFile>(`/data/polls/${key}.json`));
+/** The 2027 polls are kept after the first load: during a silence they are refused before the cache is asked. */
+export const loadPolls = (key: "2027" | "2022" | "legislatives-2024"): Promise<PollFile> => {
+  const url = `/data/polls/${key}.json`;
+  return refusedNow(url) ? Promise.reject(new SilenceError(url)) : (pollCache[key] ??= fetchJson<PollFile>(url));
+};
 const pollCache: Record<string, Promise<PollFile>> = {};
 
 export interface Market {
@@ -193,7 +199,8 @@ export interface Market {
   volume: number;
   outcomes: { name: string; prob: number }[];
 }
-export const loadMarkets = memo(() => fetchJson<{ fetchedAt: string; markets: Market[]; errors: { platform: string; error: string }[] }>("/data/markets.json"));
+const readMarkets = memo(() => fetchJson<{ fetchedAt: string; markets: Market[]; errors: { platform: string; error: string }[] }>("/data/markets.json"));
+export const loadMarkets = () => (refusedNow("/data/markets.json") ? Promise.reject(new SilenceError("/data/markets.json")) : readMarkets());
 
 export interface Leg24 {
   source: string;
@@ -247,6 +254,7 @@ const LIVE_WAIT = 8000;
 // its index): one request each per minute, shared. The files are read, never changed, by their readers.
 const liveInFlight = new Map<string, { at: number; p: Promise<unknown> }>();
 export function fetchJson<T>(url: string): Promise<T> {
+  if (refusedNow(url)) return Promise.reject(new SilenceError(url)); // the eve and day of a round (lib/election-state.ts)
   if (!LIVE.test(url)) return fetchJsonOnce<T>(url);
   const hit = liveInFlight.get(url);
   if (hit && Date.now() - hit.at < 60000) return hit.p as Promise<T>;

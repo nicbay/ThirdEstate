@@ -12,6 +12,7 @@
 // Output: public/data/daily/editions/<date>.json and editions/index.json [{ date, head }]
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { marketMove } from "./lib/noise.mjs";
+import { state } from "./lib/election.mjs";
 
 /** First edition written with the noise rule; the earlier ones keep the bar they were published with. */
 const NOISE_FROM = "2026-12-23";
@@ -31,9 +32,10 @@ const polls = (await read("polls/2027.json")).firstRound;
 const days = [...hist.days].sort((a, b) => a.date.localeCompare(b.date));
 // The daily brief runs once a day, sometimes hours late: when today has no snapshot yet, today's edition is built
 // from the hourly market prices (public/data/markets.json), with the polling figures of the last snapshot, so the
-// homepage always shows today. The real snapshot replaces it at the next daily run.
+// homepage always shows today. The real snapshot replaces it at the next daily run. Only while the campaign lasts: no
+// new edition on the eve and day of a round (no poll may be commented), nor once the first round is voted.
 const todayIso = iso(Date.now());
-if (days.length && days.at(-1).date < todayIso) {
+if (days.length && days.at(-1).date < todayIso && state.phase === "campaign") {
   const m = await read("markets.json").catch(() => null);
   const probs = (mk) => {
     if (!mk) return null;

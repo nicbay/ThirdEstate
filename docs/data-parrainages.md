@@ -84,13 +84,15 @@ case-insensitive match on `name` / `pollName`); people not in the index are show
 
 | Field | Value | Basis |
 |---|---|---|
-| `firstRound`, `secondRound` | 2027-04-18, 2027-05-02 | set by the Conseil des ministres on 1 July 2026 (`roundsDecided`) |
+| `firstRound`, `secondRound` | from `src/lib/election-clock.ts` | first set by the Conseil des ministres on 1 July 2026 (`roundsDecided`) |
 | `opens` | `null` | the day after the decree convening the voters is published; not published yet |
 | `opensExpected` | late January – early February 2027 (text) | 2022: decree of 26 January, collection from 27 January |
-| `deadline` | 2027-03-12, 18:00 | sixth Friday before the first round (loi de 1962, art. 3) |
-| `listBy` | 2027-03-26 | the list of candidates is published at the latest on the fourth Friday before the first round |
+| `deadline` | from the clock, 18:00 | sixth Friday before the first round (loi de 1962, art. 3) |
+| `listBy` | from the clock | the list of candidates is published at the latest on the fourth Friday before the first round |
 
-Fill in `opens` in `WINDOW_2027` once the decree is out. 2022 (`parrainages-2022.json`): `opened` 2022-01-27,
+The page reads the election's dates from the clock too (`src/lib/election-clock.ts`, see `docs/election-clock.md`), so a file
+written before a change of dates shows the right ones. Once the decree is out, write its day in `DECREE` there: `opens`
+follows from it. 2022 (`parrainages-2022.json`): `opened` 2022-01-27,
 `deadline` 2022-03-04 18:00, `list` 2022-03-07, `firstRound` 2022-04-10.
 
 ## Sources and licence

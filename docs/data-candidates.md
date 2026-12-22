@@ -36,6 +36,8 @@ Every block says so in one line when there is nothing to show; none of them need
 3. Colour: nothing to do if the polls give the candidate a known party code (`parties` in
    `public/data/polls/2027.json`, colours in `PARTY` in `src/lib/candidates.ts`). Otherwise add
    `"display": { "party": "XYZ" }` (an existing code), or `"display": { "color": "#rrggbb", "bloc": 0–4 | null }`.
+   `check-candidates` copies the code the polls give into the index (`pollParty`), so the colours hold when the polls
+   file is not read (the election silence, `docs/election-clock.md`).
    Without either, the candidate shows in neutral grey with no political family.
 4. If the surname alone is ambiguous in headlines (a common first name, a family name shared with
    another politician), set `newsMatch`, e.g. `["Édouard Philippe"]`.
