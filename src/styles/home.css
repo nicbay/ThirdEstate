@@ -275,6 +275,15 @@
 /* on the homepage the hero has the quiz: on a narrow header its button stays out */
 @media (max-width: 1099px) { body:has(.page.home) .quiz-cta { display: none; } }
 
+/* two columns in a small window: the safety table, the widest of the three, takes the width it needs */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .tw-stats { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1rem; }
+  .tw-rows { font-size: 0.8125rem; }
+  .tw-rows tbody th { padding-right: 0.35rem; }
+  .tw-rows :is(thead th, td.tw-ref) { padding-left: 0.35rem; }
+  .tw-rows td { white-space: normal; } /* "74 to 162" beside "117 middle schools" */
+}
+
 /* ===================== tablets and phones ===================== */
 /* one column: the title, the board, the quiz, then the map, its search, and the town's card under it */
 @media (max-width: 899px) {
@@ -323,5 +332,10 @@
   .hday-arts { grid-template-columns: minmax(0, 1fr); }
   .hp-dates { gap: 0.6rem 0.9rem; }
   .hp-paper { gap: 1.25rem; }
+}
+@media (max-width: 359px) {
+  .hp-reps { padding-inline: 1rem; }
+  .hp-reps .is-one li a { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 0.6rem; }
+  .hp-reps .is-one li img { width: 56px; height: 56px; }
 }
 @media (prefers-reduced-motion: reduce) { .sb-chev { transition: none; } .tw-strip.is-new.is-in canvas { animation: none; } }
