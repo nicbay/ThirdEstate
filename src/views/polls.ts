@@ -10,7 +10,7 @@ import { shiftDays } from "./home";
 import { liveForecast, mountDaily } from "./daily";
 import { mountForecastChart } from "./forecast-chart";
 
-const ui = { range: 180, hidden: new Set<string>(), pollster: "" };
+const ui = { range: 180, hidden: new Set<string>(), pollster: "", all: false };
 
 /** Ink or white, whichever reads at 4.5:1 or better on a party colour (light ones like the centre's yellow need ink). */
 const textOn = (hex: string) => {
@@ -35,7 +35,7 @@ export async function renderPolls(app: HTMLElement) {
   app.innerHTML = `
     <section class="page">
       <div class="page-head">
-        <div><p class="eyebrow">${L("Présidentielle 2027", "2027 presidential election")}</p><h1>${current[0] ? (getLang() === "fr" ? `${esc(current[0].name)} à ${pct(current[0].avg)} en moyenne${current[1] ? `, ${esc(meta(current[1].name).surname)} à ${pct(current[1].avg)}` : ""}` : `${esc(current[0].name)} averages ${pct(current[0].avg)}${current[1] ? `, ${esc(meta(current[1].name).surname)} ${pct(current[1].avg)}` : ""}`) : L("Tous les sondages, et ce que parient les marchés", "Every poll, and what the betting markets say")}</h1>
+        <div><h1><span class="eyebrow">${L("Sondages présidentielle 2027", "2027 presidential polls")}<span class="sr-only"> : </span></span>${current[0] ? (getLang() === "fr" ? `${esc(current[0].name)} à ${pct(current[0].avg)} en moyenne${current[1] ? `, ${esc(meta(current[1].name).surname)} à ${pct(current[1].avg)}` : ""}` : `${esc(current[0].name)} averages ${pct(current[0].avg)}${current[1] ? `, ${esc(meta(current[1].name).surname)} ${pct(current[1].avg)}` : ""}`) : L("Tous les sondages, et ce que parient les marchés", "Every poll, and what the betting markets say")}</h1>
           <p class="dek">${L("L’évolution des intentions de vote depuis 2025, chaque duel de second tour testé, la liste complète des sondages et les cotes de Kalshi et Polymarket.", "Voting intention since 2025, every runoff match-up tested, the full list of polls, and the odds on Kalshi and Polymarket.")}</p></div>
         <nav class="subnav">
           <a href="#/sondages#point">${L("Le point du jour", "Today’s brief")}</a>
@@ -112,7 +112,8 @@ export async function renderPolls(app: HTMLElement) {
   };
 
   const drawList = () => {
-    const rows = polls.firstRound.filter((p) => !ui.pollster || pollsterName(p.pollster) === ui.pollster).slice(0, 60);
+    const every = polls.firstRound.filter((p) => !ui.pollster || pollsterName(p.pollster) === ui.pollster).slice(0, 60);
+    const rows = every.slice(0, ui.all ? 60 : 10);
     app.querySelector("#list")!.innerHTML = `<ul class="poll-list">${rows
       .map(
         (p) => `<li>
@@ -127,7 +128,13 @@ export async function renderPolls(app: HTMLElement) {
             .join("")}
         </li>`,
       )
-      .join("")}</ul>`;
+      .join("")}</ul>${every.length > rows.length ? `<p><button type="button" class="button" id="polls-more">${L(`Afficher les ${every.length - rows.length} sondages précédents`, `Show the ${every.length - rows.length} earlier polls`)}</button></p>` : ""}`;
+    app.querySelector("#polls-more")?.addEventListener("click", () => {
+      ui.all = true;
+      drawList();
+      const next = app.querySelectorAll<HTMLElement>("#list .poll-list > li")[rows.length]; // the reader goes on from there
+      if (next) { next.tabIndex = -1; next.focus({ preventScroll: true }); }
+    });
   };
 
   app.querySelectorAll<HTMLButtonElement>("[data-range]").forEach((b) =>
@@ -165,7 +172,7 @@ function marketsHtml(data: NonNullable<Awaited<ReturnType<typeof loadMarkets>>>,
             .slice(0, 8)
             .map((o) => `<li><div class="bar-label"><span>${esc(o.name)}</span><b>${pct(o.prob, 0)}</b></div><div class="bar"><div style="width:${o.prob}%;background:${meta(o.name).color}"></div></div></li>`)
             .join("")}</ol>
-          <p class="muted small">${L("Volume", "Volume")} ${fmtNum(m.volume)} · <a href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener">${esc(m.platform)} ↗</a></p>
+          <p class="muted small">${L("Volume", "Volume")} ${fmtNum(m.volume)} · ${esc(m.platform)}</p>
         </div>`,
       )
       .join("")}</div>

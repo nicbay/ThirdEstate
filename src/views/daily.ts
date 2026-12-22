@@ -9,9 +9,10 @@
 // polls are new since the previous brief. Its frozen polling figures (taken from the poll file as it was
 // at the time of the run) are deliberately not shown.
 import { fetchJson, loadMarkets, loadPolls, type Market } from "../data";
-import { L, fmtDate, getLang } from "../i18n";
+import { L, fmtDate, fmtDay, getLang } from "../i18n";
 import { meta, registerParties } from "../lib/candidates";
-import { forecast, type Forecast } from "../lib/forecast";
+import { type Forecast } from "../lib/forecast";
+import { scenarioForecast } from "./forecast-chart";
 import { combineOdds, oddsFor, winShare } from "../lib/markets";
 import { average, pollValue, pollsterName, type Poll, type PollFile } from "../lib/polls";
 import { dec, pct } from "../lib/format";
@@ -45,12 +46,9 @@ export function pollMoves(firstRound: Poll[], asOf = today()): Map<string, Move>
   return out;
 }
 
-let fcCache: { key: string; fc: Forecast } | null = null;
 /** Our forecast as of today, computed once per data refresh (the homepage, this brief and the polls page share it). */
 export function liveForecast(polls: PollFile, markets: { fetchedAt: string; markets: Market[] } | null): Forecast {
-  const key = `${polls.fetchedAt}|${markets?.fetchedAt ?? ""}|${today()}`;
-  if (fcCache?.key !== key) fcCache = { key, fc: forecast(polls.firstRound, polls.secondRound, markets?.markets ?? [], today()) };
-  return fcCache.fc;
+  return scenarioForecast(polls, markets, []);
 }
 
 export const loadBrief = () => fetchJson<Brief>("/data/daily/latest.json").catch(() => null);
@@ -116,7 +114,7 @@ const pill = (d: number | null, span: string) => {
 };
 const SRC = { polls: () => L("Sondages", "Polls"), kalshi: () => "Kalshi", poly: () => "Polymarket" };
 const clock = (iso: string) => new Date(iso).toLocaleTimeString(getLang() === "fr" ? "fr-FR" : "en-GB", { hour: "2-digit", minute: "2-digit" });
-const longDate = (iso: string) => new Date(iso).toLocaleDateString(getLang() === "fr" ? "fr-FR" : "en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const longDate = (iso: string) => fmtDay(iso, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 
 /** A live polling move as the brief's mover format, when it is notable. */
 const pollsMove = (m: Move | undefined) =>

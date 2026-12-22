@@ -149,7 +149,8 @@ export async function mountDotMap(host: HTMLElement, opts: { label: string; onPi
     opts.onHover?.(name);
   };
 
-  const onWheel = (e: WheelEvent) => { e.preventDefault(); const [px, py] = local(e); zoomAt(px, py, Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0018))); };
+  // the wheel zooms; with the whole country in view, scrolling down has nothing left to zoom out of and moves the page
+  const onWheel = (e: WheelEvent) => { if (k <= 1.001 && e.deltaY > 0) return; e.preventDefault(); const [px, py] = local(e); zoomAt(px, py, Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0018))); };
   let drag: { x: number; y: number; tx: number; ty: number; moved: boolean } | null = null;
   const onDown = (e: PointerEvent) => { if (e.button !== 0) return; drag = { x: e.clientX, y: e.clientY, tx, ty, moved: false }; cv.setPointerCapture(e.pointerId); };
   const onMove = (e: PointerEvent) => {

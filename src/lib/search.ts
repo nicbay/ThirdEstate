@@ -29,6 +29,7 @@ const PAGES: { href: string; fr: string; en: string; k?: string }[] = ([
   { href: "#/sondages", fr: "Sondages et marchés prédictifs", en: "Polls and prediction markets", k: "polls polymarket intentions de vote" },
   { href: "#/simulateur", fr: "Simulateur du second tour", en: "Runoff simulator", k: "simulateur simulation reports de voix" },
   { href: "#/fil", fr: "Fil rouge, fil bleu : l’actualité vue de gauche et de droite", en: "Red feed, blue feed: the news from left and right", k: "feed actualité news presse" },
+  { href: "#/debats", fr: "Les débats, vérifiés phrase par phrase", en: "The debates, checked line by line", k: "debat television tf1 lci verification fact-check" },
   { href: "#/quiz", fr: "Le quiz : qui vous ressemble ?", en: "The quiz: who is most like you?", k: "candidat test" },
   { href: "#/programmes", fr: "Programmes 2027 : tous les candidats, mesure par mesure", en: "2027 programs: every candidate, measure by measure", k: "programme propositions mesures promesses comparer" },
   { href: "#/programmes#comparer", fr: "Comparer les programmes par thème", en: "Compare the programs by theme", k: "retraites immigration impôts écologie santé sécurité themes" },
@@ -65,7 +66,8 @@ function score(q: string, text: string) {
 type Person = { label: string; n: string; extra: string; context: string; href: string; color?: string; kind: "mp" | "senator" };
 let peopleP: Promise<Person[]> | null = null;
 const loadPeople = () =>
-  (peopleP ??= Promise.all([loadDeputes().catch((): Depute[] => []), loadSenateurs().catch((): Senateur[] => [])]).then(([ds, ss]) => [
+  // a list that failed to load is left out of this search and asked for again at the next
+  (peopleP ??= Promise.all([loadDeputes().catch((): Depute[] => (peopleP = null, [])), loadSenateurs().catch((): Senateur[] => (peopleP = null, []))]).then(([ds, ss]) => [
     ...ds.map((d) => ({
       kind: "mp" as const, label: `${d.prenom} ${d.nom}`, n: norm(`${d.prenom} ${d.nom}`), extra: norm(`${d.nom} ${d.groupe?.abrev ?? ""} ${d.groupe?.libelle ?? ""} ${d.departement ?? ""} ${d.numDepartement ?? ""}`),
       context: [d.groupe?.abrev, d.departement && `${d.departement}${d.numCirco ? ` · ${L(`${d.numCirco}${d.numCirco === 1 ? "re" : "e"} circ.`, `district ${d.numCirco}`)}` : ""}`].filter(Boolean).join(" · "),
@@ -79,7 +81,7 @@ const loadPeople = () =>
 type WordRow = [string, number];
 let wordsP: Promise<{ rows: WordRow[]; n: string[] }> | null = null;
 const loadWordIndex = () =>
-  (wordsP ??= fetchJson<WordRow[]>("/data/an/interventions/words-index.json").catch((): WordRow[] => []).then((rows) => ({ rows, n: rows.map((r) => norm(r[0])) })));
+  (wordsP ??= fetchJson<WordRow[]>("/data/an/interventions/words-index.json").catch((): WordRow[] => (wordsP = null, [])).then((rows) => ({ rows, n: rows.map((r) => norm(r[0])) })));
 
 // ---------- recent picks ----------
 const RECENT = "te-search-recent";

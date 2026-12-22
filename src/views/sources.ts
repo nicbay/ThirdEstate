@@ -10,7 +10,7 @@ type Any = any;
 interface Row {
   data: string;
   source: string;
-  url: string;
+  url?: string; // none: named without a link
   refresh: string;
   licence: string;
 }
@@ -44,7 +44,7 @@ export async function renderSources(app: HTMLElement) {
       { data: L("Sénatoriales 2026", "2026 Senate elections"), source: mi, url: "https://www.data.gouv.fr/datasets/elections-senatoriales-2026-resultats/", refresh: L("Après le scrutin", "After the election"), licence: LO() },
       { data: L("Promesses de la liste élue (communes de 30 000 habitants et plus)", "The winning list’s promises (towns of 30,000+)"), source: L("Professions de foi officielles (programme-candidats.interieur.gouv.fr), résumées par IA (Claude Haiku)", "Official campaign leaflets (programme-candidats.interieur.gouv.fr), summarised by AI (Claude Haiku)"), url: "https://programme-candidats.interieur.gouv.fr/", refresh: L("Manuelle, document par document", "By hand, one document at a time"), licence: L("Documents publics des candidats", "Candidates’ public documents") },
       { data: L("Sondages", "Polls"), source: L("Wikipédia (tableaux compilés à partir des instituts)", "Wikipedia (tables compiled from pollsters)"), url: polls?.source ?? "https://fr.wikipedia.org", refresh: at(hourly, polls?.fetchedAt), licence: BYSA },
-      { data: L("Marchés prédictifs", "Prediction markets"), source: "Kalshi, Polymarket", url: "https://kalshi.com", refresh: at(hourly, markets?.fetchedAt), licence: L("Conditions des plateformes (API publiques)", "Platform terms (public APIs)") },
+      { data: L("Marchés prédictifs", "Prediction markets"), source: "Kalshi, Polymarket", refresh: at(hourly, markets?.fetchedAt), licence: L("Conditions des plateformes (API publiques)", "Platform terms (public APIs)") },
     ]],
     [L("Parlement", "Parliament"), [
       { data: L("Députés, groupes, scrutins, loyauté", "MPs, groups, votes, loyalty"), source: L("Assemblée nationale (open data)", "Assemblée nationale (open data)"), url: "https://data.assemblee-nationale.fr", refresh: at(daily, an?.syncedAt), licence: LO() },
@@ -89,7 +89,7 @@ export async function renderSources(app: HTMLElement) {
         <header class="card-head"><h2>${title}</h2></header>
         <table class="table sources-table">
           <thead><tr><th>${L("Donnée", "Data")}</th><th>${L("Source et licence", "Source and licence")}</th><th>${L("Mise à jour", "Refresh")}</th></tr></thead>
-          <tbody>${rows.map((r) => `<tr><td><b>${esc(r.data)}</b></td><td><a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.source)}</a><br><span class="muted tiny">${esc(r.licence)}</span></td><td class="muted small">${esc(r.refresh)}</td></tr>`).join("")}</tbody>
+          <tbody>${rows.map((r) => `<tr><td><b>${esc(r.data)}</b></td><td>${r.url ? `<a href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">${esc(r.source)}</a>` : esc(r.source)}<br><span class="muted tiny">${esc(r.licence)}</span></td><td class="muted small">${esc(r.refresh)}</td></tr>`).join("")}</tbody>
         </table>
       </article>`)
         .join("")}

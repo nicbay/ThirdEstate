@@ -6,10 +6,14 @@
 # them doesn't need a new ~360 MB deployment. Anything else (code, other data) builds as usual.
 # Articles and fact-checks are NOT skipped: each needs its own prerendered page (scripts/prerender.mjs) to be
 # indexed, and the app shell that would serve them otherwise is noindex. The morning task commits them once a day.
-# If the previous deployed commit isn't in Vercel's shallow clone, git diff fails and we build (safe).
+# Vercel clones only the last commits. When the previous deployed one is further back, it is fetched on its own first:
+# without it git diff fails and we build (safe), which cost one useless build every ten bot commits or so.
 
 prev="$VERCEL_GIT_PREVIOUS_SHA"
 [ -z "$prev" ] && exit 1
+git cat-file -e "$prev^{commit}" 2>/dev/null \
+  || git fetch --quiet --depth=1 https://github.com/nicbay/ThirdEstate.git "$prev" 2>/dev/null \
+  || true
 
 if git diff --quiet "$prev" HEAD -- . \
   ':(exclude)public/data/markets.json' \

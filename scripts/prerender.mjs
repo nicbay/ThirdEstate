@@ -46,20 +46,22 @@ const urls = [];
 
 function htmlFor({ path, title, desc, body, ld, image, head = "", ogType }) {
   const url = ORIGIN + (path === "/" ? "/" : path);
-  const fullTitle = path === "/" ? title : `${title} — Third Estate`;
+  // the site's name only where it fits: past about 60 characters a result cuts the title, and Google shows the name anyway
+  const fullTitle = path === "/" || title.length > 47 ? title : `${title} — Third Estate`;
   const d = clip(desc, 158); // what Google shows of a description
+  // every replacement is a function: in a replacement string, a "$1" or "$&" in the text itself ("15 $", "$15 billion") is read as a pattern
   let h = template
-    .replace(/<title>[^<]*<\/title>/, `<title>${esc(fullTitle)}</title>`)
-    .replace(/(<meta name="description" content=")[^"]*"/, `$1${esc(d)}"`)
-    .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${esc(fullTitle)}"`)
-    .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${esc(d)}"`)
-    .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${esc(url)}"`)
-    .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${esc(url)}"`);
-  if (image) h = h.replace(/(<meta property="og:image" content=")[^"]*"/, `$1${esc(image)}"`).replace(/\s*<meta property="og:image:(width|height)"[^>]*>/g, "");
-  if (ogType) h = h.replace(/(<meta property="og:type" content=")[^"]*"/, `$1${ogType}"`);
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(fullTitle)}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*"/, (_, a) => `${a}${esc(d)}"`)
+    .replace(/(<meta property="og:title" content=")[^"]*"/, (_, a) => `${a}${esc(fullTitle)}"`)
+    .replace(/(<meta property="og:description" content=")[^"]*"/, (_, a) => `${a}${esc(d)}"`)
+    .replace(/(<meta property="og:url" content=")[^"]*"/, (_, a) => `${a}${esc(url)}"`)
+    .replace(/(<link rel="canonical" href=")[^"]*"/, (_, a) => `${a}${esc(url)}"`);
+  if (image) h = h.replace(/(<meta property="og:image" content=")[^"]*"/, (_, a) => `${a}${esc(image)}"`).replace(/\s*<meta property="og:image:(width|height)"[^>]*>/g, "");
+  if (ogType) h = h.replace(/(<meta property="og:type" content=")[^"]*"/, (_, a) => `${a}${ogType}"`);
   const lds = (ld ?? []).map((o) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...o }).replace(/</g, "\\u003c")}</script>`).join("");
-  h = h.replace("</head>", `    ${head}${lds}\n  </head>`);
-  return h.replace('<main id="app" tabindex="-1"></main>', `<main id="app" tabindex="-1"><div class="page pad prerendered" data-path="${esc(path)}">${body}</div></main>`);
+  h = h.replace("</head>", () => `    ${head}${lds}\n  </head>`);
+  return h.replace('<main id="app" tabindex="-1"></main>', () => `<main id="app" tabindex="-1"><div class="page pad prerendered" data-path="${esc(path)}">${body}</div></main>`);
 }
 
 function crumbsHtml(trail) {
@@ -116,6 +118,8 @@ buildSync({ entryPoints: ["src/lib/polls.ts"], bundle: true, platform: "node", f
 const P = await import(pathToFileURL(".cache/polls.mjs").href + `?t=${Date.now()}`);
 const pollFile = tryJson("polls/2027.json");
 buildSync({ entryPoints: ["src/lib/programme-analysis.ts"], bundle: true, platform: "node", format: "esm", outfile: ".cache/programme-analysis.mjs", logLevel: "warning" });
+buildSync({ entryPoints: ["src/lib/debates.ts"], bundle: true, platform: "node", format: "esm", outfile: ".cache/debates.mjs", logLevel: "warning" });
+const { broadcasts, secs } = await import(pathToFileURL(".cache/debates.mjs").href + `?t=${Date.now()}`);
 const PA = await import(pathToFileURL(".cache/programme-analysis.mjs").href + `?t=${Date.now()}`);
 const POLL = (() => {
   if (!pollFile?.firstRound?.length) return null;
@@ -177,6 +181,7 @@ const SECTIONS = [
   ["/programmes/melenchon/simulateur", "Votre budget selon un programme", "L’effet d’un programme présidentiel sur le budget de votre foyer : impôts, prestations, salaires.", 0.6],
   ["/quiz", "Le quiz : quel candidat vous ressemble ?", "Répondez à quelques questions : le député et le candidat à la présidentielle 2027 les plus proches de vos positions.", 0.9],
   ["/verifications", "Ce que disent les candidats, vérifié", "Matinales, entretiens et débats de la présidentielle 2027 : chaque affirmation factuelle des candidats vérifiée avec sa source, et comparée à leur programme.", 0.7],
+  ["/debats", "Les débats de la présidentielle 2027, vérifiés phrase par phrase", "Débats et grandes émissions de la présidentielle 2027 : ce que chaque candidat a dit, dans l’ordre, avec le verdict et la source de chaque affirmation.", 0.7],
   ["/quiz/citations", "Le quiz des citations", "Qui a dit quoi ? Des citations de responsables politiques français, à attribuer.", 0.5],
   ["/2027/voter", "Comment voter en 2027", "S’inscrire sur les listes électorales, voter par procuration, trouver son bureau de vote pour la présidentielle 2027.", 0.7],
   ["/2027/comment-ca-marche", "Comment marche l’élection présidentielle", "L’élection présidentielle française expliquée, étape par étape : parrainages, campagne, premier et second tours.", 0.6],
@@ -204,15 +209,15 @@ const SECTIONS = [
 ];
 // /2027/voter as questions and answers, the same facts as the page (src/views/vote.ts), for the FAQ rich result
 const VOTE_FAQ = [
-  ["Quelles sont les dates de la présidentielle 2027 ?", "Le premier tour est prévu le dimanche 18 avril 2027 et le second tour le dimanche 2 mai 2027, dates retenues par le gouvernement le 1er juillet 2026. Elles deviennent officielles avec le décret de convocation des électeurs, attendu au plus tard le 7 février 2027."],
+  ["Quelles sont les dates de la présidentielle 2027 ?", "Le premier tour est prévu le dimanche 18 avril 2027 et le second tour le dimanche 2 mai 2027, dates retenues par le gouvernement le 1er juillet 2026. Elles deviennent officielles avec le décret de convocation des électeurs, attendu au plus tard le 7 février 2027. Elles peuvent encore changer : le 20 décembre 2026, le ministre de l’Intérieur a annoncé une décision prochaine sur un vote avancé d’une semaine, les 11 et 25 avril."],
   ["Jusqu’à quand peut-on s’inscrire sur les listes électorales pour la présidentielle 2027 ?", "Jusqu’au vendredi 12 mars 2027, le sixième vendredi avant le premier tour, en ligne, en mairie ou par courrier (le courrier doit être arrivé). Exceptions jusqu’au 10e jour avant le scrutin, en mairie ou par courrier : avoir 18 ans après la date limite, déménager pour raison professionnelle, être naturalisé ou retrouver le droit de vote."],
   ["Comment s’inscrire sur les listes électorales ?", "En ligne sur service-public.gouv.fr avec une pièce d’identité et un justificatif de domicile de moins de 3 mois, en mairie avec les mêmes pièces et le formulaire cerfa n° 12669, ou par courrier à sa mairie. Après un déménagement, il faut se réinscrire dans sa nouvelle commune. À 18 ans, l’inscription est automatique après le recensement citoyen."],
-  ["Comment voter par procuration ?", "On choisit un électeur de confiance, qui vote à sa place dans son bureau de vote. La demande se fait sur Maprocuration puis se valide en personne au commissariat ou à la gendarmerie, ou entièrement en ligne avec France Identité, ou avec le formulaire papier. Il n’y a pas de date limite légale, mais la mairie doit l’avoir reçue avant le vote : mieux vaut la faire le plus tôt possible."],
+  ["Comment voter par procuration ?", "On choisit un électeur de confiance, qui vote à sa place dans son bureau de vote. La demande se fait sur Maprocuration puis se valide en personne au commissariat ou à la gendarmerie, ou entièrement en ligne avec France Identité, ou avec le formulaire papier. La date limite est le vendredi avant chaque tour, à minuit : le 16 avril 2027 pour le premier tour et le 30 avril pour le second, aux dates prévues (décret du 9 décembre 2026). Mieux vaut la faire bien avant."],
   ["Quels sont les horaires des bureaux de vote ?", "Les bureaux de vote ouvrent à 8 h et ferment à 19 h, jusqu’à 20 h au plus tard dans certaines villes selon l’arrêté du préfet. Le bureau de chacun figure sur sa carte électorale et sur le service de vérification de l’inscription."],
   ["Quelle pièce d’identité faut-il pour voter ?", "Elle est obligatoire dans les communes de 1 000 habitants et plus, en original : carte d’identité ou passeport valide ou périmé depuis moins de 5 ans, permis de conduire valide, carte Vitale avec photo, ou une autre carte officielle avec photo. La carte électorale n’est pas obligatoire et ne remplace pas une pièce d’identité."],
   ["Comment voter à la présidentielle quand on vit à l’étranger ?", "En s’inscrivant sur la liste électorale consulaire, en ligne ou au consulat, puis en votant en personne au bureau ouvert par l’ambassade ou le consulat, ou par procuration. Le vote par internet ne s’applique pas à la présidentielle. Sur le continent américain, on vote le samedi : 17 avril et 1er mai 2027."],
 ];
-const sectionLinks = linkList(SECTIONS.slice(0, 28).map(([p, t]) => [t, p]));
+const sectionLinks = linkList(SECTIONS.slice(0, 30).map(([p, t]) => [t, p]));
 
 // ---------------------------------------------------------------- home
 page({
@@ -231,7 +236,7 @@ page({
     ["Rubriques", sectionLinks],
   ],
   ld: [
-    { "@type": "WebSite", name: "Third Estate", url: ORIGIN + "/", inLanguage: ["fr", "en"], description: "Élections et vie publique en France : sondages, prévisions, résultats, élus, communes." },
+    { "@type": "WebSite", name: "Third Estate", url: ORIGIN + "/", inLanguage: "fr", description: "Élections et vie publique en France : sondages, prévisions, résultats, élus, communes." },
     { "@type": "Organization", name: "Third Estate", url: ORIGIN + "/", logo: ORIGIN + "/favicon.svg", email: "contact@thirdestate.fr", publishingPrinciples: ORIGIN + "/sources", sameAs: ["https://github.com/nicbay/ThirdEstate"], contactPoint: { "@type": "ContactPoint", email: "contact@thirdestate.fr", contactType: "customer support", availableLanguage: ["fr", "en"] } },
     ...pollDatasetLd(),
   ],
@@ -299,6 +304,29 @@ function checksPages() {
   }
 }
 
+// /debats and /debats/<id>: a broadcast's lines, all candidates together, in the order they were said (src/views/debates.ts).
+// No ClaimReview here: each claim is already marked up once, on its candidate's page.
+const debates = broadcasts(checks.map((c) => ({ id: c.id, date: c.date, candidate: c.candidate, show: c.appearance?.show ?? "", outlet: c.appearance?.outlet ?? "", kind: c.appearance?.kind, youtube: c.appearance?.youtube, reviewed: c.reviewed, n: c.claims.length })));
+const debateName = (b) => (b.debate ? `Débat ${b.outlet}` : b.show);
+const andList = (names) => (names.length > 1 ? `${names.slice(0, -1).join(", ")} et ${names.at(-1)}` : names[0] ?? "");
+function debatesPages() {
+  for (const b of debates) {
+    const lines = b.checks.flatMap((c) => checks.find((x) => x.id === c.id).claims.map((k) => ({ ...k, who: candNameOf(c.candidate) }))).sort((x, y) => (x.t ? secs(x.t) : 1e9) - (y.t ? secs(y.t) : 1e9));
+    const names = [...new Set(b.checks.map((c) => c.candidate))].map(candNameOf);
+    page({
+      path: `/debats/${b.id}`, title: `${debateName(b)} du ${frDate(b.date)} : les phrases vérifiées`, h1: `${debateName(b)} du ${frDate(b.date)} : ce qui a été dit, vérifié`,
+      desc: `${lines.length} phrases de ${andList(names)}, dans l’ordre où elles ont été dites, chacune vérifiée avec ses sources.`,
+      trail: [["Accueil", "/"], ["Les débats", "/debats"]],
+      lead: checksIntro(),
+      sections: [
+        [b.show, `${b.checks.every((c) => c.reviewed) ? "" : "<p>Provisoire : une partie de ces vérifications n’a pas encore été relue par la rédaction.</p>"}<ul>${lines.map((k) => claimHtml(k).replace("<li><p>", `<li><p>${esc(k.who)}${k.t ? `, à ${esc(k.t)}` : ""} : `)).join("")}</ul>`],
+        ["À lire", linkList([...b.checks.map((c) => [`${candNameOf(c.candidate)}, toutes ses déclarations vérifiées`, `/verifications/${c.candidate}`]), ["Tous les débats", "/debats"]])],
+      ],
+      group: "pages", priority: 0.7, lastmod: b.date,
+    });
+  }
+}
+
 /** /programmes/theme/<id>: what every candidate proposes on one subject (src/views/programmes-hub.ts) */
 const compare = tryJson("programmes/compare.json");
 const themeList = () => (compare?.themes ?? []).filter((t) => compare.candidates.some((c) => c.measures.some((m) => m.theme === t.id && m.status !== "dropped")));
@@ -334,6 +362,7 @@ function themePages() {
 
 const SECTION_TEXT = {
   "/verifications": verificationsText,
+  "/debats": () => [["Débats et grandes émissions", linkList(debates.map((b) => [`${debateName(b)}, ${frDate(b.date)}`, `/debats/${b.id}`, `${b.n} phrases vérifiées : ${b.checks.map((c) => candNameOf(c.candidate)).join(", ")}`]))], ["La méthode", checksIntro()]],
   "/programmes": () => (themeList().length ? [["Comparer par thème", linkList(themeList().map((t) => [t.fr, `/programmes/theme/${t.id}`]))]] : []),
   "/simulateur": () => (POLL ? [["Les intentions de vote du premier tour", pollSummaryHtml()]] : []),
   "/2027/calendrier": () => {
@@ -449,6 +478,7 @@ for (const code of districtCodes) {
   const dj = tryJson(`districts/${code}.json`);
   if (!dj) continue;
   const mp = mpByCirco.get(code);
+  dj.label = dj.label?.replace(/^(\d+)ème\b/, "$1e"); // French ordinals: 5e, not 5ème
   const label = `${dj.department?.name ?? ""} : ${dj.label ?? code}`;
   page({
     path: `/circo/${code}`, title: `${dj.department?.name ? `${dj.department.name} : ` : ""}${dj.label ?? "circonscription"}, résultats et député`, h1: label,
@@ -534,7 +564,7 @@ for (const c of candidates) {
   const full = tryJson(`candidates/${c.slug}.json`);
   const prog = programmes.find((p) => p.slug === c.slug);
   page({
-    path: `/candidat/${c.slug}`, title: `${c.name}, ${/\bcandidate\b/.test(c.role?.fr ?? "") ? "candidate" : "candidat"} à la présidentielle 2027`, h1: c.name,
+    path: `/candidat/${c.slug}`, title: `${c.name} 2027 : sondages, programme, parcours`, h1: c.name,
     desc: `${c.name} (${c.party?.fr ?? ""}) : ${c.role?.fr ?? "candidat à la présidentielle 2027"}. Sondages, programme, parcours, patrimoine déclaré, mandats.`,
     trail: [["Accueil", "/"], ["Présidentielle 2027", "/2027"]],
     sections: [
@@ -582,7 +612,7 @@ for (const p of programmes) {
     path: `/programmes/${p.slug}`, title: `Le programme ${de(p.candidate)} pour 2027${p.programme ? ` : ${p.programme}` : ""}`, h1: `${p.candidate} : ${p.programme ?? "le programme"}`,
     desc: `Le programme ${de(p.candidate)} (${p.party ?? ""}) mesure par mesure : ce qu’il propose, ce que ça coûte selon le parti et selon les instituts, ce que dit le droit, et comment ses élus votent.`,
     trail: [["Accueil", "/"], ["Les programmes", "/programmes"]],
-    sections: [...programmeText(p.slug), ["À lire", linkList([[`${p.candidate}, la fiche`, `/candidat/${p.slug}`], ["Comparer les programmes par thème", "/programmes"]])]],
+    sections: [...programmeText(p.slug), ["À lire", linkList([...(pf ? [["L’analyse : ce qui a changé, ce que ses élus ont voté", `/programmes/${p.slug}/analyse`]] : []), [`${p.candidate}, la fiche`, `/candidat/${p.slug}`], ["Comparer les programmes par thème", "/programmes"]])]],
     group: "pages", priority: 0.8,
   });
 }
@@ -669,6 +699,7 @@ ${articleIndex.slice(0, 30).map((x) => `<item><title>${xmlEsc(x.title.fr)}</titl
 `);
 
 checksPages();
+debatesPages();
 themePages();
 
 // ---------------------------------------------------------------- past elections

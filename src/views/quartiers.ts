@@ -63,7 +63,7 @@ export async function renderQuartiers(box: HTMLElement, code: string) {
   const card = (i: Any, big = false) => {
     const f = i.figures ?? {};
     const photos: Any[] = i.photos ?? [];
-    const name = i.quartier?.name && !String(i.name).includes(i.quartier.name.replace(/^Quartier (de la |du |de l’|des |de )?/i, "")) ? `${i.name} <span class="muted small">(${esc(i.quartier.name)})</span>` : esc(i.name);
+    const name = i.quartier?.name && !String(i.name).includes(i.quartier.name.replace(/^Quartier (de la |du |de l’|des |de )?/i, "")) ? `${esc(i.name)} <span class="muted small">(${esc(i.quartier.name)})</span>` : esc(i.name);
     return `${photos.length ? `<div class="q-photos${big ? " big" : ""}">${photos.slice(0, big ? 4 : 1).map((p) => `<figure><img src="${esc(safeUrl(big ? p.thumb : String(p.thumb).replace("/960px-", "/500px-")))}" alt="${esc(p.title ?? "")}" loading="lazy"/><figcaption class="tiny"><a href="${esc(safeUrl(p.page))}" target="_blank" rel="noopener">${esc(p.author ?? "")}</a>, ${esc(p.licence ?? "")}</figcaption></figure>`).join("")}</div>` : ""}
       <div class="q-body"><b class="q-name">${name}</b> <span class="muted small">${f.population ? `${fmtNum(f.population)} ${L("hab.", "people")}` : ""}</span>
       ${i.description?.text ? `<p class="small" lang="fr">${esc(i.description.text)} <a class="tiny" href="${esc(safeUrl(i.description.url))}" target="_blank" rel="noopener">${L("Wikipédia", "French Wikipedia, in French")}</a></p>` : ""}

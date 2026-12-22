@@ -72,8 +72,6 @@ export function townRankings(balance: { townhall?: number | null; resident?: num
   const re = side(balance.resident, "habitants-contributeurs", "habitants-beneficiaires");
   return RANKINGS.filter((r) => (r.data === "townhall" ? r.slug === th : r.show ? r.slug === re : true));
 }
-/** The default ranking for a figure (the comparison and the town page link to it). */
-export const rankingForData = (data: string) => RANKINGS.find((r) => r.data === data && r.show == null);
 
 export interface TownIndex { codes: string[]; names: string[]; deps: string[]; pops: (number | null)[] }
 export interface Meta { generated: string; order: Record<string, "asc" | "desc">; n: Record<string, number> }

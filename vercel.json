@@ -19,7 +19,11 @@
         },
         {
           "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
+          "value": "strict-origin"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
         },
         {
           "key": "Permissions-Policy",
@@ -92,9 +96,23 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/presidentielle/:year(\\d{4})?", "destination": "/resultats/presidentielle-2022", "permanent": true },
+    { "source": "/deputes", "destination": "/assemblee/deputes", "permanent": true },
+    { "source": "/parlement", "destination": "/elus", "permanent": true },
+    { "source": "/eurodeputes", "destination": "/europe", "permanent": true },
+    { "source": "/la-france", "destination": "/chiffres", "permanent": true },
+    { "source": "/france", "destination": "/chiffres", "permanent": true },
+    { "source": "/archives", "destination": "/resultats", "permanent": true },
+    { "source": "/donnees", "destination": "/resultats", "permanent": true },
+    { "source": "/budget", "destination": "/programmes/melenchon/simulateur", "permanent": true },
+    { "source": "/simulateur-foyer", "destination": "/programmes/melenchon/simulateur", "permanent": true },
+    { "source": "/apercu", "destination": "/", "permanent": true },
+    { "source": "/2027/:page(simulateur|programmes|sondages|quiz)", "destination": "/:page", "permanent": true }
+  ],
   "rewrites": [
     {
-      "source": "/((?:simulateur-foyer|mentions-legales|contributeurs|presidentielle|eurodeputes|classements|votre-ville|simulateur|programmes|chez-vous|la-france|parlement|assemblee|resultats|explorer|archives|articles|verifications|chiffres|comparer|sondages|deputes|donnees|sources|budget|apercu|compte|europe|france|senat|ville|2027|elus|quiz|fil|kit)(?:/[^.]*)?)",
+      "source": "/((?:mentions-legales|contributeurs|classements|votre-ville|simulateur|programmes|chez-vous|assemblee|resultats|explorer|articles|verifications|debats|chiffres|comparer|sondages|sources|compte|europe|senat|ville|2027|elus|quiz|fil|kit)(?:/[^.]*)?)",
       "destination": "/app"
     }
   ]

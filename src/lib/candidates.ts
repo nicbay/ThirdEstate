@@ -3,6 +3,7 @@
 // (public/data/candidates/<slug>.json, `display`), copied by scripts/check-candidates.mjs into index.json,
 // imported here: adding a candidate never means editing this file. Unknown names get a neutral grey.
 import candidateIndex from "../../public/data/candidates/index.json";
+import { safeColor } from "../util";
 
 export type Bloc = 0 | 1 | 2 | 3 | 4; // radical left → far right
 export const BLOCS: { fr: string; en: string; color: string }[] = [
@@ -78,7 +79,7 @@ export function meta(name: string): CandidateMeta {
   const party = f?.party ?? extraParties[name] ?? null;
   const p = party ? PARTY[party] : undefined;
   const bloc = f?.bloc !== undefined ? f.bloc : (p?.bloc ?? null);
-  return { name, surname: surname(name), party, color: f?.color ?? p?.color ?? neutralColor(name), bloc };
+  return { name, surname: surname(name), party, color: (f?.color && safeColor(f.color, "")) || p?.color || neutralColor(name), bloc };
 }
 
 /** Neutral fallback colour: a grey, nudged slightly per name so several unknown lines stay apart in a chart. */

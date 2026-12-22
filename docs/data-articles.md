@@ -1,10 +1,10 @@
 # Data: articles (#/articles)
 
 `public/data/articles/<slug>.json`, one file per article, and `public/data/articles/index.json`, the list, which
-`node scripts/check-articles.mjs` writes. The site reads both live from GitHub `main` (src/data.ts, like `daily/`), and
-a commit that only touches `public/data/articles/` skips the Vercel build (scripts/vercel-ignore.sh), so a new article
-shows in the app within minutes of its push, at no build cost. Its static page for search engines (full text,
-`NewsArticle` structured data, sitemap entry) is written by `scripts/prerender.mjs` at the next build.
+`node scripts/check-articles.mjs` writes. The site reads both live from GitHub `main` (src/data.ts, like `daily/`), so a
+new article shows in the app within minutes of its push. The push also triggers a Vercel build (scripts/vercel-ignore.sh
+does not skip this folder): that build writes the article's static page for search engines (full text, `NewsArticle`
+structured data, sitemap entry; `scripts/prerender.mjs`). Builds are paid: push a day's articles together.
 
 Views: `src/views/articles.ts` (list and article), `src/lib/pixel-art.ts` (the picture), `src/styles/articles.css`.
 

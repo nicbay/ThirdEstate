@@ -453,7 +453,7 @@ footer .brand .fox { width: 64px; height: 64px; }
 @media (prefers-reduced-motion: reduce) { .dy-live { animation: none; } }
 
 /* four sections fit beside the full name and tools on most screens; on narrower desktops the tools go compact */
-@media (min-width: 901px) and (max-width: 1080px) {
+@media (min-width: 901px) and (max-width: 1199px) {
   .search-btn kbd, .search-btn .sb-label { display: none; }
   .quiz-cta .q-long { display: none; }
   .quiz-cta .q-short { display: inline; }

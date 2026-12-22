@@ -227,6 +227,9 @@ export async function renderSimulator(app: HTMLElement, shared?: string) {
     normalise(cands);
     return cands;
   };
+  // the average's leading names this line-up leaves out: said on the card, or 40 % here and 33 % on the polls page look like a mistake
+  const leftOut = average(polls.firstRound, latest).filter((r) => r.avg >= 5 && !lineup.rows.some((x) => x.name === r.name));
+  const outText = (fr: boolean) => leftOut.map((r) => `${surname(r.name)} (${fr ? r.avg.toFixed(1).replace(".", ",") + " %" : r.avg.toFixed(1) + "%"})`).join(", ");
   const reference = pollAverage();
   const refShare = (n: string) => reference.find((c) => c.name === n)?.share ?? swapOf(n) ?? 0;
   const merge = (pick: (c: Cand) => boolean) => () => {
@@ -253,7 +256,7 @@ export async function renderSimulator(app: HTMLElement, shared?: string) {
   const leftNames = (cs: Cand[], pick: (c: Cand) => boolean) => cs.filter(pick).sort((a, b) => b.share - a.share).map((c) => surname(c.name));
   const isLeft = (c: Cand) => (c.bloc === 0 || c.bloc === 1) && !["LO", "NPA"].includes(meta(c.name).party ?? "");
   const P1: { key: string; fr: string; en: string; hint: string; build: () => Cand[] | null }[] = [
-    { key: "avg", fr: "Moyenne des sondages", en: "Polling average", hint: L("21 jours", "21 days"), build: pollAverage },
+    { key: "avg", fr: "Les candidats les plus testés", en: "The most-tested line-up", hint: L("21 jours", "21 days"), build: pollAverage },
     { key: "left", fr: "Union de la gauche", en: "United left", hint: leftNames(reference, isLeft)[0] ?? "", build: merge(isLeft) },
     { key: "right", fr: "Droite unie", en: "United right", hint: leftNames(reference, (c) => c.bloc === 3)[0] ?? "", build: merge((c) => c.bloc === 3) },
     { key: "centre", fr: "Centre uni", en: "United centre", hint: leftNames(reference, (c) => c.bloc === 2)[0] ?? "", build: merge((c) => c.bloc === 2) },
@@ -320,7 +323,10 @@ export async function renderSimulator(app: HTMLElement, shared?: string) {
   const baseSc = fresh();
   const hasRn = (sc: Scenario) => rnSide(side(sc.cands.find((c) => c.name === sc.finalists[0])), side(sc.cands.find((c) => c.name === sc.finalists[1]))) != null;
   const WHY: Record<string, [string, string]> = {
-    avg: ["Chaque candidat à sa moyenne des sondages des 21 derniers jours.", "Every candidate at their 21-day polling average."],
+    avg: [
+      `La liste de candidats que les instituts testent le plus, chacun à sa moyenne sur 21 jours${leftOut.length ? `. Sans ${outText(true)}, qui n’y figure${leftOut.length > 1 ? "nt" : ""} pas : les scores des autres sont ramenés à un total de 100 % et dépassent donc leur moyenne` : ""}.`,
+      `The line-up pollsters test most, each candidate at their 21-day average${leftOut.length ? `. Without ${outText(false)}, not in it: the others are rescaled to add up to 100%, so they sit above their average` : ""}.`,
+    ],
     left: ["La gauche hors extrême gauche derrière son mieux placé, qui additionne leurs voix : une hypothèse haute.", "The left (far left aside) behind its best-placed candidate, who adds up their votes: an upper bound."],
     right: ["La droite derrière son mieux placé, qui additionne leurs voix : une hypothèse haute.", "The right behind its best-placed candidate, who adds up their votes: an upper bound."],
     centre: ["Le centre derrière son mieux placé, qui additionne leurs voix : une hypothèse haute.", "The centre behind its best-placed candidate, who adds up their votes: an upper bound."],
@@ -366,8 +372,7 @@ export async function renderSimulator(app: HTMLElement, shared?: string) {
   app.innerHTML = `
     <section class="page sim-page">
       <header class="page-head">
-        <p class="eyebrow">${L("Présidentielle 2027, simulateur", "2027 presidential, simulator")}</p>
-        <h1>${L("Présidentielle 2027, à vous de jouer", "The 2027 election, your call")}</h1>
+        <h1><span class="eyebrow">${L("Simulateur de second tour 2027", "2027 runoff simulator")}<span class="sr-only"> : </span></span>${L("Présidentielle 2027, à vous de jouer", "The 2027 election, your call")}</h1>
         <p class="dek">${L("Et si la gauche s’unissait, si un candidat se retirait, si les reports de voix changeaient ? Partez d’un scénario tout prêt ou déplacez les chiffres : qui se qualifie et qui gagne se recalculent à chaque geste.", "What if the left united, a candidate withdrew, or vote transfers shifted? Start from a ready-made scenario or move the numbers: who qualifies and who wins are recomputed with every move.")}</p>
       </header>
       <div class="sim-app" id="sim-app">
@@ -1139,7 +1144,7 @@ export async function renderSimulator(app: HTMLElement, shared?: string) {
     box.querySelector("#logout")?.addEventListener("click", async () => { await signOut(); drawSaves(); });
     box.querySelector<HTMLFormElement>("#login")?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      try { await sendLoginLink(box.querySelector<HTMLInputElement>("#email")!.value); msg(L("Lien envoyé, vérifiez votre boîte mail.", "Link sent, check your inbox.")); } catch (err) { msg(String((err as Error).message)); }
+      try { await sendLoginLink(box.querySelector<HTMLInputElement>("#email")!.value); msg(L("Lien envoyé, vérifiez votre boîte mail.", "Link sent, check your inbox.")); } catch (err) { msg(/signups? not allowed/i.test((err as Error).message) ? L("Aucun compte à cette adresse. Créez-en un sur la page « Mon profil ».", "No account for this address. Create one on the “My profile” page.") : String((err as Error).message)); }
     });
   };
   // one listener for the compare ticks (the box is redrawn, the listener stays)
@@ -1152,7 +1157,7 @@ export async function renderSimulator(app: HTMLElement, shared?: string) {
     } else compare.delete(el.dataset.cmp);
     redrawCompare();
   });
-  if (!authHooked) { authHooked = true; onAuth(() => { if (currentPath().startsWith("#/simulateur")) renderSimulator(app); }); }
+  if (!authHooked) { authHooked = true; onAuth(() => { if (currentPath().startsWith("#/simulateur")) renderSimulator(document.getElementById("app")!); }); }
 
   renderP1();
   renderP2();

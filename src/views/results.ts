@@ -17,11 +17,18 @@ const TABS = [
   { key: "legislatives-2024", fr: "Législatives 2024", en: "2024 legislative" },
 ];
 
+/** what the page is about, above its headline: the words people search for */
+const TOP: Record<string, [string, string]> = {
+  presidentielles: ["Présidentielles depuis 1848 : résultats", "Presidential elections since 1848: results"],
+  "presidentielle-2022": ["Présidentielle 2022 : sondages et résultat", "2022 presidential: polls and result"],
+  "legislatives-2024": ["Législatives 2024 : les résultats", "2024 legislative elections: the results"],
+};
+
 export async function renderResults(app: HTMLElement, tab = "presidentielles") {
   app.innerHTML = `
     <section class="page">
       <div class="page-head">
-        <div><p class="eyebrow">${L("Résultats passés", "Past results")}</p><h1>${L("Ce que les électeurs ont voté, et à quel point les sondages s’étaient trompés", "How France voted, and how far off the polls were")}</h1>
+        <div><h1><span class="eyebrow">${esc(TOP[tab] ? L(...TOP[tab]) : L("Résultats des élections", "Election results"))}<span class="sr-only"> : </span></span>${L("Ce que les électeurs ont voté, et à quel point les sondages s’étaient trompés", "How France voted, and how far off the polls were")}</h1>
           <p class="dek">${L("Résultats officiels du ministère de l’Intérieur, comparés au dernier sondage de chaque institut avant le vote.", "Official Ministry of the Interior results, compared with each pollster’s last poll before the vote.")}</p></div>
         <nav class="tabs">${TABS.map((t) => `<a role="tab" href="#/resultats${t.key === "presidentielles" ? "" : `/${t.key}`}" aria-selected="${t.key === tab}">${L(t.fr, t.en)}</a>`).join("")}</nav>
       </div>

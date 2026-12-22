@@ -136,6 +136,13 @@ const kindOf = new WeakMap<Element, Kind>();
 let io: IntersectionObserver | null = null;
 
 /** Watch `root` for figures, hemicycles, clouds, charts and bars, and play each once when it comes into view. */
+let moRoot: HTMLElement | null = null;
+let moWatch: MutationObserver | null = null;
+/** The page's element changes with each navigation (main.ts, freshHost): watch the new one. */
+export function watchMotion(root: HTMLElement) {
+  moRoot = root;
+  moWatch?.observe(root, { childList: true, subtree: true });
+}
 export function initMotion(root: HTMLElement) {
   if (!("IntersectionObserver" in window)) return;
   io = new IntersectionObserver((es) => {
@@ -144,11 +151,12 @@ export function initMotion(root: HTMLElement) {
     if (now.length) play(now);
   }, { rootMargin: "0px 0px -8% 0px" });
   let queued = false;
-  new MutationObserver(() => {
+  moWatch = new MutationObserver(() => {
     if (queued) return;
     queued = true;
-    queueMicrotask(() => { queued = false; scan(root); });
-  }).observe(root, { childList: true, subtree: true });
+    queueMicrotask(() => { queued = false; if (moRoot) scan(moRoot); });
+  });
+  watchMotion(root);
   scan(root);
   // a counter left mid-flight when the tab is hidden jumps to its value
   document.addEventListener("visibilitychange", () => { if (document.hidden) running.forEach((f) => f()); });

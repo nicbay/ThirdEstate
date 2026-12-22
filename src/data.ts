@@ -150,9 +150,10 @@ export interface Depute {
 /** [numero, date, titre, sort, demandeur, pour, contre, abstentions] */
 export type Scrutin = [number, string, string, string, string, number, number, number];
 
-const memo = <T>(fn: () => Promise<T>) => {
+/** One load, shared by everyone who asks. A load that fails is forgotten, so the next page to ask tries again. */
+export const memo = <T>(fn: () => Promise<T>) => {
   let p: Promise<T> | null = null;
-  return () => (p ??= fn());
+  return () => (p ??= fn().catch((e) => { p = null; throw e; }));
 };
 /** MPs, with accounts found by scripts/sync-socials.mjs merged over the ones declared to the Assemblée. */
 export const loadDeputes = memo(async () => {
@@ -240,6 +241,8 @@ export function repairDosMojibake(s: string) {
  */
 const LIVE = /^\/data\/(markets\.json|weather\.json|polls\/|forecast\/|feed\/|news\/|daily\/|articles\/|verifications\/)/;
 const LIVE_BASE = "https://raw.githubusercontent.com/nicbay/ThirdEstate/main/public";
+/** How long to wait for GitHub, the body included (ms): the largest live file, 0.4 MB, needs under 4 s on slow 4G. */
+const LIVE_WAIT = 8000;
 // Several parts of a page read the same live file (the note of the day and "what's new" both read today's edition and
 // its index): one request each per minute, shared. The files are read, never changed, by their readers.
 const liveInFlight = new Map<string, { at: number; p: Promise<unknown> }>();
@@ -255,7 +258,8 @@ export function fetchJson<T>(url: string): Promise<T> {
 async function fetchJsonOnce<T>(url: string): Promise<T> {
   if (import.meta.env.PROD && LIVE.test(url)) {
     try {
-      const live = await fetch(`${LIVE_BASE}${url}`, { cache: "no-cache" });
+      // a request that hangs must not hold the page: after a few seconds, the copy deployed with the site is used
+      const live = await fetch(`${LIVE_BASE}${url}`, { cache: "no-cache", signal: AbortSignal.timeout(LIVE_WAIT) });
       if (live.ok) return (await live.json()) as T;
     } catch { /* GitHub unreachable: fall back to the copy deployed with the site */ }
   }

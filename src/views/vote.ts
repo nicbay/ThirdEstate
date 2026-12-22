@@ -1,6 +1,6 @@
 // Voting in 2027 (#/2027/voter): am I registered, the deadline, how to register, proxy votes, polling
 // station, ID, voting from abroad. Every fact links to its official page (service-public.gouv.fr, Légifrance).
-// Checked 13 Nov 2026. The round dates come from the Council of Ministers of 1 July 2026; the decree calling
+// Checked 13 Nov 2026 (proxy deadline: 22 Dec 2026, decree 2026-1137 of 9 December 2026). The round dates come from the Council of Ministers of 1 July 2026; the decree calling
 // voters is not out yet, so the dates are "expected" (see public/data/2027/calendar.json).
 import "../styles/civic.css";
 import { L, colon } from "../i18n";
@@ -12,6 +12,7 @@ const S = {
   register: `${SP}F1367`,
   sameYear: `${SP}F34240`,
   proxy: `${SP}F1604`,
+  proxyDeadline: "https://www.service-public.gouv.fr/particuliers/actualites/A19184",
   maproc: "https://www.maprocuration.gouv.fr/",
   franceId: "https://france-identite.gouv.fr/actualite/procuration-de-vote-dematerialisee.html",
   id: `${SP}F1361`,
@@ -39,7 +40,7 @@ export function renderVote(app: HTMLElement) {
         <div><span>${L("1er tour", "1st round")}</span><b>${L("18 avril 2027", "18 April 2027")}</b></div>
         <div><span>${L("2d tour", "Runoff")}</span><b>${L("2 mai 2027", "2 May 2027")}</b></div>
       </div>
-      <p class="muted small cv-under">${L("Dates retenues par le gouvernement le 1er juillet 2026 ; elles seront officielles à la parution du décret de convocation, attendu au plus tard le 7 février 2027. ", "Dates chosen by the government on 1 July 2026; they become official when the decree calling voters is published, due by 7 February 2027 at the latest. ")}<a href="#/2027/calendrier">${L("Tout le calendrier", "Full calendar")}</a></p>
+      <p class="muted small cv-under">${L("Dates retenues par le gouvernement le 1er juillet 2026 ; elles seront officielles à la parution du décret de convocation, attendu au plus tard le 7 février 2027. ", "Dates chosen by the government on 1 July 2026; they become official when the decree calling voters is published, due by 7 February 2027 at the latest. ")}<b>${L("Elles peuvent encore changer : ", "They may still change: ")}</b>${L("le 20 décembre, le ministre de l’Intérieur a annoncé une décision « dans les jours qui viennent » sur un vote avancé d’une semaine, les 11 et 25 avril. L’inscription se terminerait alors le 5 mars. ", "on 20 December the interior minister said a decision would come within days on voting a week earlier, on 11 and 25 April. Registration would then close on 5 March. ")}<a href="https://www.franceinfo.fr/elections/la-decision-de-changer-les-dates-de-la-presidentielle-sera-prise-dans-les-jours-qui-viennent-selon-laurent-nunez_8337624.html" target="_blank" rel="noopener">franceinfo</a> · <a href="#/2027/calendrier">${L("Tout le calendrier", "Full calendar")}</a></p>
 
       <div class="cv-grid">
         <article class="cv-card" id="inscrit">
@@ -80,8 +81,9 @@ export function renderVote(app: HTMLElement) {
             <li>${L("Ou entièrement en ligne si vous avez une identité numérique certifiée ", "Or fully online if you have a certified digital identity with ")}${ext(S.franceId, "France Identité")}.</li>
             <li>${L("Ou avec le formulaire papier, déposé au commissariat, à la gendarmerie ou au tribunal.", "Or with the paper form, handed in at a police station, gendarmerie or court.")}</li>
           </ul>
-          <p>${L("Pas de date limite légale, mais faites-la <b>le plus tôt possible</b> : la mairie doit l’avoir reçue avant le vote. Une procuration peut couvrir un tour, les deux tours, ou une durée jusqu’à un an. Une personne ne peut détenir qu’une seule procuration établie en France.", "There is no legal deadline, but do it <b>as early as possible</b>: the town hall must have received it before the vote. A proxy can cover one round, both rounds, or a period of up to a year. One person can hold only one proxy made in France.")}</p>
+          <p>${L("Date limite : <b>le vendredi avant chaque tour, à minuit</b>, soit le 16 avril 2027 pour le premier tour et le 30 avril pour le second, aux dates prévues. Mieux vaut la faire bien avant. Une procuration peut couvrir un tour, les deux tours, ou une durée jusqu’à un an. Une personne ne peut détenir qu’une seule procuration établie en France.", "Deadline: <b>midnight on the Friday before each round</b>, so 16 April 2027 for the first round and 30 April for the runoff, on the expected dates. It is safer to do it well before. A proxy can cover one round, both rounds, or a period of up to a year. One person can hold only one proxy made in France.")}</p>
           ${src(S.proxy, L("Vote par procuration, service-public.gouv.fr", "Voting by proxy, service-public.gouv.fr"))}
+          ${src(S.proxyDeadline, L("Date limite des procurations (décret du 9 décembre 2026), service-public.gouv.fr", "Proxy deadline (decree of 9 December 2026), service-public.gouv.fr"))}
         </article>
 
         <article class="cv-card" id="bureau">

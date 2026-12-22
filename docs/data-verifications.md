@@ -2,10 +2,34 @@
 
 `public/data/verifications/<id>.json`, one file per appearance (a morning radio show, a TV interview, a debate), and
 `public/data/verifications/index.json`, the list, which `node scripts/check-verifications.mjs` writes. Like the
-articles, the site reads them live from GitHub `main` (src/data.ts) and a commit that touches only this folder skips
-the Vercel build (scripts/vercel-ignore.sh).
+articles, the site reads them live from GitHub `main` (src/data.ts), and a push to this folder also triggers a Vercel
+build, which writes the static pages (scripts/prerender.mjs). Builds are paid: push a day's checks together.
 
-View: `src/views/verifications.ts`, `src/styles/verifications.css`.
+Views: `src/views/verifications.ts` (#/verifications, by candidate) and `src/views/debates.ts` (#/debats, below);
+`src/styles/verifications.css`, `src/styles/debates.css`.
+
+## Debates (#/debats and #/debats/<date>-<channels>)
+
+Nothing extra to write. Files of the same `date` with the same `appearance.youtube` and at least two candidates are one
+broadcast: `src/lib/debates.ts` puts them back together, for the app and for the static pages. It is called a debate when
+one of the files has `kind: "debat"`, otherwise it keeps the show's name. So for a debate:
+
+- one file per candidate, same `date`, same `youtube`, same `outlet`, `kind: "debat"`;
+- `t` on every claim: a claim without it is listed at the end, under "moment non relevé", and is not on the time line;
+- check every candidate's lines with the same care. The page gives the number of lines per candidate and says that it
+  depends on what was checkable, not on speaking time.
+
+How to cover one, after the broadcast:
+
+1. Watch the broadcaster's own replay and note each checkable line: candidate, time, subject, exact words (30 at most).
+   No download, no automatic transcript, no voice recognition: TF1, France Télévisions, franceinfo and Radio France
+   object to data mining, YouTube's terms forbid downloading, and the CNIL treats recognising a voice as biometric data.
+2. The same rule for every candidate: every figure, date, vote or statement about a law. Not the same number of lines.
+3. `node scripts/debate-prep.mjs data/debates/<date>-<channel>.txt` (the format is at the top of the script) writes one
+   draft per candidate and a reading list: checks already published that look alike, measures of the programme that may
+   apply. `data/debates/` is ignored by git. A draft has no verdict, so `check-verifications.mjs` refuses it as it is.
+4. Fill in the verdicts, move the files to `public/data/verifications/`, read every one, then publish all the candidates
+   of the debate in the same push.
 
 ## Who writes them
 

@@ -2,10 +2,14 @@ node_modules
 dist
 .cache
 .env
-.env.local
+.env.*
+!.env.example
 .playwright-mcp/
 
 # per-commune build inputs; the site reads public/data/communes-dep/<dep>.json
 public/data/communes/[0-9]*.json
 public/data/communes/2[AB]*.json
 c.json
+
+# notes and drafts for debate fact-checks (scripts/debate-prep.mjs): only short quotes are published
+data/debates/

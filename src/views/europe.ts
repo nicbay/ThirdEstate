@@ -1,7 +1,7 @@
 // French Members of the European Parliament (eurodéputés): the list (#/europe) and one MEP (#/eurodepute/<id>),
 // with how they vote in plenary roll calls and what they say in plenary debates.
 // Data: scripts/sync-europarl.mjs (European Parliament Open Data Portal, API v2) into public/data/pe/.
-import { fetchJson } from "../data";
+import { fetchJson, memo } from "../data";
 import { L, colon, fmtDate, fmtNum, fmtPct, getLang } from "../i18n";
 import { hemicycle } from "../lib/hemicycle";
 import { esc, safeColor, safeUrl } from "../util";
@@ -41,12 +41,9 @@ interface Meta {
   missing: string[];
 }
 
-let mepsP: Promise<Mep[]> | null = null;
-export const loadMeps = () => (mepsP ??= fetchJson<Mep[]>("/data/pe/meps.json"));
-let votesP: Promise<VotesFile> | null = null;
-const loadVotes = () => (votesP ??= fetchJson<VotesFile>("/data/pe/votes.json"));
-let metaP: Promise<Meta> | null = null;
-const loadMeta = () => (metaP ??= fetchJson<Meta>("/data/pe/meta.json"));
+export const loadMeps = memo(() => fetchJson<Mep[]>("/data/pe/meps.json"));
+const loadVotes = memo(() => fetchJson<VotesFile>("/data/pe/votes.json"));
+const loadMeta = memo(() => fetchJson<Meta>("/data/pe/meta.json"));
 
 const SEATS_FR = 81; // France's seats in the 10th term
 const photo = (id: string) => esc(safeUrl(`https://www.europarl.europa.eu/mepphoto/${encodeURIComponent(id)}.jpg`));

@@ -4,22 +4,21 @@
 // check appears without a new deployment. Format and rules: docs/data-verifications.md.
 // Unreviewed checks ("reviewed": false) are shown everywhere, marked « provisoire » until the editor sets "reviewed": true.
 import "../styles/verifications.css";
-import { fetchJson } from "../data";
+import { fetchJson, loadPolls } from "../data";
 import { L, getLang } from "../i18n";
-import { meta as metaOf } from "../lib/candidates";
+import { meta as metaOf, registerParties } from "../lib/candidates";
+import { broadcasts, secs, type CheckRef } from "../lib/debates";
 import { esc, safeUrl } from "../util";
 
 type T2 = { fr: string; en: string };
-type Verdict = "vrai" | "plutot-vrai" | "trompeur" | "faux" | "inverifiable" | "proposition";
-interface Claim {
+export type Verdict = "vrai" | "plutot-vrai" | "trompeur" | "faux" | "inverifiable" | "proposition";
+export interface Claim {
   t?: string; quote: string; topic: string; verdict: Verdict; explain: T2;
   sources: { title: string; outlet: string; url: string }[];
   programme?: { status: "conforme" | "contredit" | "nouveau"; ref?: string; note: T2 };
 }
-interface Check { id: string; date: string; candidate: string; appearance: { show: string; outlet: string; kind: string; url: string; youtube?: string }; reviewed: boolean; claims: Claim[] }
-/** "12:05" or "1:02:40" → seconds */
-const secs = (t: string) => t.split(":").map(Number).reduce((s, x) => s * 60 + x, 0);
-interface Summary { id: string; date: string; candidate: string; show: string; outlet: string; kind: string; reviewed: boolean; n: number; tally: Record<Verdict, number>; contradictions: number }
+export interface Check { id: string; date: string; candidate: string; appearance: { show: string; outlet: string; kind: string; url: string; youtube?: string }; reviewed: boolean; claims: Claim[] }
+interface Summary extends CheckRef { tally: Record<Verdict, number>; contradictions: number }
 
 export const VERDICT: Record<Verdict, { fr: string; en: string; cls: string }> = {
   vrai: { fr: "Vrai", en: "True", cls: "v-true" },
@@ -35,11 +34,32 @@ const KIND: Record<string, [string, string]> = { radio: ["Radio", "Radio"], tv: 
 const day = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(getLang() === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const tr = (x: T2) => L(x.fr, x.en);
 
+/** One claim: its verdict, the moment in the video, the words, the explanation, the sources. `who` opens the line on a
+ *  page where several candidates speak; `id` makes it a place one can link to. */
+export function claimHtml(c: Claim, yt?: string | null, o: { id?: string; who?: string; tail?: string } = {}) {
+  const v = VERDICT[c.verdict];
+  return `<li class="vf-claim"${o.id ? ` id="${esc(o.id)}"` : ""}>
+      <p class="vf-line">${o.who ?? ""}<span class="vf-verdict ${v.cls}">${esc(L(v.fr, v.en))}</span>${c.t ? (yt ? `<button type="button" class="vf-at" data-t="${secs(c.t)}" aria-label="${L(`Écouter à ${esc(c.t)}`, `Play at ${esc(c.t)}`)}"><span aria-hidden="true">▶</span> ${esc(c.t)}</button>` : ` <span class="vf-t">${esc(c.t)}</span>`) : ""}</p>
+      <blockquote class="vf-quote" lang="fr">« ${esc(c.quote)} »</blockquote>
+      <p class="vf-explain">${esc(tr(c.explain))}</p>
+      ${c.programme ? `<p class="vf-prog is-${esc(c.programme.status)}"><b>${esc(L(PROG[c.programme.status][0], PROG[c.programme.status][1]))}</b> · ${esc(tr(c.programme.note))}</p>` : ""}
+      <p class="vf-src">${L("Sources", "Sources")} : ${c.sources.map((s) => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.outlet)} · ${esc(s.title)}</a>`).join(" · ")}${o.tail ?? ""}</p>
+    </li>`;
+}
+
+/** The broadcaster's video, loaded from YouTube only when the reader starts it, at the moment they asked for. */
+export function playAt(player: HTMLElement, t: number) {
+  player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(player.dataset.yt!)}?start=${t}&autoplay=1&rel=0" title="${esc(L("Vidéo de l’émission", "Video of the show"))}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+}
+export const posterHtml = (yt: string) => `<div class="vf-player" data-yt="${esc(yt)}"><button type="button" class="vf-poster" data-t="0" style="background-image:url(https://i.ytimg.com/vi/${esc(yt)}/hqdefault.jpg)"><span>▶ ${L("Lire l’émission", "Play the show")}</span></button></div>`;
+
 export async function renderVerifications(app: HTMLElement, who?: string) {
-  const [idx, cands] = await Promise.all([
+  const [idx, cands, polls] = await Promise.all([
     fetchJson<{ checks: Summary[] }>("/data/verifications/index.json").catch(() => ({ checks: [] as Summary[] })),
     fetchJson<{ candidates: { slug: string; name: string }[] }>("/data/candidates/index.json").catch(() => ({ candidates: [] })),
+    loadPolls("2027").catch(() => null), // the parties, for the candidates' colours
   ]);
+  if (polls) registerParties(polls.parties);
   const nameOf = new Map(cands.candidates.map((c) => [c.slug, c.name]));
   const meta = (slug: string) => metaOf(nameOf.get(slug) ?? slug);
   const visible = idx.checks;
@@ -51,17 +71,8 @@ export async function renderVerifications(app: HTMLElement, who?: string) {
   const count = (v: Verdict) => all.filter((c) => c.verdict === v).length;
   const contra = all.filter((c) => c.programme?.status === "contredit").length;
   const drafts = checks.filter((c) => !c.reviewed).length;
+  const shows = broadcasts(visible).filter((b) => !who || b.checks.some((c) => c.candidate === who));
 
-  const claimHtml = (c: Claim, yt?: string) => {
-    const v = VERDICT[c.verdict];
-    return `<li class="vf-claim">
-      <p class="vf-line"><span class="vf-verdict ${v.cls}">${esc(L(v.fr, v.en))}</span>${c.t ? (yt ? `<button type="button" class="vf-at" data-t="${secs(c.t)}" aria-label="${L(`Écouter à ${esc(c.t)}`, `Play at ${esc(c.t)}`)}"><span aria-hidden="true">▶</span> ${esc(c.t)}</button>` : ` <span class="vf-t">${esc(c.t)}</span>`) : ""}</p>
-      <blockquote class="vf-quote" lang="fr">« ${esc(c.quote)} »</blockquote>
-      <p class="vf-explain">${esc(tr(c.explain))}</p>
-      ${c.programme ? `<p class="vf-prog is-${c.programme.status}"><b>${esc(L(PROG[c.programme.status][0], PROG[c.programme.status][1]))}</b> · ${esc(tr(c.programme.note))}</p>` : ""}
-      <p class="vf-src">${L("Sources", "Sources")} : ${c.sources.map((s) => `<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.outlet)} · ${esc(s.title)}</a>`).join(" · ")}</p>
-    </li>`;
-  };
   const checkHtml = (c: Check) => {
     const m = meta(c.candidate);
     return `<article class="vf-app" style="--c:${esc(m.color)}">
@@ -70,7 +81,7 @@ export async function renderVerifications(app: HTMLElement, who?: string) {
         <h2><a href="#/candidat/${esc(c.candidate)}">${esc(m.name)}</a> · ${esc(c.appearance.show)} <span>(${esc(c.appearance.outlet)})</span></h2>
         <a class="vf-replay" href="${esc(safeUrl(c.appearance.url))}" target="_blank" rel="noopener">${L("Revoir l’émission", "Watch the show")} ↗</a>
       </header>
-      ${c.appearance.youtube ? `<div class="vf-player" data-yt="${esc(c.appearance.youtube)}"><button type="button" class="vf-poster" data-t="0" style="background-image:url(https://i.ytimg.com/vi/${esc(c.appearance.youtube)}/hqdefault.jpg)"><span>▶ ${L("Lire l’émission", "Play the show")}</span></button></div>
+      ${c.appearance.youtube ? `${posterHtml(c.appearance.youtube)}
         <p class="muted small vf-yt-note">${L("Vidéo YouTube de la chaîne, chargée seulement quand vous la lancez. Chaque ▶ ci-dessous la lit au moment de la phrase.", "The broadcaster’s YouTube video, loaded only when you start it. Each ▶ below plays it at the moment of the line.")}</p>` : ""}
       <ol class="vf-claims">${[...c.claims].sort((a, b) => (a.t ? secs(a.t) : 1e9) - (b.t ? secs(b.t) : 1e9)).map((x) => claimHtml(x, c.appearance.youtube)).join("")}</ol>
     </article>`;
@@ -85,6 +96,7 @@ export async function renderVerifications(app: HTMLElement, who?: string) {
         <p class="dek">${L("Matinales, entretiens et débats : chaque affirmation factuelle des candidats, vérifiée avec sa source, et comparée à leur propre programme.", "Morning shows, interviews and debates: every factual claim by the candidates, checked with its source, and compared with their own programme.")}</p>
       </div>
       <nav class="vf-who" aria-label="${L("Candidat", "Candidate")}"><a href="#/verifications"${who ? "" : ' aria-current="page"'}>${L("Tous", "All")}</a>${people.map((p) => `<a href="#/verifications/${esc(p)}"${p === who ? ' aria-current="page"' : ""}>${esc(meta(p).surname)}</a>`).join("")}</nav>
+      ${shows.length ? `<p class="vf-debates"><b>${L("Les débats, phrase par phrase", "The debates, line by line")}</b> ${shows.slice(0, 3).map((b) => `<a href="#/debats/${esc(b.id)}">${esc(b.outlet)}, ${esc(day(b.date))}</a>`).join(" · ")} · <a href="#/debats">${L("Tous les débats", "All the debates")}</a></p>` : ""}
       ${all.length ? `<p class="vf-tally">${(Object.keys(VERDICT) as Verdict[]).map((v) => `<span class="vf-verdict ${VERDICT[v].cls}">${esc(L(VERDICT[v].fr, VERDICT[v].en))} <b>${count(v)}</b></span>`).join("")}${contra ? `<span class="vf-verdict v-contra">${L("Contredit son programme", "Contradicts programme")} <b>${contra}</b></span>` : ""}</p>
         <p class="muted small">${L(`${all.length} affirmations dans ${checks.length} émissions. Un décompte compare des émissions différentes : il dit ce qui a été vérifié, pas qui dit vrai le plus souvent.`, `${all.length} claims in ${checks.length} shows. A count compares different shows: it says what was checked, not who is right most often.`)}</p>` : ""}
       ${drafts ? `<p class="vf-draft-note">${L(`<b>Provisoire.</b> ${drafts === checks.length ? "Ces vérifications n’ont" : `${drafts} de ces ${checks.length} vérifications n’ont`} pas encore été relues par la rédaction. Les sources sont en lien : une erreur ? contact@thirdestate.fr.`, `<b>Provisional.</b> ${drafts === checks.length ? "These checks have" : `${drafts} of these ${checks.length} checks have`} not yet been reviewed by the editors. Sources are linked: an error? contact@thirdestate.fr.`)}</p>` : ""}
@@ -99,8 +111,7 @@ export async function renderVerifications(app: HTMLElement, who?: string) {
     const b = (e.target as Element).closest<HTMLButtonElement>("[data-t]");
     const player = box.querySelector<HTMLElement>(".vf-player");
     if (!b || !player) return;
-    const id = player.dataset.yt!, t = Number(b.dataset.t) || 0;
-    player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?start=${t}&autoplay=1&rel=0" title="${esc(L("Vidéo de l’émission", "Video of the show"))}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+    playAt(player, Number(b.dataset.t) || 0);
     player.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
   }));
 }

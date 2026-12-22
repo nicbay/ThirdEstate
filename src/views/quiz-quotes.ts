@@ -5,7 +5,7 @@
 // Every quote in the data file is verbatim and carries its source; nothing here scores or ranks the candidates.
 import "../styles/quiz.css";
 import { fetchJson, loadPolls } from "../data";
-import { L, fmtDate } from "../i18n";
+import { L, fmtDate, fmtDay } from "../i18n";
 import { meta, registerParties, spectrumRank } from "../lib/candidates";
 import { esc, safeColor, safeUrl } from "../util";
 import { quizBoxes } from "./quiz";
@@ -45,7 +45,7 @@ function deal(d: QuotesData, people: Person[]): Round[] {
 const face = (p: Person, size: number) => (p.photo
   ? `<img class="qz-ph" src="${esc(safeUrl(p.photo))}" alt="" width="${size}" height="${size}" data-hide-broken>`
   : `<span class="qz-ph qz-ph-none" style="width:${size}px;height:${size}px"></span>`);
-const when = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? fmtDate(d) : /^\d{4}-\d{2}$/.test(d) ? new Date(`${d}-01`).toLocaleDateString(L("fr-FR", "en-GB"), { month: "long", year: "numeric" }) : d);
+const when = (d: string) => (/^\d{4}-\d{2}-\d{2}$/.test(d) ? fmtDate(d) : /^\d{4}-\d{2}$/.test(d) ? fmtDay(`${d}-01`, { month: "long", year: "numeric" }) : d);
 
 export async function renderQuotes(app: HTMLElement) {
   const [d, idx, polls] = await Promise.all([

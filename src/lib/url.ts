@@ -34,9 +34,6 @@ export function currentRoute(): { path: string; anchor: string } {
 /** The current page's route key, e.g. "#/simulateur/abc". */
 export const currentPath = () => currentRoute().path;
 
-/** A full shareable address for a route key. */
-export const absoluteUrl = (key: string) => location.origin + prettyHref(key);
-
 /** Rewrite every `href="#/…"` under root to its real path, so crawlers and "open in new tab" see real addresses. */
 export function prettifyLinks(root: ParentNode) {
   root.querySelectorAll<HTMLAnchorElement | SVGAElement>("a[href^='#/']").forEach((a) => a.setAttribute("href", prettyHref(a.getAttribute("href")!)));

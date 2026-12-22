@@ -12,7 +12,7 @@ export type EventName =
 
 /** The only properties each event may carry, and the only values each may take (a list, or a pattern). */
 const ALLOWED: Record<EventName, Record<string, readonly string[] | RegExp>> = {
-  primary_cta_click: { action: ["race", "quiz", "town", "my_mp", "assembly", "how_to_vote", "history", "second_round", "daily_note", "quiz_teaser", "board_markets", "board_polls", "board_row", "board_candidate", "board_programme"] },
+  primary_cta_click: { action: ["race", "quiz", "town", "my_mp", "assembly", "how_to_vote", "history", "second_round", "daily_note", "quiz_teaser", "board_markets", "board_polls", "board_row", "board_candidate", "board_programme", "board_all_polls", "note", "week_article", "map_claim", "since_visit"] },
   town_search_started: { where: ["home", "explorer", "compare", "other"] },
   town_selected: { where: ["home", "explorer", "compare", "other"] },
   forecast_opened: {},
@@ -26,7 +26,7 @@ const ALLOWED: Record<EventName, Record<string, readonly string[] | RegExp>> = {
   // the editors' review list of questions to reword)
   // the homepage's own measure: it was seen (the denominator), how soon the reader first tapped something in the hero
   // (a bucket, never what), and how far down the page they went
-  home_view: {},
+  home_view: { visit: ["first", "return"] },
   hero_first_tap: { after: ["lt3s", "3to10s", "10to30s", "gt30s"] },
   home_scrolled: { depth: ["hero", "half", "end"] },
   quiz_concern: { q: /^[vm][a-z0-9-]{1,60}$/, why: ["orientee", "contexte", "deux", "connais"] },
@@ -59,14 +59,15 @@ export function track(name: EventName, props?: Record<string, unknown>) {
 }
 
 /** The address that goes with every pageview and event, with what would say something about the reader taken out:
- *  a quiz result (its address encodes the answers), a town or the towns compared (where they live), any query string
- *  (a scenario, a search) and the anchor. Exported for the tests. */
+ *  a quiz result or a scenario (their addresses encode the reader's answers), a town, the towns compared, a district or
+ *  a department (where they live), any query string and the anchor. Exported for the tests. */
 export function scrubUrl(url: string) {
   try {
     const u = new URL(url);
     const strip = (p: string) => p
       .replace(/^\/quiz\/(?!citations$).+$/, "/quiz/resultat")
-      .replace(/^\/(ville|comparer|commune)\/.+$/, "/$1");
+      .replace(/^\/(ville|comparer|commune|circo|simulateur|explorer|assemblee|senat)\/.+$/, "/$1")
+      .replace(/^(\/classements\/[\w-]+)\/\w{5}$/, "$1");
     const hash = u.hash.startsWith("#/") ? strip(u.hash.slice(1).split("?")[0]) : "";
     return `${u.origin}${strip(u.pathname)}${hash ? `#${hash}` : ""}`;
   } catch { return url.split(/[?#]/)[0]; }

@@ -4,8 +4,8 @@
 // search engines are written at the next build (scripts/prerender.mjs). Format and rules: docs/data-articles.md.
 import "../styles/articles.css";
 import { fetchJson } from "../data";
-import { L, getLang } from "../i18n";
-import { esc } from "../util";
+import { L, fmtDay, getLang } from "../i18n";
+import { esc, safeUrl } from "../util";
 import { pixelArtSvg, type PixelImage } from "../lib/pixel-art";
 
 type T2 = { fr: string; en: string };
@@ -19,7 +19,7 @@ export interface Article extends ArticleSummary {
 }
 
 const tr = (x: T2) => L(x.fr, x.en);
-const day = (iso: string) => new Date(iso).toLocaleDateString(getLang() === "fr" ? "fr-FR" : "en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const day = (iso: string) => fmtDay(iso, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 const time = (iso: string) => new Date(iso).toLocaleTimeString(getLang() === "fr" ? "fr-FR" : "en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" });
 
 /** Inline text: escaped, then **bold** and [label](#/route or https://…) links. */
@@ -94,7 +94,7 @@ export async function renderArticle(app: HTMLElement, slug: string) {
         ${a.tags?.length ? `<p class="ar-tags">${a.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</p>` : ""}
         <section class="ar-sources">
           <h2>${L("Sources", "Sources")}</h2>
-          <ol>${a.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a> — ${esc(s.outlet)}${s.date ? `, ${esc(new Date(s.date).toLocaleDateString(getLang() === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long" }))}` : ""}</li>`).join("")}</ol>
+          <ol>${a.sources.map((s) => `<li><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.title)}</a> — ${esc(s.outlet)}${s.date ? `, ${esc(fmtDay(s.date, { day: "numeric", month: "long" }))}` : ""}</li>`).join("")}</ol>
           <p class="ar-note">${L("Rédaction Third Estate. Une erreur ? contact@thirdestate.fr", "Third Estate newsroom. Spotted an error? contact@thirdestate.fr")}</p>
         </section>
         ${a.related?.length ? `<nav class="ar-related" aria-label="${L("Pour aller plus loin", "Further reading")}"><h2>${L("Pour aller plus loin", "Further reading")}</h2><ul>${a.related.filter((r) => r.href.startsWith("#/")).map((r) => `<li><a href="${esc(r.href)}">${esc(tr(r))}</a></li>`).join("")}</ul></nav>` : ""}

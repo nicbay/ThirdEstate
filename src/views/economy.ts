@@ -2,7 +2,7 @@
 // a live public-debt counter extrapolated from the latest quarterly Maastricht figure, and the debt added
 // since the reader opened the page, translated into things public money buys (src/lib/equivalents.ts).
 import { fetchJson } from "../data";
-import { L, colon, fmtDate, getLang } from "../i18n";
+import { L, colon, fmtDate, fmtDay, getLang } from "../i18n";
 import { EQUIVALENTS, type Equivalent } from "../lib/equivalents";
 import { esc, safeUrl } from "../util";
 
@@ -547,7 +547,7 @@ function yieldsHtml(y: Yields, e: Economy) {
   const vs = wk.map((r) => r[1]), lo = Math.min(...vs), hi = Math.max(...vs), span = Math.max(hi - lo, 4);
   const x = (i: number) => P.l + (i * (W - P.l - P.r)) / Math.max(1, wk.length - 1);
   const yy = (v: number) => P.t + (1 - (v - lo) / span) * (H - P.t - P.b);
-  const day = (iso: string) => new Date(iso).toLocaleDateString(locale(), { day: "numeric", month: "short" });
+  const day = (iso: string) => fmtDay(iso, { day: "numeric", month: "short" });
   const chart = wk.length > 1 ? `<svg class="yld-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(L(`Écart OAT-Bund sur 7 jours : de ${ppt(wk[0][1] / 100)} à ${ppt(wk.at(-1)![1] / 100)}`, `OAT-Bund gap over 7 days: from ${ppt(wk[0][1] / 100)} to ${ppt(wk.at(-1)![1] / 100)}`))}">
       <polyline points="${wk.map((r, i) => `${x(i).toFixed(1)},${yy(r[1]).toFixed(1)}`).join(" ")}" fill="none" class="yld-line"/>
       ${wk.map((r, i) => `<circle cx="${x(i).toFixed(1)}" cy="${yy(r[1]).toFixed(1)}" r="${i === wk.length - 1 ? 3.5 : 2}" class="yld-dot"><title>${esc(day(r[0]))}${colon()}${ppt(r[1] / 100, 3)}</title></circle>`).join("")}

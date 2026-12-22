@@ -5,6 +5,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 const esc = (s: unknown) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+/** A web address, or nowhere: never another scheme (safeUrl in util.ts needs a page, this file also runs in Node). */
+const httpUrl = (u: unknown) => (/^https?:\/\//i.test(String(u ?? "")) ? String(u) : "#");
 const MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 const frDate = (iso: string) => { const [y, m, d] = String(iso).split("-").map(Number); return y && m ? `${d ? `${d === 1 ? "1er" : d} ` : ""}${MONTHS[m - 1]} ${y}` : String(iso ?? ""); };
 const nf = (n: number) => n.toLocaleString("fr-FR").replace(/ /g, " ");
@@ -61,7 +63,7 @@ export function analyse(f: any, themes: Record<string, string> = THEMES): Analys
   const partial = f.status === "partial", none = f.status === "none";
   const statusNote = typeof f.statusNote?.fr === "string" ? `<p class="pa-note"><b>Où en est le programme :</b> ${esc(f.statusNote.fr)}</p>` : "";
   const sections: Section[] = [];
-  sections.push({ id: "documents", title: "Les documents du candidat", html: `${statusNote}<ul class="pa-docs">${versions.map((v) => `<li><b>${esc(v.label?.fr ?? v.title ?? v.id)}</b>${v.title ? ` : ${esc(v.title)}` : ""}${v.date ? ` (${esc(frDate(v.date))})` : ""}${v.url ? ` — <a href="${esc(v.url)}">${esc(v.url)}</a>` : ""}</li>`).join("")}</ul><p class="pa-note">Le texte officiel est celui du candidat, à ces adresses. Cette analyse en suit l’évolution ; elle ne le remplace pas.</p>` });
+  sections.push({ id: "documents", title: "Les documents du candidat", html: `${statusNote}<ul class="pa-docs">${versions.map((v) => `<li><b>${esc(v.label?.fr ?? v.title ?? v.id)}</b>${v.title ? ` : ${esc(v.title)}` : ""}${v.date ? ` (${esc(frDate(v.date))})` : ""}${v.url ? ` — <a href="${esc(httpUrl(v.url))}">${esc(v.url)}</a>` : ""}</li>`).join("")}</ul><p class="pa-note">Le texte officiel est celui du candidat, à ces adresses. Cette analyse en suit l’évolution ; elle ne le remplace pas.</p>` });
   sections.push({ id: "change", title: `Ce qui a changé (${nf(modified.length)})`, html: list(modified) });
   sections.push(partial || none
     ? { id: "abandon", title: `Absent des documents publiés depuis (${nf(dropped.length)})`, html: `<p class="pa-note">${none ? "Aucun programme 2027 n’est publié : ces mesures viennent des documents précédents." : "Le programme 2027 n’est pas encore publié en entier : une mesure absente du dernier document n’est pas forcément abandonnée."}</p>${list(dropped)}` }

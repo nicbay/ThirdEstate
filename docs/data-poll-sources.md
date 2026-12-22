@@ -90,4 +90,6 @@ corrections applied at every sync, per year, keyed `<firm in lower case>|<start>
 (with `why`, and `until`, a date after which the drop lapses so the row is checked again), `patch` replaces fields
 (`url`, `urlKind`, `sample`…). A hand edit to `2027.json` itself is lost at the next hourly sync.
 Example: on 20 Dec 2026 a "Harris Interactive 15–17 Dec" row appeared on en.wikipedia, citing the 2–3 Dec report,
-with no release and no Commission notice behind it; it is dropped until 15 Jan 2027.
+with no release and no Commission notice behind it, so it was dropped. The poll was real: it came out later that day
+(notice 10442) and the drop hid it from the averages until 22 Dec. Keep `until` to a day or two, and check the
+Commission's list (commission-des-sondages.fr/notices) again the next morning.

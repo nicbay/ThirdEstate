@@ -30,8 +30,15 @@ poll list is read from that hourly file, so a poll appears on the page within th
 
 ## Rules
 
-- **A move is notable** from 1 point in 24 hours or 2 points in seven days on a market, 0.5 and 1 point on the polling
-  average. Below that the brief says nothing moved.
+- **A move is notable** on the polling average from 0.5 point in 24 hours or 1 point in seven days. On the markets both
+  must agree (`scripts/lib/noise.mjs`, tested): Kalshi and Polymarket moved the same way, by at least 1.5 and 1 point, and
+  their mean by more than twice that candidate's usual swing over the last 30 days (never under 2 points in a day, 4 in a
+  week). Measured on the first 48 days, the old rule of 1 point called 123 moves on 45 days, nearly all of it noise; this
+  one calls 9 on 8 days. Below the bar the brief says nothing moved beyond the usual noise. `scripts/build-editions.mjs`
+  applies the same rule from the edition of 23 December 2026 on; earlier editions keep the bar they were published with.
+- **A poll's score is given to the model as published**: one figure, or the range over the line-ups tested. The mean of a
+  poll's line-ups is only our own figure and is never presented as the pollster's.
+- **The day is the day in Paris**, whatever the server's clock says.
 - **"What could have played a part"** lists up to three headlines per candidate from the red/blue feed
   (`public/data/feed/latest.json`): one per story, from an article whose title names the candidate, over the period
   of the move (2 days, or 7 for a weekly move), most-covered stories first. They are linked and attributed.

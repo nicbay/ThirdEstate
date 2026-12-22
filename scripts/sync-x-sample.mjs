@@ -23,7 +23,9 @@ import { loadWindow } from "./lib/stories.mjs";
 import { readFile } from "node:fs/promises";
 
 const JOB = "feed-x";
-const SEARCHES_PER_DAY = +(process.env.X_SEARCHES_PER_DAY ?? 10);
+// 0 since 2026-12-22: 86 paid searches in December cost $1.00 and found 8 posts, and web research is done from Claude Code,
+// not through the API. The free half (posts embedded in articles) still runs. X_SEARCHES_PER_DAY=10 turns it back on.
+const SEARCHES_PER_DAY = +(process.env.X_SEARCHES_PER_DAY ?? 0);
 const SEARCHES_PER_RUN = +(process.env.X_SEARCHES_PER_RUN ?? 2);
 const MONTHLY_SHARE = +(process.env.X_MONTHLY_USD ?? 4); // this experiment's share of the $15 cap
 const MIN_REMAINING = 1; // never let the experiment eat the last dollar of the shared cap

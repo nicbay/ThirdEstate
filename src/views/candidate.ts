@@ -9,7 +9,7 @@ import { infoTip } from "../lib/infotip";
 import { L, fmtNum, getLang } from "../i18n";
 import { meta, registerParties, surname } from "../lib/candidates";
 import { average, pollsInWindow, trend } from "../lib/polls";
-import { forecast } from "../lib/forecast";
+import { scenarioForecast } from "./forecast-chart";
 import { combineOdds, oddsFor, winShare } from "../lib/markets";
 import { lineChart } from "../lib/chart";
 import { pct, signed } from "../lib/format";
@@ -107,7 +107,7 @@ export async function renderCandidate(app: HTMLElement, slug: string) {
   const rank = row ? now.indexOf(row) + 1 : null;
   const prev = average(polls.firstRound, shiftDays(latest, -30), undefined, 0).find((r) => r.name === d.pollName)?.avg;
   const delta = row && prev != null ? Math.round(10 * row.avg) / 10 - Math.round(10 * prev) / 10 : null;
-  const fc = forecast(polls.firstRound, polls.secondRound, markets?.markets ?? [], new Date().toISOString().slice(0, 10));
+  const fc = scenarioForecast(polls, markets, []);
   const fr = fc.rows.find((r) => r.name === d.pollName);
   const odds = combineOdds(markets?.markets ?? []).filter((o) => o.win);
   const mk = winShare(odds, oddsFor(odds, d.pollName));

@@ -69,5 +69,3 @@ export function platformShare(odds: Odds[], o: Odds, pl: "kalshi" | "polymarket"
   return (100 * v) / total;
 }
 export const oddsFor = (odds: Odds[], name: string) => odds.find((o) => norm(o.name) === norm(name));
-/** Volume and freshness per market, for the caption. */
-export const marketMeta = (markets: Market[]) => markets.filter((m) => isWinner(m) || isRunoff(m)).map((m) => ({ platform: m.platform, kind: isWinner(m) ? "win" : "runoff", volume: m.volume, thin: m.volume < THIN_VOLUME }));

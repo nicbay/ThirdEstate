@@ -23,8 +23,7 @@ export function renderExplainers(app: HTMLElement) {
     <section class="page narrow cv-page">
       <div class="page-head">
         <p class="crumbs"><a href="#/2027">${L("Présidentielle 2027", "2027 presidential election")}</a></p>
-        <p class="eyebrow">${L("Les règles du jeu", "The rules of the game")}</p>
-        <h1>${L("Comment ça marche", "How it works")}</h1>
+        <h1><span class="eyebrow">${L("Les règles du jeu", "The rules of the game")}<span class="sr-only"> : </span></span>${L("Comment marche l’élection présidentielle", "How the presidential election works")}</h1>
         <p class="dek">${L("Deux tours, 500 signatures, des règles strictes sur l’argent et le temps d’antenne, et un président aux pouvoirs larges mais pas illimités. En quatre explications courtes.", "Two rounds, 500 signatures, strict rules on money and airtime, and a president with wide but not unlimited powers. In four short explainers.")}</p>
         <ul class="cv-toc">
           <li><a href="#/2027/comment-ca-marche" data-to="tours">${L("Les deux tours", "The two rounds")}</a></li>

@@ -22,6 +22,8 @@ function setMeta(attr: "name" | "property", key: string, value: string) {
 
 const clean = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
 const clip = (s: string, n: number) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…");
+/** A headline too long for a tab: cut after a clause ("…à 32,6 % en moyenne"), else at a word. */
+const clause = (s: string, n: number) => (s.length <= n ? s : s.slice(0, n + 1).match(/^(.{30,}?[^\s,;])(?:,|;)\s(?!.*[,;]\s)/)?.[1] ?? clip(s, n));
 
 /**
  * A page with no summary paragraph of its own still gets a description of its own section: never the previous
@@ -30,6 +32,7 @@ const clip = (s: string, n: number) => (s.length <= n ? s : s.slice(0, n - 1).re
 const FALLBACK: [RegExp, string, string][] = [
   [/^#\/$/, "Sondages, prévisions, programmes, votes des élus et données de votre commune. Chaque chiffre sourcé, chaque méthode expliquée.", "Polls, forecasts, party platforms, parliamentary votes and data about your town. Every figure sourced, every method explained."],
   [/^#\/articles/, "Les articles de Third Estate : ce qui s’est passé dans la campagne présidentielle 2027 et pourquoi cela compte, sources à l’appui.", "Third Estate articles: what happened in the 2027 presidential campaign and why it matters, with sources."],
+  [/^#\/(verifications|debats)/, "Ce que disent les candidats à la présidentielle 2027, en débat et en entretien, vérifié phrase par phrase avec ses sources.", "What the 2027 candidates say, in debates and interviews, checked line by line with sources."],
   [/^#\/(2027|candidat)/, "La présidentielle 2027 : la prévision, les sondages, les candidats, comment voter.", "The 2027 presidential election: the forecast, the polls, the candidates, how to vote."],
   [/^#\/sondages/, "Chaque sondage de la présidentielle 2027, la moyenne pondérée et les instituts notés.", "Every poll of the 2027 presidential election, the weighted average and the graded pollsters."],
   [/^#\/simulateur/, "Composez votre second tour de la présidentielle 2027, report de voix par report.", "Build your own 2027 runoff, vote transfer by vote transfer."],
@@ -58,7 +61,7 @@ export function applyPageMeta(app: HTMLElement, path: string) {
   }
   const page = app.querySelector<HTMLElement>(":scope > .page") ?? app;
   const h1 = clean(page.querySelector("h1")?.textContent);
-  const title = path === "#/" || !h1 ? HOME_TITLE : `${clip(h1, 70)} — ${SITE}`;
+  const title = path === "#/" || !h1 ? HOME_TITLE : `${clause(h1, 70)} — ${SITE}`;
   // the page's own summary: the paragraph under its headline, else its first substantial paragraph; else its section's
   const lead = path === "#/" ? "" : [...page.querySelectorAll<HTMLElement>(".page-head p, .sec-hero p, .dek, .lede, p")]
     .map((p) => clean(p.textContent))

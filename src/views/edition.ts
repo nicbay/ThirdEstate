@@ -5,7 +5,7 @@
 // on a Sunday it reviews the week, with a longer recap. The last line is the city of the day, with its coat of
 // arms. "What could have moved them", candidate by candidate, stays folded underneath.
 import { fetchJson } from "../data";
-import { L, fmtDate } from "../i18n";
+import { L, fmtDate, fmtDay } from "../i18n";
 import { meta } from "../lib/candidates";
 import { armsSlot, paintArms } from "../lib/arms";
 import { foxSvg } from "../lib/fox";
@@ -152,7 +152,7 @@ function recapHtml(r: NonNullable<Ledger["recap"]>) {
 /** The polls and the odds of winning in one table, each figure with its change over the day (or the week on a Sunday). */
 function tableHtml(g: Ledger) {
   const wk = g.span === "week", span = wk ? L("7 j", "7 days") : L("24 h", "24h");
-  const d = (v: number | null | undefined) => v == null ? `<small class="flat"></small>` : `<small class="${moved(v) ? (v > 0 ? "up" : "down") : "flat"}">${moved(v) ? `${v > 0 ? "▲" : "▼"} ${dec(Math.abs(v))}` : "="}</small>`;
+  const d = (v: number | null | undefined) => v == null ? `<small class="flat"></small>` : `<small class="${moved(v) ? (v > 0 ? "up" : "down") : "flat"}">${moved(v) ? dec(Math.abs(v)) : "="}</small>`;
   return `<table class="lg-table">
     <caption><span>${L("Sondages et marchés de prédiction", "Polls and prediction markets")}</span><a class="ed-wk-go" href="#/sondages">${L("Tous les sondages", "Every poll")} →</a></caption>
     <thead><tr><th scope="col">${L("Candidat", "Candidate")}</th><th scope="col">${L("Sondages", "Polls")}, ${span}</th><th scope="col">${L("Chance de victoire", "Chance to win")}, ${span}</th></tr></thead>
@@ -227,7 +227,7 @@ function trendHtml(g: Ledger) {
   }).join("");
   ends.sort((a, b) => a.y - b.y);
   for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
-  const day = (iso: string) => new Date(iso).toLocaleDateString(L("fr-FR", "en-GB"), { day: "numeric", month: "short" });
+  const day = (iso: string) => fmtDay(iso, { day: "numeric", month: "short" });
   return `<figure class="lg-trend"><figcaption>${L(`La tendance des sondages, ${t.length} jours`, `The polling trend, ${t.length} days`)}</figcaption>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(L("Moyenne des sondages des cinq premiers candidats", "Poll average of the five leading candidates"))}">
       ${[0, max / 2, max].map((v) => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" class="lg-trend-grid"/>`).join("")}
@@ -299,7 +299,7 @@ function bodyHtml(g: Ledger, s: Pick | null | undefined) {
 function render(e: Edition, idx: { date: string }[]) {
   const i = idx.findIndex((x) => x.date === e.date);
   const prev = idx[i - 1], next = idx[i + 1];
-  const day = new Date(e.date).toLocaleDateString(L("fr-FR", "en-GB"), { weekday: "long", day: "numeric", month: "long" });
+  const day = fmtDay(e.date, { weekday: "long", day: "numeric", month: "long" });
   const g = e.ledger, s = e.insight?.surprise;
   const city = g?.city;
   return `<div class="ed-nav">
@@ -367,7 +367,7 @@ export async function mountEditionTeaser(box: HTMLElement) {
   const first = g?.brief?.length
     ? g.brief.slice(0, 2).map((b) => `<b>${esc(L(b.lead.fr, b.lead.en))}</b> ${esc(L(b.fr, b.en))}`).join(" ")
     : g?.take ? esc(L(g.take.fr, g.take.en).split(/\n{2,}/)[0] ?? "") : "";
-  const day = new Date(last.date).toLocaleDateString(L("fr-FR", "en-GB"), { weekday: "long", day: "numeric", month: "long" });
+  const day = fmtDay(last.date, { weekday: "long", day: "numeric", month: "long" });
   box.removeAttribute("aria-busy");
   box.innerHTML = `<p class="hday-teaser-k"><b>${g?.span === "week" ? L("La note de la semaine", "Note of the week") : L("La note du jour", "Note of the day")}</b><span>${esc(day)}</span></p>
     <h2 id="hday-teaser-h">${esc(L(head.fr, head.en))}</h2>

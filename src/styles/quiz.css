@@ -163,8 +163,10 @@ a.qz-alt { text-decoration: none; }
 @media (max-width: 560px) {
   .qz-card { padding: 1rem 0.85rem calc(0.9rem + var(--box-bar-h)); }
   /* on a phone the answers are full-width rows: one thumb, one tap, no squeezed labels */
-  .qz-answers, .qz-answers.is-two { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .qz-ans { min-height: 56px; font-size: 1rem; }
+  /* side by side, never stacked: stacked, only « Pour » showed above the tab bar */
+  .qz-answers { gap: 6px; }
+  .qz-ans { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center; gap: 0.3rem; min-height: 72px; padding: 0.5rem 0.25rem calc(0.5rem + var(--bar)); font-size: 0.95rem; text-align: center; }
+  .qz-ans kbd { display: none; }
   .qz-foot > * { flex: 1 1 100%; justify-content: center; }
 }
 

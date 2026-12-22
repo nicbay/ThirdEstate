@@ -8,9 +8,10 @@ import { combineOdds, platformShare, winShare } from "../lib/markets";
 import { dec, pair100, pct, signed } from "../lib/format";
 import { esc, safeUrl, safeColor } from "../util";
 import { shiftDays } from "./home";
-import { ELECTION_DAY, FIELD_DAYS, FIELD_MIN_POLLS, MARKET_WEIGHT, PRIMARY, REJECTION, P_RALLY, P_SHOCK, RALLY_SHARE, SETBACK_RUNOFF, SETBACK_SHARE, MOMENTUM_CAP, MOMENTUM_DAYS, MOMENTUM_TAU, forecast, type Forecast } from "../lib/forecast";
+import { ELECTION_DAY, FIELD_DAYS, FIELD_MIN_POLLS, MARKET_WEIGHT, PRIMARY, REJECTION, P_RALLY, P_SHOCK, RALLY_SHARE, SETBACK_RUNOFF, SETBACK_SHARE, MOMENTUM_CAP, MOMENTUM_DAYS, MOMENTUM_TAU, type Forecast } from "../lib/forecast";
 import { oddsSentence } from "../lib/scenario-odds";
 import { lineChart } from "../lib/chart";
+import { scenarioForecast } from "./forecast-chart";
 import { fetchJson } from "../data";
 import { loadCandidateIndex, type CandidateIndex } from "./candidate";
 
@@ -23,7 +24,8 @@ export async function renderRace(app: HTMLElement) {
   const before = new Map(average(polls.firstRound, shiftDays(latest, -30), undefined, 0).map((r) => [r.name, r.avg]));
   const top = now.slice(0, 10);
   const max = Math.max(...top.map((r) => r.avg), 1);
-  const duels = duelAverages(polls.secondRound).filter((d) => !d.stale).slice(0, 5);
+  // the five most tested, the most recently polled first: that is the one the campaign is about
+  const duels = duelAverages(polls.secondRound).filter((d) => !d.stale).slice(0, 5).sort((a, b) => b.last.localeCompare(a.last));
   // the market card shows the same blended figure as the forecast: both platforms, volume-weighted, rescaled to 100
   const odds = combineOdds(markets?.markets ?? []).filter((o) => o.win);
   const platforms = [...new Set((markets?.markets ?? []).filter((m) => /^KXFRENCHPRES-/.test(m.id) || /^next french presidential election$/i.test(m.question.trim())).map((m) => m.platform))];
@@ -33,7 +35,7 @@ export async function renderRace(app: HTMLElement) {
   const nPolls = pollsInWindow(polls.firstRound, latest).length;
 
   const fr = getLang() === "fr";
-  const fc = forecast(polls.firstRound, polls.secondRound, markets?.markets ?? [], new Date().toISOString().slice(0, 10));
+  const fc = scenarioForecast(polls, markets, []);
   const fav = fc.rows[0];
   const fem = (n: string) => /^(Marine|Christine|Ségolène|Marion|Nathalie|Valérie|Clémentine|Sandrine|Yaël|Élisabeth|Marie|Anne)\b/.test(n);
   const headline = fav
@@ -47,8 +49,7 @@ export async function renderRace(app: HTMLElement) {
   app.innerHTML = `
     <section class="page">
       <header class="page-head">
-        <p class="eyebrow">${L("Présidentielle 2027", "2027 presidential election")}</p>
-        <h1>${esc(headline)}</h1>
+        <h1><span class="eyebrow">${L("Présidentielle 2027", "2027 presidential election")}<span class="sr-only"> : </span></span>${esc(headline)}</h1>
         <p class="dek">${L(
           `Notre prévision mêle deux lectures indépendantes : ${nPolls} sondages récents, passés dans 20 000 simulations des deux tours, et ce que parient les marchés prédictifs (Kalshi, Polymarket). À ${fc.daysToGo} jours du premier tour.`,
           `Our forecast blends two independent reads: ${nPolls} recent polls, run through 20,000 simulations of both rounds, and what prediction markets are betting (Kalshi, Polymarket). ${fc.daysToGo} days to the first round.`,
@@ -157,7 +158,6 @@ function forecastCard(fc: Forecast) {
   const fr = getLang() === "fr";
   const shown = fc.rows.filter((r) => r.win >= 0.5).slice(0, 9);
   const rest = fc.rows.length - shown.length;
-  const max = Math.max(...shown.map((r) => r.win), 1);
   const fmt = (v: number) => (v < 1 ? "<1" : v > 99 ? ">99" : Math.round(v).toString());
   const fmtP = (v: number) => `${fmt(v)}${L(" %", "%")}`;
   const fav = fc.rows[0];
@@ -184,8 +184,8 @@ function forecastCard(fc: Forecast) {
           return `<li>
             <div class="fc-name"><i class="dot" style="background:${c}"></i><b>${who(r.name, null)}</b>${party ? ` <span class="muted small">${esc(party)}</span>` : ""}</div>
             <div class="fc-pct"><strong>${fmt(r.win)}</strong><span>%</span></div>
-            <div class="fc-bar"><div style="width:${(100 * r.win) / max}%;background:${c}"></div></div>
-            <div class="fc-src small muted">${L("Sondages", "Polls")} <b>${r.polls ? `${fmtP(r.polls.win)}` : L("non testé", "not polled")}</b> · ${L("Marchés", "Markets")} <b>${r.markets?.win != null ? `${fmtP(r.markets.win)}` : "–"}</b>${r.qualify != null ? ` · ${L("au second tour", "reaches runoff")} <b>${fmtP(r.qualify)}</b>` : ""}</div>
+            <div class="fc-bar"><div style="width:${r.win.toFixed(1)}%;background:${c}"></div></div>
+            <div class="fc-src small muted">${L("Chances selon les sondages", "Chances from polls")} <b>${r.polls ? `${fmtP(r.polls.win)}` : L("non testé", "not polled")}</b> · ${L("selon les marchés", "from markets")} <b>${r.markets?.win != null ? `${fmtP(r.markets.win)}` : "–"}</b>${r.qualify != null ? ` · ${L("au second tour", "reaches runoff")} <b>${fmtP(r.qualify)}</b>` : ""}</div>
           </li>`;
         })
         .join("")}</ol>

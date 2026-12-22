@@ -10,7 +10,7 @@
 // (overall, then subject by subject), who proposed what, your closest MPs and groups.
 // Data: public/data/an/quiz.json (scripts/build-quiz.mjs, which documents how the pool is chosen).
 // Answers never leave the browser: everything is computed here, an unfinished run is kept in sessionStorage (this
-// tab only), and the share link carries the answers in the URL hash (#/quiz/<code>), which browsers do not send.
+// tab only), and the share link carries the answers after the # (/quiz#r=<code>), which browsers do not send.
 import { getMyMp, setQuizResult, signedInUser } from "../lib/profile";
 import { cloudEnabled } from "../lib/cloud";
 import { bindSignup, signupHtml } from "./account";
@@ -437,7 +437,7 @@ function go(stage: HTMLElement, d: QuizData, delta: 1 | -1) {
     if (run) window.scrollBy(0, run.getBoundingClientRect().top - y0);
   }
   s.step = Math.max(0, s.step + delta);
-  if (s.step >= s.ts.length) history.replaceState(null, "", `/quiz/${encode(d, s.mode, s.all, s.a)}`);
+  if (s.step >= s.ts.length) history.replaceState(null, "", `/quiz#r=${encode(d, s.mode, s.all, s.a)}`);
   saveRun(d);
   draw(stage, d, delta);
   keepInView(stage);
@@ -960,7 +960,7 @@ function results(stage: HTMLElement, d: QuizData) {
   stage.querySelector("#qz-longer")?.addEventListener("click", () => begin(stage, d, { mode: "l", step: 0, a, started: true, ts: moreAsk, all: more }));
   stage.querySelector("#qz-share")!.addEventListener("click", async () => {
     track("share_clicked", { page: "quiz" });
-    const url = `${location.origin}/quiz/${code}`;
+    const url = `${location.origin}/quiz#r=${code}`;
     const out = stage.querySelector<HTMLElement>(".qz-copied")!;
     try {
       await navigator.clipboard.writeText(url);

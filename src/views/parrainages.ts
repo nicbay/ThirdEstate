@@ -5,7 +5,7 @@
 // from the Conseil constitutionnel's open data (see docs/data-parrainages.md).
 import "../styles/parrainages.css";
 import { fetchJson } from "../data";
-import { L, fmtDate, fmtNum, fmtPct, getLang, plural } from "../i18n";
+import { L, fmtDate, fmtDay, fmtNum, fmtPct, getLang, plural } from "../i18n";
 import { esc, safeUrl } from "../util";
 
 interface Candidate {
@@ -41,8 +41,8 @@ interface Index { candidates: { slug: string; name: string; pollName?: string }[
 const THRESHOLD = 500;
 const DAY = 86_400_000;
 const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]+/g, " ").trim();
-const longDate = (iso: string) => new Date(iso).toLocaleDateString(getLang() === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
-const shortDate = (iso: string) => new Date(iso).toLocaleDateString(getLang() === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "short" });
+const longDate = (iso: string) => fmtDay(iso, { day: "numeric", month: "long", year: "numeric" });
+const shortDate = (iso: string) => fmtDay(iso, { day: "numeric", month: "short" });
 const days = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / DAY);
 
 // Mandate groups for the stacked bar (keys written by the sync script)

@@ -155,7 +155,6 @@ export function mountBoard(root: HTMLElement, onTap: () => void) {
       list.innerHTML = `<li class="sb-none">${tab === "markets" ? L("Les cotes n’ont pas pu être chargées.", "The odds could not be loaded.") : L("Les sondages n’ont pas pu être chargés.", "The polls could not be loaded.")} <a href="#/2027">${L("La course 2027", "The 2027 race")} →</a></li>`;
       return;
     }
-    const max = Math.max(...rs.map((r) => r.v)) || 1;
     list.innerHTML = rs.map((r, i) => {
       const c = meta(r.name).color, slug = candidateSlug(r.name), on = open === r.name, id = `sb-x-${i}`;
       const move = days.length ? weekMove(days, tab, r.name) : null;
@@ -167,7 +166,7 @@ export function mountBoard(root: HTMLElement, onTap: () => void) {
       return `<li style="--c:${esc(c)}">
         <button type="button" class="sb-row" aria-expanded="${on}" aria-controls="${id}" data-name="${esc(r.name)}">
           <span class="sb-rk">${i + 1}</span>
-          <span class="sb-nm"><b>${esc(r.name)}</b><span class="sb-bar"><i style="width:${((100 * r.v) / max).toFixed(1)}%"></i></span>${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</span>
+          <span class="sb-nm"><b>${esc(r.name)}</b><span class="sb-bar"><i style="width:${Math.min(100, r.v).toFixed(1)}%"></i></span>${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</span>
           <span class="sb-v">${num(r.v, tab === "markets" ? 0 : 1)}<small>%</small></span>
           ${moveHtml(move)}
           <span class="sb-chev" aria-hidden="true"></span>

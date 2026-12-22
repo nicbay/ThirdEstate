@@ -8,6 +8,7 @@
 import { fetchJson, loadPolls } from "../data";
 import { L, fmtDate, fmtNum } from "../i18n";
 import { meta, registerParties, spectrumRank } from "../lib/candidates";
+import { applyPageMeta } from "../lib/page-meta";
 import { pixelIcon, type PixelIcon } from "../lib/pixel-icons";
 import { esc, safeColor, safeUrl } from "../util";
 
@@ -61,6 +62,8 @@ export async function renderProgrammesHub(app: HTMLElement, wanted?: string) {
   const themes = cmp.themes.map((t) => ({ ...t, n: all.filter((m) => m.theme === t.id).length, who: rows.filter((r) => live(r.ms).some((m) => m.theme === t.id)).length })).filter((t) => t.n).sort((a, b) => b.who - a.who || b.n - a.n);
   if (wanted && themes.some((t) => t.id === wanted)) theme = wanted;
   if (!themes.some((t) => t.id === theme)) theme = themes.find((t) => t.id === "travail")?.id ?? themes[0]?.id ?? "";
+  const themed = !!wanted && theme === wanted; // /programmes/theme/<id>, not the hub
+  const heading = () => { const t = themes.find((x) => x.id === theme)!; return L(`${t.fr} : qui propose quoi`, `${t.en}: who proposes what`); };
   const nPub = rows.filter((r) => r.p.status === "published").length;
   const maxN = Math.max(...rows.map((r) => live(r.ms).length)), minN = Math.min(...rows.map((r) => live(r.ms).length));
 
@@ -135,14 +138,15 @@ ${fmtNum(c[k])} (${Math.round((100 * c[k]) / tot)} %)`)}"></span>` : "");
   app.innerHTML = `
     <section class="page prog ph">
       <div class="page-head">
-        <p class="eyebrow">${L("Présidentielle 2027 · Programmes", "2027 presidential · Programs")}</p>
-        <h1>${L("Les programmes 2027, mesure par mesure", "The 2027 programs, measure by measure")}</h1>
-        <p class="dek">${L(
+        ${themed ? `<p class="crumbs"><a href="#/programmes">${L("Les programmes 2027", "The 2027 programs")}</a></p>` : `<p class="eyebrow">${L("Présidentielle 2027 · Programmes", "2027 presidential · Programs")}</p>`}
+        <h1 id="ph-h1">${themed ? esc(heading()) : L("Les programmes 2027, mesure par mesure", "The 2027 programs, measure by measure")}</h1>
+        ${themed ? `<p class="dek" id="ph-dek"></p>` : ""}
+        <p class="dek"${themed ? " hidden" : ""}>${L(
           `Ce que proposent les ${rows.length} candidats testés dans les sondages, sur les mêmes sujets et avec la même grille : ce qui a changé depuis leur dernière campagne, ce que ça coûte selon eux et selon les instituts indépendants, ce que la Constitution et le droit européen permettent.`,
           `What the ${rows.length} candidates tested in the polls propose, on the same subjects and by the same yardstick: what changed since their last campaign, what it costs according to them and to independent institutes, and what the Constitution and EU law allow.`)}</p>
-        <p class="dek ph-tally">${L(
-          `En tout, <b>${rows.length}</b> candidats et <b>${fmtNum(all.length)}</b> mesures mises côte à côte, dont <b>${fmtNum(nCosted)}</b> chiffrées et <b>${fmtNum(nObstacle)}</b> qui se heurtent à un obstacle juridique sérieux.`,
-          `In all, <b>${rows.length}</b> candidates and <b>${fmtNum(all.length)}</b> measures side by side, <b>${fmtNum(nCosted)}</b> of them costed and <b>${fmtNum(nObstacle)}</b> facing a serious legal obstacle.`)}</p>
+        <p class="dek ph-tally"${themed ? " hidden" : ""}>${L(
+          `En tout, <b>${rows.length}</b> candidats et <b>${fmtNum(all.length)}</b> mesures pour 2027 (les mesures abandonnées ne comptent pas), dont <b>${fmtNum(nCosted)}</b> chiffrées et <b>${fmtNum(nObstacle)}</b> qui se heurtent à un obstacle juridique sérieux.`,
+          `In all, <b>${rows.length}</b> candidates and <b>${fmtNum(all.length)}</b> measures for 2027 (dropped ones are not counted), <b>${fmtNum(nCosted)}</b> of them costed and <b>${fmtNum(nObstacle)}</b> facing a serious legal obstacle.`)}</p>
         <nav class="prog-jump" aria-label="${L("Sur cette page", "On this page")}">
           <a href="#/programmes#candidats">${L("Les candidats", "The candidates")}</a>
           <a href="#/programmes#comparer">${L("Comparer par thème", "Compare by theme")}</a>
@@ -224,8 +228,22 @@ ${fmtNum(c[k])} (${Math.round((100 * c[k]) / tot)} %)`)}"></span>` : "");
       </section>`).join("")}</div>
       ${none.length ? `<p class="muted small ph-none">${L("Rien de relevé sur ce thème pour", "Nothing logged on this theme for")} ${none.map((x) => `<a href="#/programmes/${esc(x.r.p.slug)}">${esc(x.r.p.candidate)}</a>`).join(", ")}.</p>` : ""}`;
     tabs.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.theme === theme)));
+    if (!themed) return;
+    const t = themes.find((x) => x.id === theme)!;
+    app.querySelector("#ph-h1")!.textContent = heading();
+    app.querySelector("#ph-dek")!.textContent = L(
+      `${t.n} mesures de ${t.who} candidats à la présidentielle 2027 sur ce thème, de la gauche à la droite, avec leur coût quand il est chiffré et les obstacles juridiques.`,
+      `${t.n} measures by ${t.who} candidates in the 2027 presidential election on this subject, from left to right, with their cost where one exists and the legal obstacles.`);
   };
-  tabs.forEach((b) => b.addEventListener("click", () => { theme = b.dataset.theme!; drawTheme(); }));
+  // on a theme's own page the address and the title follow the theme shown, so it can be shared as it is
+  if (themed) app.querySelector("#candidats")!.before(app.querySelector("#comparer")!);
+  tabs.forEach((b) => b.addEventListener("click", () => {
+    theme = b.dataset.theme!;
+    drawTheme();
+    if (!themed) return;
+    history.replaceState(history.state, "", `/programmes/theme/${theme}`);
+    applyPageMeta(app, `#/programmes/theme/${theme}`);
+  }));
   // the cost cell's link inside the row's link: straight to the costing section
   app.querySelectorAll<HTMLElement>(".ph-ccta").forEach((x) => x.addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); location.hash = x.dataset.href!; }));
   drawTheme();

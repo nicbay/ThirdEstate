@@ -20,7 +20,7 @@ import { wordmarkSvg } from "./lib/wordmark";
 import { pixelIcon, type PixelIcon } from "./lib/pixel-icons";
 import { initSearch, openSearch } from "./lib/search";
 import { toast } from "./lib/toast";
-import { foxBusy, initFox, initMotion, pageTransition } from "./lib/motion";
+import { foxBusy, initFox, initMotion, pageTransition, watchMotion } from "./lib/motion";
 import { foxLeave, foxVisit } from "./lib/fox-pet";
 import { paintDepArms } from "./lib/arms";
 import { currentRoute, hrefKey, prettifyLinks, prettyHref } from "./lib/url";
@@ -29,7 +29,7 @@ import { myMp, resolveMyMp } from "./lib/my-mp";
 import { track } from "./lib/track";
 import { getMyCandidate, initProfile, onProfile, setMyCandidate, signedInUser } from "./lib/profile";
 
-const app = document.getElementById("app")!;
+let app = document.getElementById("app")!; // a fresh element per navigation, see freshHost()
 const nav = document.getElementById("nav")!;
 const langBtn = document.getElementById("lang") as HTMLButtonElement;
 const UK_FLAG = `<svg viewBox="0 0 60 30" width="18" height="9"><clipPath id="ukc"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="ukt"><path d="M30,15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#ukc)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg>`;
@@ -77,15 +77,15 @@ new ResizeObserver(setVw).observe(document.documentElement);
 // URL shape: #/<section>[/<param>][#<anchor>]
 const routes: [RegExp, (m: RegExpMatchArray) => Promise<void> | void][] = [
   [/^#\/$/, () => renderHome(app)],
-  [/^#\/apercu$/, () => void (location.hash = "#/")], // the hero preview became the homepage
+  [/^#\/apercu$/, () => redirect("#/")], // the hero preview became the homepage
   [/^#\/sondages$/, () => import("./views/polls").then((v) => v.renderPolls(app))],
   [/^#\/sondages\/instituts$/, () => import("./views/pollsters").then((v) => v.renderPollsters(app))],
   [/^#\/simulateur(?:\/([\w-]+))?$/, (m) => import("./views/simulator").then((v) => v.renderSimulator(app, m[1]))],
   [/^#\/resultats(?:\/([\w-]+))?$/, (m) => import("./views/results").then((v) => v.renderResults(app, m[1]))],
-  [/^#\/presidentielle(?:\/\d{4})?$/, () => void (location.hash = "#/resultats/presidentielle-2022")], // old links
+  [/^#\/presidentielle(?:\/\d{4})?$/, () => redirect("#/resultats/presidentielle-2022")], // old links
   [/^#\/assemblee(?:\/(deputes|composition|loyaute|themes))?$/, (m) => import("./views/assemblee").then((v) => v.renderAssemblee(app, m[1] ?? "carte"))],
   [/^#\/assemblee\/(\w{2,3})$/, (m) => import("./views/assemblee").then((v) => v.renderAssemblee(app, "carte", m[1]))],
-  [/^#\/deputes$/, () => void (location.hash = "#/assemblee/deputes")], // old links
+  [/^#\/deputes$/, () => redirect("#/assemblee/deputes")], // old links
   [/^#\/circo\/(\w{4,5})$/, (m) => import("./views/circo").then((v) => v.renderCirco(app, m[1]))],
   [/^#\/depute\/(PA\d+)$/, (m) => import("./views/depute").then((v) => v.renderDepute(app, m[1]))],
   [/^#\/sources$/, () => import("./views/sources").then((v) => v.renderSources(app))],
@@ -95,6 +95,7 @@ const routes: [RegExp, (m: RegExpMatchArray) => Promise<void> | void][] = [
   [/^#\/fil$/, () => import("./views/feed").then((v) => v.renderFeed(app))],
   [/^#\/articles$/, () => import("./views/articles").then((v) => v.renderArticles(app))],
   [/^#\/verifications(?:\/([a-z-]+))?$/, (m) => import("./views/verifications").then((v) => v.renderVerifications(app, m[1]))],
+  [/^#\/debats(?:\/([a-z0-9-]+))?$/, (m) => import("./views/debates").then((v) => (m[1] ? v.renderDebate(app, m[1]) : v.renderDebates(app)))],
   [/^#\/articles\/([a-z0-9-]+)$/, (m) => import("./views/articles").then((v) => v.renderArticle(app, m[1]))],
   [/^#\/2027$/, () => import("./views/race").then((v) => v.renderRace(app))],
   [/^#\/2027\/voter$/, () => import("./views/vote").then((v) => v.renderVote(app))],
@@ -115,12 +116,17 @@ const routes: [RegExp, (m: RegExpMatchArray) => Promise<void> | void][] = [
   [/^#\/chiffres$/, () => import("./views/economy").then((v) => v.renderEconomy(app))],
   [/^#\/compte$/, () => import("./views/account").then((v) => v.renderAccount(app))],
   [/^#\/quiz\/citations$/, () => import("./views/quiz-quotes").then((v) => v.renderQuotes(app))],
-  [/^#\/quiz(?:\/([\w-]+))?$/, (m) => import("./views/quiz").then((v) => v.renderQuiz(app, m[1]))],
+  // a result's address keeps the answers after the #, which browsers never send to a server (/quiz#r=<code>); the older
+  // form (/quiz/<code>) still opens, and is rewritten at once so that it is not copied or sent again
+  [/^#\/quiz(?:\/([\w-]+))?$/, (m) => {
+    if (m[1]) { history.replaceState(history.state, "", `/quiz#r=${m[1]}`); lastPath = "#/quiz"; lastUrl = location.pathname + location.hash; }
+    return import("./views/quiz").then((v) => v.renderQuiz(app, m[1] ?? /^r=([\w-]+)$/.exec(currentRoute().anchor)?.[1]));
+  }],
   // section names as paths, so a typed or shared section link lands somewhere
   // (old six-section names included: "la-france" and "france" now live under Data & archives)
-  [/^#\/(chez-vous|votre-ville|parlement|eurodeputes|la-france|france|archives|donnees)$/, (m) => void (location.hash = { "chez-vous": homeHref(), "votre-ville": homeHref(), parlement: "#/elus", eurodeputes: "#/europe", "la-france": "#/chiffres", france: "#/chiffres", archives: "#/resultats", donnees: "#/resultats" }[m[1]]!)],
-  [/^#\/2027\/(simulateur|programmes|sondages|quiz)$/, (m) => void (location.hash = `#/${m[1]}`)], // guessed paths under the 2027 section
-  [/^#\/(budget|simulateur-foyer)$/, () => void (location.hash = "#/programmes/melenchon/simulateur")],
+  [/^#\/(chez-vous|votre-ville|parlement|eurodeputes|la-france|france|archives|donnees)$/, (m) => redirect({ "chez-vous": homeHref(), "votre-ville": homeHref(), parlement: "#/elus", eurodeputes: "#/europe", "la-france": "#/chiffres", france: "#/chiffres", archives: "#/resultats", donnees: "#/resultats" }[m[1]]!)],
+  [/^#\/2027\/(simulateur|programmes|sondages|quiz)$/, (m) => redirect(`#/${m[1]}`)], // guessed paths under the 2027 section
+  [/^#\/(budget|simulateur-foyer)$/, () => redirect("#/programmes/melenchon/simulateur")],
   [/^#\/programmes(?:\/theme\/([\w-]+))?$/, (m) => import("./views/programmes-hub").then((v) => v.renderProgrammesHub(app, m[1]))],
   [/^#\/programmes\/melenchon\/simulateur$/, () => import("./views/household").then((v) => v.renderHousehold(app))],
   [/^#\/programmes\/([\w-]+)\/analyse$/, (m) => import("./views/programme-analysis").then((v) => v.renderProgrammeAnalysis(app, m[1]))],
@@ -159,12 +165,12 @@ function sections(): Section[] {
   const SIM: [string, string] = ["Simuler", "Try it yourself"];
   return [
     {
-      key: "2027", icon: "ballot", short: ["2027", "2027"], href: "#/2027", match: /^#\/(2027|sondages|simulateur|fil|quiz|candidat|programmes|articles|verifications)/, fr: "Présidentielle 2027", en: "2027 election",
+      key: "2027", icon: "ballot", short: ["2027", "2027"], href: "#/2027", match: /^#\/(2027|sondages|simulateur|fil|quiz|candidat|programmes|articles|verifications|debats)/, fr: "Présidentielle 2027", en: "2027 election",
       blurb: ["La présidentielle : qui est en tête, ce qu’ils proposent, comment voter.", "The presidential race: who leads, what they propose, how to vote."],
       children: [
         { group: RACE, hi: true, href: "#/2027", match: /^#\/(2027$|candidat)/, fr: "La course", en: "The race", desc: ["La prévision, les candidats, leurs fiches", "The forecast, the candidates, their profiles"] },
         { group: RACE, hi: true, href: "#/articles", match: /^#\/articles/, fr: "Articles", en: "Articles", desc: ["Ce qui s’est passé dans la campagne, et pourquoi cela compte", "What happened in the campaign, and why it matters"] },
-        { group: RACE, href: "#/verifications", match: /^#\/verifications/, fr: "Vérifié", en: "Fact-checks", desc: ["Ce que disent les candidats en matinale et en débat, vérifié", "What the candidates say on air, checked"] },
+        { group: RACE, href: "#/verifications", match: /^#\/(verifications|debats)/, fr: "Vérifié", en: "Fact-checks", desc: ["Ce que disent les candidats en matinale et en débat, vérifié", "What the candidates say on air, checked"] },
         { group: RACE, href: "#/sondages", match: /^#\/sondages$/, fr: "Sondages et marchés", en: "Polls and markets", desc: ["Chaque sondage, et ce que parient les marchés", "Every poll, and what the markets are betting"] },
         { group: RACE, href: "#/sondages/instituts", match: /^#\/sondages\/instituts/, fr: "Les instituts notés", en: "Pollsters graded", sub: ["Instituts", "Pollsters"], desc: ["De A+ à F, sur leurs sondages passés face aux résultats", "A+ to F, on their past polls against the results"] },
         { group: RACE, href: "#/sondages#point", match: NEVER, minor: true, fr: "Le point du jour", en: "Today’s brief", desc: ["Ce qui a bougé en 24 heures, et pourquoi peut-être", "What moved in 24 hours, and perhaps why"] },
@@ -350,6 +356,7 @@ function renderChrome(path: string) {
   paintThemeBtn();
   const me = signedInUser();
   acctBtn.innerHTML = `${pixelIcon("star", 12)}<span class="sb-label">${me ? L("Mon espace", "My space") : L("Mon profil", "My profile")}</span>`;
+  acctBtn.title = me ? L("Mon espace", "My space") : L("Mon profil", "My profile");
   acctBtn.setAttribute("aria-label", me ? L("Mon espace : profil et compte", "My space: profile and account") : L("Mon profil citoyen", "My civic profile"));
   acctBtn.toggleAttribute("aria-current", /^#\/compte/.test(path));
   langBtn.innerHTML = getLang() === "fr"
@@ -523,7 +530,7 @@ function sectionHero() {
  */
 function trimKicker(strip: HTMLElement) {
   const k = strip.querySelector<HTMLElement>(".eyebrow");
-  if (!k) return;
+  if (!k || k.closest("h1")) return; // inside the headline it names the page's subject: it stays
   const words = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !STOP.has(w));
   const cur = sections().find((s) => s.match.test(split().path));
   const sub = document.getElementById("subnav");
@@ -582,11 +589,25 @@ function mergeLocalTabs() {
 }
 
 let queued = false;
-new MutationObserver(() => {
+const enhancer = new MutationObserver(() => {
   if (queued) return;
   queued = true;
   queueMicrotask(() => { queued = false; enhance(); });
-}).observe(app, { childList: true, subtree: true });
+});
+enhancer.observe(app, { childList: true, subtree: true });
+
+/** A new, empty page element for this navigation. A view writes into the element it was given, often after its own
+ *  loads: a page left behind while still loading then finishes in an element that is no longer on screen, instead of
+ *  painting over the page the reader has moved to. */
+function freshHost() {
+  const old = app;
+  app = old.cloneNode(false) as HTMLElement;
+  old.replaceWith(app);
+  old.replaceChildren(); // loops that look for their own parts in the page they belong to find nothing, and stop
+  enhancer.observe(app, { childList: true, subtree: true });
+  candPainter.observe(app, { childList: true, subtree: false });
+  watchMotion(app);
+}
 
 /** While a page's data loads: the fox assembles pixel by pixel (diagonal sweep), over a row of marching blocks. */
 const loaderHtml = () => `<div class="pad px-loading" role="status"><svg class="fox" viewBox="0 0 16 16" width="96" height="96" shape-rendering="crispEdges" aria-hidden="true">${foxCells(false).map((c) => `<rect x="${c.x}" y="${c.y}" width="1" height="1" fill="${c.fill}" style="animation-delay:${(c.x + c.y) * 22}ms"/>`).join("")}</svg><p class="muted">${t().loading}</p><i aria-hidden="true"></i></div>`;
@@ -595,8 +616,10 @@ let lastPath = "";
 async function route() {
   const { path, anchor } = split();
   // in-page anchor on the same page: just scroll
-  // (a scenario anchor, #scenario-<key>, is page state, not a place: it re-renders)
-  if (path === lastPath && anchor && !anchor.startsWith("scenario-")) return document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth" });
+  // (a scenario anchor, #scenario-<key>, or a quiz result, #r=<code>, is page state, not a place: it re-renders)
+  const place = anchor && !/^(scenario-|r=)/.test(anchor);
+  if (path === lastPath && place) returnTo = null;
+  if (path === lastPath && place) return document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth" });
   const firstRender = !lastPath;
   lastPath = path;
   // the first page just appears (the fox is assembling); later ones cross over with the masthead held still
@@ -617,6 +640,8 @@ function reloadForNewVersion(err: unknown) {
   return true;
 }
 window.addEventListener("vite:preloadError", (e) => { if (reloadForNewVersion((e as Event & { payload?: unknown }).payload)) e.preventDefault(); });
+/** The page served for this address (scripts/prerender.mjs), until the app has drawn its own. */
+const servedPage = () => app.querySelector<HTMLElement>(":scope > .prerendered");
 let renderSeq = 0;
 async function render(path: string, anchor: string | undefined) {
   // A view transition runs its update on the next painted frame, so a quick second navigation (or a
@@ -628,7 +653,9 @@ async function render(path: string, anchor: string | undefined) {
     const m = path.match(re);
     if (m) {
       foxLeave(); // the pet fox of the previous page goes with it
-      app.innerHTML = loaderHtml();
+      // the page came with its text (search engines read the same one): it stays up while the data loads, so nothing
+      // is erased and nothing jumps
+      if (!servedPage()) { freshHost(); app.innerHTML = loaderHtml(); }
       foxBusy(true);
       try {
         await fn(m);
@@ -640,25 +667,69 @@ async function render(path: string, anchor: string | undefined) {
         applyPageMeta(app, path);
         if (path === "#/2027") track("forecast_opened");
         else if (path === "#/sources") track("source_opened");
-        if (anchor) document.getElementById(anchor)?.scrollIntoView();
+        if (returnTo != null) backTo(returnTo);
+        else if (anchor && !anchor.startsWith("r=")) document.getElementById(anchor)?.scrollIntoView();
         else window.scrollTo(0, 0);
+        returnTo = null;
       } catch (err) {
         console.error(err);
+        if (seq !== renderSeq) return; // the reader is already on another page: its content is not this error's to replace
         if (reloadForNewVersion(err)) return;
-        app.innerHTML = `<p class="error pad">${t().error} — ${esc((err as Error).message)}</p>`;
+        if (servedPage()) { toast(t().error, { uniqueID: "load-error" }); return; } // the served text is still there: keep it
+        app.innerHTML = `<section class="page narrow"><h1>${L("Cette page n’a pas pu être chargée", "This page could not be loaded")}</h1>
+          <p class="dek">${L("La connexion a peut-être été coupée. Réessayez ; si cela continue, revenez dans quelques minutes.", "The connection may have dropped. Try again; if it keeps failing, come back in a few minutes.")}</p>
+          <p><button type="button" class="button" id="page-retry">${L("Réessayer", "Try again")}</button></p></section>`;
+        app.querySelector("#page-retry")!.addEventListener("click", () => { if (split().path === path) void render(path, anchor); });
+        applyPageMeta(app, path);
       } finally {
-        foxBusy(false);
+        if (seq === renderSeq) foxBusy(false);
       }
       return;
     }
   }
-  location.hash = "#/";
+  if (servedPage()?.dataset.path === "/404") return; // an address the site doesn't have: the "page not found" text stays
+  redirect("#/");
 }
+/** Moves an old or guessed address to the real one, in place: a new history entry would trap the Back button. */
+function redirect(key: string) {
+  history.replaceState(history.state, "", prettyHref(key));
+  queueMicrotask(() => window.dispatchEvent(new HashChangeEvent("hashchange")));
+}
+
+// ---------- Back and Forward return to where the reader was on the page ----------
+// The browser can't do it alone: it restores the position before the page has loaded its data. Each history entry
+// keeps its own position ("y"); it is put back once the page is drawn, for as long as the page is still growing.
+let returnTo: number | null = null;
+let saveTimer = 0;
+const keepPlace = () => { clearTimeout(saveTimer); history.replaceState({ ...history.state, y: Math.round(scrollY) }, ""); };
+function backTo(y: number) {
+  const until = Date.now() + 1500;
+  let on = true;
+  const stop = () => { on = false; };
+  for (const ev of ["wheel", "touchstart", "keydown", "pointerdown"]) window.addEventListener(ev, stop, { once: true, passive: true });
+  const step = () => {
+    if (!on) return;
+    window.scrollTo({ top: y, behavior: "instant" });
+    if (Math.abs(scrollY - y) > 2 && Date.now() < until) setTimeout(step, 60);
+  };
+  step();
+}
+history.scrollRestoration = "manual";
+{
+  // a reload, or coming back from another site, also returns to the same place
+  const nav = (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type;
+  if (nav !== "navigate" && typeof history.state?.y === "number") returnTo = history.state.y;
+}
+window.addEventListener("scroll", () => {
+  clearTimeout(saveTimer);
+  if (returnTo == null) saveTimer = window.setTimeout(() => { if (returnTo == null) keepPlace(); }, 200);
+}, { passive: true });
 
 langBtn.addEventListener("click", () => {
   setLang(getLang() === "fr" ? "en" : "fr");
   track("language_changed", { to: getLang() });
   lastPath = "";
+  returnTo = scrollY; // the same page in the other language: the reader keeps their place
   route();
 });
 // ---------- addresses: real paths (/depute/PA123), see src/lib/url.ts ----------
@@ -683,11 +754,15 @@ document.addEventListener("click", (e) => {
   const url = prettyHref(href);
   if (FILE.test(url.split("#")[0])) return;
   e.preventDefault();
-  if (url !== location.pathname + location.hash) history.pushState(null, "", url);
+  if (url !== location.pathname + location.hash) { keepPlace(); returnTo = null; lastUrl = ""; history.pushState(null, "", url); }
   window.dispatchEvent(new HashChangeEvent("hashchange"));
 });
 window.addEventListener("hashchange", onUrlChange);
-window.addEventListener("popstate", () => window.dispatchEvent(new HashChangeEvent("hashchange")));
+window.addEventListener("popstate", () => {
+  clearTimeout(saveTimer);
+  returnTo = typeof history.state?.y === "number" ? history.state.y : null;
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+});
 // every link in the page carries its real path (crawlers, "open in a new tab", copying a link)
 let linksQueued = false;
 new MutationObserver(() => {
@@ -699,6 +774,7 @@ prettifyLinks(document);
 onHome(() => renderChrome(split().path));
 initProfile();
 onProfile(() => renderChrome(split().path));
+const candPainter = new MutationObserver(() => paintMyCand(app));
 const paintMyCand = (root: ParentNode = document) => {
   const mine = getMyCandidate()?.slug;
   root.querySelectorAll<HTMLButtonElement>("button[data-my-cand]").forEach((b) => {
@@ -713,9 +789,9 @@ document.addEventListener("click", (e) => {
   const on = getMyCandidate()?.slug === b.dataset.myCand;
   setMyCandidate(on ? null : { slug: b.dataset.myCand!, name: b.dataset.name ?? "" });
   paintMyCand();
-  if (!on) toast(L(`Vous suivez ${b.dataset.name}. +15 points sur votre profil.`, `You’re following ${b.dataset.name}. +15 points on your profile.`), { uniqueID: "my-cand", action: { label: L("Voir mon profil", "See my profile"), href: "/compte" } });
+  if (!on) toast(L(`Vous suivez ${b.dataset.name}.`, `You’re following ${b.dataset.name}.`), { uniqueID: "my-cand", action: { label: L("Voir mon profil", "See my profile"), href: "/compte" } });
 });
-new MutationObserver(() => paintMyCand(app)).observe(app, { childList: true, subtree: false });
+candPainter.observe(app, { childList: true, subtree: false });
 setLang(getLang());
 initTooltip();
 initInfoTips();

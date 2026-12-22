@@ -20,7 +20,7 @@ import { forecastLine, heroHead, heroWidgets, paintFreshness, startHead } from "
 import { mountEdition, mountEditionTeaser } from "./edition";
 import { pixelArtSvg } from "../lib/pixel-art";
 import type { ArticleSummary } from "./articles";
-import { mountDayUpdates } from "./day-updates";
+import { isReturning, mountDayUpdates } from "./day-updates";
 import { mountFox } from "../lib/fox-pet";
 import { track } from "../lib/track";
 import { mountBoard } from "./hero-board";
@@ -52,6 +52,8 @@ export async function renderHome(app: HTMLElement) {
       <div class="hw-row" id="hw-row"></div>
       <div id="home-debt"></div>
     </section>`;
+  // a reader who comes back sees first what changed since; for a first visit the quiz opens the page
+  if (isReturning()) app.querySelector("#quiz-teaser")!.before(app.querySelector("#day-updates")!);
   startHead(app);
   measureHome(app);
   mountBoard(app, firstTap);
@@ -296,7 +298,7 @@ function firstTap() {
 /** The page seen (the denominator), the first tap in the hero, and how far down the reader went. */
 function measureHome(app: HTMLElement) {
   tapAt = performance.now(); tapped = false;
-  track("home_view");
+  track("home_view", { visit: isReturning() ? "return" : "first" });
   // the first screen: the town band and the board beside the note's headline
   for (const el of app.querySelectorAll<HTMLElement>(".hday-band, .hday-top")) el.addEventListener("click", (e) => { if ((e.target as Element).closest("a, button")) firstTap(); });
   const marks: [string, "hero" | "half" | "end"][] = [[".hday-next", "hero"], [".ed-wrap", "half"], ["#hw-row", "end"]];

@@ -73,6 +73,7 @@ export function renderLegal(app: HTMLElement) {
         <ul>
           <li>${L("la langue choisie ;", "the language you chose;")}</li>
           <li>${L("votre commune, si vous cliquez sur « J’habite ici », et le député qui lui correspond ;", "your town, if you click ‘I live here’, and its MP;")}</li>
+          <li>${L("la date de votre dernière visite de l’accueil et ce qui y était affiché (sondages, vérifications, articles), pour vous montrer ce qui a changé depuis ; un bouton sous cet encadré permet de ne plus la retenir ;", "the date of your last visit to the homepage and what it showed (polls, fact-checks, articles), to show you what has changed since; a button under that box stops keeping it;")}</li>
           <li>${L("vos dernières recherches et vos scénarios du simulateur ;", "your recent searches and your simulator scenarios;")}</li>
           <li>${L("ce que vous saisissez dans le simulateur de foyer (revenus, composition) : ces chiffres restent dans votre navigateur et ne sont jamais envoyés ;", "what you enter in the household simulator (income, household): these figures stay in your browser and are never sent;")}</li>
           <li>${L("si vous vous connectez pour enregistrer un scénario, le jeton de session de Supabase.", "if you sign in to save a scenario, Supabase’s session token.")}</li>

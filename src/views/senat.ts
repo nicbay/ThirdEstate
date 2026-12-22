@@ -1,6 +1,6 @@
 // Senate: hemicycle by group, every senator, and each senator's profile with every public vote.
 // Data: scripts/sync-senat.mjs (Sénat open data and senat.fr, Licence Ouverte).
-import { fetchJson } from "../data";
+import { fetchJson, memo } from "../data";
 import { L, fmtDate, fmtNum, fmtPct } from "../i18n";
 import { SENATE_SEATS, hemicycle, senateSeatRank } from "../lib/hemicycle";
 import { esc, safeColor, safeUrl } from "../util";
@@ -15,10 +15,8 @@ export interface Senateur {
   socials?: Record<string, { url: string; handle?: string; source?: string }>;
   stats?: { pour: number; contre: number; abstention: number; nonVotant: number; scrutins: number; participation: number };
 }
-let senP: Promise<Senateur[]> | null = null;
-export const loadSenateurs = () => (senP ??= fetchJson<Senateur[]>("/data/senat/senateurs.json"));
-let scrP: Promise<any[]> | null = null;
-const loadScrutins = () => (scrP ??= fetchJson<any[]>("/data/senat/scrutins.json"));
+export const loadSenateurs = memo(() => fetchJson<Senateur[]>("/data/senat/senateurs.json"));
+const loadScrutins = memo(() => fetchJson<any[]>("/data/senat/scrutins.json"));
 
 const age = (s: Senateur) => (s.naissance ? Math.floor((Date.now() - Date.parse(s.naissance)) / (365.25 * 86400000)) : null);
 export const senPhoto = (s: Senateur) => (s.photo ? esc(safeUrl(s.photo)) : "");

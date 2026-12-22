@@ -63,13 +63,6 @@ export function setHome(h: Home | null) {
 const homeListeners = new Set<(h: Home | null) => void>();
 export const onHome = (fn: (h: Home | null) => void) => (homeListeners.add(fn), () => homeListeners.delete(fn));
 
-/** Postcode → communes, from the government's geo API (geo.api.gouv.fr). */
-export async function lookupPostcode(cp: string) {
-  const r = await fetch(`https://geo.api.gouv.fr/communes?codePostal=${encodeURIComponent(cp)}&fields=nom,codeDepartement,departement&format=json`);
-  if (!r.ok) throw new Error(`geo.api.gouv.fr ${r.status}`);
-  return (await r.json()) as { nom: string; code: string; codeDepartement: string; departement?: { nom: string } }[];
-}
-
 // ---------- live visitors (Realtime Presence: anonymous; a department, and the town only if the reader set it) ----------
 type Counts = Map<string, number>;
 /** towns readers marked as theirs, among those online now: code → { name, n } */
@@ -180,10 +173,12 @@ export async function currentUser(): Promise<User | null> {
   if (!cloud) return null;
   return (await cloud.auth.getUser()).data.user;
 }
+/** For readers who already have an account: a new one is made on the account page only, where its terms are accepted.
+ *  The link comes back to the account page, so the address never carries the reader's scenario. */
 export async function sendLoginLink(email: string) {
   const cloud = await getCloud();
   if (!cloud) throw new Error("offline");
-  const { error } = await cloud.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname + location.hash } });
+  const { error } = await cloud.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: `${location.origin}/compte` } });
   if (error) throw error;
 }
 export const signOut = async () => (await getCloud())?.auth.signOut();

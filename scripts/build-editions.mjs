@@ -11,6 +11,10 @@
 // stories), public/data/polls/2027.json.
 // Output: public/data/daily/editions/<date>.json and editions/index.json [{ date, head }]
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { marketMove } from "./lib/noise.mjs";
+
+/** First edition written with the noise rule; the earlier ones keep the bar they were published with. */
+const NOISE_FROM = "2026-12-23";
 
 const ROOT = new URL("../public/data/", import.meta.url);
 const read = async (p) => JSON.parse(await readFile(new URL(p, ROOT), "utf8"));
@@ -194,7 +198,9 @@ for (const day of days) {
   const headlines = news.filter((s) => (seen.has(s.title) ? false : (seen.add(s.title), true))).sort((a, b) => b.n - a.n);
 
   // who moved: a point in a day or 2.5 in a week on the markets, the four largest
-  const movers = rows.filter((r) => (r.d1 != null && Math.abs(r.d1) >= 1) || (r.d7 != null && Math.abs(r.d7) >= 2.5))
+  // (from NOISE_FROM on: only what stands out of the usual daily swings, scripts/lib/noise.mjs)
+  const big = (r, span) => (D >= NOISE_FROM ? !!marketMove(days, r.name, D, span) : span === 1 ? r.d1 != null && Math.abs(r.d1) >= 1 : r.d7 != null && Math.abs(r.d7) >= 2.5);
+  const movers = rows.filter((r) => big(r, 1) || big(r, 7))
     .sort((a, b) => Math.abs(b.d1 ?? 0) + Math.abs(b.d7 ?? 0) / 3 - (Math.abs(a.d1 ?? 0) + Math.abs(a.d7 ?? 0) / 3)).slice(0, 4);
   const analysis = movers.map((r) => {
     const dir = Math.sign((r.d1 != null && Math.abs(r.d1) >= 1 ? r.d1 : r.d7) ?? 0);
@@ -213,11 +219,11 @@ for (const day of days) {
   });
 
   // the edition's headline: the week's largest rise and fall on the markets
-  const wk = rows.filter((r) => r.d7 != null).sort((a, b) => b.d7 - a.d7);
+  const wk = rows.filter((r) => r.d7 != null && (D < NOISE_FROM || big(r, 7))).sort((a, b) => b.d7 - a.d7);
   const up = wk[0]?.d7 >= 1 ? wk[0] : null, down = wk.at(-1)?.d7 <= -1 ? wk.at(-1) : null;
   const pts = (v) => `${Math.abs(v).toString().replace(".", ",")} %pt`; // percentage points, written "%pt" everywhere in the note
   const ptsEn = (v) => `${Math.abs(v)}%pt`;
-  const dy = rows.filter((r) => r.d1 != null).sort((a, b) => b.d1 - a.d1);
+  const dy = rows.filter((r) => r.d1 != null && (D < NOISE_FROM || big(r, 1))).sort((a, b) => b.d1 - a.d1);
   const upD = dy[0]?.d1 >= 1 ? dy[0] : null, downD = dy.at(-1)?.d1 <= -1 ? dy.at(-1) : null;
   const sunday = new Date(D + "T12:00:00Z").getUTCDay() === 0;
   // the day's moves when there are any; the week's on a Sunday, or on a day when nothing moved a point
@@ -225,8 +231,8 @@ for (const day of days) {
     fr: upD && downD ? surname(upD.name) + " gagne " + pts(upD.d1) + " sur les marchés en un jour, " + surname(downD.name) + " en perd " + pts(downD.d1) : upD ? surname(upD.name) + " gagne " + pts(upD.d1) + " sur les marchés en un jour" : surname(downD.name) + " perd " + pts(downD.d1) + " sur les marchés en un jour",
     en: upD && downD ? surname(upD.name) + " up " + ptsEn(upD.d1) + " on the markets today, " + surname(downD.name) + " down " + ptsEn(downD.d1) : upD ? surname(upD.name) + " up " + ptsEn(upD.d1) + " on the markets today" : surname(downD.name) + " down " + ptsEn(downD.d1) + " on the markets today",
   } : {
-    fr: up && down ? `${surname(up.name)} gagne ${pts(up.d7)} sur les marchés en une semaine, ${surname(down.name)} en perd ${pts(down.d7)}` : up ? `${surname(up.name)} gagne ${pts(up.d7)} sur les marchés en une semaine` : down ? `${surname(down.name)} perd ${pts(down.d7)} sur les marchés en une semaine` : "Une semaine calme sur les marchés",
-    en: up && down ? `${surname(up.name)} up ${ptsEn(up.d7)} on the markets this week, ${surname(down.name)} down ${ptsEn(down.d7)}` : up ? `${surname(up.name)} up ${ptsEn(up.d7)} on the markets this week` : down ? `${surname(down.name)} down ${ptsEn(down.d7)} on the markets this week` : "A quiet week on the markets",
+    fr: up && down ? `${surname(up.name)} gagne ${pts(up.d7)} sur les marchés en une semaine, ${surname(down.name)} en perd ${pts(down.d7)}` : up ? `${surname(up.name)} gagne ${pts(up.d7)} sur les marchés en une semaine` : down ? `${surname(down.name)} perd ${pts(down.d7)} sur les marchés en une semaine` : D >= NOISE_FROM ? "Rien d’inhabituel sur les marchés cette semaine" : "Une semaine calme sur les marchés",
+    en: up && down ? `${surname(up.name)} up ${ptsEn(up.d7)} on the markets this week, ${surname(down.name)} down ${ptsEn(down.d7)}` : up ? `${surname(up.name)} up ${ptsEn(up.d7)} on the markets this week` : down ? `${surname(down.name)} down ${ptsEn(down.d7)} on the markets this week` : D >= NOISE_FROM ? "Nothing unusual on the markets this week" : "A quiet week on the markets",
   };
   // the week in review: the markets' figure for the leading candidates, each day of the last seven
   const week = days.filter((d) => d.date > iso(Date.parse(D) - 7 * DAY) && d.date <= D).map((d) => ({ date: d.date, v: Object.fromEntries(rows.slice(0, 5).map((r) => [r.name, market(d, r.name) == null ? null : r1(market(d, r.name))])) }));

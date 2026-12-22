@@ -131,4 +131,17 @@ export const fmtNum = (n: number | null | undefined) => (typeof n === "number" &
 /** FR "59,6 %" (narrow no-break space), EN "59.6%"; missing values show "—". */
 export const fmtPct = (n: number | null | undefined, digits = 1) =>
   typeof n === "number" && Number.isFinite(n) ? `${n.toLocaleString(lang === "fr" ? "fr-FR" : "en-GB", { minimumFractionDigits: digits, maximumFractionDigits: digits })}${lang === "fr" ? " %" : "%"}` : "—";
-export const fmtDate = (iso: string) => new Date(iso).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
+const dayFormats = new Map<string, Intl.DateTimeFormat>();
+/** A date in words, the same for every reader wherever they are: a plain day ("2027-04-18") is that day everywhere, a
+ *  moment is given on Paris time. (In the reader's own zone, Guadeloupe read the first round as 17 April.)
+ *  Formatters are kept: building one costs more than using it, and a page formats hundreds of dates. */
+export function fmtDay(iso: string, opts: Intl.DateTimeFormatOptions): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "—";
+  const timeZone = iso.length <= 10 ? "UTC" : "Europe/Paris";
+  const key = lang + timeZone + JSON.stringify(opts);
+  let f = dayFormats.get(key);
+  if (!f) dayFormats.set(key, (f = new Intl.DateTimeFormat(lang === "fr" ? "fr-FR" : "en-GB", { ...opts, timeZone })));
+  return f.format(d);
+}
+export const fmtDate = (iso: string) => fmtDay(iso, { day: "numeric", month: "short", year: "numeric" });

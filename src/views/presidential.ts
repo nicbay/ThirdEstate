@@ -119,7 +119,7 @@ function renderPanel(el: HTMLElement, round: RoundResult, e: Election) {
   const a = (state.selected && round.departments.get(state.selected)) || round.national;
   const isNat = a === round.national;
   el.innerHTML = `
-    <h2>${isNat ? s.nationalResult : esc(a.name)}${isNat ? "" : ` <span class="muted">(${a.code})</span>`}</h2>
+    <h2>${isNat ? s.nationalResult : esc(a.name)}${isNat ? "" : ` <span class="muted">(${esc(a.code)})</span>`}</h2>
     <div class="kpis">
       <div><span class="muted">${s.turnout}</span><strong>${fmtPct((100 * a.votants) / a.inscrits)}</strong></div>
       <div><span class="muted">${s.registered}</span><strong>${fmtNum(a.inscrits)}</strong></div>

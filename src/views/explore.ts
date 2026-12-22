@@ -103,6 +103,17 @@ export const loadTownBundle = (dep: string) => {
 let quipsP: Promise<Record<string, { fr: string; en: string }>> | null = null;
 /** One AI-written line per town, for the towns that have one (public/data/town-quips.json). */
 const loadTownQuips = () => (quipsP ??= fetchJson<Any>("/data/town-quips.json").then((f) => f.quips ?? {}).catch(() => ({})));
+/** Wikipedia's first sentence without its pronunciation guide: "Biganos [biɡanɔs] (Viganòs en gascon) est…", or an
+ *  extract cut in the middle of that guide: "do/ ) est une commune…" (Bordeaux). */
+export function cleanIntro(text: string, name: string) {
+  let head = text.slice(0, 260), rest = text.slice(260);
+  const cut = head.match(/^[^(]{0,60}?\/[^()]{0,60}\)\s*,?\s*(?=(?:est|sont|était)\s)/);
+  if (cut && name) head = `${name} ${head.slice(cut[0].length)}`;
+  head = head.replace(/\s*,?\s*\[[^\]]*\]/g, "")          // [biɡanɔs]
+    .replace(/\((?:prononcé|prononciation|API)?\s*[:;,]?\s*\)/gi, "") // what is left of its brackets
+    .replace(/\(\s*(?:prononcé\s*)?[;,:]\s*/gi, "(").replace(/\s+([,.)])/g, "$1").replace(/ {2,}/g, " ");
+  return head + rest;
+}
 /** Map a town file onto the shape the town page renders. */
 export function townExtra(d: Any) {
   if (!d) return null;
@@ -110,7 +121,7 @@ export function townExtra(d: Any) {
   const img = d.media?.image, wiki = d.media?.wikipedia, el = d.elected ?? {}, as = d.assets ?? {};
   return {
     photo: ok(img) ? { url: img.thumb, author: img.author, licence: img.licence, page: img.page } : null,
-    description: ok(wiki) ? { text: String(wiki.extract ?? "").split(/(?<=\.)\s/).slice(0, 2).join(" "), url: wiki.url } : null,
+    description: ok(wiki) ? { text: cleanIntro(String(wiki.extract ?? ""), String(d.name ?? "")).split(/(?<=\.)\s/).slice(0, 2).join(" "), url: wiki.url } : null,
     officials: {
       // Paris, Lyon, Marseille arrondissements: the RNE mayor and council are the whole city's (level "city")
       mayor: ok(el.mayor) ? { name: titleCase(el.mayor.name), since: el.mayor.since, city: el.mayor.level === "city" } : null,
@@ -335,12 +346,13 @@ export async function renderExplorer(app: HTMLElement, dep?: string) {
   const depCode: string = dep ?? "75";
   const [{ towns }, geo, bundle] = await Promise.all([
     loadDepartmentTowns(depCode),
-    fetchJson<GeoJSON.FeatureCollection>(`https://geo.api.gouv.fr/communes?codeDepartement=${dep}&type=commune-actuelle,arrondissement-municipal&format=geojson&geometry=contour&fields=nom,code,population`),
+    fetchJson<GeoJSON.FeatureCollection>(`https://geo.api.gouv.fr/communes?codeDepartement=${dep}&type=commune-actuelle,arrondissement-municipal&format=geojson&geometry=contour&fields=nom,code,population`).catch(() => null), // the outlines service is down: the list and the figures are ours, only the map is missing
     loadTownBundle(depCode),
   ]);
   // Paris, Lyon and Marseille: draw their arrondissements, not the city-wide outline on top of them.
   const CITIES_WITH_ARR = new Set(["75056", "69123", "13055"]);
-  const features = geo.features.filter((f) => !CITIES_WITH_ARR.has(f.properties!.code)).map(rewind);
+  const features = (geo?.features ?? []).filter((f) => !CITIES_WITH_ARR.has(f.properties!.code)).map(rewind);
+  if (!features.length) app.querySelector("#legend")?.insertAdjacentHTML("afterend", `<p class="muted small">${L("La carte n’est pas disponible pour le moment. La liste des communes, elle, est complète.", "The map is unavailable right now. The list of towns is complete.")}</p>`);
   const proj = geoMercator().fitExtent([[6, 6], [594, 594]], { type: "FeatureCollection", features } as GeoJSON.FeatureCollection);
   const path = geoPath(proj);
   const byDistrict = new Map(deputes.filter((d) => d.circo).map((d) => [d.circo!, d]));
@@ -412,7 +424,7 @@ function officialsList(o: NonNullable<ReturnType<typeof townExtra>>["officials"]
 /** "75001, 75002" in full; a longer list as "75001, 75002, 75003… (20 codes postaux)". */
 const yr = (y?: number) => (y ? ` <span class="muted tiny">${y}</span>` : "");
 const postcodes = (codes: string[]) =>
-  codes.length <= 4 ? codes.join(", ") : `<span title="${esc(codes.join(", "))}">${codes.slice(0, 3).join(", ")}… (${codes.length} ${L("codes postaux", "postcodes")})</span>`;
+  codes.length <= 4 ? esc(codes.join(", ")) : `<span title="${esc(codes.join(", "))}">${esc(codes.slice(0, 3).join(", "))}… (${codes.length} ${L("codes postaux", "postcodes")})</span>`;
 const fmt = (n: number) => (Math.abs(n) >= 1000 ? fmtNum(Math.round(n)) : n.toLocaleString(getLang() === "fr" ? "fr-FR" : "en-GB", { maximumFractionDigits: 1 }));
 
 // ---------- town page ----------
@@ -572,6 +584,12 @@ export async function renderTown(app: HTMLElement, code: string) {
     fetchJson<Any>(`https://geo.api.gouv.fr/communes/${code}?fields=nom,code,codesPostaux,population,departement,region,surface,centre`).catch(() => null),
   ]);
   const t = towns.get(code) ?? plmWhole(towns, code);
+  if (!t && !info && !extra) { // no such code: say so, rather than an empty page named after a number
+    app.innerHTML = `<section class="page narrow"><h1>${L("Commune introuvable", "Town not found")}</h1>
+      <p class="dek">${L(`Aucune commune ne porte le code ${esc(code)}. Les communes fusionnées gardent leur page sous le code de la commune nouvelle.`, `No town has the code ${esc(code)}. Merged towns have their page under the new town’s code.`)}</p>
+      <p><a class="button" href="#/explorer">${L("Chercher une commune", "Find a town")}</a></p></section>`;
+    return;
+  }
   const name = info?.nom ?? t?.name ?? code;
   const cityCode = plmCity(code);
   const isArr = cityCode !== code;

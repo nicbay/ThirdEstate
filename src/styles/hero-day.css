@@ -615,6 +615,8 @@ a.hday-art:hover, a.hday-art:focus-visible { border-color: var(--night-text-3); 
 .du-list li:first-child { border-top: 0; padding-top: 0; }
 .du-k { font: 600 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); }
 .du-list li.is-new .du-k::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.4rem; background: var(--accent); vertical-align: 0.05rem; }
+.du-foot button { min-height: 28px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.du-foot button:hover { color: var(--ink); }
 .du-d, .du-src { font: 500 0.75rem var(--mono); color: var(--ink-3); }
 @media (max-width: 640px) { .du-list li { grid-template-columns: 1fr; gap: 0.15rem; } }
 /* the polls chart: its own box under the note of the day, in the paper palette of the box */
