@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-19T12:18:12.154Z",
+ "syncedAt": "2026-12-22T14:09:45.452Z",
  "firstSession": "2023-2024",
  "sources": {
   "api": "https://www.senat.fr/api-senat/senateurs.json",
@@ -38,7 +38,7 @@
   "votes": {
    "listed": 1209,
    "written": 1209,
-   "fetchedThisRun": 63,
+   "fetchedThisRun": 44,
    "failed": [],
    "noNominativeList": [
     "2023-100",
@@ -680,7 +680,7 @@
    "senat": {
     "twitter": 208,
     "instagram": 26,
-    "linkedin": 101,
+    "linkedin": 100,
     "facebook": 240,
     "bluesky": 1,
     "tiktok": 1,
@@ -691,7 +691,7 @@
    "wikidata": {
     "twitter": 247,
     "instagram": 39,
-    "linkedin": 116,
+    "linkedin": 115,
     "facebook": 255,
     "bluesky": 12,
     "tiktok": 3,
@@ -703,7 +703,7 @@
     "twitter": 247,
     "instagram": 55,
     "linkedin": 122,
-    "facebook": 257,
+    "facebook": 258,
     "bluesky": 15,
     "tiktok": 7,
     "youtube": 25,
@@ -714,7 +714,7 @@
     "twitter": 247,
     "instagram": 55,
     "linkedin": 122,
-    "facebook": 257,
+    "facebook": 258,
     "bluesky": 15,
     "tiktok": 7,
     "youtube": 25,
@@ -978,6 +978,16 @@
     "kept": "senat: https://www.facebook.com/1176894978",
     "others": [
      "site: https://www.facebook.com/agnes.canayer"
+    ]
+   },
+   {
+    "id": "20044X",
+    "nom": "Stéphane Sautarel",
+    "platform": "twitter",
+    "kept": "senat: https://x.com/SautarelS",
+    "others": [
+     "site: https://x.com/dominiquereynie",
+     "site: https://x.com/nouv_energie"
     ]
    },
    {
@@ -1510,8 +1520,7 @@
     "platform": "facebook",
     "kept": "wikidata: https://www.facebook.com/DiazEdwige",
     "others": [
-     "site: https://www.facebook.com/400338823633387",
-     "site: https://www.facebook.com/106572776041623"
+     "site: https://www.facebook.com/400338823633387"
     ]
    }
   ],
@@ -1613,20 +1622,20 @@
     "reason": "institution or party site, not the senator's own: http://lurel.parti-socialiste.fr"
    },
    {
-    "id": "17229F",
-    "nom": "Stéphane Demilly",
-    "platform": "facebook",
-    "value": "Stéphane-Demilly-1497343097190263",
-    "source": "wikidata",
-    "reason": "not a Facebook page: Stéphane-Demilly-1497343097190263"
-   },
-   {
     "id": "20040T",
     "nom": "Alain Duffourg",
     "platform": "website",
     "value": "http://www.senat.fr/senateur/duffourg_alain20040t.html",
     "source": "wikidata",
     "reason": "institution or party site, not the senator's own: http://www.senat.fr/senateur/duffourg_alain20040t.html"
+   },
+   {
+    "id": "17229F",
+    "nom": "Stéphane Demilly",
+    "platform": "facebook",
+    "value": "Stéphane-Demilly-1497343097190263",
+    "source": "wikidata",
+    "reason": "not a Facebook page: Stéphane-Demilly-1497343097190263"
    },
    {
     "id": "11048N",
@@ -1651,6 +1660,14 @@
     "value": "https://www.linkedin.com/in/mayer-quentin",
     "source": "site",
     "reason": "LinkedIn profile without the senator's name"
+   },
+   {
+    "id": "20044X",
+    "nom": "Stéphane Sautarel",
+    "platform": "twitter",
+    "value": "https://twitter.com/publicsenat",
+    "source": "site",
+    "reason": "institutional account"
    }
   ],
   "siteErrors": [
@@ -1673,11 +1690,6 @@
     "id": "04008A",
     "url": "http://www.mpdaubresse.com/",
     "error": "HTTP 444"
-   },
-   {
-    "id": "12028B",
-    "url": "http://www.macarlotti.com/",
-    "error": "fetch failed for http://www.macarlotti.com/"
    },
    {
     "id": "18083K",
@@ -1712,7 +1724,7 @@
    {
     "id": "19611R",
     "url": "http://laurentlafon.com/",
-    "error": "HTTP 404"
+    "error": "fetch failed for http://laurentlafon.com/"
    },
    {
     "id": "19697Q",
@@ -1747,7 +1759,7 @@
    {
     "id": "14223L",
     "url": "http://brigittemicouleau.fr/",
-    "error": "HTTP 404"
+    "error": "fetch failed for http://brigittemicouleau.fr/"
    },
    {
     "id": "19111A",
@@ -1788,6 +1800,11 @@
     "id": "07004J",
     "url": "https://www.nathaliegoulet-senat.fr/",
     "error": "robots.txt disallows"
+   },
+   {
+    "id": "08011M",
+    "url": "http://www.alberic-de-montgolfier.fr/",
+    "error": "HTTP 503 for http://www.alberic-de-montgolfier.fr/"
    },
    {
     "id": "18193Q",
@@ -1862,7 +1879,7 @@
    {
     "id": "14221J",
     "url": "http://pierremedevielle.fr/",
-    "error": "HTTP 403"
+    "error": "fetch failed for http://pierremedevielle.fr/"
    },
    {
     "id": "11115U",
