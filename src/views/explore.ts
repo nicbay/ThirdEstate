@@ -147,7 +147,7 @@ export function townExtra(d: Any) {
     broadband: ok(d.broadband?.ftth) ? { fibre: d.broadband.ftth.share } : null,
   };
 }
-const titleCase = (n: string) => String(n ?? "").replace(/\b([A-ZÀ-ÖØ-Ý][A-ZÀ-ÖØ-Ý'-]+)\b/g, (w) => (w.length > 1 && w === w.toUpperCase() ? w.charAt(0) + w.slice(1).toLowerCase() : w));
+export const titleCase = (n: string) => String(n ?? "").replace(/\b([A-ZÀ-ÖØ-Ý][A-ZÀ-ÖØ-Ý'-]+)\b/g, (w) => (w.length > 1 && w === w.toUpperCase() ? w.charAt(0) + w.slice(1).toLowerCase() : w));
 const loadTownExtra = async (code: string) => townExtra((await loadTownBundle(depOf(code)))[code]);
 /** Events still to come (ending today or later), soonest first. The tourist-office files keep past ones for weeks. */
 export function upcoming<E extends { start: string; end?: string | null }>(events: E[], today = new Date().toISOString().slice(0, 10)): E[] {
@@ -169,7 +169,8 @@ const GEO = "https://geo.api.gouv.fr/communes";
 const GEO_FIELDS = "fields=nom,code,population,departement,region";
 const GEO_TYPES = "type=commune-actuelle,arrondissement-municipal";
 const placeOf = (c: Any, prefix = ""): Place => ({ code: c.code, label: c.nom, context: prefix + [c.departement?.code, c.departement?.nom, c.region?.nom].filter(Boolean).join(", ") });
-const getJson = (url: string): Promise<Any> => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+/** A public address service that answers later than `ms` counts as no answer. */
+const getJson = (url: string, ms = 8000): Promise<Any> => fetch(url, { signal: AbortSignal.timeout?.(ms) }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 /** Lower case, no accents, punctuation as spaces, ordinals folded: "11ème", "11eme", "11e" → "11e"; "1re" → "1er". */
 const normPlace = (s: string) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\b(\d{1,2}) ?(eme|e|er|re)\b/g, (_, n) => (n === "1" ? "1er" : `${n}e`)).trim();
@@ -195,6 +196,18 @@ function nameScore(q: string, name: string) {
   if (qt.every((t) => nt.some((w) => w.startsWith(t)))) return nt[0].startsWith(qt[0]) ? 2 : 1;
   return 0;
 }
+/** The commune names kept on the site for the homepage map (metropolitan France, arrondissements included). */
+let ownTownsP: Promise<Any[]> | null = null;
+const ownTowns = () => (ownTownsP ??= Promise.all([fetchJson<{ n: string }>("/data/geo/commune-names.json"), fetchJson<{ c: string; p: string }>("/data/geo/commune-dots.json")])
+  .then(([names, dots]) => { const codes = dots.c.split(","); return names.n.split("|").map((nom, i) => ({ nom, code: codes[i], population: +dots.p[i], departement: { code: depOf(codes[i]) } })); })
+  .catch(() => { ownTownsP = null; return []; }));
+/** Towns by name from the public service; from our own list when it is slow (it can take four seconds) or down. Without
+ *  them the first street address would pass for the town: "Marcieu" is also a hamlet of Charette. */
+const townsByName = (q: string) => new Promise<Any[]>((done) => {
+  const own = async (last: boolean) => { const r = (await ownTowns()).filter((c) => nameScore(q, c.nom) > 0); if (r.length || last) done(r); };
+  const late = window.setTimeout(() => void own(false), 1200);
+  void getJson(`${GEO}?nom=${encodeURIComponent(q)}&${GEO_TYPES}&${GEO_FIELDS}&boost=population&limit=20`).then((r) => { clearTimeout(late); if (r) done(r); else void own(true); });
+});
 export async function searchPlaces(q: string): Promise<Place[]> {
   const code = q.trim().toUpperCase();
   if (/^(\d{5}|2[AB]\d{3})$/.test(code)) {
@@ -209,31 +222,35 @@ export async function searchPlaces(q: string): Promise<Place[]> {
   // towns by name (arrondissements included, accent-insensitive, re-ranked: exact, prefix, word prefixes; then size),
   // an arrondissement typed as "Paris 11e" first and its city second, then street addresses
   const arr = arrondissementCode(q);
-  const [arrInfo, cityInfo, towns, addr] = await Promise.all([
-    arr ? getJson(`${GEO}/${arr}?${GEO_FIELDS}`) : null,
-    arr ? getJson(`${GEO}/${plmCity(arr)}?${GEO_FIELDS}`) : null,
-    getJson(`${GEO}?nom=${encodeURIComponent(q)}&${GEO_TYPES}&${GEO_FIELDS}&boost=population&limit=20`),
-    getJson(`https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(q)}&limit=6&autocomplete=1`),
+  const [cityInfo, towns, addr] = await Promise.all([
+    arr ? getJson(`${GEO}/${plmCity(arr)}?${GEO_FIELDS}`, 2500) : null,
+    townsByName(q),
+    getJson(`https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(q)}&limit=6&autocomplete=1`, 2500),
   ]);
-  const ranked = ((towns ?? []) as Any[])
+  // the name search usually has the arrondissement already; asked for by code, some take the service over ten seconds
+  const arrInfo = arr ? towns.find((c) => c.code === arr) ?? await getJson(`${GEO}/${arr}?${GEO_FIELDS}`, 2500) : null;
+  const ranked = towns
     .map((c, i) => ({ c, i, s: nameScore(q, c.nom) }))
     .sort((a, b) => b.s - a.s || (a.s ? (b.c.population ?? 0) - (a.c.population ?? 0) : a.i - b.i))
     .map((x) => x.c);
   const first = [arrInfo, cityInfo].filter((c) => c?.code);
   const t = [...first, ...ranked.filter((c) => !first.some((f) => f.code === c.code))].slice(0, 6).map((c) => placeOf(c));
+  const isTown = (f: Any) => Number(f.properties.type === "municipality");
   const a = ((addr?.features ?? []) as Any[])
+    .sort((x, y) => isTown(y) - isTown(x)) // a town before the hamlets and streets of the same name
     .filter((f) => f.properties.type !== "municipality" || !t.some((x) => x.code === f.properties.citycode))
     .map((f) => ({ code: f.properties.citycode, label: f.properties.label, context: f.properties.context ?? "" }));
   return [...t, ...a].slice(0, 9);
 }
 
 let searchN = 0;
-export function searchBox(placeholder?: string) {
+export function searchBox(placeholder?: string, button?: string) {
   const id = `town-sg-${++searchN}`;
   const label = placeholder ?? L("Une adresse, une ville, un code postal", "An address, a town, a postcode");
   return `<form class="town-search" role="search" autocomplete="off">
     <input type="search" name="q" placeholder="${esc(label)}" aria-label="${esc(label)}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}"/>
-    <ul class="suggest" id="${id}" role="listbox" aria-label="${L("Communes trouvées", "Towns found")}" hidden></ul>
+    <ul class="suggest" id="${id}" role="listbox" aria-label="${L("Communes trouvées", "Towns found")}" hidden></ul>${button ? `
+    <button type="submit" class="town-go">${esc(button)}</button>` : ""}
   </form>`;
 }
 /**
@@ -245,7 +262,7 @@ export function bindSearch(root: HTMLElement, onPick?: (code: string) => void, w
   root.querySelectorAll<HTMLFormElement>(".town-search").forEach((form) => {
     const input = form.querySelector("input")!;
     const list = form.querySelector<HTMLUListElement>(".suggest")!;
-    let timer = 0, seq = 0, active = -1, started = false;
+    let timer = 0, seq = 0, active = -1, started = false, found = ""; // `found`: what the list on screen answers
     const opts = () => [...list.querySelectorAll<HTMLLIElement>("li[role=option]")];
     const show = (on: boolean) => { list.hidden = !on; input.setAttribute("aria-expanded", String(on)); if (!on) setActive(-1); };
     const setActive = (n: number) => {
@@ -262,23 +279,25 @@ export function bindSearch(root: HTMLElement, onPick?: (code: string) => void, w
       try { sessionStorage.setItem("te-picked", code); } catch { /* private mode */ }
       location.hash = `#/ville/${code}`;
     };
+    const search = async (q: string) => {
+      const my = ++seq;
+      try {
+        const items = await searchPlaces(q);
+        if (my !== seq) return;
+        list.innerHTML = items.map((f, i) => `<li role="option" id="${list.id}-${i}" aria-selected="false" data-code="${esc(f.code)}" data-i="${i}"><b>${esc(f.label)}</b><span class="muted small">${esc(f.context)}</span></li>`).join("")
+          || `<li class="muted small" role="presentation">${L("Aucune commune trouvée", "No town found")}</li>`;
+        found = q;
+        show(true);
+        setActive(-1);
+        opts().forEach((li) => li.addEventListener("mousedown", (e) => { e.preventDefault(); go(li.dataset.code!); }));
+      } catch { show(false); }
+    };
     input.addEventListener("input", () => {
       clearTimeout(timer);
       const q = input.value.trim();
       if (!started && q) { started = true; track("town_search_started", { where }); }
-      if (q.length < 3) { show(false); return; }
-      timer = window.setTimeout(async () => {
-        const my = ++seq;
-        try {
-          const items = await searchPlaces(q);
-          if (my !== seq) return;
-          list.innerHTML = items.map((f, i) => `<li role="option" id="${list.id}-${i}" aria-selected="false" data-code="${esc(f.code)}" data-i="${i}"><b>${esc(f.label)}</b><span class="muted small">${esc(f.context)}</span></li>`).join("")
-            || `<li class="muted small" role="presentation">${L("Aucune commune trouvée", "No town found")}</li>`;
-          show(true);
-          setActive(-1);
-          opts().forEach((li) => li.addEventListener("mousedown", (e) => { e.preventDefault(); go(li.dataset.code!); }));
-        } catch { show(false); }
-      }, 220);
+      if (q.length < 3) { seq++; show(false); return; }
+      timer = window.setTimeout(() => void search(q), 220);
     });
     input.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -288,7 +307,16 @@ export function bindSearch(root: HTMLElement, onPick?: (code: string) => void, w
       } else if (e.key === "Escape" && !list.hidden) { e.preventDefault(); show(false); }
     });
     input.addEventListener("blur", () => setTimeout(() => show(false), 150));
-    form.addEventListener("submit", (e) => { e.preventDefault(); const pick = opts()[active] ?? opts()[0]; if (pick) go(pick.dataset.code!); });
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearTimeout(timer);
+      const q = input.value.trim();
+      if (q.length < 2) { input.focus(); return; }
+      if (found !== q) await search(q); // sent before the list caught up with what was typed: look first
+      if (found !== q) return;
+      const pick = opts()[active] ?? opts()[0];
+      if (pick) go(pick.dataset.code!);
+    });
   });
 }
 

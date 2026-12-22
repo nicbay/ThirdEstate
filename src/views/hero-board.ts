@@ -1,7 +1,7 @@
 // The homepage scoreboard, at the top of the night band: the top five of the race, the betting markets first
-// (Kalshi and Polymarket, each one's figure under the combined one), the polls average on the second tab, with the
-// five lines over three months under the rows (the homepage's only poll chart; the full one is on #/sondages). Each
-// row opens in place: its line since the history began, and the doors to the candidate's page and programme.
+// (Kalshi and Polymarket combined), the polls average on the second tab, with the five lines over three months under
+// the rows (the homepage's only poll chart; the full one is on #/sondages). Each row opens in place: each platform's
+// own figure, the line since the history began, and the doors to the candidate's page and programme.
 // First paint: the board's frame and five empty rows (no layout shift). Then markets.json (11 KB, hourly), then
 // the daily history (one snapshot a day of the polls and both markets) for the week's move and the lines.
 import { fetchJson, loadMarkets, type Market } from "../data";
@@ -20,7 +20,7 @@ const WEEK = 7;
 
 /** The board's frame, drawn with the hero at once: the two tabs, the caption, five rows waiting. */
 export function boardHtml() {
-  const wait = Array.from({ length: TOP }, (_, i) => `<li class="sb-wait"><span class="sb-rk">${i + 1}</span><i></i></li>`).join("");
+  const wait = Array.from({ length: TOP }, () => `<li class="sb-wait"><i></i></li>`).join("");
   return `<section class="sb" aria-labelledby="sb-k">
     <div class="sb-head">
       <h2 class="sb-k" id="sb-k">${L("Qui va gagner ?", "Who will win?")}</h2>
@@ -31,7 +31,7 @@ export function boardHtml() {
     <p class="sb-cap" id="sb-cap">${L("Chances de victoire selon les marchés de paris Kalshi et Polymarket", "Chance of winning according to the Kalshi and Polymarket betting markets")}</p>
     <ol class="sb-list" id="sb-list" role="tabpanel" aria-labelledby="sb-t-markets" aria-live="polite">${wait}</ol>
     <div class="sb-more" id="sb-more" hidden></div>
-    <p class="sb-fc" id="sb-fc"></p>
+    <p class="sb-foot"><span id="sb-fc"></span><a href="#/2027" data-cta="race">${L("Tous les candidats", "Every candidate")}</a></p>
   </section>`;
 }
 
@@ -95,16 +95,17 @@ function pollsChart(days: Snap[], names: string[]) {
   }).join("");
   return `<figure class="sb-chart"><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="${L("Les cinq premiers dans la moyenne des sondages, sur trois mois", "The top five in the polling average, over three months")}">${paths}</svg>
     <figcaption class="sb-ax"><span>${fmtDate(span[0].date)}</span><span>${L("moyenne des sondages", "polling average")}</span><span>${fmtDate(span[span.length - 1].date)}</span></figcaption></figure>
-    <a class="sb-all" href="#/sondages" data-cta="board_all_polls">${L("La courbe complète, la projection et les scénarios", "The full chart, the projection and the scenarios")} →</a>`;
+    <a class="sb-all" href="#/sondages" data-cta="board_all_polls">${L("La courbe complète, la projection et les scénarios", "The full chart, the projection and the scenarios")}</a>`;
 }
 
 function moveHtml(d: number | null) {
   if (d == null) return `<span class="sb-d"></span>`;
   const r = Math.round(d * 10) / 10;
   const cls = r > 0 ? "up" : r < 0 ? "down" : "flat";
-  const sign = r > 0 ? "▲" : r < 0 ? "▼" : "=";
+  const sign = r > 0 ? "▲" : "▼";
+  const text = r === 0 ? L("stable", "flat") : `${sign} ${num(Math.abs(r))}`;
   const label = r === 0 ? L("stable sur 7 jours", "flat over 7 days") : L(`${r > 0 ? "plus" : "moins"} ${num(Math.abs(r))} point${Math.abs(r) >= 2 ? "s" : ""} en 7 jours`, `${r > 0 ? "up" : "down"} ${num(Math.abs(r))} pt over 7 days`);
-  return `<span class="sb-d ${cls}" title="${label}"><span aria-hidden="true">${sign}${r === 0 ? "" : num(Math.abs(r))}</span><span class="sr-only">${label}</span></span>`;
+  return `<span class="sb-d ${cls}" title="${label}"><span aria-hidden="true">${text}</span><span class="sr-only">${label}</span></span>`;
 }
 
 /** Wires the board: the first tab with the markets, the history when it comes, the tabs and the rows that open. */
@@ -125,7 +126,7 @@ export function mountBoard(root: HTMLElement, onTap: () => void) {
       const odds = combineOdds(markets).filter((o) => o.win);
       return odds.map((o) => {
         const k = platformShare(odds, o, "kalshi"), p = platformShare(odds, o, "polymarket");
-        const sub = [k != null ? `Kalshi ${num(k, 0)}` : "", p != null ? `Polymarket ${num(p, 0)}` : ""].filter(Boolean).join(" · ");
+        const sub = [k != null ? `Kalshi ${num(k, 0)}` : "", p != null ? `Polymarket ${num(p, 0)}` : ""].filter(Boolean).join(", ");
         return { name: o.name, v: winShare(odds, o) ?? 0, sub };
       }).sort((a, b) => b.v - a.v).slice(0, TOP);
     }
@@ -136,11 +137,12 @@ export function mountBoard(root: HTMLElement, onTap: () => void) {
 
   const caption = () => {
     if (tab === "markets") {
-      const when = fetchedAt ? new Date(fetchedAt).toLocaleString(L("fr-FR", "en-GB"), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" }) : "";
-      return `${L("Chances de victoire selon les marchés de paris Kalshi et Polymarket", "Chance of winning according to the Kalshi and Polymarket betting markets")}${when ? ` · ${when}` : ""} · <a href="#/2027">${L("méthode", "method")}</a>`;
+      const at = fetchedAt ? new Date(fetchedAt) : null, zone = { timeZone: "Europe/Paris" } as const;
+      const when = at ? L(`, le ${at.toLocaleDateString("fr-FR", { day: "numeric", month: "long", ...zone })} à ${at.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", ...zone })}`, `, ${at.toLocaleDateString("en-GB", { day: "numeric", month: "long", ...zone })}, ${at.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", ...zone })}`) : "";
+      return `${L("Chances de victoire selon les marchés de paris Kalshi et Polymarket", "Chance of winning according to the Kalshi and Polymarket betting markets")}${when}. <a href="#/2027">${L("Méthode", "Method")}</a>`;
     }
     const last = [...days].reverse().find((s) => s.polls);
-    return `${L("Moyenne des sondages du premier tour, en %", "First-round polling average, %")}${last ? ` · ${L("au", "as of")} ${fmtDate(last.date)}` : ""} · <a href="#/sondages">${L("tous les sondages", "every poll")}</a>`;
+    return `${L("Moyenne des sondages du premier tour, en %", "First-round polling average, %")}${last ? `, ${L("au", "as of")} ${fmtDate(last.date)}` : ""}. <a href="#/sondages">${L("Tous les sondages", "Every poll")}</a>`;
   };
 
   const draw = () => {
@@ -156,7 +158,7 @@ export function mountBoard(root: HTMLElement, onTap: () => void) {
       return;
     }
     list.innerHTML = rs.map((r, i) => {
-      const c = meta(r.name).color, slug = candidateSlug(r.name), on = open === r.name, id = `sb-x-${i}`;
+      const m = meta(r.name), c = m.color, slug = candidateSlug(r.name), on = open === r.name, id = `sb-x-${i}`;
       const move = days.length ? weekMove(days, tab, r.name) : null;
       const line = days.length ? spark(series(days.slice(-60), tab, r.name), c) : "";
       const first = days.length ? days[Math.max(0, days.length - 60)].date : "";
@@ -165,13 +167,13 @@ export function mountBoard(root: HTMLElement, onTap: () => void) {
         : `<span class="sb-nolink">${L("Pas de fiche candidat sur le site", "No candidate page on the site")}</span>`;
       return `<li style="--c:${esc(c)}">
         <button type="button" class="sb-row" aria-expanded="${on}" aria-controls="${id}" data-name="${esc(r.name)}">
-          <span class="sb-rk">${i + 1}</span>
-          <span class="sb-nm"><b>${esc(r.name)}</b><span class="sb-bar"><i style="width:${Math.min(100, r.v).toFixed(1)}%"></i></span>${r.sub ? `<small>${esc(r.sub)}</small>` : ""}</span>
-          <span class="sb-v">${num(r.v, tab === "markets" ? 0 : 1)}<small>%</small></span>
+          <span class="sb-nm"><b>${r.name.endsWith(m.surname) ? `<span class="sb-first">${esc(r.name.slice(0, -m.surname.length))}</span>${esc(m.surname)}` : esc(r.name)}</b>${m.party ? `<small>${esc(m.party)}</small>` : ""}<span class="sb-chev" aria-hidden="true"></span></span>
           ${moveHtml(move)}
-          <span class="sb-chev" aria-hidden="true"></span>
+          <span class="sb-v">${num(r.v, tab === "markets" ? 0 : 1)}<small>%</small></span>
+          <span class="sb-bar"><i style="width:${Math.min(100, r.v).toFixed(1)}%"></i></span>
         </button>
         <div class="sb-x" id="${id}"${on ? "" : " hidden"}>
+          ${r.sub ? `<p class="sb-sub">${esc(r.sub)}</p>` : ""}
           ${line ? `${line}<p class="sb-ax"><span>${fmtDate(first)}</span><span>${tab === "markets" ? L("chances de victoire", "chance of winning") : L("intentions de vote", "voting intention")}</span><span>${fmtDate(days[days.length - 1].date)}</span></p>` : days.length ? "" : `<p class="sb-ax">${L("Chargement de la courbe…", "Loading the line…")}</p>`}
           <p class="sb-links">${links}</p>
         </div>

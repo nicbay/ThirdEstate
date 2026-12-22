@@ -3,11 +3,11 @@
 // (resize, content loading, a page change) move it, and the fox re-reads its own box once a frame.
 
 /** What the fox may land on and walk along: only buttons and boxes with an edge of their own (cards, the note of the
- *  day, the hero's buttons, the bordered boxes, the homepage widgets). Never a bare figure, a map or a legend: there
+ *  day, the hero's quiz, the bordered boxes, the homepage widgets). Never a bare figure, a map or a legend: there
  *  the fox would look as if it sat on nothing. */
-export const SURF_SEL = ".card, .ed, .box, .hday-doors a, .hw, .quiz-line .button";
+export const SURF_SEL = ".card, .ed, .box, .hp-quiz, .hp-card, .hday-next a, .hw, .quiz-line .button";
 /** What a lingering pointer can draw the fox's attention to (a chart, a card, a button). */
-export const ATTN_SEL = ".card, figure, .hw, .ed, .hday-doors a, .button, .hd-legend, table";
+export const ATTN_SEL = ".card, figure, .hw, .ed, .hp-quiz, .hp-card, .button, .hd-legend, table";
 /** Elements that carry words: the fox never sits where its painted pixels would hide them. */
 const TEXTY = "p, h1, h2, h3, h4, h5, li, a, button, label, td, th, figcaption, dt, dd, span, b, strong, em, small, input, select, textarea, text";
 

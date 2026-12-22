@@ -176,3 +176,21 @@ test("daily note: texts that must not be published", async () => {
   assert.equal(broken("Les données ne donnent cependant pas le contenu de ces articles."), "the note's own workings");
   for (const fine of ["Lisnard recule de 2 points · Le Pen gagne 1 point.", "The story of the day: a new Ifop poll, 17-19 December.", "Baisse du chômage : 7,4 % au 3e trimestre."]) assert.equal(broken(fine), null, fine);
 });
+
+test("town card: the four facts say what is there, what is missing, and whose figure it is", async () => {
+  const S = await load("src/lib/town-stats.ts");
+  const d = { facts: { pop: 2025, shops: 2025, orders: "2026-01-23", tax: 2025, median: 40.33 } };
+  const say = (code, t) => S.townFacts(code, { n: "X", ...t }, d).map((f) => f.value.replace(/[\u00a0\u202f]/g, " "));
+  assert.deepEqual(say("68351", { p: 623, h: 155, v: [0, 0, 0, 0, 1, 2], d: [4, 2007, "flood"], t: 25.69 }), [
+    "623 en 2025, 155 en 1968",
+    "1 école, 2 restaurants ; ni boulangerie, ni épicerie, ni généraliste",
+    "4 arrêtés depuis 1982, le dernier pour une inondation en 2007",
+    "25,7 % en 2025 ; la moitié des communes dépassent 40,3 %",
+  ]);
+  // one thing missing, a single order, no order at all, nothing in the village
+  assert.deepEqual(say("01001", { v: [1, 2, 0, 1, 1, 0], d: [1, 1999, "storm"] }), ["1 boulangerie, 2 épiceries et supermarchés, 1 pharmacie, 1 école ; pas de généraliste", "1 arrêté depuis 1982, pour une tempête en 1999"]);
+  assert.deepEqual(say("01001", { v: [0, 0, 0, 0, 0, 0], d: 0 }), ["Ni boulangerie, ni épicerie, ni généraliste, ni école", "Aucun arrêté depuis 1982"]);
+  // a district of Paris has the city's orders and tax rate, and says so
+  assert.deepEqual(say("75119", { d: [16, 2018, "flood"], t: 21.21 }), ["16 arrêtés depuis 1982, le dernier pour une inondation en 2018 (toute la ville)", "21,2 % en 2025 (toute la ville) ; la moitié des communes dépassent 40,3 %"]);
+  assert.deepEqual(S.townFacts("68351", { n: "X", t: 25 }, {}), []); // a file from before the facts
+});

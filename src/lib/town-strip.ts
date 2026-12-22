@@ -115,7 +115,7 @@ function row(next: () => { key: string; flip: boolean }, cx: number, span: numbe
   return out;
 }
 
-export interface Extras { photo?: ImageData | null; flag?: ImageData | null }
+export interface Extras { photo?: ImageData | null; flag?: ImageData | null; low?: boolean }
 
 /** Draws the strip for a look on the canvas, `cssWidth` wide, each art pixel `scale` screen pixels. */
 export function drawStrip(canvas: HTMLCanvasElement, art: Art, look: TownLook, cssWidth: number, scale: number, ex: Extras = {}) {
@@ -129,10 +129,11 @@ export function drawStrip(canvas: HTMLCanvasElement, art: Art, look: TownLook, c
   // the landmark: the city's own drawing, else the photo's; it stands behind the back row, its foot hidden
   const hand = look.landmark ? sp(A.landmarks[look.landmark]) : null;
   const photo = !hand && ex.photo ? ex.photo : null;
-  const lm = hand ? { w: hand[2], h: hand[3], sink: 2 } : photo ? { w: photo.width, h: photo.height, sink: 10 } : null;
+  // (in the town card, the tallest towers go down behind the houses, and the flag flies on the town hall)
+  const lm = hand ? { w: hand[2], h: hand[3], sink: ex.low ? Math.max(2, hand[3] - 108) : 2 } : photo ? { w: photo.width, h: photo.height, sink: 10 } : null;
   const flagH = ex.flag ? ex.flag.height + 4 : 0;
   const tallest = Math.max(...[...st.house, st.church, st.signature].map((k) => sp(k)[3]));
-  const H = Math.max(range[3] + lift, tallest + BACK, sp(st.mairie)[3] + (lm ? 0 : flagH), lm ? lm.h - lm.sink + BACK + flagH : 0, 64) + 4;
+  const H = Math.max(range[3] + lift, tallest + BACK, sp(st.mairie)[3] + (lm && !ex.low ? 0 : flagH), lm ? lm.h - lm.sink + BACK + (ex.low ? 0 : flagH) : 0, 64) + 4;
   canvas.width = W; canvas.height = H;
   canvas.style.width = `${W * scale}px`; canvas.style.height = `${H * scale}px`;
   const ctx = canvas.getContext("2d")!;
@@ -155,7 +156,7 @@ export function drawStrip(canvas: HTMLCanvasElement, art: Art, look: TownLook, c
 
   let lmX = 0, lmY = 0;
   if (lm) {
-    lmX = Math.round(Math.max(0, Math.min(W - lm.w, cx - lm.w / 2)));
+    lmX = Math.round(Math.max(0, Math.min(W - lm.w, (ex.low ? W * 0.76 : cx) - lm.w / 2))); // in the card, clear of the town's name (top left)
     lmY = base - BACK - lm.h + lm.sink;
     if (hand) ctx.drawImage(art.img, hand[0], hand[1], hand[2], hand[3], lmX, lmY, hand[2], hand[3]);
     else if (photo) { const c = document.createElement("canvas"); c.width = photo.width; c.height = photo.height; c.getContext("2d")!.putImageData(photo, 0, 0); ctx.drawImage(c, lmX, lmY); }
@@ -181,11 +182,11 @@ export function drawStrip(canvas: HTMLCanvasElement, art: Art, look: TownLook, c
   // the town's flag: its coat of arms on a pole, from the landmark's highest point, else beside the town hall's
   if (ex.flag) {
     let px = -1, py = 0;
-    if (hand) {
+    if (hand && !ex.low) {
       let best = hand[3], col = 0;
       for (let c = 0; c < hand[2]; c++) { const t = roofAt(art, A.landmarks[look.landmark!], c); if (t < best) { best = t; col = c; } }
       px = lmX + col; py = lmY + best;
-    } else if (photo) {
+    } else if (photo && !ex.low) {
       const [tx, ty] = tipOf(photo); px = lmX + tx; py = lmY + ty;
     } else {
       const m = front.find((p) => p.key === st.mairie);
@@ -205,38 +206,54 @@ export function drawStrip(canvas: HTMLCanvasElement, art: Art, look: TownLook, c
 
 export interface TownPhoto { thumb: string; file: string; author?: string; licence?: string; page?: string }
 
+/** A landmark drawn from a photo is this tall, by the town's size (art pixels); lower in the town card. */
+const PHOTO_H = [92, 100, 112, 126, 136], PHOTO_H_LOW = [62, 68, 76, 84, 90];
+
 /** Puts the strip of a commune (or, with no town, a village of France) into `host`, and keeps it the right width.
  *  `photo` and `arms` are the town's picture and coat of arms on Wikimedia Commons, when it has them. */
-export async function mountTownStrip(host: HTMLElement, town: TownFacts, extra: { photo?: TownPhoto | null; arms?: string | null } = {}) {
+export async function mountTownStrip(host: HTMLElement, town: TownFacts, extra: { photo?: TownPhoto | null; arms?: string | null; low?: boolean } = {}) {
   const art = await loadArt();
   const look = townLook(town, Object.keys(A.styles));
   const late = <T,>(p: Promise<T>, ms: number) => Promise.race([p, new Promise<null>((ok) => setTimeout(() => ok(null), ms))]);
-  const [photo, flag] = await Promise.all([
-    !look.landmark && extra.photo ? late(photoLandmark(extra.photo.thumb, extra.photo.file, art.palette, [92, 100, 112, 126, 136][look.size] ?? 112), 5000).catch(() => null) : null,
-    extra.arms ? late(armsPixels(extra.arms, 10, 12), 5000).catch(() => null) : null,
-  ]);
+  const photoP = !look.landmark && extra.photo ? photoLandmark(extra.photo.thumb, extra.photo.file, art.palette, (extra.low ? PHOTO_H_LOW : PHOTO_H)[look.size]).catch(() => null) : Promise.resolve(null);
+  const flagP = extra.arms ? armsPixels(extra.arms, 10, 12).catch(() => null) : Promise.resolve(null);
+  // the town card answers a click: it draws the town at once and adds its photo landmark and its flag when they arrive
+  const wait = extra.low ? 700 : 5000;
+  let [photo, flag] = await Promise.all([late(photoP, wait), late(flagP, wait)]);
   // behind the houses the clouds, in front of them the rain or snow and the fog (styles/town-sky.css; data-sky,
   // set by the page from the weather, decides which show); above them the notes: the sky, the photo's author
   const layer = (cls: string) => { const d = document.createElement("div"); d.className = cls; d.setAttribute("aria-hidden", "true"); return d; };
   const notes = document.createElement("div"); notes.className = "town-notes";
   const canvas = document.createElement("canvas"); canvas.setAttribute("aria-hidden", "true");
   host.append(layer("sky-clouds"), notes, canvas, layer("sky-fall"), layer("sky-fog"));
-  if (photo && extra.photo) {
-    // a drawing made from a Commons photo: its author and licence, as the licence asks
-    const p = extra.photo;
-    const who = esc((p.author ?? "").replace(/<[^>]*>/g, "").trim().slice(0, 60) || L("un contributeur", "a contributor"));
-    notes.insertAdjacentHTML("beforeend", `<p class="town-credit">${L("Dessin d’après une photo de", "Drawn from a photo by")} ${p.page ? `<a href="${esc(safeUrl(p.page))}" target="_blank" rel="noopener">${who}</a>` : who}${p.licence ? `, ${esc(p.licence).replace(/ /g, "&nbsp;")}` : ""}</p>`);
-  }
-  host.dataset.style = look.style; host.dataset.landmark = look.landmark ?? (photo ? "photo" : "");
+  const label = () => {
+    if (photo && extra.photo) {
+      // a drawing made from a Commons photo: its author and licence, as the licence asks
+      const p = extra.photo;
+      const who = esc((p.author ?? "").replace(/<[^>]*>/g, "").trim().slice(0, 60) || L("un contributeur", "a contributor"));
+      notes.insertAdjacentHTML("beforeend", `<p class="town-credit">${L("Dessin d’après une photo de", "Drawn from a photo by")} ${p.page ? `<a href="${esc(safeUrl(p.page))}" target="_blank" rel="noopener">${who}</a>` : who}${p.licence ? `, ${esc(p.licence).replace(/ /g, "&nbsp;")}` : ""}</p>`);
+    }
+    host.dataset.landmark = look.landmark ?? (photo ? "photo" : "");
+  };
+  label();
+  host.dataset.style = look.style;
   let lastW = -1;
   const draw = () => {
     const w = host.clientWidth;
     if (!w || w === lastW) return;
     lastW = w;
-    drawStrip(canvas, art, look, w, w >= 1600 ? 3 : 2, { photo, flag });
+    drawStrip(canvas, art, look, w, w >= 1600 ? 3 : 2, { photo, flag, low: extra.low });
   };
   draw();
   const ro = new ResizeObserver(() => requestAnimationFrame(draw));
   ro.observe(host);
-  return { look, notes, stop: () => ro.disconnect() };
+  let stopped = false;
+  if (extra.low) void Promise.all([late(photoP, 12000), late(flagP, 12000)]).then(([p, f]) => {
+    if (stopped || (p === photo && f === flag)) return;
+    const first = !photo && p;
+    photo = p; flag = f; lastW = -1;
+    draw();
+    if (first) label();
+  });
+  return { look, notes, stop: () => { stopped = true; ro.disconnect(); } };
 }

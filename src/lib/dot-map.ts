@@ -1,14 +1,16 @@
 // The homepage's map of France: one dot per commune (public/data/geo/commune-dots.json, built by
 // scripts/build-commune-dots.mjs), sized by population and coloured by the 2024 legislative first round in its
-// constituency, left (red) to right (blue). The wheel zooms where the pointer is (the page does not scroll while the
-// pointer is over the map), a drag pans, a click picks the commune under the pointer. The names
-// (commune-names.json) load only once the reader points at the map. Drawn on a canvas; no map tiles, no service.
+// constituency, left (red) to right (blue). A click or a tap picks the commune nearest to it. The wheel zooms where the
+// pointer is (the page does not scroll while the pointer is over the map), a drag pans; with a finger, the page scrolls
+// over the whole country and the map pans once it is zoomed in, two fingers zoom. The names (commune-names.json) load
+// only once a mouse points at the map. Drawn on a canvas; no map tiles, no service.
 import { fetchJson } from "../data";
+import { L } from "../i18n";
 
 interface Dots { c: string; x: number[]; y: number[]; p: string; s: string }
 export interface DotMap {
-  /** Centre on a commune and ring it; null clears the ring and zooms back out. */
-  select(code: string | null, animate?: boolean): void;
+  /** Ring the commune last looked at. The view stays where the reader left it, unless the ring would be out of sight. */
+  mark(code: string): void;
   stop(): void;
 }
 
@@ -23,7 +25,7 @@ let namesP: Promise<string[]> | null = null;
 const loadDots = () => (dotsP ??= fetchJson<Dots>("/data/geo/commune-dots.json"));
 const loadNames = () => (namesP ??= fetchJson<{ n: string }>("/data/geo/commune-names.json").then((j) => j.n.split("|")).catch(() => []));
 
-export async function mountDotMap(host: HTMLElement, opts: { label: string; onPick: (code: string, name: string | null) => void; onHover?: (name: string | null) => void }): Promise<DotMap> {
+export async function mountDotMap(host: HTMLElement, opts: { label: string; onPick: (code: string) => void }): Promise<DotMap> {
   const d = await loadDots();
   const n = d.p.length;
   const codes = d.c.split(",");
@@ -42,7 +44,7 @@ export async function mountDotMap(host: HTMLElement, opts: { label: string; onPi
   tip.hidden = true;
   const tools = document.createElement("div");
   tools.className = "dmap-tools";
-  tools.innerHTML = `<button type="button" data-z="in" aria-label="Zoom +">+</button><button type="button" data-z="out" aria-label="Zoom −">−</button><button type="button" data-z="reset" aria-label="France">⟲</button>`;
+  tools.innerHTML = `<button type="button" data-z="in" aria-label="${L("Agrandir", "Zoom in")}">+</button><button type="button" data-z="out" aria-label="${L("Réduire", "Zoom out")}">−</button><button type="button" data-z="reset" aria-label="${L("Toute la France", "The whole of France")}">⟲</button>`;
   host.replaceChildren(cv, tip, tools);
 
   // base projection (k = 1, CSS px), the view (scale k, offset tx/ty), and a grid to find the dot under the pointer
@@ -53,6 +55,7 @@ export async function mountDotMap(host: HTMLElement, opts: { label: string; onPi
   let grid = new Map<number, number[]>();
   const layout = () => {
     const r = host.getBoundingClientRect();
+    if (!r.width) return; // hidden behind a town: drawn when it comes back
     W = Math.max(1, r.width); H = Math.max(1, r.height);
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
@@ -69,9 +72,12 @@ export async function mountDotMap(host: HTMLElement, opts: { label: string; onPi
   };
   const clamp = () => {
     k = Math.min(KMAX, Math.max(1, k));
+    // the whole country in view: a finger scrolls the page; zoomed in: it pans the map
+    cv.style.touchAction = k === 1 ? "pan-y" : "none";
     if (k === 1) { tx = 0; ty = 0; return; }
-    tx = Math.min(W * 0.4, Math.max(W * 0.6 - W * k, tx));
-    ty = Math.min(H * 0.4, Math.max(H * 0.6 - H * k, ty));
+    // any commune can come to the middle, the coasts and borders included
+    tx = Math.min(W / 2, Math.max(W / 2 - W * k, tx));
+    ty = Math.min(H / 2, Math.max(H / 2 - H * k, ty));
   };
 
   let hover = -1, picked = -1, raf = 0;
@@ -104,9 +110,9 @@ export async function mountDotMap(host: HTMLElement, opts: { label: string; onPi
     }
   }
 
-  /** The dot nearest the pointer, within a few pixels on screen. */
-  const at = (px: number, py: number) => {
-    const x = (px - tx) / k, y = (py - ty) / k, reach = Math.max(2, 10 / k);
+  /** The dot nearest the pointer, within `far` pixels on screen (more for a finger). */
+  const at = (px: number, py: number, far = 10) => {
+    const x = (px - tx) / k, y = (py - ty) / k, reach = Math.max(2, far / k);
     let best = -1, bd = reach * reach;
     const c0 = Math.floor((x - reach) / CELL), c1 = Math.floor((x + reach) / CELL), r0 = Math.floor((y - reach) / CELL), r1 = Math.floor((y + reach) / CELL);
     for (let cx = c0; cx <= c1; cx++) for (let cy = r0; cy <= r1; cy++) for (const i of grid.get(cx * 4096 + cy) ?? []) {
@@ -121,7 +127,7 @@ export async function mountDotMap(host: HTMLElement, opts: { label: string; onPi
     clamp(); dirty();
   };
 
-  // the view moves smoothly to a target (a picked town, the buttons)
+  // the view moves smoothly to a target (the buttons)
   let anim = 0;
   const flyTo = (k2: number, cx: number, cy: number, animate = true) => {
     cancelAnimationFrame(anim);
@@ -141,41 +147,69 @@ export async function mountDotMap(host: HTMLElement, opts: { label: string; onPi
 
   const local = (e: { clientX: number; clientY: number }) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] as const; };
   const showTip = (i: number, px: number, py: number) => {
-    if (i < 0) { tip.hidden = true; opts.onHover?.(null); return; }
-    const name = names?.[i] ?? null;
-    tip.textContent = name ?? codes[i];
+    const name = names?.[i];
+    if (i < 0 || !name) { tip.hidden = true; return; } // the names are still on their way: nothing rather than a code
+    tip.textContent = name;
     tip.hidden = false;
     tip.style.transform = `translate(${Math.min(W - 160, px + 14)}px, ${Math.max(0, py - 30)}px)`;
-    opts.onHover?.(name);
   };
 
   // the wheel zooms; with the whole country in view, scrolling down has nothing left to zoom out of and moves the page
   const onWheel = (e: WheelEvent) => { if (k <= 1.001 && e.deltaY > 0) return; e.preventDefault(); const [px, py] = local(e); zoomAt(px, py, Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0018))); };
   let drag: { x: number; y: number; tx: number; ty: number; moved: boolean } | null = null;
-  const onDown = (e: PointerEvent) => { if (e.button !== 0) return; drag = { x: e.clientX, y: e.clientY, tx, ty, moved: false }; cv.setPointerCapture(e.pointerId); };
+  // the fingers on the map; with two, their distance zooms and their middle pans
+  const fingers = new Map<number, { x: number; y: number }>();
+  let pinch: { d: number; x: number; y: number } | null = null;
+  const span = () => { const [a, b] = [...fingers.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+  const onDown = (e: PointerEvent) => {
+    if (e.button !== 0) return;
+    cancelAnimationFrame(anim);
+    if (e.pointerType === "touch") {
+      const [x, y] = local(e);
+      fingers.set(e.pointerId, { x, y });
+      if (fingers.size === 2) { pinch = span(); drag = null; return; }
+      if (fingers.size > 2) return;
+    }
+    drag = { x: e.clientX, y: e.clientY, tx, ty, moved: false };
+    cv.setPointerCapture(e.pointerId);
+  };
   const onMove = (e: PointerEvent) => {
     const [px, py] = local(e);
-    if (!names) void loadNames().then((a) => { if (names || a.length !== n) return; names = a; if (hover >= 0) showTip(hover, px, py); });
+    const touch = e.pointerType === "touch";
+    if (touch && fingers.has(e.pointerId)) fingers.set(e.pointerId, { x: px, y: py });
+    if (pinch && fingers.size === 2) {
+      const now = span();
+      tx += now.x - pinch.x; ty += now.y - pinch.y;
+      zoomAt(now.x, now.y, now.d / pinch.d);
+      pinch = now;
+      return;
+    }
+    if (!touch && !names) void loadNames().then((a) => { if (names || a.length !== n) return; names = a; if (hover >= 0) showTip(hover, px, py); });
     if (drag) {
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+      if (Math.abs(dx) + Math.abs(dy) > (touch ? 10 : 4)) drag.moved = true;
       if (drag.moved && k > 1) { tx = drag.tx + dx; ty = drag.ty + dy; clamp(); dirty(); cv.classList.add("is-dragging"); return; }
     }
+    if (touch) return; // no hovering with a finger
     const i = at(px, py);
     if (i !== hover) { hover = i; dirty(); }
     cv.style.cursor = i >= 0 ? "pointer" : k > 1 ? "grab" : "default";
     showTip(i, px, py);
   };
+  const lift = (e: PointerEvent) => { fingers.delete(e.pointerId); if (fingers.size < 2) pinch = null; cv.classList.remove("is-dragging"); };
   const onUp = (e: PointerEvent) => {
-    cv.classList.remove("is-dragging");
+    lift(e);
     const d0 = drag; drag = null;
     if (!d0 || d0.moved) return;
     const [px, py] = local(e);
-    const i = at(px, py);
+    const i = at(px, py, e.pointerType === "touch" ? 26 : 10);
     if (i < 0) return;
-    void loadNames().then((a) => opts.onPick(codes[i], a[i] ?? null));
+    hover = -1; tip.hidden = true;
+    opts.onPick(codes[i]);
   };
-  const onLeave = () => { hover = -1; tip.hidden = true; opts.onHover?.(null); dirty(); };
+  // the browser took the finger over to scroll the page
+  const onCancel = (e: PointerEvent) => { lift(e); drag = null; };
+  const onLeave = () => { hover = -1; tip.hidden = true; dirty(); };
   const onTools = (e: Event) => {
     const z = (e.target as Element).closest<HTMLElement>("[data-z]")?.dataset.z;
     if (z === "in") flyTo(k * 2, (W / 2 - tx) / k, (H / 2 - ty) / k);
@@ -186,6 +220,7 @@ export async function mountDotMap(host: HTMLElement, opts: { label: string; onPi
   cv.addEventListener("pointerdown", onDown);
   cv.addEventListener("pointermove", onMove);
   cv.addEventListener("pointerup", onUp);
+  cv.addEventListener("pointercancel", onCancel);
   cv.addEventListener("pointerleave", onLeave);
   tools.addEventListener("click", onTools);
   const ro = new ResizeObserver(() => { const r = host.getBoundingClientRect(); if (Math.abs(r.width - W) > 1 || Math.abs(r.height - H) > 1) layout(); });
@@ -193,10 +228,10 @@ export async function mountDotMap(host: HTMLElement, opts: { label: string; onPi
   layout();
 
   return {
-    select(code, animate = true) {
-      picked = code ? codes.indexOf(code) : -1;
-      if (picked >= 0) flyTo(Math.max(k, 10), bx[picked], by[picked], animate);
-      else if (code === null) flyTo(1, W / 2, H / 2, animate);
+    mark(code) {
+      picked = codes.indexOf(code); // overseas: no dot
+      const x = bx[picked] * k + tx, y = by[picked] * k + ty;
+      if (picked >= 0 && (x < 0 || y < 0 || x > W || y > H)) { k = 1; clamp(); }
       dirty();
     },
     stop() { cancelAnimationFrame(raf); cancelAnimationFrame(anim); ro.disconnect(); },

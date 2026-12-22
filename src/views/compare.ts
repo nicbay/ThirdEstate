@@ -341,7 +341,7 @@ export async function renderCompare(app: HTMLElement, codeA?: string, codeB?: st
 
   const top = `<header class="sec-hero cmp-hero">
       <p class="eyebrow">${L("Comparer deux communes", "Compare two towns")}</p>
-      <h1>${a && b ? `${esc(a.name)} <span class="cmp-vs">${L("contre", "vs")}</span> ${esc(b.name)}` : L("Votre commune face à une autre", "Your town against another")}</h1>
+      <h1>${a && b ? `${esc(a.name)} <span class="cmp-vs">${L("contre", "vs")}</span> ${esc(b.name)}` : a ? L(`${esc(a.name)} face à une autre commune`, `${esc(a.name)} against another town`) : L("Votre commune face à une autre", "Your town against another")}</h1>
     </header>`;
 
   if (!a) {

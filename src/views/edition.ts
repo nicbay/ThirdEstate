@@ -354,8 +354,8 @@ export async function mountEdition(box: HTMLElement) {
   box.remove();
 }
 
-/** The note of the day's headline beside the homepage scoreboard: the latest edition's date and headline, the first
- *  paragraph of our analysis, and the way down to the whole note. Same files as mountEdition (read once). */
+/** The note of the day's headline, under the homepage's first screen: the latest edition's date and headline, the first
+ *  two paragraphs of our analysis, and the way down to the whole note. Same files as mountEdition (read once). */
 export async function mountEditionTeaser(box: HTMLElement) {
   const idx = await fetchJson<{ date: string; head: T }[]>("/data/daily/editions/index.json").catch(() => null);
   const last = idx?.at(-1);
@@ -366,12 +366,12 @@ export async function mountEditionTeaser(box: HTMLElement) {
   const g = e?.ledger;
   const first = g?.brief?.length
     ? g.brief.slice(0, 2).map((b) => `<b>${esc(L(b.lead.fr, b.lead.en))}</b> ${esc(L(b.fr, b.en))}`).join(" ")
-    : g?.take ? esc(L(g.take.fr, g.take.en).split(/\n{2,}/)[0] ?? "") : "";
+    : g?.take ? esc(L(g.take.fr, g.take.en).split(/\n{2,}/).slice(0, 2).join(" ")) : "";
   const day = fmtDay(last.date, { weekday: "long", day: "numeric", month: "long" });
   box.removeAttribute("aria-busy");
-  box.innerHTML = `<p class="hday-teaser-k"><b>${g?.span === "week" ? L("La note de la semaine", "Note of the week") : L("La note du jour", "Note of the day")}</b><span>${esc(day)}</span></p>
+  box.innerHTML = `<p class="hp-k">${g?.span === "week" ? L("La note de la semaine", "Note of the week") : L("La note du jour", "Note of the day")}, ${esc(day)}</p>
     <h2 id="hday-teaser-h">${esc(L(head.fr, head.en))}</h2>
     ${first ? `<p class="hday-teaser-text">${figures(first)}</p>` : ""}
-    <a class="hday-teaser-go" href="#edition" data-go="edition" data-cta="note">${L("Lire la note du jour", "Read the note of the day")} <span aria-hidden="true">↓</span></a>`;
+    <a class="hp-more hday-teaser-go" href="#edition" data-go="edition" data-cta="note">${L("Lire la note", "Read the note")}</a>`;
   box.querySelector(".hday-teaser-go")?.addEventListener("click", (ev) => ev.preventDefault());
 }

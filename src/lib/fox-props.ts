@@ -145,11 +145,11 @@ export function propCandidates(): HTMLElement[] {
   const chips = [...document.querySelectorAll<HTMLElement>(".hd-legend li")].filter(onScreen);
   const hor = chips.find((c) => /^\s*HOR\b/.test(c.textContent ?? ""));
   if (hor && Math.random() < 0.5) return [hor];
-  return [...chips, ...[...document.querySelectorAll<HTMLElement>(".hday-doors a")].filter(onScreen)];
+  return [...chips, ...[...document.querySelectorAll<HTMLElement>(".hday-teaser-go")].filter(onScreen)];
 }
 
 /** The box to stand on to reach an element: the box around it (its card), else the nearest other box on screen
- *  (a hero button is fetched from the button next to it, never from itself: it is hidden while it is carried). */
+ *  (a link is fetched from its card, never from itself: it is hidden while it is carried). */
 function perchFor(el: HTMLElement): Surface | null {
   const around = el.parentElement && boxOf(el.parentElement);
   if (around && around.right - around.left >= 90) return around;

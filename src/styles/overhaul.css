@@ -201,7 +201,7 @@
    underline of the active tab and the quiz button along its foot. Tokens in tokens.css (--box-*). Every static
    panel takes it (sections, homepage widgets, the quiz card, simulator panels, callouts); nested boxes stay flat.
    Page CSS that loads later must not set border/background/shadow on these, or it wins the cascade. ---------- */
-.box, .card, .hw, .hday-chart .ed, .qz-card, .qz-stale, .sim-panel, .sim-story, .hh-callout {
+.box, .card, .hw, .qz-card, .qz-stale, .sim-panel, .sim-story, .hh-callout {
   border: 1px solid var(--box-line); border-bottom: 0; border-image: none;
   background: var(--box-bar) left bottom / 100% var(--box-bar-h) no-repeat border-box, var(--box-bg);
   box-shadow: none; filter: none;
@@ -211,8 +211,7 @@
 /* a box you can follow: the underline thickens on hover, nothing jumps */
 a.box, a.hh-callout { transition: background-size 0.15s var(--ease), border-color 0.15s; text-decoration: none; }
 a.box:hover, a.hh-callout:hover, a.box:focus-visible, a.hh-callout:focus-visible { --box-bar-h: 7px; border-color: var(--ink-3); transform: none; box-shadow: none; }
-/* on the homepage's night band the box keeps its line and ground from the band */
-.hday-chart .ed { --box-line: var(--night-rule-2, #3a3f5a); --box-bg: color-mix(in srgb, var(--night-2) 88%, transparent); }
+/* the homepage draws its own cards: white, stepped corners, no foot bar (home.css) */
 @media (max-width: 640px) { .card { padding: var(--spacing-3) 0.95rem calc(1.1rem + var(--box-bar-h)); } }
 
 /* the "Élus" hub (src/views/elus.ts): the three chambers side by side, each with its head count and its doors */
