@@ -1307,64 +1307,6 @@
       "check": null,
       "postTime": "2026-12-09T08:00:16.000Z"
     },
-    "bsky:at://did:plc:vjwqkzs27ge527nmwckanige/app.bsky.feed.post/3n47cavpvos2f": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-09T21:43:20.956Z",
-      "storyItems": [
-        "c070f68d8fc3",
-        "069b33a55522"
-      ],
-      "storyTitle": "Budget 2027: le premier 49.3 d'une longue série déclenché ce mardi?",
-      "political": true,
-      "lean": {
-        "score": 0.3,
-        "rationale_fr": "Soutien au 49.3 de Lecornu au nom de la stabilité et de la visibilité pour les entreprises, orientation libérale-conservatrice.",
-        "rationale_en": "Supports Lecornu's 49.3 for stability and business visibility, a liberal-conservative orientation."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "delegitimation",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Présente les oppositions comme irresponsables, choisissant entre « responsabilité ou chaos ».",
-        "rationale_en": "Casts opponents as irresponsible, framing the choice as 'responsibility or chaos'."
-      },
-      "check": null,
-      "postTime": "2026-12-09T02:16:58.764Z"
-    },
-    "yt:RDorQAUWr_o": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-09T21:43:20.956Z",
-      "storyItems": [
-        "e84bdb47316e",
-        "8f786f67f77f",
-        "93f8b125d72f",
-        "426be40b743e",
-        "f8658e15ca76",
-        "fd64327e7380"
-      ],
-      "storyTitle": "Sébastien Lecornu annonce 60.000 places en plus dans le supérieur et 100.000 boursiers supplémentaires",
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Critique du démantèlement du service public de l'enseignement supérieur et de sa mise en concurrence avec le privé, position de gauche.",
-        "rationale_en": "Criticizes dismantling public higher education and its competition with the private sector, a left-wing position."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "appel_emotionnel",
-          "complot"
-        ],
-        "rationale_fr": "Présente une dégradation organisée menant à céder aux pressions, avec un ton alarmiste.",
-        "rationale_en": "Presents an organized degradation leading to capitulation, with an alarmist tone."
-      },
-      "check": null,
-      "postTime": "2026-12-08T21:59:38.000Z"
-    },
     "bsky:at://did:plc:3jl4i7ervegs6md2tvxpgfvf/app.bsky.feed.post/3n4cojk6hk22y": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -17496,6 +17438,68 @@
       },
       "check": null,
       "postTime": "2026-12-21T18:31:53.000Z"
+    },
+    "yt:J88h4EyNY4I": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-23T02:54:21.040Z",
+      "storyItems": [
+        "c93bd96fcd98"
+      ],
+      "storyTitle": "LFI : la tentation totalitaire s'invite au repas de Noël",
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Simple pique partisane contre LFI, sans contenu idéologique précis sur l'économie, la société ou les institutions.",
+        "rationale_en": "A partisan jab at LFI with no specific ideological content on economics, society or institutions."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [
+          "delegitimation"
+        ],
+        "rationale_fr": "Le verbe « ruminer » disqualifie légèrement les adversaires, sans argument développé.",
+        "rationale_en": "The verb « ruminer » mildly dismisses opponents without developed argument."
+      },
+      "check": null,
+      "postTime": "2026-12-22T23:49:19.000Z"
+    },
+    "bsky:at://did:plc:5s35d5bkcdc4i6msaogvvl7k/app.bsky.feed.post/3n5bdqy5uks2k": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-23T02:54:21.040Z",
+      "storyItems": [
+        "ebe65e78b486"
+      ],
+      "storyTitle": "Budget 2027 : les ministres priés de reporter les « engagements structurants » après l’élection présidentielle",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Critique d'une baisse de dépenses présentée comme un « coup de rabot » qui fragilise les ministères, position de type social-démocrate ou de gauche.",
+        "rationale_en": "Criticizes spending cuts described as a « coup de rabot » weakening ministries, a left or social-democratic position."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Ton critique et technique, sans opposition au peuple ni rhétorique d'élites.",
+        "rationale_en": "Critical but technical tone, with no people-versus-elites framing."
+      },
+      "check": {
+        "claim": "La circulaire réhausse les coupes budgétaires trois jours après l'adoption du budget.",
+        "why_fr": "L'article fourni décrit une demande de report d'engagements de dépenses majeures avant la présidentielle, ce qui n'est pas présenté comme une hausse des coupes ; la qualification mérite d'être vérifiée dans le texte de la circulaire.",
+        "why_en": "The article describes a request to postpone major spending commitments before the presidential election, not explicitly an increase in cuts; the characterization is worth checking against the circular itself.",
+        "sources": [
+          {
+            "title": "Budget 2027 : les ministres priés de reporter les « engagements structurants » après l'élection présidentielle (Le Monde)",
+            "url": "https://www.lemonde.fr/politique/article/2026/12/22/budget-2027-les-ministres-pries-de-reporter-les-engagements-structurants-apres-la-presidentielle_6824536_823448.html"
+          },
+          {
+            "title": "Vie publique : budget de l'État",
+            "url": "https://www.vie-publique.fr"
+          }
+        ]
+      },
+      "postTime": "2026-12-22T15:14:23.035Z"
     }
   },
   "failures": {
