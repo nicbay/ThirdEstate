@@ -1,230 +1,5 @@
 {
   "ratings": {
-    "bsky:at://did:plc:zvgnnx7oncrqqqlwmhqiccpv/app.bsky.feed.post/3n4barehqd22v": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-09T21:41:57.360Z",
-      "storyItems": [
-        "ade253cf1ed6",
-        "8c165362290e",
-        "dd79861161bb",
-        "923524303b94"
-      ],
-      "storyTitle": "Ginette Kolinka, rescapée d’Auschwitz-Birkenau, est morte à 101 ans",
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Hommage à une rescapée de la Shoah, sans position politique.",
-        "rationale_en": "Tribute to a Shoah survivor, without political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste dans cet hommage.",
-        "rationale_en": "No populist rhetoric in this tribute."
-      },
-      "check": null,
-      "postTime": "2026-12-09T20:55:43.088Z"
-    },
-    "bsky:at://did:plc:of5lwk3kijgutdoyls2wrhpz/app.bsky.feed.post/3n4ba5vp2kc2y": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-09T21:41:57.360Z",
-      "storyItems": [
-        "ade253cf1ed6",
-        "8c165362290e",
-        "dd79861161bb",
-        "923524303b94"
-      ],
-      "storyTitle": "Ginette Kolinka, rescapée d’Auschwitz-Birkenau, est morte à 101 ans",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Met en garde contre le RN et appelle à la vigilance face à l'extrême droite, position de gauche antifasciste.",
-        "rationale_en": "Warns against the RN and calls for vigilance against the far right, a left-leaning anti-fascist position."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Appel à l'émotion et à la mémoire pour soutenir une mise en garde politique.",
-        "rationale_en": "Appeals to emotion and memory to support a political warning."
-      },
-      "check": null,
-      "postTime": "2026-12-09T20:44:50.066Z"
-    },
-    "bsky:at://did:plc:4yo5qhevwdkksmmxtvlben3v/app.bsky.feed.post/3n4b7rq3bn42z": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-09T21:41:57.360Z",
-      "storyItems": [
-        "35459d8a84bc",
-        "8c61981be8e4",
-        "182d704fa248",
-        "99686c119f55",
-        "96898f1772eb",
-        "e291d470022a"
-      ],
-      "storyTitle": "Écoles, hôpitaux, logements… Un plan climat à 50 milliards d'euros pour faire face au réchauffement climatique",
-      "political": true,
-      "lean": {
-        "score": -0.3,
-        "rationale_fr": "Insiste sur la nécessité de lutter concrètement contre le réchauffement, position écologiste de gauche modérée.",
-        "rationale_en": "Stresses the need to act concretely against warming, a moderate left-ecologist position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Message de sensibilisation sans rhétorique populiste.",
-        "rationale_en": "Awareness message without populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-09T20:38:01.501Z"
-    },
-    "yt:7JNwWDkcyWM": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-09T21:41:57.360Z",
-      "storyItems": [
-        "da32da7820ee"
-      ],
-      "storyTitle": "Après le « tonton raciste », la tante insoumise : le réveillon sous la menace de la présidentielle",
-      "political": true,
-      "lean": {
-        "score": -0.7,
-        "rationale_fr": "Campagne de La France insoumise contre le racisme, positions de gauche radicale affirmées.",
-        "rationale_en": "La France insoumise campaign against racism, openly far-left positions."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Formule de campagne percutante (« 1 coup KO ») et appel à mobiliser, sans argument développé.",
-        "rationale_en": "Punchy campaign formula (\"1 coup KO\") and call to mobilize, without developed argument."
-      },
-      "check": null,
-      "postTime": "2026-12-09T20:10:01.000Z"
-    },
-    "yt:Vcghbgu0u3w": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-09T21:41:57.360Z",
-      "storyItems": [
-        "46aee4e7418a",
-        "fd6271e1207b",
-        "f99bb9b29827",
-        "83a80c8d452f",
-        "d05e29557ec1",
-        "4f4084228e7f"
-      ],
-      "storyTitle": "Budget 2027: Sébastien Lecornu déclenche un premier 49.3 sur le budget de la Sécurité sociale",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Critique de l'attitude du RN sur la motion de censure, sans position idéologique claire sur l'économie ou la société.",
-        "rationale_en": "Criticizes the RN's stance on the censure motion, without a clear ideological position on economy or society."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Qualifie les arguments du RN de « fallacieux », critique sans démontrer.",
-        "rationale_en": "Labels RN arguments as \"fallacious\" without demonstrating it."
-      },
-      "check": null,
-      "postTime": "2026-12-09T20:06:26.000Z"
-    },
-    "bsky:at://did:plc:fakceyj3l3pen4wtnjhgudd3/app.bsky.feed.post/3n4b5xefbpd2g": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-09T21:41:57.360Z",
-      "storyItems": [
-        "30ae27609cf5"
-      ],
-      "storyTitle": "Budget 2027: comment le gouvernement a fait de la \"réversibilité\" un argument de la non-censure",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Critique du RN sur la motion de censure, sans contenu idéologique explicite.",
-        "rationale_en": "Criticizes the RN on the censure motion, without explicit ideological content."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Qualifie les arguments adverses de « fallacieux » sans les réfuter.",
-        "rationale_en": "Labels opposing arguments as \"fallacious\" without refuting them."
-      },
-      "check": null,
-      "postTime": "2026-12-09T20:05:22.868Z"
-    },
-    "bsky:at://did:plc:awp4pev7xbtmhlwvq6qfirpz/app.bsky.feed.post/3n4b3kjwuxc2n": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-09T21:41:57.361Z",
-      "storyItems": [
-        "46aee4e7418a",
-        "fd6271e1207b",
-        "f99bb9b29827",
-        "83a80c8d452f",
-        "d05e29557ec1",
-        "4f4084228e7f"
-      ],
-      "storyTitle": "Budget 2027: Sébastien Lecornu déclenche un premier 49.3 sur le budget de la Sécurité sociale",
-      "political": true,
-      "lean": {
-        "score": -0.8,
-        "rationale_fr": "Dénonce la fermeture de lits et les coupes sociales, défend la Sécu contre l'austérité, positions de gauche radicale.",
-        "rationale_en": "Denounces bed closures and social cuts, defends social security against austerity, far-left positions."
-      },
-      "populism": {
-        "score": 0.6,
-        "markers": [
-          "anti_elites",
-          "delegitimation",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Présente un « pouvoir finissant » qui « multiplie les coups de force », pathos sur les malades et retraités.",
-        "rationale_en": "Describes a \"dying power\" multiplying \"power grabs\", with pathos about the sick and retirees."
-      },
-      "check": {
-        "claim": "Le budget prévoit la fermeture de 6 000 lits d'hôpital et 12 milliards d'euros de coupes supplémentaires.",
-        "why_fr": "Ces chiffres relèvent d'une lecture du projet de budget ; les articles fournis ne les confirment pas et il convient de vérifier le périmètre exact.",
-        "why_en": "These figures reflect a reading of the draft budget; the provided articles do not confirm them and the exact scope should be checked.",
-        "sources": [
-          {
-            "title": "Assemblée nationale",
-            "url": "https://www.assemblee-nationale.fr"
-          }
-        ]
-      },
-      "postTime": "2026-12-09T19:22:25.242Z"
-    },
-    "bsky:at://did:plc:5s35d5bkcdc4i6msaogvvl7k/app.bsky.feed.post/3n4b3icrhys2p": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-09T21:41:57.361Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Annonce pratique d'une réunion publique, sans position politique.",
-        "rationale_en": "Practical announcement of a public meeting, without political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Message purement logistique.",
-        "rationale_en": "Purely logistical message."
-      },
-      "check": null,
-      "postTime": "2026-12-09T19:21:10.615Z"
-    },
     "bsky:at://did:plc:3jl4i7ervegs6md2tvxpgfvf/app.bsky.feed.post/3n4cojk6hk22y": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -348,301 +123,6 @@
       },
       "check": null,
       "postTime": "2026-12-10T09:32:34.000Z"
-    },
-    "yt:5WILGKJnVlI": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-10T10:47:52.142Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message humoristique sur l'arrivée de l'hiver, sans position politique.",
-        "rationale_en": "Humorous message about the arrival of winter, with no political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-10T09:03:25.000Z"
-    },
-    "bsky:at://did:plc:i27lvonqvridxzfgstsqw6p2/app.bsky.feed.post/3n4ci6h55xm2z": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-10T10:47:52.142Z",
-      "storyItems": [
-        "4a1f9e1ebbc2",
-        "15988d088690",
-        "ade253cf1ed6",
-        "8c165362290e",
-        "dd79861161bb",
-        "923524303b94"
-      ],
-      "storyTitle": "Ginette Kolinka, rescapée d’Auschwitz-Birkenau, est morte à 101 ans",
-      "political": true,
-      "lean": {
-        "score": -0.3,
-        "rationale_fr": "Hommage qui valorise l'engagement contre l'extrême droite et la mémoire antifasciste, orientation de gauche modérée.",
-        "rationale_en": "Tribute praising opposition to the far right and anti-fascist memory; moderate left orientation."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Hommage sans rhétorique populiste.",
-        "rationale_en": "Tribute without populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-10T08:40:58.030Z"
-    },
-    "x:2130909334888448225": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-10T10:47:52.142Z",
-      "storyItems": [
-        "8e839502545f",
-        "4f2decd15c25",
-        "370e051f1b2e",
-        "947d91001cb1",
-        "6137bc2b4966",
-        "29de05fcd0ba"
-      ],
-      "storyTitle": "Présidentielle 2027 : les comptes Facebook de Jean-Luc Mélenchon épinglés par Mediapart pour des posts antisémites et complotistes",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Réaction à une enquête de presse sans contenu idéologique explicite sur les politiques publiques.",
-        "rationale_en": "Reaction to a press investigation with no explicit ideological content on public policy."
-      },
-      "populism": {
-        "score": 0.4,
-        "markers": [
-          "delegitimation",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Présente l'enquête comme une « campagne de dénigrement » et qualifie les critiques d'« atterrant », sans argument détaillé.",
-        "rationale_en": "Frames the investigation as a 'smear campaign' and calls the criticism 'appalling', without detailed argument."
-      },
-      "check": null,
-      "postTime": "2026-12-10T06:15:50.475Z"
-    },
-    "bsky:at://did:plc:vjwqkzs27ge527nmwckanige/app.bsky.feed.post/3n4c3fmxngk2p": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-10T10:48:05.497Z",
-      "storyItems": [
-        "4a1f9e1ebbc2",
-        "15988d088690",
-        "ade253cf1ed6",
-        "8c165362290e",
-        "dd79861161bb",
-        "923524303b94"
-      ],
-      "storyTitle": "Ginette Kolinka, rescapée d’Auschwitz-Birkenau, est morte à 101 ans",
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message d'hommage à une rescapée de la Shoah, sans position politique exprimée.",
-        "rationale_en": "Tribute to a Shoah survivor, with no political position expressed."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-10T04:52:20.375Z"
-    },
-    "x:2130806552189710338": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-10T10:48:05.497Z",
-      "storyItems": [
-        "8e839502545f",
-        "4f2decd15c25",
-        "370e051f1b2e",
-        "947d91001cb1",
-        "6137bc2b4966",
-        "29de05fcd0ba"
-      ],
-      "storyTitle": "Présidentielle 2027 : les comptes Facebook de Jean-Luc Mélenchon épinglés par Mediapart pour des posts antisémites et complotistes",
-      "political": true,
-      "lean": {
-        "score": 0.3,
-        "rationale_fr": "Critique de LFI sur la question de l'antisémitisme, depuis une position de centre-droit ; le message ne porte pas de programme économique.",
-        "rationale_en": "Criticism of LFI on antisemitism from a centre-right stance; the message carries no economic programme."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Présente LFI comme portée par une « dérive antisémite », formule qui délégitime l'adversaire sans argument détaillé.",
-        "rationale_en": "Describes LFI as having an 'antisemitic drift', which delegitimises the opponent without detailed argument."
-      },
-      "check": null,
-      "postTime": "2026-12-09T23:27:25.170Z"
-    },
-    "bsky:at://did:plc:k4zxrbhn35w47kyskzs3pse4/app.bsky.feed.post/3n4bgv4hles27": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-10T10:48:05.497Z",
-      "storyItems": [
-        "4a1f9e1ebbc2",
-        "15988d088690",
-        "ade253cf1ed6",
-        "8c165362290e",
-        "dd79861161bb",
-        "923524303b94"
-      ],
-      "storyTitle": "Ginette Kolinka, rescapée d’Auschwitz-Birkenau, est morte à 101 ans",
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Hommage funèbre et témoignage historique, sans position politique.",
-        "rationale_en": "Funeral tribute and historical testimony, with no political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-09T22:45:11.362Z"
-    },
-    "bsky:at://did:plc:acgikw5qlvyil2hucces4she/app.bsky.feed.post/3n4benuvuok2x": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-10T10:48:05.497Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.7,
-        "rationale_fr": "Soutien à la candidature de Mélenchon et à son programme « L'Avenir en commun », de gauche radicale.",
-        "rationale_en": "Support for Mélenchon's candidacy and his 'L'Avenir en commun' programme, from the radical left."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Appel militant à la mobilisation, sans attaque contre des élites ni rhétorique marquée.",
-        "rationale_en": "Campaign call to mobilise, without attacks on elites or marked rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-09T22:05:21.008Z"
-    },
-    "bsky:at://did:plc:4qoh3ryyy32qspxuhou4mxup/app.bsky.feed.post/3n4becrzt4s2s": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-10T10:48:05.497Z",
-      "storyItems": [
-        "4a1f9e1ebbc2",
-        "15988d088690",
-        "ade253cf1ed6",
-        "8c165362290e",
-        "dd79861161bb",
-        "923524303b94"
-      ],
-      "storyTitle": "Ginette Kolinka, rescapée d’Auschwitz-Birkenau, est morte à 101 ans",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Remarque générale sur la haine « à des fins de domination », sans orientation politique identifiable.",
-        "rationale_en": "General remark on hatred 'for domination', with no identifiable political orientation."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Hommage à dominante émotionnelle, sans opposition peuple contre élites.",
-        "rationale_en": "Tribute with mainly emotional tone, without people-versus-elites framing."
-      },
-      "check": null,
-      "postTime": "2026-12-09T21:59:08.961Z"
-    },
-    "x:2130766884421386606": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-10T10:48:05.497Z",
-      "storyItems": [
-        "8e839502545f",
-        "4f2decd15c25",
-        "370e051f1b2e",
-        "947d91001cb1",
-        "6137bc2b4966",
-        "29de05fcd0ba"
-      ],
-      "storyTitle": "Présidentielle 2027 : les comptes Facebook de Jean-Luc Mélenchon épinglés par Mediapart pour des posts antisémites et complotistes",
-      "political": true,
-      "lean": {
-        "score": 0.2,
-        "rationale_fr": "Critique de Mélenchon et de la violence qu'il propagerait, depuis le centre-droit ; pas de position économique exprimée.",
-        "rationale_en": "Criticism of Mélenchon and the violence he allegedly spreads, from centre-right; no economic position expressed."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "delegitimation",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Dénonce « la haine et la violence » propagées par un adversaire, avec un ton émotionnel.",
-        "rationale_en": "Denounces 'hatred and violence' spread by an opponent, in an emotional tone."
-      },
-      "check": null,
-      "postTime": "2026-12-09T20:49:47.637Z"
-    },
-    "bsky:at://did:plc:awp4pev7xbtmhlwvq6qfirpz/app.bsky.feed.post/3n4b74fb7nk2s": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-10T10:48:05.497Z",
-      "storyItems": [
-        "718179ba83c2"
-      ],
-      "storyTitle": "Présidentielle 2027 : un « peuple de gauche » existe-t-il ? Quid des « gauches irréconciliables » ?",
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Appel à unir le peuple autour d'un programme d'émancipation et à lutter contre le racisme ; orientation de gauche.",
-        "rationale_en": "Call to unite the people around an emancipation programme and to fight racism; left-leaning orientation."
-      },
-      "populism": {
-        "score": 0.4,
-        "markers": [
-          "peuple_homogene",
-          "anti_elites"
-        ],
-        "rationale_fr": "Parle d'un « peuple » à unir comme bloc et oppose « les dominants » au peuple.",
-        "rationale_en": "Speaks of a 'people' to unite as one bloc and opposes 'the dominants' to the people."
-      },
-      "check": null,
-      "postTime": "2026-12-09T20:26:05.540Z"
-    },
-    "x:2130752010526114257": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-10T10:48:05.497Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.6,
-        "rationale_fr": "Met en avant l'indexation des retraites obtenue par le RN et l'UDR et appelle à ne pas censurer le budget ; orientation de droite.",
-        "rationale_en": "Highlights pension indexation secured by the RN and UDR and urges against censure of the budget; right-leaning."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Évoque le risque de crise financière pour appuyer son argument, sans opposition au peuple.",
-        "rationale_en": "Invokes the risk of a financial crisis to support the argument, without opposing the people to elites."
-      },
-      "check": null,
-      "postTime": "2026-12-09T19:50:41.424Z"
     },
     "yt:_V5huP8v0Pw": {
       "model": "claude-haiku-5-5",
@@ -1519,27 +999,6 @@
       },
       "check": null,
       "postTime": "2026-12-10T10:00:08.000Z"
-    },
-    "yt:vyX5rFXh9UE": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-11T06:10:53.078Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message promotionnel sur une entreprise bretonne, sans position politique.",
-        "rationale_en": "Promotional post about a Breton company, with no political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-09T20:28:08.000Z"
     },
     "yt:ZsffAalwl6o": {
       "model": "claude-haiku-5-5",
@@ -4280,27 +3739,6 @@
       },
       "check": null,
       "postTime": "2026-12-10T15:56:55.550Z"
-    },
-    "x:2130938160633049323": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-13T06:38:05.978Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Réaction à un article sur Mélenchon et appel à l'unité face à l'extrême droite, sans contenu idéologique précis sur l'économie ou l'immigration.",
-        "rationale_en": "Reaction to an article on Mélenchon and a call for unity against the far right, with no specific ideological content on economy or immigration."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Formule solennelle (« rendez-vous avec l'Histoire ») mais sans opposition peuple contre élites ni délégitimation.",
-        "rationale_en": "Solemn phrasing ('rendez-vous avec l'Histoire') but no people-versus-elites framing or delegitimation."
-      },
-      "check": null,
-      "postTime": "2026-12-10T08:10:23.068Z"
     },
     "bsky:at://did:plc:5s35d5bkcdc4i6msaogvvl7k/app.bsky.feed.post/3n4lbm2xlks2j": {
       "model": "claude-haiku-5-5",
@@ -17055,6 +16493,58 @@
       },
       "check": null,
       "postTime": "2026-12-21T11:04:52.882Z"
+    },
+    "yt:cGyEx0Cjn_U": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-24T09:19:15.135Z",
+      "storyItems": [
+        "7c37debb9327",
+        "01bd548e0230",
+        "70e9a3bc499d",
+        "4bd66506e392",
+        "ec3498001039",
+        "b8cf42a7901d"
+      ],
+      "storyTitle": "Présidentielle 2027 : les dates de l’élection avancées aux 11 et 25 avril, annonce l’Élysée",
+      "political": true,
+      "lean": {
+        "score": -0.8,
+        "rationale_fr": "Critique de la décision de l'Élysée, jugée « lamentable » et présentée comme un signe de faiblesse politique ; positionnement d'une gauche radicale.",
+        "rationale_en": "Criticizes the Élysée's decision as \"lamentable\" and a sign of political weakness; position consistent with radical left."
+      },
+      "populism": {
+        "score": 0.4,
+        "markers": [
+          "delegitimation",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Ton alarmiste (« Alerte ! ») et attaque sur la capacité des dirigeants, sans argument détaillé.",
+        "rationale_en": "Alarmist tone (\"Alerte!\") and attack on leaders' capacity, with little detailed argument."
+      },
+      "check": null,
+      "postTime": "2026-12-24T06:30:01.000Z"
+    },
+    "yt:xlyXoBWc58E": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-24T09:19:15.135Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message de vœux sans contenu idéologique.",
+        "rationale_en": "Holiday greetings with no ideological content."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Message de vœux sans rhétorique populiste.",
+        "rationale_en": "Holiday greetings with no populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-23T20:00:32.000Z"
     }
   },
   "failures": {
