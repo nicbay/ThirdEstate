@@ -1,211 +1,5 @@
 {
   "ratings": {
-    "yt:_V5huP8v0Pw": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-11T06:09:58.843Z",
-      "storyItems": [
-        "f43dfc2759c8",
-        "1225fda8b1b6"
-      ],
-      "storyTitle": "«Obliger les oppositions à une forme de responsabilité» : débattue à l’Assemblée, la motion de censure «constructive» séduit du Modem à Glucksmann",
-      "political": true,
-      "lean": {
-        "score": 0,
-        "rationale_fr": "Défend une réforme institutionnelle (censure constructive) sans prise de position gauche-droite explicite dans le message.",
-        "rationale_en": "Defends an institutional reform (constructive censure) without an explicit left-right position in the message."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Argumentation institutionnelle, sans rhétorique populiste.",
-        "rationale_en": "Institutional argument, with no populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-10T21:54:03.000Z"
-    },
-    "yt:SHCn0BMmGJ4": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-11T06:09:58.843Z",
-      "storyItems": [
-        "d2957a35e0a0",
-        "8a21bf205c30",
-        "169c4a40f237",
-        "34164f5ac35e",
-        "f6cf7bea887e",
-        "ea0c636123fa"
-      ],
-      "storyTitle": "Mort de Quentin Deranque : Raphaël Arnault redit n’être « responsable de rien » après de nouvelles révélations",
-      "political": true,
-      "lean": {
-        "score": -0.7,
-        "rationale_fr": "Critique de la gestion policière et préfectorale et défense de Raphaël Arnault, positions de gauche radicale sur la sécurité.",
-        "rationale_en": "Criticizes police and prefectoral handling and defends Raphaël Arnault, radical-left positions on security."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Ton indigné (« ras-le-bol ») et questions rhétoriques mises en avant plutôt que des arguments détaillés.",
-        "rationale_en": "Indignant tone (« ras-le-bol ») and rhetorical questions used in place of detailed arguments."
-      },
-      "check": null,
-      "postTime": "2026-12-10T18:56:45.000Z"
-    },
-    "bsky:at://did:plc:fd2jc6zti4gpnk64f7rpftk7/app.bsky.feed.post/3n4dig4ioms2v": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-11T06:09:58.843Z",
-      "storyItems": [
-        "27e92aecefa7"
-      ],
-      "storyTitle": "À Marseille, une des figures du mouvement lycéen placée en garde à vue après son expulsion définitive",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Dénonce la répression du mouvement lycéen, position de gauche sur les libertés et la jeunesse.",
-        "rationale_en": "Denounces repression of the student movement, a left-leaning position on civil liberties and youth."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Mise en avant de l'indignation face à une garde à vue, sans argumentation détaillée.",
-        "rationale_en": "Highlights indignation over a police custody case, without detailed argument."
-      },
-      "check": null,
-      "postTime": "2026-12-10T18:17:55.041Z"
-    },
-    "bsky:at://did:plc:d57dxlliqj3ctzpgmentyyn3/app.bsky.feed.post/3n4dib6mxe22s": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-11T06:09:58.843Z",
-      "storyItems": [
-        "3294f204d456",
-        "634a4d8b8a90",
-        "1be7cef3d7e4",
-        "eb5f0df39c00",
-        "0cb065ae905b",
-        "2149497008e3"
-      ],
-      "storyTitle": "100% Sénat — 100% Sénat",
-      "political": true,
-      "lean": {
-        "score": -0.8,
-        "rationale_fr": "Demande la nationalisation d'ArcelorMittal France, mesure de gauche interventionniste.",
-        "rationale_en": "Calls for nationalizing ArcelorMittal France, an interventionist left-wing measure."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Oppose sénateurs de droite et proposition de nationalisation, sans rhétorique populiste marquée.",
-        "rationale_en": "Opposes right-wing senators to a nationalization proposal, without marked populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-10T18:15:09.512Z"
-    },
-    "yt:JQytgn0K6ew": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-11T06:09:58.843Z",
-      "storyItems": [
-        "5b289cf239f4"
-      ],
-      "storyTitle": "La coalition « Désarmer Bolloré » multiplie les actions symboliques et non violentes contre le milliardaire",
-      "political": true,
-      "lean": {
-        "score": -0.8,
-        "rationale_fr": "Propose d'encadrer le prix des places, de renforcer le CNC et de briser les empires médiatiques des milliardaires.",
-        "rationale_en": "Proposes capping cinema ticket prices, strengthening the CNC and breaking media empires of billionaires."
-      },
-      "populism": {
-        "score": 0.6,
-        "markers": [
-          "anti_elites",
-          "peuple_vs_elites"
-        ],
-        "rationale_fr": "Oppose les milliardaires à « toutes et tous » et dénonce un monopole présenté comme une livraison de la culture aux élites.",
-        "rationale_en": "Opposes billionaires to « everyone » and frames a media monopoly as handing culture to elites."
-      },
-      "check": null,
-      "postTime": "2026-12-10T18:14:43.000Z"
-    },
-    "yt:14ZUSR9MLpQ": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-11T06:09:58.843Z",
-      "storyItems": [
-        "6f558e1a685d"
-      ],
-      "storyTitle": "Cinéma: l'aide du CNC pourra être retirée automatiquement si des violences sexuelles ont eu lieu sur le tournage",
-      "political": true,
-      "lean": {
-        "score": -0.8,
-        "rationale_fr": "Propositions de régulation culturelle et de soutien public au cinéma, positions de gauche.",
-        "rationale_en": "Proposals for cultural regulation and public support for cinema, left-wing positions."
-      },
-      "populism": {
-        "score": 0.6,
-        "markers": [
-          "anti_elites",
-          "peuple_vs_elites"
-        ],
-        "rationale_fr": "Présente les milliardaires comme adversaires de la culture populaire, slogan « Zappons Bolloré » à valeur émotionnelle.",
-        "rationale_en": "Presents billionaires as adversaries of popular culture, with the emotive slogan « Zappons Bolloré »."
-      },
-      "check": null,
-      "postTime": "2026-12-10T18:14:19.000Z"
-    },
-    "yt:AzGjEDBsVOc": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-11T06:09:58.843Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Compte rendu procédural du vote des groupes en commission, sans contenu idéologique.",
-        "rationale_en": "Procedural report on group positions in committee, with no ideological content."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Information procédurale sans rhétorique populiste.",
-        "rationale_en": "Procedural information with no populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-10T17:51:04.000Z"
-    },
-    "yt:nHnlxy6ML4I": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-11T06:09:58.843Z",
-      "storyItems": [
-        "f43dfc2759c8",
-        "1225fda8b1b6"
-      ],
-      "storyTitle": "«Obliger les oppositions à une forme de responsabilité» : débattue à l’Assemblée, la motion de censure «constructive» séduit du Modem à Glucksmann",
-      "political": true,
-      "lean": {
-        "score": 0,
-        "rationale_fr": "Critique d'une réforme institutionnelle au nom de la majorité parlementaire, sans position gauche-droite nette.",
-        "rationale_en": "Criticizes an institutional reform in the name of parliamentary majority, without a clear left-right position."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Qualifie le texte de provocation et accuse le Président d'une logique de pouvoir personnel.",
-        "rationale_en": "Calls the text a provocation and accuses the President of a personal-power logic."
-      },
-      "check": null,
-      "postTime": "2026-12-10T17:36:25.000Z"
-    },
     "yt:ZsffAalwl6o": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -2856,27 +2650,6 @@
       },
       "check": null,
       "postTime": "2026-12-11T11:49:19.320Z"
-    },
-    "yt:eLetVHPD2zs": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-13T06:37:58.990Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Demande sectorielle sur le cinéma, sans contenu idéologique clair.",
-        "rationale_en": "Sectoral demand about cinema, without clear ideological content."
-      },
-      "populism": {
-        "score": 0.05,
-        "markers": [],
-        "rationale_fr": "Critique ponctuelle d'une promesse du gouvernement, sans rhétorique populiste.",
-        "rationale_en": "Targeted criticism of a government promise, without populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-10T18:15:39.000Z"
     },
     "bsky:at://did:plc:5s35d5bkcdc4i6msaogvvl7k/app.bsky.feed.post/3n4lbm2xlks2j": {
       "model": "claude-haiku-5-5",
@@ -15898,6 +15671,66 @@
       },
       "check": null,
       "postTime": "2026-12-23T17:15:52.070Z"
+    },
+    "bsky:at://did:plc:acgikw5qlvyil2hucces4she/app.bsky.feed.post/3n5gpbmmhz22a": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-24T23:14:57.143Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.6,
+        "rationale_fr": "Critique du gouvernement qui assouplit les sanctions SRU et défense du logement social, avec une référence à la « macronie » et à un programme de gauche.",
+        "rationale_en": "Criticizes the government for easing SRU sanctions and defends social housing, invoking the 'macronie' and a left-wing electoral program."
+      },
+      "populism": {
+        "score": 0.4,
+        "markers": [
+          "anti_elites",
+          "peuple_vs_elites",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Oppose « la macronie » aux « gens qui ne sont rien » et utilise l'indignation (émoji en colère) plutôt que des arguments chiffrés détaillés.",
+        "rationale_en": "Opposes 'la macronie' to 'people who are nothing' and relies on outrage (angry emoji) rather than detailed argument."
+      },
+      "check": {
+        "claim": "Près de 3 millions de ménages attendent un logement social.",
+        "why_fr": "Le chiffre semble plus élevé que les données officielles usuelles sur les demandes de logement social en attente, qui sont généralement exprimées autour de 2,5 millions. La définition du décompte (demandes actives ou ménages uniques) n'est pas précisée.",
+        "why_en": "The figure appears higher than commonly cited official counts of pending social housing applications, usually around 2.5 million. The counting basis (active applications or unique households) is not specified.",
+        "sources": [
+          {
+            "title": "Vie publique – Logement social",
+            "url": "https://www.vie-publique.fr"
+          },
+          {
+            "title": "INSEE – Accueil",
+            "url": "https://www.insee.fr"
+          }
+        ]
+      },
+      "postTime": "2026-12-24T18:23:51.182Z"
+    },
+    "bsky:at://did:plc:vjwqkzs27ge527nmwckanige/app.bsky.feed.post/3n5djz3vhlc2m": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-24T23:14:57.143Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message purement pratique annonçant une lettre d'information de député, sans position politique.",
+        "rationale_en": "Purely practical post announcing a deputy's newsletter, with no political position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans ce message d'annonce.",
+        "rationale_en": "No populist rhetoric in this announcement post."
+      },
+      "check": null,
+      "postTime": "2026-12-23T12:11:37.318Z"
     }
   },
   "failures": {
