@@ -15731,6 +15731,27 @@
       },
       "check": null,
       "postTime": "2026-12-23T12:11:37.318Z"
+    },
+    "bsky:at://did:plc:zvgnnx7oncrqqqlwmhqiccpv/app.bsky.feed.post/3n5ftce3jbs2h": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-25T06:56:04.244Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Dénonce un « ciblage des élu·es de gauche » et une « justice à deux vitesses », et appelle à ne pas accepter le statu quo, ce qui relève d'une posture de gauche.",
+        "rationale_en": "Denounces the « targeting of left-wing elected officials » and « two-tier justice » and calls the status quo intolerable, a left-leaning stance."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Message de bilan général avec une tonalité militante modérée, sans opposition au peuple ni rhétorique anti-élites explicite.",
+        "rationale_en": "General review with a moderate activist tone, without explicit people-versus-elites or anti-elite rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-24T10:03:11.046Z"
     }
   },
   "failures": {
