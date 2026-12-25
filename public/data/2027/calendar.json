@@ -1,12 +1,8 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-25",
   "decree": {
-    "fr": "Le décret de convocation des électeurs n’est pas encore paru au Journal officiel (au 22 décembre 2026). Les dates des tours sont celles annoncées par le gouvernement ; les autres échéances en découlent par les règles de la loi. Tant que le décret n’est pas publié, elles sont marquées « prévues ».",
-    "en": "The decree calling voters to the polls has not yet appeared in the Journal officiel (as of 22 December 2026). The round dates are those announced by the government; the other deadlines follow from them under the law. Until the decree is published, they are marked ‘expected’.",
-    "change": {
-      "fr": "Retenues en Conseil des ministres le 1er juillet 2026, les dates peuvent encore changer : le 20 décembre, le ministre de l’Intérieur a annoncé une décision « dans les jours qui viennent » sur un vote avancé d’une semaine, les 11 et 25 avril (franceinfo). Les autres échéances avanceraient d’autant.",
-      "en": "Chosen by the Council of Ministers on 1 July 2026, the dates may still change: on 20 December the interior minister said a decision would come within days on voting a week earlier, on 11 and 25 April (franceinfo). The other deadlines would move with them."
-    }
+    "fr": "L’Élysée a annoncé le 23 décembre 2026 que l’élection aurait lieu une semaine plus tôt que prévu, pour éviter un second tour au lendemain du 1er mai. Le décret de convocation des électeurs n’est pas encore paru au Journal officiel (au 25 décembre 2026) ; les autres échéances découlent des dates des tours par les règles de la loi. Tant que le décret n’est pas publié, elles sont marquées « prévues ».",
+    "en": "On 23 December 2026 the Élysée announced that the election would be held a week earlier than planned, to avoid a runoff on the day after 1 May. The decree calling voters to the polls has not yet appeared in the Journal officiel (as of 25 December 2026); the other deadlines follow from the round dates under the law. Until the decree is published, they are marked ‘expected’."
   },
   "items": [
     {
@@ -63,6 +59,18 @@
         "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-calendrier-dates-inscription-candidats-vote/",
         "title": "Présidentielle 2027 : le calendrier complet",
         "publisher": "Toute l’Europe"
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "official",
+      "status": "confirmed",
+      "fr": "L’Élysée avance l’élection d’une semaine : premier tour le {firstRound}, second tour le {secondRound}",
+      "en": "The Élysée brings the election forward by a week: first round on {firstRound}, runoff on {secondRound}",
+      "source": {
+        "url": "https://lcp.fr/actualites/presidentielle-2027-les-dates-de-l-election-avancees-aux-11-et-25-avril-annonce-l-elysee",
+        "title": "Présidentielle 2027 : les dates de l’élection avancées aux 11 et 25 avril, annonce l’Élysée",
+        "publisher": "LCP"
       }
     },
     {

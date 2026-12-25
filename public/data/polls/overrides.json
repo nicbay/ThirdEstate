@@ -4,7 +4,9 @@
     "drop": [],
     "patch": [
       { "key": "opinionway|2026-12-14|2026-12-15", "set": { "sample": 1001, "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf", "urlKind": "commission" }, "why": "1,001 registered voters of 1,032 (notice 10433)" },
-      { "key": "ifop|2026-12-14|2026-12-16", "set": { "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10434-pres-iv-ifop-16-decembre.pdf", "urlKind": "commission" }, "why": "notice 10434" }
+      { "key": "ifop|2026-12-14|2026-12-16", "set": { "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10434-pres-iv-ifop-16-decembre.pdf", "urlKind": "commission" }, "why": "notice 10434" },
+      {"key":"opinionway|2026-11-25|2026-11-26","where":{"Karim Bouamrane":null},"set":{"url":"https://www.commission-des-sondages.fr/files/notices/2026/decembre/10406-pres-barometre-de-l-election-vague-1-opinionway-2-decembre.pdf","urlKind":"commission"},"why":"the poll without Karim Bouamrane is RCF–La Vie's (notice 10406)"},
+      {"key":"opinionway|2026-11-25|2026-11-26","where":{"Karim Bouamrane":1},"set":{"url":"https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf","urlKind":"commission"},"why":"the poll with Karim Bouamrane is CNews's (notice 10400)"}
     ]
   }
 }

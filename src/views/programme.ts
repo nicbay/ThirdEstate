@@ -6,6 +6,8 @@
 import { mountDissent } from "./programme-dissent";
 import "../styles/programme.css";
 import { fetchJson } from "../data";
+import { loadProgrammeDocs, programmeDocsHtml } from "../lib/programme-docs";
+import { declarationsHtml, loadDeclarations } from "../lib/programme-declarations";
 import { L, fmtDate, fmtNum, fmtPct } from "../i18n";
 import { esc, safeUrl } from "../util";
 import { flowSvg, type FlowSpec } from "../lib/programme-flow";
@@ -243,8 +245,9 @@ function costCard(f: { slug: string; costing?: { rounds: CostRound[]; checked: s
 }
 
 export async function renderProgramme(app: HTMLElement, slug: string) {
-  const f = await load(slug).catch(() => null);
-  if (f && (f as unknown as LiteFile).lite) return renderLite(app, f as unknown as LiteFile);
+  const [f, docs, decl] = await Promise.all([load(slug).catch(() => null), loadProgrammeDocs(), loadDeclarations()]);
+  const own = f ? programmeDocsHtml(docs[slug], f.candidate) : "", said = declarationsHtml(decl, slug);
+  if (f && (f as unknown as LiteFile).lite) return renderLite(app, f as unknown as LiteFile, own, said);
   if (!f) {
     app.innerHTML = `<section class="page"><div class="page-head"><h1>${L("Programme introuvable", "Program not found")}</h1><p class="dek">${L("Aucune analyse de programme n’est disponible pour ce candidat pour l’instant.", "No program analysis is available for this candidate yet.")}</p></div></section>`;
     return;
@@ -347,7 +350,8 @@ export async function renderProgramme(app: HTMLElement, slug: string) {
           `${fmtNum(f.lineages.length)} commitments tracked across three versions of the program: the 2022 abridged booklet (${va.count} measures), the full 2025 edition (${ve.count}) and the online 2027 program (${vw.count}). ${fmtNum(o.maintained + o.modified)} were already in the 2022 booklet, ${fmtNum(o.new2027)} appear only in 2027, ${fmtNum(o.dropped)} are no longer in the 2027 version.`)}${bl ? ` ${L(
           `L’édition complète d’avril ${bl.year} (${fmtNum(bl.count)} mesures) sert de point de repère plus ancien : ${fmtNum(bl.matched)} engagements y figuraient déjà.`,
           `The complete April ${bl.year} edition (${fmtNum(bl.count)} measures) serves as an older reference point: ${fmtNum(bl.matched)} commitments were already in it.`)}` : ""}</p>
-        <p class="prog-dl"><a class="button" href="#/programmes/${esc(f.slug)}/analyse">${L("L’analyse Third Estate : ce qui a changé, abandonné, voté", "The Third Estate analysis: changed, dropped, voted")}</a> <a href="/programmes/pdf/${esc(f.slug)}.pdf" download>${L("en PDF", "as PDF")}</a> · <a href="#/verifications/${esc(f.slug)}">${L("Ses déclarations vérifiées", "Their statements, checked")}</a></p>
+        ${own}
+        <p class="prog-dl"><a class="button" href="#/programmes/${esc(f.slug)}/analyse">${L("L’analyse Third Estate : ce qui a changé, abandonné, voté", "The Third Estate analysis: changed, dropped, voted")}</a> <a href="/programmes/pdf/${esc(f.slug)}.pdf" download>${L("l’analyse en PDF", "the analysis as PDF")}</a> · <a href="#/verifications/${esc(f.slug)}">${L("Ses déclarations vérifiées", "Their statements, checked")}</a></p>
         <nav class="prog-jump" aria-label="${L("Sur cette page", "On this page")}">
           <a href="#/programmes/${esc(f.slug)}#bilan">${L("Le bilan 2022 → 2027", "2022 → 2027 at a glance")}</a>
           <a href="#/programmes/${esc(f.slug)}#parcours">${L("Le parcours des mesures", "Where measures went")}</a>
@@ -364,6 +368,8 @@ export async function renderProgramme(app: HTMLElement, slug: string) {
           <span>${L("Revenus, enfants, logement, patrimoine : le gain ou la perte estimés, mesure par mesure, et qui paierait les hausses d’impôts.", "Income, children, housing, wealth: the estimated gain or loss, measure by measure, and who would pay the tax rises.")}</span>
         </a>` : ""}
       </div>
+
+      ${said}
 
       <article class="card sc-card" id="bilan">
         <header class="card-head"><h2>${L("Le bilan : ce qui a changé, tenu ou disparu depuis 2022", "At a glance: what changed, held or went since 2022")}</h2></header>
@@ -651,7 +657,7 @@ const THEME_NAMES: Record<string, [string, string]> = {
 };
 const themeLabel = (t: string) => (THEME_NAMES[t] ? L(THEME_NAMES[t][0], THEME_NAMES[t][1]) : t);
 
-function renderLite(app: HTMLElement, f: LiteFile) {
+function renderLite(app: HTMLElement, f: LiteFile, own: string, said: string) {
   const vs = f.versions, first = vs[0], last = vs[vs.length - 1];
   /** one document only: nothing to compare, so no kept/changed status */
   const single = vs.length < 2;
@@ -705,7 +711,8 @@ function renderLite(app: HTMLElement, f: LiteFile) {
         <h1>${single ? L(`Le programme de ${f.candidate} (${first.year})`, `${f.candidate}’s program (${first.year})`) : L(`Le programme de ${f.candidate}, de ${first.year} à ${last.year}`, `${f.candidate}’s program, ${first.year} to ${last.year}`)}</h1>
         <p class="dek">${esc(L(f.summary.fr, f.summary.en))}</p>
         <p class="prog-status-note"><span class="prog-chip">${esc(statusTxt)}</span> ${esc(L(f.statusNote.fr, f.statusNote.en))}</p>
-        <p class="prog-dl"><a class="button" href="#/programmes/${esc(f.slug)}/analyse">${L("L’analyse Third Estate : ce qui a changé, abandonné, voté", "The Third Estate analysis: changed, dropped, voted")}</a> <a href="/programmes/pdf/${esc(f.slug)}.pdf" download>${L("en PDF", "as PDF")}</a> · <a href="#/verifications/${esc(f.slug)}">${L("Ses déclarations vérifiées", "Their statements, checked")}</a></p>
+        ${own}
+        <p class="prog-dl"><a class="button" href="#/programmes/${esc(f.slug)}/analyse">${L("L’analyse Third Estate : ce qui a changé, abandonné, voté", "The Third Estate analysis: changed, dropped, voted")}</a> <a href="/programmes/pdf/${esc(f.slug)}.pdf" download>${L("l’analyse en PDF", "the analysis as PDF")}</a> · <a href="#/verifications/${esc(f.slug)}">${L("Ses déclarations vérifiées", "Their statements, checked")}</a></p>
         <nav class="prog-jump" aria-label="${L("Sur cette page", "On this page")}">
           ${spec ? `<a href="#/programmes/${esc(f.slug)}#parcours">${L(`Le bilan ${first.year} → ${last.year}`, `${first.year} → ${last.year} at a glance`)}</a>` : ""}
           ${f.costing?.rounds.length || f.growth ? `<a href="#/programmes/${esc(f.slug)}#cout">${L("Le coût et la croissance", "Cost and growth")}</a>` : ""}
@@ -715,6 +722,7 @@ function renderLite(app: HTMLElement, f: LiteFile) {
           <a href="#/candidat/${esc(f.slug)}">${L("La fiche du candidat", "Candidate profile")}</a>
         </nav>
       </div>
+      ${said}
       ${spec ? `<article class="card sc-card" id="parcours">
         <header class="card-head"><h2>${L(`Le bilan : ce qui a changé, tenu ou disparu depuis ${first.year}`, `At a glance: what changed, held or went since ${first.year}`)}</h2></header>
         <p class="prog-lede">${L(`Les ${fmtNum(f.measures.length)} mesures principales. À gauche, la plus ancienne version de chaque mesure ; à droite, la plus récente ; au milieu, ce qu’elle est devenue. Chaque boîte ouvre sa source : le PDF à la bonne page quand il existe, sinon le site ou l’article.`, `The ${fmtNum(f.measures.length)} main measures. Left, the oldest version of each; right, the newest; in between, what became of it. Each box opens its source: the PDF at the right page where there is one, else the website or the article.`)}</p>

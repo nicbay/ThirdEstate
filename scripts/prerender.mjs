@@ -652,6 +652,15 @@ function programmeText(slug) {
   if (items.length) out.push([measures.length ? `Les mesures${latest?.label?.fr ? ` (${latest.label.fr})` : ""}` : "Ce qui a changé, en chiffres", `<ul>${items.slice(0, 12).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${latest?.url ? `<p>Source : <a href="${esc(latest.url)}" rel="nofollow">${esc(latest.title ?? latest.label?.fr ?? "le programme")}</a></p>` : ""}`]);
   return out;
 }
+/** The candidate's own documents to download, and what they have said since (documents.json, declarations.json) */
+function programmeDocs(slug) {
+  const c = tryJson("programmes/documents.json")?.candidates?.[slug], docs = c?.docs ?? [];
+  const said = (tryJson("programmes/declarations.json")?.items ?? []).filter((d) => d.slug === slug);
+  const out = [];
+  if (c) out.push(["Télécharger les documents originaux (PDF)", `${c.note ? `<p>${esc(c.note.fr)}${c.link ? ` <a href="${esc(c.link.url)}" rel="nofollow">${esc(c.link.fr)}</a>` : ""}</p>` : ""}<ul>${docs.map((d) => `<li><a href="${esc(d.file ?? d.source)}"${d.file ? "" : ' rel="nofollow"'}>${esc(d.title.fr)}</a> (PDF, ${d.pages} pages, ${esc(d.date.slice(0, 4))})</li>`).join("")}</ul>`]);
+  if (said.length) out.push(["Depuis, ce qui a changé dans ses déclarations", `<ul>${said.map((d) => `<li>${esc(d.fr)} <a href="${esc(d.sources[0].url)}" rel="nofollow">${esc(d.sources[0].title)}</a></li>`).join("")}</ul>`]);
+  return out;
+}
 for (const p of programmes) {
   const pf = tryJson(`programmes/${p.slug}.json`);
   if (pf) {
@@ -668,7 +677,7 @@ for (const p of programmes) {
     path: `/programmes/${p.slug}`, title: `Le programme ${de(p.candidate)} pour 2027${p.programme ? ` : ${p.programme}` : ""}`, h1: `${p.candidate} : ${p.programme ?? "le programme"}`,
     desc: `Le programme ${de(p.candidate)} (${p.party ?? ""}) mesure par mesure : ce qu’il propose, ce que ça coûte selon le parti et selon les instituts, ce que dit le droit, et comment ses élus votent.`,
     trail: [["Accueil", "/"], ["Les programmes", "/programmes"]],
-    sections: [...programmeText(p.slug), ["À lire", linkList([...(pf ? [["L’analyse : ce qui a changé, ce que ses élus ont voté", `/programmes/${p.slug}/analyse`]] : []), [`${p.candidate}, la fiche`, `/candidat/${p.slug}`], ["Comparer les programmes par thème", "/programmes"]])]],
+    sections: [...programmeDocs(p.slug), ...programmeText(p.slug), ["À lire", linkList([...(pf ? [["L’analyse : ce qui a changé, ce que ses élus ont voté", `/programmes/${p.slug}/analyse`]] : []), [`${p.candidate}, la fiche`, `/candidat/${p.slug}`], ["Comparer les programmes par thème", "/programmes"]])]],
     group: "pages", priority: 0.8,
   });
 }
@@ -940,7 +949,7 @@ const SEO_TOOLS = ["AhrefsBot", "SemrushBot", "MJ12bot", "DotBot", "BLEXBot", "D
 const TOWN_PATHS = TOWN_PAGES ? [] : ["/ville/", "/comparer/", "/classements/*/"];
 writeFileSync(join(DIST, "robots.txt"), [
   ...[...AI_TRAINING, ...SEO_TOOLS].map((b) => `User-agent: ${b}\nDisallow: /\n`),
-  `User-agent: *\nAllow: /\nDisallow: /kit\nDisallow: /compte\n${TOWN_PATHS.map((p) => `Disallow: ${p}\n`).join("")}Crawl-delay: 5\n`,
+  `User-agent: *\nAllow: /\nDisallow: /kit\nDisallow: /docs/programmes/\nDisallow: /compte\n${TOWN_PATHS.map((p) => `Disallow: ${p}\n`).join("")}Crawl-delay: 5\n`,
   `Sitemap: ${ORIGIN}/sitemap.xml\n`,
 ].join("\n"));
 

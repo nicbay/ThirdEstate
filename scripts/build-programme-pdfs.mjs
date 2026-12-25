@@ -1,7 +1,7 @@
 // One PDF per candidate: the Third Estate analysis of their programme (src/lib/programme-analysis.ts), printed by a
 // local Chrome into public/programmes/pdf/<slug>.pdf. Run on a machine with Chrome after the programme data changes,
 // and commit the PDFs (Vercel has no browser to print them at build):
-//   node scripts/build-programme-pdfs.mjs            (CHROME=<path to chrome> if it is not in the usual place)
+//   node scripts/build-programme-pdfs.mjs [slug …]    (CHROME=<path to chrome> if it is not in the usual place)
 import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -19,7 +19,9 @@ const OUT = "public/programmes/pdf", TMP = ".cache/pdf-html";
 mkdirSync(OUT, { recursive: true }); mkdirSync(TMP, { recursive: true });
 const { programmes } = JSON.parse(readFileSync("public/data/programmes/index.json", "utf8"));
 let n = 0;
+const only = process.argv.slice(2);
 for (const p of programmes) {
+  if (only.length && !only.includes(p.slug)) continue;
   const file = `public/data/programmes/${p.slug}.json`;
   if (!existsSync(file)) continue;
   const f = JSON.parse(readFileSync(file, "utf8"));

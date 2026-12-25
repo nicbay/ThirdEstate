@@ -6,6 +6,7 @@
 // Data: /data/programmes/index.json and compare.json (scripts/build-programmes-index.mjs), /data/candidates/index.json.
 // Tone: descriptive only, same criteria for everyone; the detail and every source live on each candidate's page.
 import { fetchJson, loadPolls } from "../data";
+import { docsTableHtml, loadProgrammeDocs } from "../lib/programme-docs";
 import { L, fmtDate, fmtNum } from "../i18n";
 import { meta, registerParties, spectrumRank } from "../lib/candidates";
 import { applyPageMeta } from "../lib/page-meta";
@@ -43,11 +44,12 @@ const STATUS_TXT = { published: () => L("Programme publié", "Program published"
 let theme = "";
 
 export async function renderProgrammesHub(app: HTMLElement, wanted?: string) {
-  const [idx, cmp, cands, polls] = await Promise.all([
+  const [idx, cmp, cands, polls, docs] = await Promise.all([
     fetchJson<{ generatedAt: string; programmes: IndexEntry[] }>("/data/programmes/index.json"),
     fetchJson<Compare>("/data/programmes/compare.json"),
     fetchJson<{ candidates: CandidateCard[] }>("/data/candidates/index.json").catch(() => ({ candidates: [] as CandidateCard[] })),
     loadPolls("2027").catch(() => null),
+    loadProgrammeDocs(),
   ]);
   if (polls) registerParties(polls.parties);
   const card = new Map(cands.candidates.map((c) => [c.slug, c]));
@@ -150,6 +152,7 @@ ${fmtNum(c[k])} (${Math.round((100 * c[k]) / tot)} %)`)}"></span>` : "");
           `In all, <b>${rows.length}</b> candidates and <b>${fmtNum(all.length)}</b> measures for 2027 (dropped ones are not counted), <b>${fmtNum(nCosted)}</b> of them costed and <b>${fmtNum(nObstacle)}</b> facing a serious legal obstacle.`)}</p>
         <nav class="prog-jump" aria-label="${L("Sur cette page", "On this page")}">
           <a href="#/programmes#candidats">${L("Les candidats", "The candidates")}</a>
+          <a href="#/programmes#telecharger">${L("Télécharger les PDF", "Download the PDFs")}</a>
           <a href="#/programmes#comparer">${L("Comparer par thème", "Compare by theme")}</a>
           <a href="#/programmes#couts">${L("Ce que ça coûte", "What it costs")}</a>
           <a href="#/programmes#droit">${L("Droit et faisabilité", "Law and feasibility")}</a>
@@ -170,6 +173,8 @@ ${fmtNum(c[k])} (${Math.round((100 * c[k]) / tot)} %)`)}"></span>` : "");
         </ul>
         <a class="ph-sim" href="#/programmes/melenchon/simulateur"><span class="px-tag">${L("Simulateur", "Simulator")}</span><strong>${L("Le programme de Mélenchon vous coûterait-il ou vous rapporterait-il ?", "Would Mélenchon’s program cost you or pay you?")}</strong><span>${L("Revenus, enfants, logement, patrimoine : l’effet estimé sur votre foyer, mesure par mesure.", "Income, children, housing, wealth: the estimated effect on your household, measure by measure.")} <i aria-hidden="true">→</i></span></a>
       </article>
+
+      ${docsTableHtml(docs, rows.map((r) => ({ slug: r.p.slug, candidate: r.p.candidate, color: r.color })))}
 
       <article class="card" id="comparer">
         <header class="card-head"><h2>${L("Sur le même sujet, qui propose quoi", "On the same subject, who proposes what")}</h2></header>

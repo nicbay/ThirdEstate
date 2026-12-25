@@ -322,6 +322,7 @@ function programmeCard(d: CandidateFile, p: ProgEntry | null) {
     ${e ? `<p class="muted small">${e.label ? `${esc(tr(e.label))}. ` : ""}${e.announced != null ? `${L("Chiffrage annoncé", "Claimed cost")}${L(" : ", ": ")}${md(e.announced)} ; ` : `${L("Pas de chiffrage du parti", "No party costing")} ; `}${L("estimation", "estimate")} ${esc(e.by)}${L(" : ", ": ")}${md(e.net)}${e.horizon ? ` ${esc(tr(e.horizon))}` : ""}. ${L("Solde pour les finances publiques : négatif = coût net.", "Net effect on public finances: negative = net cost.")}</p>` : ""}
     ${p.status === "partial" && p.statusNote ? `<p class="muted small">${esc(tr(p.statusNote))}</p>` : ""}
     <a class="door cand-door" href="#/programmes/${esc(p.slug)}"><b>${n ? L(`Les ${fmtNum(n)} mesures ${deFr(esc(surname(d.name)))}, une par une`, `${esc(surname(d.name))}’s ${fmtNum(n)} measures, one by one`) : L(`Le programme ${deFr(esc(surname(d.name)))}, mesure par mesure`, `${esc(surname(d.name))}’s manifesto, measure by measure`)}</b><span class="muted small">${L("Mesures, coût, droit et sources, point par point.", "Measures, cost, law and sources, point by point.")}</span></a>
+    <p class="small"><a href="#/programmes/${esc(p.slug)}#documents">${L("Télécharger ses documents originaux (PDF)", "Download the original documents (PDF)")}</a></p>
   </section>`;
 }
 

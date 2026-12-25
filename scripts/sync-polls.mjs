@@ -506,7 +506,8 @@ function pdfText(buf) {
 // Wikipedia is edited by anyone: a row with no source can appear. Per year, polls keyed "<firm>|<start>|<end>"
 // (firm in lower case, as Wikipedia spells it):
 //   drop:  [{ key, why, until? }]  removed at every sync (until a date, if given, so it is checked again);
-//   patch: [{ key, set: { url, urlKind, sample… }, why }]  fields replaced.
+//   patch: [{ key, where?, set: { url, urlKind, sample… }, why }]  fields replaced. `where` ({ "<candidate>": score or null })
+//          tells apart two polls of one firm on the same days.
 let overrides = {};
 try { overrides = JSON.parse(await readFile(new URL("overrides.json", OUT), "utf8")); } catch { /* none */ }
 const keyOf = (p) => `${p.pollster.toLowerCase()}|${p.start}|${p.end}`;
@@ -518,7 +519,7 @@ function applyOverrides(fr, o) {
     if (i >= 0) { fr.splice(i, 1); console.log(`  - dropped ${d.key} (${d.why})`); }
   }
   for (const x of o.patch ?? []) {
-    const p = fr.find((p) => keyOf(p) === x.key);
+    const p = fr.find((p) => keyOf(p) === x.key && (!x.where || p.hyps.some((h) => Object.entries(x.where).every(([n, v]) => (h[n] ?? null) === v))));
     if (p) Object.assign(p, x.set);
   }
 }

@@ -9,10 +9,10 @@
 // No import and no browser API here, and only TypeScript that Node can strip: the scripts read this very file, through
 // scripts/lib/election.mjs. What each state changes on the site, and how to look at one: docs/election-clock.md.
 
-/** First round, a Sunday, as chosen at the Council of Ministers of 1 July 2026. */
-export const FIRST_ROUND = "2027-04-18";
+/** First round, a Sunday, as announced by the Élysée on 23 December 2026 (a week earlier than first chosen on 1 July). */
+export const FIRST_ROUND = "2027-04-11";
 /** The other first-round date still being discussed (the parties were consulted in December 2026), or null once settled. */
-export const ALTERNATIVE: string | null = "2027-04-11";
+export const ALTERNATIVE: string | null = null;
 /** The day the decree calling the voters came out in the Journal officiel ("2027-02-03"), or null while it has not. */
 export const DECREE: string | null = null;
 

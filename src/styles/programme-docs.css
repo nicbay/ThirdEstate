@@ -1,0 +1,19 @@
+/* The candidates' own documents to download (src/lib/programme-docs.ts) */
+.pdocs { margin: 1rem 0 0.4rem; padding: 0.9rem 1.1rem; border: 2px solid var(--ink); background: var(--paper, transparent); }
+.pdocs h2 { margin: 0 0 0.3rem; font: 800 1.1rem var(--display, sans-serif); }
+.pdocs p { margin: 0.2rem 0; }
+.pdocs ul { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.pdocs li { display: grid; gap: 0.1rem; }
+.pdocs-hub.pdocs-hub { list-style: none; margin: 0; padding: 0; }
+.pdocs-hub li { display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr; gap: 0.2rem 1rem; align-items: baseline; padding: 0.55rem 0 0.55rem 0.7rem; border-left: 4px solid var(--c); border-bottom: 1px solid var(--rule-2, #ccc); }
+@media (max-width: 560px) { .pdocs-hub li { grid-template-columns: 1fr; } }
+/* What the candidate has said since (src/lib/programme-declarations.ts) */
+.pdecl.pdecl { list-style: none; margin: 0; padding: 0; }
+.pdecl li { padding: 0.7rem 0 0.7rem 0.8rem; border-left: 4px solid var(--rule-2, #999); border-bottom: 1px solid var(--rule-2, #ccc); }
+.pdecl li p { margin: 0.15rem 0; }
+.pdecl blockquote { margin: 0.3rem 0; padding: 0; font-style: italic; }
+.pdecl .pdecl-contradiction { border-left-color: #b3261e; }
+.pdecl .pdecl-modified { border-left-color: #c77700; }
+.pdocs h3 { margin: 0.8rem 0 0; font: 700 0.95rem var(--text, sans-serif); }
+.pdocs h3 + ul, .pdocs details ul { margin-top: 0.35rem; }
+.pdocs summary { cursor: pointer; margin-top: 0.5rem; }
