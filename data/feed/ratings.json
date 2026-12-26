@@ -1,299 +1,5 @@
 {
   "ratings": {
-    "bsky:at://did:plc:hiebgjpdm7uhdm2zjafcg5on/app.bsky.feed.post/3n4i5zy3wcs2v": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-12T15:05:08.011Z",
-      "storyItems": [
-        "0fec14e3b3d4",
-        "da97e15ac7fd",
-        "92df174d60c3",
-        "2566025dec9f",
-        "58a9501c713b",
-        "8cec0a644079"
-      ],
-      "storyTitle": "Présidentielle 2027 : la bataille des Outre-mer",
-      "political": true,
-      "lean": {
-        "score": -0.8,
-        "rationale_fr": "Rupture avec la « domination néocoloniale », démantèlement des monopoles et bifurcation écologique : positions de gauche radicale.",
-        "rationale_en": "Breaking with 'neocolonial domination', dismantling monopolies and ecological transition: far-left positions."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Vocabulaire combatif mais pas d'opposition peuple contre élites ni d'appel émotionnel marqué.",
-        "rationale_en": "Combative wording but no people-versus-elites framing or strong emotional appeal."
-      },
-      "check": null,
-      "postTime": "2026-12-12T14:55:29.049Z"
-    },
-    "yt:5WRZ1JsjII8": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-12T15:05:08.011Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Demande de mesures de sécurité locales sans orientation idéologique explicite.",
-        "rationale_en": "Calls for local security measures with no explicit ideological orientation."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "« Notre sang coule » et l'appel à des décisions « énergiques » mobilisent l'émotion plutôt que des arguments détaillés.",
-        "rationale_en": "'Our blood is flowing' and the call for 'energetic' decisions rely on emotion over detailed arguments."
-      },
-      "check": null,
-      "postTime": "2026-12-12T13:45:48.000Z"
-    },
-    "bsky:at://did:plc:bnulcjvue27qpnwzup3y7hv3/app.bsky.feed.post/3n4hz7dlrr22n": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-12T15:05:08.011Z",
-      "storyItems": [
-        "8884b9279a76",
-        "7596092532ab",
-        "cb3581af9b06",
-        "0f99f1063d11",
-        "bbd20b488f31"
-      ],
-      "storyTitle": "Aux Etats-Unis, un tireur a visé un centre islamique faisant un mort et un blessé, à Milwaukee, avant d'être abattu par un témoin",
-      "political": true,
-      "lean": {
-        "score": -0.3,
-        "rationale_fr": "Dénonce le suprémacisme et relie l'attentat à Trappes : position antiraciste de gauche, sans proposition économique.",
-        "rationale_en": "Condemns white supremacism and links the attack to Trappes: anti-racist left-leaning position, no economic proposal."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Condamnation ferme sans opposition au peuple ni appel à la colère.",
-        "rationale_en": "Firm condemnation without people-versus-elites framing or appeal to anger."
-      },
-      "check": null,
-      "postTime": "2026-12-12T13:29:00.165Z"
-    },
-    "bsky:at://did:plc:d57dxlliqj3ctzpgmentyyn3/app.bsky.feed.post/3n4hxnsyd3k2y": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-12T15:05:08.011Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message promotionnel sur la vente d'un programme sans contenu idéologique précisé.",
-        "rationale_en": "Promotional message on selling a programme with no specific ideological content stated."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Enthousiasme de campagne sans rhétorique populiste marquée.",
-        "rationale_en": "Campaign enthusiasm without marked populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-12T13:01:18.590Z"
-    },
-    "yt:mWntp1_vW38": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-12T15:05:08.011Z",
-      "storyItems": [
-        "b765efb57310",
-        "d35a08377611",
-        "f610c166febf",
-        "486e2db3b315",
-        "4aaebc3f4b92",
-        "842633c5b2b6"
-      ],
-      "storyTitle": "Entre \"le racisme\" et \"l'espoir pour Mayotte\", des comités d'accueil de soutiens et d'opposants pour l'arrivée de Marine Le Pen à Mayotte",
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Simple remerciement d'accueil, sans position politique.",
-        "rationale_en": "Simple thanks for the welcome, without political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-12T12:26:44.000Z"
-    },
-    "bsky:at://did:plc:ln2ibflz7bn3uttly7yepk4f/app.bsky.feed.post/3n4hvn6d5jc2u": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-12T15:05:08.011Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Remerciement aux sapeurs-pompiers, sans position politique.",
-        "rationale_en": "Thanks to firefighters, without political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-12T12:25:09.434Z"
-    },
-    "bsky:at://did:plc:vjwqkzs27ge527nmwckanige/app.bsky.feed.post/3n4htqa63m22q": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-12T15:05:08.011Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Compte rendu de déplacement sans position politique.",
-        "rationale_en": "Trip report without political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-12T11:51:04.548Z"
-    },
-    "bsky:at://did:plc:dzhhf6dtekdyjpcvm5xr6jeb/app.bsky.feed.post/3n4hru7ffic2h": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-12T15:05:08.011Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Promotion d'un film sans position politique explicite.",
-        "rationale_en": "Promotion of a film without explicit political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-12T11:17:30.477Z"
-    },
-    "x:2131707384267682007": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-12T15:05:16.758Z",
-      "storyItems": [
-        "5e3d02c5faee",
-        "9026a82974e1",
-        "4f960acc5069",
-        "b0d08bcdeccc",
-        "4dfdbadafa64",
-        "52b89fd3161c"
-      ],
-      "storyTitle": "Présidentielle 2027 : les Français font d’abord confiance à Marine Le Pen, David Lisnard et Édouard Philippe pour la défense du pays",
-      "political": true,
-      "lean": {
-        "score": 0.8,
-        "rationale_fr": "Met en avant immigration et insécurité à Mayotte, avec des « propositions et mesures concrètes », ton de droite nationaliste.",
-        "rationale_en": "Emphasises immigration and insecurity in Mayotte with 'concrete proposals', a nationalist right-wing tone."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "nativisme"
-        ],
-        "rationale_fr": "Présente « nos compatriotes mahorais » et les sujets de « nos » habitants face à l'immigration, sans attaque directe des élites.",
-        "rationale_en": "Frames 'our compatriots' versus immigration, without direct attacks on elites."
-      },
-      "check": null,
-      "postTime": "2026-12-12T11:07:00.274Z"
-    },
-    "yt:Hc37uh0V8r4": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-12T15:05:16.758Z",
-      "storyItems": [
-        "9eef445888da"
-      ],
-      "storyTitle": "Présidentielle 2027 : « Que les sciences sociales s’invitent dans la discussion politique est une bonne chose, mais leurs outils sont dénoncés sans être expliqués »",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Édito sur le racisme, thème de gauche ; le message ne développe pas de proposition précise.",
-        "rationale_en": "Editorial on racism, a left-leaning theme; no specific proposal is developed."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Message bref sans rhétorique populiste identifiable.",
-        "rationale_en": "Brief message with no identifiable populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-12T11:00:36.000Z"
-    },
-    "bsky:at://did:plc:inuy32xledgkurdb4vjgvnqf/app.bsky.feed.post/3n4hqsjqroc2r": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-12T15:05:16.758Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message de félicitations et d'hommage aux pompiers, sans contenu idéologique.",
-        "rationale_en": "Congratulatory tribute to firefighters, with no ideological content."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-12T10:58:40.480Z"
-    },
-    "bsky:at://did:plc:fd2jc6zti4gpnk64f7rpftk7/app.bsky.feed.post/3n4hm5hnris2i": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-12T15:05:16.758Z",
-      "storyItems": [
-        "a7fd13e32645",
-        "5657e77feb55",
-        "d01ea3f73c4d",
-        "3c201f52688d",
-        "0688e1e48777",
-        "ed78d684ae90"
-      ],
-      "storyTitle": "Budget 2027: Sébastien Lecornu déclenche un premier 49.3 sur le budget de la Sécurité sociale",
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Demande de censure de la politique de Macron sur le PLFSS, critique d'une politique sociale de gauche radicale.",
-        "rationale_en": "Calls for censure of Macron's social security budget policy, from a left-wing critical stance."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Critique de « l'ensemble de son œuvre » présentée comme une cause de censure, ton polémique sans excès.",
-        "rationale_en": "Criticises 'his entire record' as grounds for censure, polemical but measured."
-      },
-      "check": null,
-      "postTime": "2026-12-12T09:35:18.673Z"
-    },
     "bsky:at://did:plc:yphqj24zexmev436eeyx6gof/app.bsky.feed.post/3n4iwy7plh22g": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -13704,6 +13410,96 @@
       },
       "check": null,
       "postTime": "2026-12-26T07:30:00.000Z"
+    },
+    "bsky:at://did:plc:hlx5zxbo4kkp7mvtotlaaljg/app.bsky.feed.post/3n5lblxwoki26": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-26T16:38:52.183Z",
+      "storyItems": [
+        "c3931386dbdd"
+      ],
+      "storyTitle": "Sous le capot des voitures électriques, des logiciels américains, des moteurs et des batteries chinoises",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Propose une planification publique de voitures électriques légères et abordables, orientation interventionniste de gauche.",
+        "rationale_en": "Proposes state-planned production of light, affordable electric cars, an interventionist left-leaning stance."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Énoncé de politique industrielle sans rhétorique populiste.",
+        "rationale_en": "Industrial policy statement with no populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-26T14:02:24.693Z"
+    },
+    "yt:jjG8SOEvpPI": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-26T16:38:52.183Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Déclaration de rejet de la guerre sans contenu idéologique de positionnement gauche-droite.",
+        "rationale_en": "Statement rejecting war with no left-right ideological content."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans cette courte déclaration.",
+        "rationale_en": "No populist rhetoric in this short statement."
+      },
+      "check": null,
+      "postTime": "2026-12-26T13:00:27.000Z"
+    },
+    "bsky:at://did:plc:acgikw5qlvyil2hucces4she/app.bsky.feed.post/3n5kwsnalxs2p": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-26T16:38:52.183Z",
+      "storyItems": [
+        "9f9619b34042",
+        "c4293ca608a0",
+        "c67d254806e6"
+      ],
+      "storyTitle": "Présidentielle 2027 : Vous serez en vacances ? Tout ce qu’il faut savoir pour voter par procuration aux nouvelles dates",
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Rappel pratique sur les dates et les procurations, sans position idéologique.",
+        "rationale_en": "Practical reminder about dates and proxy voting, with no ideological position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Message informatif sans rhétorique populiste.",
+        "rationale_en": "Informational message with no populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-26T10:49:17.336Z"
+    },
+    "bsky:at://did:plc:zvgnnx7oncrqqqlwmhqiccpv/app.bsky.feed.post/3n5i5j7uxmk2f": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-26T16:38:52.183Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.6,
+        "rationale_fr": "Plaide pour une alliance de la gauche avec La France insoumise et l'appel aux électeurs socialistes à rejoindre Mélenchon.",
+        "rationale_en": "Argues for a left alliance with La France insoumise and calls on Socialist voters to join Mélenchon."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Appel politique direct sans opposition peuple contre élites ni rhétorique émotionnelle marquée.",
+        "rationale_en": "Direct political appeal without people-versus-elites framing or marked emotional rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-25T08:11:18.414Z"
     }
   },
   "failures": {
