@@ -100,27 +100,6 @@
       "check": null,
       "postTime": "2026-12-12T20:34:08.094Z"
     },
-    "bsky:at://did:plc:bnulcjvue27qpnwzup3y7hv3/app.bsky.feed.post/3n4ifpsq7vs2e": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-13T06:37:58.990Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message pratique sur un marché de Noël, sans position politique.",
-        "rationale_en": "Practical message about a Christmas market, with no political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-12T17:12:57.818Z"
-    },
     "bsky:at://did:plc:5s35d5bkcdc4i6msaogvvl7k/app.bsky.feed.post/3n4lbm2xlks2j": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -994,154 +973,6 @@
       },
       "check": null,
       "postTime": "2026-12-13T02:00:04.000Z"
-    },
-    "yt:e0Sry3ixTnE": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-13T22:16:12.508Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Proposition brève sur une agence internationale de l'IA, sans position idéologique explicite.",
-        "rationale_en": "Brief proposal for an international AI agency, with no explicit ideological position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste dans ce message.",
-        "rationale_en": "No populist rhetoric in this message."
-      },
-      "check": null,
-      "postTime": "2026-12-12T20:00:21.000Z"
-    },
-    "yt:m1PKnbpdva8": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-13T22:16:12.508Z",
-      "storyItems": [
-        "619af1d21831",
-        "29a9a48583f0",
-        "2d9ec92adb8a",
-        "9719a20c5c38",
-        "dc8400dd72a2",
-        "8a94f71b4875"
-      ],
-      "storyTitle": "Entre \"le racisme\" et \"l'espoir pour Mayotte\", des comités d'accueil de soutiens et d'opposants pour l'arrivée de Marine Le Pen à Mayotte",
-      "political": true,
-      "lean": {
-        "score": 0.6,
-        "rationale_fr": "Met l'accent sur l'immigration clandestine et l'insécurité comme préalables au développement de Mayotte, orientation droite nationaliste.",
-        "rationale_en": "Stresses illegal immigration and insecurity as preconditions for Mayotte's development, a nationalist right orientation."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Message d'encouragement émotionnel aux Mahorais ('tenez bon'), sans attaque directe des élites.",
-        "rationale_en": "Emotional encouragement to Mahorans ('hold on'), without direct attack on elites."
-      },
-      "check": null,
-      "postTime": "2026-12-12T19:28:53.000Z"
-    },
-    "yt:Gwr4bKbU0Jg": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-13T22:16:12.508Z",
-      "storyItems": [
-        "619af1d21831",
-        "29a9a48583f0",
-        "2d9ec92adb8a",
-        "9719a20c5c38",
-        "dc8400dd72a2",
-        "8a94f71b4875"
-      ],
-      "storyTitle": "Entre \"le racisme\" et \"l'espoir pour Mayotte\", des comités d'accueil de soutiens et d'opposants pour l'arrivée de Marine Le Pen à Mayotte",
-      "political": true,
-      "lean": {
-        "score": 0.6,
-        "rationale_fr": "Présente l'immigration comme vecteur d'insécurité et demande qu'elle cesse d'être une passoire, position droite nationaliste.",
-        "rationale_en": "Presents immigration as a driver of insecurity and calls for an end to it being a sieve, a nationalist right position."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Mise en avant de l'insécurité et de l'urgence pour appuyer le propos, sans opposition peuple contre élites.",
-        "rationale_en": "Emphasises insecurity and urgency to support the argument, without people-versus-elites framing."
-      },
-      "check": null,
-      "postTime": "2026-12-12T17:31:42.000Z"
-    },
-    "yt:CB7lGplJDg0": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-13T22:16:12.508Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Présente la lutte contre le racisme comme priorité de LFI, position de gauche sur les questions sociétales.",
-        "rationale_en": "Presents the fight against racism as a LFI priority, a left-wing position on societal issues."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Message de promotion d'une intervention télévisée, sans rhétorique populiste marquée.",
-        "rationale_en": "Promotion of a TV appearance, without marked populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-12T17:04:33.000Z"
-    },
-    "bsky:at://did:plc:hiebgjpdm7uhdm2zjafcg5on/app.bsky.feed.post/3n4idwene732w": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-13T22:16:12.508Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Met en avant le travail antiraciste de LFI, position de gauche sur les questions de discrimination.",
-        "rationale_en": "Highlights LFI's anti-racism work, a left-wing position on discrimination."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Affirme qu'aucun média n'en parlera, ce qui délégitime la couverture médiatique sans l'étayer.",
-        "rationale_en": "Claims no media will cover it, delegitimising media coverage without supporting evidence."
-      },
-      "check": null,
-      "postTime": "2026-12-12T16:40:49.903Z"
-    },
-    "yt:f5SwSwLnUWk": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-13T22:16:12.508Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Présente l'antiracisme comme combat stratégique de LFI, position de gauche.",
-        "rationale_en": "Presents anti-racism as a strategic fight for LFI, a left-wing position."
-      },
-      "populism": {
-        "score": 0.25,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Affirme qu'aucun média n'en parlera, sous-entendant un silence médiatique non démontré.",
-        "rationale_en": "Claims no media will cover it, implying an unproven media silence."
-      },
-      "check": null,
-      "postTime": "2026-12-12T16:40:41.000Z"
     },
     "bsky:at://did:plc:7qlw6gig76xhkjjkxl35xpxe/app.bsky.feed.post/3n4movifdkc2y": {
       "model": "claude-haiku-5-5",
@@ -13500,6 +13331,27 @@
       },
       "check": null,
       "postTime": "2026-12-25T08:11:18.414Z"
+    },
+    "yt:AJySYCz3m7k": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-26T20:27:37.743Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message de promotion d'une intervention télévisée, sans position idéologique exprimée.",
+        "rationale_en": "Promotional post for a TV appearance, with no ideological position expressed."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans ce message de promotion.",
+        "rationale_en": "No populist rhetoric in this promotional post."
+      },
+      "check": null,
+      "postTime": "2026-12-26T20:00:24.000Z"
     }
   },
   "failures": {
