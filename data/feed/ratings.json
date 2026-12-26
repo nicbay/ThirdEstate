@@ -294,54 +294,6 @@
       "check": null,
       "postTime": "2026-12-12T09:35:18.673Z"
     },
-    "yt:RQB8nvbMjQs": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-12T15:05:16.758Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Court message promotionnel sans contenu idéologique.",
-        "rationale_en": "Short promotional message with no ideological content."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-12T09:00:04.000Z"
-    },
-    "bsky:at://did:plc:i27lvonqvridxzfgstsqw6p2/app.bsky.feed.post/3n4hjnt56v22p": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-12T15:05:16.758Z",
-      "storyItems": [
-        "8884b9279a76",
-        "7596092532ab",
-        "cb3581af9b06",
-        "0f99f1063d11",
-        "bbd20b488f31"
-      ],
-      "storyTitle": "Aux Etats-Unis, un tireur a visé un centre islamique faisant un mort et un blessé, à Milwaukee, avant d'être abattu par un témoin",
-      "political": true,
-      "lean": {
-        "score": -0.4,
-        "rationale_fr": "Dénonce islamophobie et racisme comme causes d'attaques, position de gauche sur la lutte contre le racisme.",
-        "rationale_en": "Blames Islamophobia and racism for attacks, a left-leaning position on combating racism."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Réaction factuelle à un attentat, sans opposition peuple contre élites.",
-        "rationale_en": "Factual reaction to an attack, with no people-versus-elites framing."
-      },
-      "check": null,
-      "postTime": "2026-12-12T08:50:46.360Z"
-    },
     "bsky:at://did:plc:yphqj24zexmev436eeyx6gof/app.bsky.feed.post/3n4iwy7plh22g": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -1484,29 +1436,6 @@
       },
       "check": null,
       "postTime": "2026-12-12T16:40:41.000Z"
-    },
-    "yt:wBv4vBJ38So": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-13T22:16:12.508Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.7,
-        "rationale_fr": "Propose une loi contre l'idéologie islamiste, position de droite nationaliste sur la sécurité et la religion.",
-        "rationale_en": "Proposes a law against Islamist ideology, a nationalist right position on security and religion."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "simplisme"
-        ],
-        "rationale_fr": "Annonce une loi comme réponse directe, sans développer la complexité du sujet.",
-        "rationale_en": "Announces a law as a direct answer, without developing the complexity of the issue."
-      },
-      "check": null,
-      "postTime": "2026-12-12T02:00:01.000Z"
     },
     "bsky:at://did:plc:7qlw6gig76xhkjjkxl35xpxe/app.bsky.feed.post/3n4movifdkc2y": {
       "model": "claude-haiku-5-5",
@@ -13731,6 +13660,50 @@
       },
       "check": null,
       "postTime": "2026-12-25T17:00:42.000Z"
+    },
+    "yt:JMUw-VwTOac": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-26T09:03:50.524Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Attaque partisane contre LFI sans contenu idéologique (économie, immigration, Europe…) exprimé dans le message.",
+        "rationale_en": "Partisan jab at LFI with no ideological content (economy, immigration, Europe) expressed in the message."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "delegitimation"
+        ],
+        "rationale_fr": "Les adversaires de l'extrême gauche sont tournés en ridicule et présentés comme indignes de la « joie ».",
+        "rationale_en": "Opponents on the far left are mocked and presented as unworthy of 'joy', a mild delegitimation."
+      },
+      "check": null,
+      "postTime": "2026-12-26T09:00:13.000Z"
+    },
+    "yt:M3twHeCrxKA": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-26T09:03:50.524Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Le message annonce un débat vidéo sur l'interdiction des sondages sans exprimer de position de l'auteur.",
+        "rationale_en": "The message promotes a video debate on banning polls without stating the author's own position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans cette description de débat.",
+        "rationale_en": "No populist rhetoric in this debate description."
+      },
+      "check": null,
+      "postTime": "2026-12-26T07:30:00.000Z"
     }
   },
   "failures": {
