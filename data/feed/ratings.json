@@ -1,398 +1,5 @@
 {
   "ratings": {
-    "bsky:at://did:plc:7qlw6gig76xhkjjkxl35xpxe/app.bsky.feed.post/3n4movifdkc2y": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-14T10:13:17.608Z",
-      "storyItems": [
-        "12ad80cfaf01",
-        "9a3719f3bbd8",
-        "168f016e952b",
-        "71834166acf9",
-        "45dc82869382",
-        "094ac67cf483"
-      ],
-      "storyTitle": "DIRECT. Budget 2027 : Sébastien Lecornu déclenche un nouveau 49.3, le RN ne devrait pas voter les motions de censure de la gauche",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Critique d'un budget jugé injuste pour les fonctionnaires et retraités, défense d'un budget « juste » et annonce d'une censure ; positionnement social-démocrate à gauche.",
-        "rationale_en": "Criticizes a budget seen as unfair to civil servants and retirees, calls for a 'fair' budget and announces a vote of censure; left-leaning, social-democratic stance."
-      },
-      "populism": {
-        "score": 0.4,
-        "markers": [
-          "anti_elites",
-          "delegitimation",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Présente Macron, Lecornu et Le Pen comme responsables d'un budget injuste pour les plus modestes ; ton indigné et formule émotionnelle.",
-        "rationale_en": "Presents Macron, Lecornu and Le Pen as responsible for an unfair budget; indignant tone and emotional phrasing."
-      },
-      "check": null,
-      "postTime": "2026-12-14T10:07:50.924Z"
-    },
-    "yt:8xtbn2WlIq8": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-14T10:13:17.608Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Réaction très brève à un accord, sans contenu idéologique précisé.",
-        "rationale_en": "Very brief reaction to an agreement, with no specified ideological content."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Qualification indignée (« révoltant ») sans argument développé.",
-        "rationale_en": "Indignant qualifier ('révoltant') without developed argument."
-      },
-      "check": null,
-      "postTime": "2026-12-14T09:43:32.000Z"
-    },
-    "bsky:at://did:plc:bxz2mzgckkz2noaav3jwkvij/app.bsky.feed.post/3n4mn4fzobs2i": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-14T10:13:17.608Z",
-      "storyItems": [
-        "12ad80cfaf01",
-        "9a3719f3bbd8",
-        "168f016e952b",
-        "71834166acf9",
-        "45dc82869382",
-        "094ac67cf483"
-      ],
-      "storyTitle": "DIRECT. Budget 2027 : Sébastien Lecornu déclenche un nouveau 49.3, le RN ne devrait pas voter les motions de censure de la gauche",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Soutien à la motion de censure de la gauche (LFI, écologistes, communistes) contre un budget imposé par 49.3 ; position de gauche.",
-        "rationale_en": "Supports the left's censure motion (LFI, Greens, communists) against a budget passed via 49.3; left-wing position."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Critique procédurale d'un budget imposé sans rhétorique populiste marquée.",
-        "rationale_en": "Procedural critique of a budget imposed without marked populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-14T09:35:55.851Z"
-    },
-    "yt:deRpqhsDQRI": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-14T10:13:17.608Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.5,
-        "rationale_fr": "Pas de contenu idéologique développé ; commentaire sur les relations entre partis, sans position économique ou identitaire explicite.",
-        "rationale_en": "No developed ideological content; comment on relations between parties with no explicit economic or identity position."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Déclaration mesurée sur un adversaire, sans rhétorique populiste.",
-        "rationale_en": "Measured statement about an opponent, without populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-14T09:00:22.000Z"
-    },
-    "bsky:at://did:plc:bxz2mzgckkz2noaav3jwkvij/app.bsky.feed.post/3n4mjlgtm6k2h": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-14T10:13:17.608Z",
-      "storyItems": [
-        "062d19433933"
-      ],
-      "storyTitle": "Marine Le Pen : son plan de bataille",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Attaque personnelle contre Lisnard et ses alliés, sans position programmatique explicite.",
-        "rationale_en": "Personal attack on Lisnard and allies, without explicit policy position."
-      },
-      "populism": {
-        "score": 0.5,
-        "markers": [
-          "delegitimation",
-          "complot"
-        ],
-        "rationale_fr": "Qualifie les adversaires de « camp fasciste » et les présente comme illégitimes, avec une dramatisation sur une « bataille ».",
-        "rationale_en": "Labels opponents as a 'fascist camp' and presents them as illegitimate, with dramatic framing of a 'battle'."
-      },
-      "check": null,
-      "postTime": "2026-12-14T08:32:45.045Z"
-    },
-    "yt:DKzj3neY20g": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-14T10:13:17.608Z",
-      "storyItems": [
-        "2dc811564c32",
-        "cf8ccbaa60f9",
-        "619af1d21831",
-        "29a9a48583f0",
-        "2d9ec92adb8a",
-        "9719a20c5c38"
-      ],
-      "storyTitle": "Entre \"le racisme\" et \"l'espoir pour Mayotte\", des comités d'accueil de soutiens et d'opposants pour l'arrivée de Marine Le Pen à Mayotte",
-      "political": true,
-      "lean": {
-        "score": 0.9,
-        "rationale_fr": "Affirmation de la souveraineté française sur Mayotte, associée à une défense de la droite nationaliste.",
-        "rationale_en": "Assertion of French sovereignty over Mayotte, in a nationalist right-wing framing."
-      },
-      "populism": {
-        "score": 0.5,
-        "markers": [
-          "nativisme",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Oppose implicitement une identité nationale à des éléments extérieurs ; formule militante et émotionnelle.",
-        "rationale_en": "Implicitly opposes national identity to outside elements; militant and emotional phrasing."
-      },
-      "check": null,
-      "postTime": "2026-12-14T07:45:08.000Z"
-    },
-    "bsky:at://did:plc:k3duvs7l7xsp7varh7eoajnq/app.bsky.feed.post/3n4mfmb6dbc2m": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-14T10:13:17.608Z",
-      "storyItems": [
-        "02bd205892da"
-      ],
-      "storyTitle": "EXCLUSIF. Décrets, gouvernement, diplomatie : comment Marine Le Pen prépare déjà son arrivée à l’Élysée",
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message d'appel militant et pratique, sans position politique développée.",
-        "rationale_en": "Practical militant call with no developed political position."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Appel à l'adhésion sans rhétorique populiste notable.",
-        "rationale_en": "Membership call without notable populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-14T07:21:37.695Z"
-    },
-    "x:2132373656445845634": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-14T10:13:17.608Z",
-      "storyItems": [
-        "4709c0da1fec",
-        "836566a581ed",
-        "36d2e96246b0",
-        "3bd34a36d4ec",
-        "cf31e5a5b4bd",
-        "938e118d9aa2"
-      ],
-      "storyTitle": "Les Écologistes approuvent l’accord avec LFI : Marine Tondelier se retire au profit de Jean-Luc Mélenchon",
-      "political": true,
-      "lean": {
-        "score": 0.3,
-        "rationale_fr": "Critique de l'alliance écologistes-LFI au nom de la lutte contre l'antisémitisme et de l'exigence de rupture avec LFI ; position centre-droit.",
-        "rationale_en": "Criticizes the Greens-LFI alliance citing antisemitism and internal purges; centre-right position."
-      },
-      "populism": {
-        "score": 0.4,
-        "markers": [
-          "delegitimation",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Présente l'alliance comme une « capitulation » et qualifie les partenaires de manière disqualifiante.",
-        "rationale_en": "Presents the alliance as 'capitulation' and disqualifies partners in strong terms."
-      },
-      "check": null,
-      "postTime": "2026-12-14T07:14:31.940Z"
-    },
-    "yt:RiLlyiGB-14": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-14T10:13:32.759Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Attaque personnelle contre Jean-Luc Mélenchon sans contenu idéologique explicite dans le message.",
-        "rationale_en": "Personal attack on Jean-Luc Mélenchon with no explicit ideological content in the message."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Critique politique directe, sans rhétorique populiste marquée.",
-        "rationale_en": "Direct political criticism, without marked populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-14T05:30:01.000Z"
-    },
-    "yt:lX6jWlw3Rjg": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-14T10:13:32.759Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.6,
-        "rationale_fr": "Proposition de couvre-feu centrée sur la sécurité, thème classique de la droite conservatrice.",
-        "rationale_en": "Curfew proposal focused on security, a classic conservative right-wing theme."
-      },
-      "populism": {
-        "score": 0.35,
-        "markers": [
-          "simplisme"
-        ],
-        "rationale_fr": "Opposition implicite entre « honnêtes gens » et les autres, avec une solution présentée de façon simple.",
-        "rationale_en": "Implicit split between 'honest people' and others, with a simple solution presented."
-      },
-      "check": null,
-      "postTime": "2026-12-14T01:30:06.000Z"
-    },
-    "yt:ysgU08_dkWs": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-14T12:53:43.717Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Slogan de soutien sans contenu idéologique ni position politique explicite.",
-        "rationale_en": "Supportive slogan with no explicit ideological content or policy position."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Appel motivationnel court, sans attaque d'adversaires ni opposition peuple contre élites.",
-        "rationale_en": "Short motivational appeal, with no attack on opponents or people-versus-elite framing."
-      },
-      "check": null,
-      "postTime": "2026-12-14T12:30:32.000Z"
-    },
-    "bsky:at://did:plc:of5lwk3kijgutdoyls2wrhpz/app.bsky.feed.post/3n4mwf3ggjc2q": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-14T12:53:43.717Z",
-      "storyItems": [
-        "a18d0b57220a",
-        "408b5335b3bf",
-        "1fd032fc2f57",
-        "98b741df979f",
-        "5a83db4702dd",
-        "6593ba208fde"
-      ],
-      "storyTitle": "Budget de la Sécu: les motions de censure de gauche rejetées par l'Assemblée, Sébastien Lecornu annonce un nouveau 49.3",
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Critique du budget et des « macronistes » au nom de la censure, position de gauche sur la Sécu.",
-        "rationale_en": "Criticizes the budget and the Macronists and calls for censure, a left-leaning position on social security."
-      },
-      "populism": {
-        "score": 0.35,
-        "markers": [
-          "delegitimation",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Qualifie les adversaires de « faux-culs » et de « honteux budget », avec une formule d'indignation.",
-        "rationale_en": "Labels opponents as hypocrites and the budget as shameful, using indignant rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-14T12:21:50.392Z"
-    },
-    "bsky:at://did:plc:k4zxrbhn35w47kyskzs3pse4/app.bsky.feed.post/3n4mvxxe75k2i": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-14T12:53:43.717Z",
-      "storyItems": [
-        "a18d0b57220a",
-        "408b5335b3bf",
-        "1fd032fc2f57",
-        "98b741df979f",
-        "5a83db4702dd",
-        "6593ba208fde"
-      ],
-      "storyTitle": "Budget de la Sécu: les motions de censure de gauche rejetées par l'Assemblée, Sébastien Lecornu annonce un nouveau 49.3",
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Critique du recours au 49.3 sur le budget de la Sécu et du refus de censure du RN, position de gauche.",
-        "rationale_en": "Criticizes the use of Article 49.3 on the social security budget and the RN's refusal to censure, a left-leaning stance."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Ton militant et annonce spectaculaire, mais sans rhétorique anti-élites ni opposition peuple contre élite.",
-        "rationale_en": "Militant, dramatic tone, but no anti-elite rhetoric or people-versus-elite framing."
-      },
-      "check": null,
-      "postTime": "2026-12-14T12:14:29.918Z"
-    },
-    "yt:ph13cgfpAy8": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-14T12:53:43.717Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.8,
-        "rationale_fr": "Promesse d'un référendum sur l'immigration, thème central de la droite nationaliste.",
-        "rationale_en": "Promise of a referendum on immigration, a central theme of the nationalist right."
-      },
-      "populism": {
-        "score": 0.4,
-        "markers": [
-          "souverainete_populaire"
-        ],
-        "rationale_fr": "Met en avant la décision directe du peuple par référendum sur un sujet d'immigration.",
-        "rationale_en": "Emphasizes direct popular decision through a referendum on immigration."
-      },
-      "check": null,
-      "postTime": "2026-12-14T11:15:22.000Z"
-    },
-    "bsky:at://did:plc:sgunesm6k7o2zrdzdico7ai7/app.bsky.feed.post/3n4mrlq6b7s2j": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-14T12:53:43.717Z",
-      "storyItems": [
-        "a18d0b57220a",
-        "408b5335b3bf",
-        "1fd032fc2f57",
-        "98b741df979f",
-        "5a83db4702dd",
-        "6593ba208fde"
-      ],
-      "storyTitle": "Budget de la Sécu: les motions de censure de gauche rejetées par l'Assemblée, Sébastien Lecornu annonce un nouveau 49.3",
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Critique du RN et de la politique budgétaire du gouvernement, dans une logique d'opposition de gauche.",
-        "rationale_en": "Criticizes the RN and the government's budget policy from a left-wing opposition standpoint."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "delegitimation",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Présente le RN comme complice du pouvoir et use d'une formule d'indignation plutôt que d'arguments détaillés.",
-        "rationale_en": "Presents the RN as complicit with power and relies on indignation rather than detailed arguments."
-      },
-      "check": null,
-      "postTime": "2026-12-14T10:56:04.768Z"
-    },
     "bsky:at://did:plc:hlx5zxbo4kkp7mvtotlaaljg/app.bsky.feed.post/3n4oxxzb2zc24": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -570,392 +177,6 @@
       },
       "check": null,
       "postTime": "2026-12-14T19:26:56.083Z"
-    },
-    "masto:https://mastodon.social/users/_EvaSas/statuses/117786030482254847": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-15T07:56:39.490Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Demande pratique de création d'un comité de ligne, sans contenu idéologique.",
-        "rationale_en": "Practical request for a line committee, with no ideological content."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-14T18:16:33.684Z"
-    },
-    "masto:https://piaille.fr/users/cyrielle_chatelain/statuses/117785816336448945": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-15T07:56:54.372Z",
-      "storyItems": [
-        "0b147f6dcc5a",
-        "782e451d993f",
-        "1a247541052a",
-        "231f0530f933",
-        "613bd43658d9",
-        "5916c60b565c"
-      ],
-      "storyTitle": "Présidentielle 2027 : « Trop de bureaucratie », « pas un politicard »… Pourquoi vont-ils voter David Lisnard ?",
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message de simple compte rendu d'un meeting, sans position exprimée.",
-        "rationale_en": "Simple account of a rally, with no position expressed."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste repérable.",
-        "rationale_en": "No discernible populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-14T17:22:06.032Z"
-    },
-    "bsky:at://did:plc:7howemlmmr5kgkcif2zeob26/app.bsky.feed.post/3n4nh4gpi4c2e": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-15T07:56:54.372Z",
-      "storyItems": [
-        "0c6b792248a6",
-        "85c6048673c0",
-        "be64ee976cda"
-      ],
-      "storyTitle": "Amendes record pour CNews : les séquences sanctionnées par l'Arcom",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Demande la fermeture de CNews, en lien avec la critique de l'empire Bolloré, position de gauche sur les médias.",
-        "rationale_en": "Calls for CNews to be shut down, tied to criticism of the Bolloré media empire; a left-leaning position on media."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Qualifie la chaîne de pro-russe et appelle à sa fermeture, sans argument détaillé.",
-        "rationale_en": "Labels the channel pro-Russian and calls for its closure without detailed argument."
-      },
-      "check": null,
-      "postTime": "2026-12-14T17:21:13.852Z"
-    },
-    "bsky:at://did:plc:dzhhf6dtekdyjpcvm5xr6jeb/app.bsky.feed.post/3n4ndas6oo22z": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-15T07:56:54.372Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Soutien à une famille réfugiée et dénonciation du racisme, position de gauche sur l'accueil et les discriminations.",
-        "rationale_en": "Support for a refugee family and condemnation of racism, a left-leaning stance on reception and discrimination."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste repérable.",
-        "rationale_en": "No discernible populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-14T16:12:05.135Z"
-    },
-    "bsky:at://did:plc:wu3up6kgql5q3v4wtdh2h624/app.bsky.feed.post/3n4ncna4xks2p": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-15T07:56:54.372Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Défend les soutiens à l'économie sociale et solidaire et critique leur suppression régionale, position de centre-gauche.",
-        "rationale_en": "Defends support for the social and solidarity economy and criticizes its regional cut, a centre-left position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste repérable.",
-        "rationale_en": "No discernible populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-14T16:01:08.654Z"
-    },
-    "bsky:at://did:plc:7howemlmmr5kgkcif2zeob26/app.bsky.feed.post/3n4nat7eyzc2w": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-15T07:56:54.372Z",
-      "storyItems": [
-        "00c5176730fc",
-        "5a340ec5b509",
-        "502cbcc12ea7",
-        "dbe8598d99b3",
-        "5d17bd67bf30",
-        "7916cccd78cd"
-      ],
-      "storyTitle": "Budget de la Sécu: les motions de censure de gauche rejetées par l'Assemblée, Sébastien Lecornu annonce un nouveau 49.3",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Critique le macronisme pour ses négociations avec le RN sur la censure, position de gauche.",
-        "rationale_en": "Criticizes macronism for its dealings with the RN over censure votes, a left-leaning position."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "delegitimation",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Présente les macronistes comme des hypocrites et use d'une formule indignée.",
-        "rationale_en": "Portrays macronists as hypocrites with indignant phrasing."
-      },
-      "check": null,
-      "postTime": "2026-12-14T15:28:41.727Z"
-    },
-    "bsky:at://did:plc:rabmqa3wsllbt6kkg6wzfonz/app.bsky.feed.post/3n4naqsapo22c": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-15T07:56:54.372Z",
-      "storyItems": [
-        "29489c32605f",
-        "e010a08dd404",
-        "2ab53fbf1709",
-        "6afff8b7ae33",
-        "95b4ce6c5a02",
-        "c6372906ce3d"
-      ],
-      "storyTitle": "Une violente déflagration dans une usine d’explosifs en Serbie fait 7 morts et 1 300 blessés",
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message de solidarité après un drame, sans position politique.",
-        "rationale_en": "Solidarity message after a tragedy, with no political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste repérable.",
-        "rationale_en": "No discernible populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-14T15:27:20.843Z"
-    },
-    "masto:https://mastodon.social/users/_EvaSas/statuses/117785362107450907": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-15T07:56:54.372Z",
-      "storyItems": [
-        "00c5176730fc",
-        "5a340ec5b509",
-        "502cbcc12ea7",
-        "dbe8598d99b3",
-        "5d17bd67bf30",
-        "7916cccd78cd"
-      ],
-      "storyTitle": "Budget de la Sécu: les motions de censure de gauche rejetées par l'Assemblée, Sébastien Lecornu annonce un nouveau 49.3",
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Annonce la censure d'un budget jugé contraire à la justice sociale et à la transition écologique, position de gauche écologiste.",
-        "rationale_en": "Announces censure of a budget deemed against social justice and ecological transition, a left-ecologist position."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Présente la motion comme le dernier levier démocratique, sans rhétorique populiste marquée.",
-        "rationale_en": "Presents the motion as the last democratic lever, without marked populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-14T15:26:35.052Z"
-    },
-    "bsky:at://did:plc:hlx5zxbo4kkp7mvtotlaaljg/app.bsky.feed.post/3n4n7ttoxoc2q": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-15T07:56:54.372Z",
-      "storyItems": [
-        "0b147f6dcc5a",
-        "782e451d993f",
-        "1a247541052a",
-        "231f0530f933",
-        "613bd43658d9",
-        "5916c60b565c"
-      ],
-      "storyTitle": "Présidentielle 2027 : « Trop de bureaucratie », « pas un politicard »… Pourquoi vont-ils voter David Lisnard ?",
-      "political": true,
-      "lean": {
-        "score": -0.2,
-        "rationale_fr": "Présente Lisnard comme un Macron bis, critique sans exposer d'idées précises, légère tonalité de gauche.",
-        "rationale_en": "Presents Lisnard as a second Macron, a critique without precise ideas, slightly left-leaning in tone."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Slogan court sans appel au peuple ni à l'émotion.",
-        "rationale_en": "Short slogan with no appeal to the people or emotion."
-      },
-      "check": null,
-      "postTime": "2026-12-14T15:11:09.278Z"
-    },
-    "bsky:at://did:plc:k3duvs7l7xsp7varh7eoajnq/app.bsky.feed.post/3n4n5pe7uc22d": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-15T07:57:09.906Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message de simple agenda : participation à une audience solennelle, sans position politique.",
-        "rationale_en": "Agenda post about attending a court ceremony, with no political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-14T14:32:51.355Z"
-    },
-    "bsky:at://did:plc:hlx5zxbo4kkp7mvtotlaaljg/app.bsky.feed.post/3n4n5irqlxs2e": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-15T07:57:09.906Z",
-      "storyItems": [
-        "8cfda749d563",
-        "9035d269b6ed",
-        "b8aa7c731fad"
-      ],
-      "storyTitle": "Tarif des autoroutes : \"C'est une provocation, c'est encore une fois Vinci qui utilise la justice pour faire peur au gouvernement\", observe un avocat",
-      "political": true,
-      "lean": {
-        "score": -0.7,
-        "rationale_fr": "Propose de nationaliser les autoroutes et d'annuler les hausses de prix, mesures de gauche anticapitalistes.",
-        "rationale_en": "Proposes nationalising motorways and cancelling price hikes, leftist anti-capitalist measures."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Proposition directe sans attaque d'élites ni appel émotionnel marqué.",
-        "rationale_en": "Direct proposal without marked attacks on elites or emotional appeal."
-      },
-      "check": null,
-      "postTime": "2026-12-14T14:29:10.648Z"
-    },
-    "bsky:at://did:plc:k4zxrbhn35w47kyskzs3pse4/app.bsky.feed.post/3n4n3kxryac2i": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-15T07:57:09.906Z",
-      "storyItems": [
-        "00c5176730fc",
-        "5a340ec5b509",
-        "502cbcc12ea7",
-        "dbe8598d99b3",
-        "5d17bd67bf30",
-        "7916cccd78cd"
-      ],
-      "storyTitle": "Budget de la Sécu: les motions de censure de gauche rejetées par l'Assemblée, Sébastien Lecornu annonce un nouveau 49.3",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Critique procédurale du recours au 49.3 et du vote du RN, sans position idéologique claire sur le fond.",
-        "rationale_en": "Procedural criticism of the 49.3 and RN vote, with no clear ideological position on substance."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Formule polémique (« passe en force ») sans rhétorique populiste structurée.",
-        "rationale_en": "Polemical wording ('passe en force') without structured populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-14T13:54:36.616Z"
-    },
-    "bsky:at://did:plc:of5lwk3kijgutdoyls2wrhpz/app.bsky.feed.post/3n4mzfsmuts2h": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-15T07:57:09.906Z",
-      "storyItems": [
-        "36b8e3f837c0",
-        "7b8acfec352e",
-        "741a41e59dec"
-      ],
-      "storyTitle": "Présidentielle 2027 : pourquoi David Lisnard veut mettre la Sécurité sociale en concurrence avec les complémentaires santé",
-      "political": true,
-      "lean": {
-        "score": -0.7,
-        "rationale_fr": "Critique de la capitalisation, de la suppression des CDI et de l'alliance avec le RN, positions de gauche.",
-        "rationale_en": "Criticises pension capitalisation, CDI abolition and alliance with RN, leftist positions."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Qualifie le programme de « régression brutale » et de « dynamitage », formules à forte charge émotionnelle.",
-        "rationale_en": "Calls the programme a 'brutal regression' and 'dynamiting', emotionally charged wording."
-      },
-      "check": null,
-      "postTime": "2026-12-14T13:15:55.950Z"
-    },
-    "bsky:at://did:plc:mnpjan3axuklugfc4c36ove5/app.bsky.feed.post/3n4mpdpabec24": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-15T07:57:09.906Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Annonce d'une permanence parlementaire, sans contenu politique.",
-        "rationale_en": "Announcement of a parliamentary office hour, with no political content."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-14T10:15:47.869Z"
-    },
-    "bsky:at://did:plc:d57dxlliqj3ctzpgmentyyn3/app.bsky.feed.post/3n4mp7bzbws2i": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-15T07:57:09.906Z",
-      "storyItems": [
-        "4e4de266cc92",
-        "9cdd37537ebf",
-        "c6f3b53d70a2",
-        "02bd205892da",
-        "411f9987ec22",
-        "71d38b4282a6"
-      ],
-      "storyTitle": "Marine Le Pen face au casse-tête de son pourvoi en cassation",
-      "political": true,
-      "lean": {
-        "score": -0.8,
-        "rationale_fr": "Dénonce une alliance Macron-Le Pen et défend la censure, positionnement de gauche radicale.",
-        "rationale_en": "Denounces a Macron-Le Pen alliance and defends censure, a radical-left position."
-      },
-      "populism": {
-        "score": 0.4,
-        "markers": [
-          "delegitimation",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Présente l'alliance comme illégitime et insiste sur la ponction des retraités et malades.",
-        "rationale_en": "Presents the alliance as illegitimate and stresses the hit on retirees and the sick."
-      },
-      "check": null,
-      "postTime": "2026-12-14T10:13:19.782Z"
     },
     "yt:bY1Y0I5nK6A": {
       "model": "claude-haiku-5-5",
@@ -2803,266 +2024,6 @@
       "check": null,
       "postTime": "2026-12-14T19:48:34.000Z"
     },
-    "bsky:at://did:plc:m5u2srpgzpqqo2x3k6uwi5ng/app.bsky.feed.post/3n4nlsdysuk2d": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-16T03:58:22.119Z",
-      "storyItems": [
-        "2d43382949d9",
-        "40a7e604fed2",
-        "1ddb6df2f2ff",
-        "19d429784222"
-      ],
-      "storyTitle": "Mobilisation lycéenne : les rassemblements non déclarés interdits devant 16 établissements parisiens",
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Dénonce la répression policière des mobilisations étudiantes et lycéennes, position de gauche.",
-        "rationale_en": "Denounces police repression of student and pupil mobilisations, a left-wing position."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "delegitimation",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Accuse les autorités de répression, ton de mobilisation émotionnelle.",
-        "rationale_en": "Accuses authorities of repression with a mobilising emotional tone."
-      },
-      "check": null,
-      "postTime": "2026-12-14T18:45:04.176Z"
-    },
-    "x:2132544472059666894": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-16T03:58:28.697Z",
-      "storyItems": [
-        "142b206e380f"
-      ],
-      "storyTitle": "Des oiseaux, des fleuves, des bâtiments européens… Pourquoi ces choix sur les nouveaux billets d'euros ?",
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message réduit à une réaction sans contenu idéologique explicite.",
-        "rationale_en": "Message is a bare reaction with no explicit ideological content."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Simple indignation exprimée en un mot, sans argument.",
-        "rationale_en": "Simple indignation expressed in one word, without argument."
-      },
-      "check": null,
-      "postTime": "2026-12-14T18:33:17.556Z"
-    },
-    "yt:d0GHf0q2ExM": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-16T03:58:28.697Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Interpelle le Premier ministre et le présente comme dépassé ; pas de position économique ou sociale précise.",
-        "rationale_en": "Addresses the Prime Minister as a figure of the past; no specific economic or social position stated."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Formule de rejet personnel du Premier ministre, sans argumentation sur le fond.",
-        "rationale_en": "Personal dismissal of the Prime Minister, without substantive argument."
-      },
-      "check": null,
-      "postTime": "2026-12-14T18:14:09.000Z"
-    },
-    "yt:xlnJKuqtn2I": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-16T03:58:28.697Z",
-      "storyItems": [
-        "c2d8f46b564c",
-        "6620642d008f",
-        "49e35bd10fd4",
-        "00c5176730fc",
-        "036374fbf382",
-        "502cbcc12ea7"
-      ],
-      "storyTitle": "Budget 2027 : le Premier ministre Sébastien Lecornu fustige le \"bal des faux-culs de la politique française\", avant le vote des motions de censure",
-      "political": true,
-      "lean": {
-        "score": 0,
-        "rationale_fr": "Critique du macronisme et défense de la censure constructive ; pas de position gauche-droite nette sur les politiques publiques.",
-        "rationale_en": "Criticizes Macronism and defends constructive censure; no clear left-right position on public policy."
-      },
-      "populism": {
-        "score": 0.4,
-        "markers": [
-          "delegitimation",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Dénonce le président et des gouvernements « sans programme ni majorité », avec un ton indigné.",
-        "rationale_en": "Denounces the president and governments 'without programme or majority', in an indignant tone."
-      },
-      "check": null,
-      "postTime": "2026-12-14T17:26:14.000Z"
-    },
-    "yt:fJoL444KAIw": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-16T03:58:28.697Z",
-      "storyItems": [
-        "2e744fcb6a84",
-        "92a06c0cb556",
-        "f7396d5e6ef3",
-        "510a08503c5b",
-        "f197077e00a7",
-        "189ce76f492f"
-      ],
-      "storyTitle": "Présidentielle 2027 : « Trop de bureaucratie », « pas un politicard »… Pourquoi vont-ils voter David Lisnard ?",
-      "political": true,
-      "lean": {
-        "score": 0.3,
-        "rationale_fr": "Message promotionnel sur un candidat de centre-droit libéral ; le contenu idéologique reste limité.",
-        "rationale_en": "Promotional message about a center-right liberal candidate; limited ideological content."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste marquée, simple annonce d'analyse.",
-        "rationale_en": "No marked populist rhetoric, simple announcement of analysis."
-      },
-      "check": null,
-      "postTime": "2026-12-14T17:19:33.000Z"
-    },
-    "yt:gQnKe4SaokU": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-16T03:58:28.697Z",
-      "storyItems": [
-        "df788252e494",
-        "f832f1056de7",
-        "29b902db1c55"
-      ],
-      "storyTitle": "Le Canon français est-il financé par ses banquets et non par le milliardaire Pierre-Edouard Stérin ?",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Critique du financement d'un courant identifié à l'extrême droite et de sa dimension identitaire, sans position économique explicite.",
-        "rationale_en": "Criticizes funding linked to the far right and its identity dimension, without explicit economic position."
-      },
-      "populism": {
-        "score": 0.5,
-        "markers": [
-          "complot",
-          "delegitimation",
-          "peuple_vs_elites"
-        ],
-        "rationale_fr": "Présente un milliardaire et ses soutiens comme manipulant l'extrême droite au pouvoir, avec des insinuations.",
-        "rationale_en": "Presents a billionaire and backers as manipulating the far right toward power, with insinuations."
-      },
-      "check": null,
-      "postTime": "2026-12-14T17:18:24.000Z"
-    },
-    "yt:amXqw9wIBDE": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-16T03:58:28.698Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Annonce sans contenu idéologique ; le sujet cité ne correspond pas au message.",
-        "rationale_en": "Announcement without ideological content; the cited story does not match the message."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-14T17:09:42.000Z"
-    },
-    "yt:oB9Pw9g3kY0": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-16T03:58:28.698Z",
-      "storyItems": [
-        "c42cfbd16805"
-      ],
-      "storyTitle": "Saint-Denis : La mairie de Bally Bagayoko condamnée pour les conditions de travail d’un ancien agent",
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Simple présentation d'une émission, sans position politique exprimée.",
-        "rationale_en": "Simple presentation of a show, with no political position expressed."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Titre au ton combatif mais sans argument populiste développé.",
-        "rationale_en": "Combative title but no developed populist argument."
-      },
-      "check": null,
-      "postTime": "2026-12-14T16:36:16.000Z"
-    },
-    "yt:xFoUFuF9iSY": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-16T03:58:28.698Z",
-      "storyItems": [
-        "1b0d615e348f",
-        "3d2c1a6d605b",
-        "250854617304",
-        "dbe8598d99b3",
-        "7916cccd78cd",
-        "1fd032fc2f57"
-      ],
-      "storyTitle": "Budget de la Sécu : votre député a-t-il voté les deux nouvelles motions de censure ?",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Présente une motion de censure de la gauche contre le gouvernement, sans détail programmatique dans le message.",
-        "rationale_en": "Presents a left-wing censure motion against the government, without programmatic detail in the message."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Présente le gouvernement comme illégitime à renverser, sans argument chiffré.",
-        "rationale_en": "Presents the government as illegitimate and to be overthrown, without quantified argument."
-      },
-      "check": null,
-      "postTime": "2026-12-14T16:26:56.000Z"
-    },
-    "bsky:at://did:plc:d57dxlliqj3ctzpgmentyyn3/app.bsky.feed.post/3n4mzz46c3c2i": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-16T03:58:32.189Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.7,
-        "rationale_fr": "Le message soutient la campagne de Jean-Luc Mélenchon et la coalition avec les Écologistes, sans développer d'idées précises.",
-        "rationale_en": "The message backs Jean-Luc Mélenchon's campaign and the coalition with the Ecologists, without developing specific policy ideas."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste : il s'agit d'une annonce de réunion publique sans attaque d'adversaires ni appel au peuple.",
-        "rationale_en": "No populist rhetoric: it is a meeting announcement with no attack on opponents and no appeal to the people."
-      },
-      "check": null,
-      "postTime": "2026-12-14T13:26:43.447Z"
-    },
     "bsky:at://did:plc:fwu2s2iocrkadqq2tbpeojbi/app.bsky.feed.post/3n4sbune2ll2e": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -4281,27 +3242,6 @@
       "check": null,
       "postTime": "2026-12-15T16:32:55.194Z"
     },
-    "bsky:at://did:plc:skhpi6tvodwwkygydxmka5tm/app.bsky.feed.post/3n4ng2jun7c2h": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-16T15:39:24.235Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Demande l'application d'un décret protégeant des contractuels précarisés, approche sociale.",
-        "rationale_en": "Calls for applying a decree protecting precarious contract workers, a social approach."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-14T17:02:16.311Z"
-    },
     "yt:YUyXs5QZpb0": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -5288,27 +4228,6 @@
       "check": null,
       "postTime": "2026-12-15T07:33:15.650Z"
     },
-    "bsky:at://did:plc:trj7jvmh2g7ekxbuqem6zgzq/app.bsky.feed.post/3n4ndbuj6z22r": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-16T23:16:30.658Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.4,
-        "rationale_fr": "Dénonce les conditions de travail des doctorants, sujet social de gauche sur la précarité.",
-        "rationale_en": "Denounces doctoral students' working conditions, a left-leaning social issue on precarity."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Témoignage factuel sur les conditions de travail, sans rhétorique populiste.",
-        "rationale_en": "Factual testimony on working conditions, without populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-14T16:12:41.131Z"
-    },
     "bsky:at://did:plc:inuy32xledgkurdb4vjgvnqf/app.bsky.feed.post/3n4sdjhraz22e": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -5333,46 +4252,6 @@
       },
       "check": null,
       "postTime": "2026-12-16T16:00:14.888Z"
-    },
-    "x:2132478104253710786": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T06:34:30.596Z",
-      "storyItems": [
-        "124e79cfab12",
-        "c1a7799c0333"
-      ],
-      "storyTitle": "Le Japon supprime pour deux ans la TVA alimentaire",
-      "political": true,
-      "lean": {
-        "score": 0.5,
-        "rationale_fr": "Baisse de la TVA sur l'énergie et restitution de l'octroi de mer aux habitants d'Outre-mer, mesures fiscales orientées vers la baisse des prélèvements.",
-        "rationale_en": "Cuts to energy VAT and returning octroi de mer to Overseas residents, fiscal measures oriented toward lower taxation."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "souverainete_populaire"
-        ],
-        "rationale_fr": "Présentation des mesures comme un bénéfice direct rendu aux habitants, sans attaque explicite des élites ou des adversaires.",
-        "rationale_en": "Presents measures as direct benefits returned to residents, without explicit attacks on elites or opponents."
-      },
-      "check": {
-        "claim": "Une réforme de l'octroi de mer rendant 9 milliards d'euros sur cinq ans aux habitants d'Outre-mer, avec une TVA à 5,5 % sur l'énergie.",
-        "why_fr": "L'article fourni indique que des régimes spéciaux existent déjà dans les Outre-mer, ce que le message ne précise pas ; le montant de 9 milliards mérite d'être replacé dans le détail du chiffrage.",
-        "why_en": "The provided article notes that special regimes already exist in the Overseas territories, which the message does not mention; the 9 billion figure should be checked against the detailed costing.",
-        "sources": [
-          {
-            "title": "Outre-mer : Marine Le Pen veut baisser la TVA sur les énergies, mais n'y a-t-il pas déjà des régimes spéciaux ?",
-            "url": "https://www.20minutes.fr/politique/4270399-20261217-outre-mer-marine-pen-veut-baisser-tva-energies-deja-regimes-speciaux"
-          },
-          {
-            "title": "Le Japon supprime pour deux ans la TVA alimentaire",
-            "url": "https://www.franceinfo.fr/replay-radio/bientot-chez-vous/le-japon-supprime-pour-deux-ans-la-tva-alimentaire_8310306.html"
-          }
-        ]
-      },
-      "postTime": "2026-12-14T14:09:34.238Z"
     },
     "yt:AvwhSDbECcM": {
       "model": "claude-haiku-5-5",
@@ -12472,6 +11351,682 @@
       },
       "check": null,
       "postTime": "2026-12-27T20:00:04.000Z"
+    },
+    "yt:WBKmCA_OCOQ": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:06.141Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message de soutien à un étudiant arrêté, sans position politique explicite sur le plan partisan.",
+        "rationale_en": "Solidarity post about an arrested student; no explicit partisan position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste repérable.",
+        "rationale_en": "No discernible populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-28T17:30:40.000Z"
+    },
+    "bsky:at://did:plc:hiebgjpdm7uhdm2zjafcg5on/app.bsky.feed.post/3n5qkhgvs7t25": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:06.141Z",
+      "storyItems": [
+        "0db5d67bed23",
+        "85f38e43e6d0",
+        "188059d36013",
+        "3bf6970fde79",
+        "bca9491977f1",
+        "febc3f7cc916"
+      ],
+      "storyTitle": "Cuba : Donald Trump annonce une frappe américaine sur le port de La Havane",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Critique des États-Unis comme menace pour la paix, cadre anti-impérialiste typique de la gauche radicale.",
+        "rationale_en": "Describes the United States as the main threat to peace, an anti-imperialist framing typical of the radical left."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Affirmation géopolitique sans opposition peuple contre élite ni appel émotionnel marqué.",
+        "rationale_en": "Geopolitical assertion without people-versus-elite framing or strong emotional appeal."
+      },
+      "check": null,
+      "postTime": "2026-12-28T16:24:14.682Z"
+    },
+    "yt:XYcU7r_R8Yk": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:06.141Z",
+      "storyItems": [
+        "ee28de7aec18",
+        "9b3080a8d09d",
+        "0cfab9ca9396"
+      ],
+      "storyTitle": "Jean-Luc Mélenchon dénonce la préparation d'une \"invasion violente et destructrice\" de Cuba par les États-Unis",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Désigne les États-Unis comme première menace pour la paix, position anti-impérialiste de gauche.",
+        "rationale_en": "Names the United States as the primary threat to peace, a left anti-imperialist position."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Jugement géopolitique sans rhétorique populiste nette.",
+        "rationale_en": "Geopolitical judgment without clear populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-28T16:24:14.000Z"
+    },
+    "bsky:at://did:plc:hiebgjpdm7uhdm2zjafcg5on/app.bsky.feed.post/3n5qgvxqmlk2g": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:06.141Z",
+      "storyItems": [
+        "f2f948bf6fbc",
+        "7d6c4abedac8"
+      ],
+      "storyTitle": "« Parlez autour de vous de Cuba » : à Paris, la gauche mobilisée contre l’agression des etats-unies",
+      "political": true,
+      "lean": {
+        "score": -0.6,
+        "rationale_fr": "Soutien au peuple cubain et rejet de « l'empire états-unien », ligne anti-impérialiste de gauche radicale.",
+        "rationale_en": "Support for the Cuban people and rejection of the 'US empire', a radical-left anti-imperialist line."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [
+          "nativisme"
+        ],
+        "rationale_fr": "Formule polémique « À bas l'empire » mobilise l'émotion, sans opposition peuple contre élite explicite.",
+        "rationale_en": "Polemical slogan 'Down with the empire' appeals to emotion, without explicit people-versus-elite framing."
+      },
+      "check": null,
+      "postTime": "2026-12-28T15:20:47.670Z"
+    },
+    "x:2137532518475661409": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:06.141Z",
+      "storyItems": [
+        "a9f49a547c8c",
+        "75e8207bd7ff",
+        "81f2fbbb3b97"
+      ],
+      "storyTitle": "Frappes américaines sur Cuba : la Chine et la Russie demandent une réunion d'urgence du Conseil de sécurité",
+      "political": true,
+      "lean": {
+        "score": 0,
+        "rationale_fr": "Menace européenne de suspendre l'accès au marché américain, position de centre-libéral sur la géopolitique et le commerce.",
+        "rationale_en": "Threat to suspend US market access is a centrist-liberal stance on geopolitics and trade."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Message argumentatif sans rhétorique populiste.",
+        "rationale_en": "Argumentative message without populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-28T12:54:00.495Z"
+    },
+    "yt:kv7QXlN2jlI": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:06.141Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message ne contenant que une date, sans contenu politique.",
+        "rationale_en": "Post contains only a date, with no political content."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucun contenu.",
+        "rationale_en": "No content."
+      },
+      "check": null,
+      "postTime": "2026-12-28T12:32:22.000Z"
+    },
+    "x:2137524779666034840": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:06.141Z",
+      "storyItems": [
+        "11b931d062ae",
+        "c4902c59789a",
+        "5431bb779f91",
+        "20efa6f38c4c",
+        "1278d7ede3f0",
+        "014a09d0a9ce"
+      ],
+      "storyTitle": "Après les frappes américaines sur La Havane, Donald Trump appelle Emmanuel Macron à \"se concentrer\" sur la France plutôt que sur Cuba",
+      "political": true,
+      "lean": {
+        "score": -0.4,
+        "rationale_fr": "Demande que la France saisisse l'ONU et forme une coalition de pays non alignés, orientation de gauche anti-impérialiste.",
+        "rationale_en": "Calls for seizing the UN and forming a non-aligned coalition, a left anti-imperialist orientation."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "delegitimation",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Accuse le président de « nous faire honte » et met en avant l'indignation.",
+        "rationale_en": "Says the president 'shames us' and foregrounds indignation."
+      },
+      "check": null,
+      "postTime": "2026-12-28T12:23:15.419Z"
+    },
+    "x:2137515261255438702": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:06.141Z",
+      "storyItems": [
+        "0db5d67bed23",
+        "85f38e43e6d0",
+        "188059d36013",
+        "3bf6970fde79",
+        "bca9491977f1",
+        "febc3f7cc916"
+      ],
+      "storyTitle": "Cuba : Donald Trump annonce une frappe américaine sur le port de La Havane",
+      "political": true,
+      "lean": {
+        "score": 0.5,
+        "rationale_fr": "Demande de condamnation des frappes tout en insistant sur la sécurité du territoire et une guerre dans les Caraïbes, ton national.",
+        "rationale_en": "Calls for condemnation while stressing territorial security and a Caribbean war, a nationalist tone."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Appel à la protection des ressortissants et des territoires, mobilisant la peur d'une guerre.",
+        "rationale_en": "Appeals to protect nationals and territories, invoking fear of a war."
+      },
+      "check": null,
+      "postTime": "2026-12-28T11:45:26.053Z"
+    },
+    "x:2137511111259832825": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:17.913Z",
+      "storyItems": [
+        "0db5d67bed23",
+        "85f38e43e6d0",
+        "188059d36013",
+        "3bf6970fde79",
+        "bca9491977f1",
+        "febc3f7cc916"
+      ],
+      "storyTitle": "Cuba : Donald Trump annonce une frappe américaine sur le port de La Havane",
+      "political": true,
+      "lean": {
+        "score": -0.2,
+        "rationale_fr": "Condamnation des frappes américaines au nom du droit international et critique de l'argument de la menace, sans position économique ou identitaire.",
+        "rationale_en": "Condemns the US strikes on grounds of international law and disputes the security-threat argument; no economic or identity positions."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Argumentation sobre, sans opposition peuple contre élites ni appel émotionnel dominant.",
+        "rationale_en": "Measured argument with no people-versus-elite framing or dominant emotional appeal."
+      },
+      "check": null,
+      "postTime": "2026-12-28T11:28:56.617Z"
+    },
+    "bsky:at://did:plc:jk3xvtjsvyzcpqamvsgriqt6/app.bsky.feed.post/3n5pzxafo3s2r": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:17.913Z",
+      "storyItems": [
+        "0db5d67bed23",
+        "85f38e43e6d0",
+        "188059d36013",
+        "3bf6970fde79",
+        "bca9491977f1",
+        "febc3f7cc916"
+      ],
+      "storyTitle": "Cuba : Donald Trump annonce une frappe américaine sur le port de La Havane",
+      "political": true,
+      "lean": {
+        "score": -0.2,
+        "rationale_fr": "Dénonce une violation du droit international, défendu comme garde-fou ; position de centre gauche sur la politique étrangère.",
+        "rationale_en": "Denounces a violation of international law as a safeguard; centre-left position on foreign policy."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Formule « loi du plus fort » peu marquée, sans opposition au peuple ni élites.",
+        "rationale_en": "The phrase law of the strongest is mild and contains no people-versus-elite framing."
+      },
+      "check": null,
+      "postTime": "2026-12-28T11:28:51.665Z"
+    },
+    "bsky:at://did:plc:7qlw6gig76xhkjjkxl35xpxe/app.bsky.feed.post/3n5pwszy64k2i": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:17.913Z",
+      "storyItems": [
+        "0db5d67bed23",
+        "85f38e43e6d0",
+        "188059d36013",
+        "3bf6970fde79",
+        "bca9491977f1",
+        "febc3f7cc916"
+      ],
+      "storyTitle": "Cuba : Donald Trump annonce une frappe américaine sur le port de La Havane",
+      "political": true,
+      "lean": {
+        "score": -0.8,
+        "rationale_fr": "Qualifie l'action de guerre impérialiste et appelle à agir avec d'autres nations pour la refuser, positions de gauche radicale.",
+        "rationale_en": "Calls the action an imperialist war and urges joint action to refuse it, a far-left position."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Ton militant mais pas d'opposition peuple contre élites ; critique d'un dirigeant étranger.",
+        "rationale_en": "Militant tone but no people-versus-elite framing; criticism aimed at a foreign leader."
+      },
+      "check": null,
+      "postTime": "2026-12-28T10:32:49.489Z"
+    },
+    "bsky:at://did:plc:acgikw5qlvyil2hucces4she/app.bsky.feed.post/3n5pwklgwuk22": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:17.913Z",
+      "storyItems": [
+        "0db5d67bed23",
+        "85f38e43e6d0",
+        "188059d36013",
+        "3bf6970fde79",
+        "bca9491977f1",
+        "febc3f7cc916"
+      ],
+      "storyTitle": "Cuba : Donald Trump annonce une frappe américaine sur le port de La Havane",
+      "political": true,
+      "lean": {
+        "score": -0.8,
+        "rationale_fr": "Dénonce une agression impérialiste et demande à la France de la dénoncer, position de gauche radicale anti-impérialiste.",
+        "rationale_en": "Denounces an imperialist aggression and asks France to condemn it; far-left anti-imperialist position."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Ton tranché mais sans opposition peuple contre élites ni complot.",
+        "rationale_en": "Strong tone but no people-versus-elite framing or conspiracy claim."
+      },
+      "check": null,
+      "postTime": "2026-12-28T10:28:05.760Z"
+    },
+    "bsky:at://did:plc:bnulcjvue27qpnwzup3y7hv3/app.bsky.feed.post/3n5pvlogkt22w": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:17.913Z",
+      "storyItems": [
+        "0db5d67bed23",
+        "85f38e43e6d0",
+        "188059d36013",
+        "3bf6970fde79",
+        "bca9491977f1",
+        "febc3f7cc916"
+      ],
+      "storyTitle": "Cuba : Donald Trump annonce une frappe américaine sur le port de La Havane",
+      "political": true,
+      "lean": {
+        "score": -0.8,
+        "rationale_fr": "Demande à la France de condamner une agression et dénonce le pouvoir, position de gauche radicale sur la politique étrangère.",
+        "rationale_en": "Calls on France to condemn an aggression and attacks the government; far-left position on foreign policy."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [
+          "delegitimation"
+        ],
+        "rationale_fr": "Qualifie le pouvoir de macroniste et l'accuse de ne pas agir, ce qui disqualifie l'adversaire.",
+        "rationale_en": "Labels the government macroniste and accuses it of inaction, which delegitimises the opponent."
+      },
+      "check": null,
+      "postTime": "2026-12-28T10:10:48.752Z"
+    },
+    "bsky:at://did:plc:i27lvonqvridxzfgstsqw6p2/app.bsky.feed.post/3n5pumkszws2o": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:17.913Z",
+      "storyItems": [
+        "0db5d67bed23",
+        "85f38e43e6d0",
+        "188059d36013",
+        "3bf6970fde79",
+        "bca9491977f1",
+        "febc3f7cc916"
+      ],
+      "storyTitle": "Cuba : Donald Trump annonce une frappe américaine sur le port de La Havane",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Critique de la violation du droit international et de la force contre un État, position de gauche sur la politique étrangère.",
+        "rationale_en": "Criticises breaches of international law and use of force against a state; left-wing foreign policy stance."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Argumentation sans rhétorique populiste.",
+        "rationale_en": "Argument without populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-28T09:53:24.781Z"
+    },
+    "bsky:at://did:plc:bxz2mzgckkz2noaav3jwkvij/app.bsky.feed.post/3n5pult7dd22g": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:17.913Z",
+      "storyItems": [
+        "0db5d67bed23",
+        "85f38e43e6d0",
+        "188059d36013",
+        "3bf6970fde79",
+        "bca9491977f1",
+        "febc3f7cc916"
+      ],
+      "storyTitle": "Cuba : Donald Trump annonce une frappe américaine sur le port de La Havane",
+      "political": true,
+      "lean": {
+        "score": -0.8,
+        "rationale_fr": "Appelle la France à initier un front du refus face à l'impérialisme, position de gauche radicale.",
+        "rationale_en": "Calls on France to lead a refusal front against imperialism; far-left position."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Ton combatif sans opposition peuple contre élites.",
+        "rationale_en": "Combative tone without people-versus-elite framing."
+      },
+      "check": null,
+      "postTime": "2026-12-28T09:53:00.014Z"
+    },
+    "bsky:at://did:plc:zvgnnx7oncrqqqlwmhqiccpv/app.bsky.feed.post/3n5puehdi322b": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:17.913Z",
+      "storyItems": [
+        "0db5d67bed23",
+        "85f38e43e6d0",
+        "188059d36013",
+        "3bf6970fde79",
+        "bca9491977f1",
+        "febc3f7cc916"
+      ],
+      "storyTitle": "Cuba : Donald Trump annonce une frappe américaine sur le port de La Havane",
+      "political": true,
+      "lean": {
+        "score": -0.6,
+        "rationale_fr": "Critique de la politique étrangère américaine et demande de destitution de Trump, position de gauche.",
+        "rationale_en": "Criticises US foreign policy and calls for Trump's removal; left-wing position."
+      },
+      "populism": {
+        "score": 0.4,
+        "markers": [
+          "complot",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Suggère que les frappes servent à détourner l'attention d'Epstein, avec un ton alarmiste.",
+        "rationale_en": "Suggests the strikes serve to distract from Epstein, in an alarmist tone."
+      },
+      "check": null,
+      "postTime": "2026-12-28T09:48:52.693Z"
+    },
+    "yt:Jrjm-XV9UeU": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:31.916Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Slogan de campagne sur le vieillissement, sans contenu idéologique précis identifiable dans le message.",
+        "rationale_en": "Campaign slogan on aging with no identifiable concrete ideological content in the message."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste identifiable dans ce slogan.",
+        "rationale_en": "No identifiable populist rhetoric in this slogan."
+      },
+      "check": null,
+      "postTime": "2026-12-28T09:00:06.000Z"
+    },
+    "bsky:at://did:plc:fd2jc6zti4gpnk64f7rpftk7/app.bsky.feed.post/3n5pqqxskfc24": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:31.916Z",
+      "storyItems": [
+        "0db5d67bed23",
+        "85f38e43e6d0",
+        "188059d36013",
+        "3bf6970fde79",
+        "bca9491977f1",
+        "febc3f7cc916"
+      ],
+      "storyTitle": "Cuba : Donald Trump annonce une frappe américaine sur le port de La Havane",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Condamne une frappe américaine en violation du droit international et exprime sa solidarité avec le peuple cubain, position de gauche.",
+        "rationale_en": "Condemns a US strike as a violation of international law and expresses solidarity with the Cuban people, a left-leaning stance."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Critique d'une action politique sans attaque des élites ni rhétorique de peuple homogène.",
+        "rationale_en": "Criticizes a political action without attacking elites or using homogeneous-people rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-28T08:44:17.639Z"
+    },
+    "x:2137469447120023872": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:31.916Z",
+      "storyItems": [
+        "0db5d67bed23",
+        "85f38e43e6d0",
+        "188059d36013",
+        "3bf6970fde79",
+        "bca9491977f1",
+        "febc3f7cc916"
+      ],
+      "storyTitle": "Cuba : Donald Trump annonce une frappe américaine sur le port de La Havane",
+      "political": true,
+      "lean": {
+        "score": -0.7,
+        "rationale_fr": "Appelle la France et l'Europe à un « front du refus » et à des manifestations, position de gauche radicale sur la politique étrangère.",
+        "rationale_en": "Calls for a 'front of refusal' by France, Europe and the UN and for demonstrations, a far-left stance on foreign policy."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Recours à l'indignation (« Honte à lui ») plutôt qu'à des arguments détaillés.",
+        "rationale_en": "Uses indignation ('Shame on him') rather than detailed arguments."
+      },
+      "check": null,
+      "postTime": "2026-12-28T08:43:23.112Z"
+    },
+    "x:2137468721811898585": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:31.916Z",
+      "storyItems": [
+        "0db5d67bed23",
+        "85f38e43e6d0",
+        "188059d36013",
+        "3bf6970fde79",
+        "bca9491977f1",
+        "febc3f7cc916"
+      ],
+      "storyTitle": "Cuba : Donald Trump annonce une frappe américaine sur le port de La Havane",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Dénonce une agression en violation du droit international et demande la convocation du Conseil de sécurité, position de gauche.",
+        "rationale_en": "Denounces an aggression in violation of international law and calls for a UN Security Council meeting, a left-leaning stance."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Ton ferme mais sans opposition peuple contre élites ni rhétorique populiste marquée.",
+        "rationale_en": "Firm tone but no people-versus-elites framing or marked populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-28T08:40:30.185Z"
+    },
+    "x:2137462211966644259": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:31.916Z",
+      "storyItems": [
+        "0db5d67bed23",
+        "85f38e43e6d0",
+        "188059d36013",
+        "3bf6970fde79",
+        "bca9491977f1",
+        "febc3f7cc916"
+      ],
+      "storyTitle": "Cuba : Donald Trump annonce une frappe américaine sur le port de La Havane",
+      "political": true,
+      "lean": {
+        "score": -0.4,
+        "rationale_fr": "Critique de Donald Trump et appel à une prise de position de la France et de l'Europe, orientation social-démocrate et pro-européenne.",
+        "rationale_en": "Criticizes Donald Trump and calls for France and Europe to take a position, a social-democratic and pro-European orientation."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "delegitimation",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Présente Trump comme « l'instrument du désordre mondial » et « la caution des régimes impérialistes », avec un ton alarmiste.",
+        "rationale_en": "Presents Trump as 'the instrument of world disorder' and 'cover for imperialist regimes', with an alarmist tone."
+      },
+      "check": null,
+      "postTime": "2026-12-28T08:14:38.117Z"
+    },
+    "yt:KD-yqXjILuw": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:31.916Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.8,
+        "rationale_fr": "Oppose le travail au capital et accuse Emmanuel Macron d'avoir avantagé le capital depuis 2017, orientation de gauche radicale.",
+        "rationale_en": "Opposes labour to capital and accuses Emmanuel Macron of favouring capital since 2017, a far-left orientation."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Critique politique argumentée, sans opposition peuple contre élites ni appel émotionnel marqué.",
+        "rationale_en": "Argued political critique without people-versus-elites framing or strong emotional appeal."
+      },
+      "check": null,
+      "postTime": "2026-12-28T08:00:21.000Z"
+    },
+    "x:2137453967369978037": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:31.916Z",
+      "storyItems": [
+        "a9f49a547c8c",
+        "75e8207bd7ff",
+        "81f2fbbb3b97"
+      ],
+      "storyTitle": "Frappes américaines sur Cuba : la Chine et la Russie demandent une réunion d'urgence du Conseil de sécurité",
+      "political": true,
+      "lean": {
+        "score": -0.8,
+        "rationale_fr": "Appelle à condamner l'attaque et à constituer un « front du refus des guerres impérialistes américaines », position de gauche radicale.",
+        "rationale_en": "Calls to condemn the attack and build a 'front refusing American imperialist wars', a far-left stance."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "delegitimation"
+        ],
+        "rationale_fr": "Qualifie le gouvernement américain de « régime trumpiste » qui « sème la mort et le chaos ».",
+        "rationale_en": "Labels the US government a 'Trumpist regime' that 'spreads death and chaos'."
+      },
+      "check": null,
+      "postTime": "2026-12-28T07:41:52.452Z"
+    },
+    "x:2137116806712107184": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:31.916Z",
+      "storyItems": [
+        "0db5d67bed23",
+        "85f38e43e6d0",
+        "188059d36013",
+        "3bf6970fde79",
+        "bca9491977f1",
+        "febc3f7cc916"
+      ],
+      "storyTitle": "Cuba : Donald Trump annonce une frappe américaine sur le port de La Havane",
+      "political": true,
+      "lean": {
+        "score": -0.8,
+        "rationale_fr": "Dénonce le bellicisme américain et exprime son soutien au peuple cubain, position anti-impérialiste de gauche radicale.",
+        "rationale_en": "Denounces US bellicosity and expresses support for the Cuban people, an anti-imperialist far-left position."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "delegitimation",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Présente les États-Unis comme un danger pour la paix, avec un registre émotionnel (« goût du sang »).",
+        "rationale_en": "Presents the United States as a danger to peace, with emotional language ('taste for blood')."
+      },
+      "check": null,
+      "postTime": "2026-12-27T09:22:07.087Z"
+    },
+    "x:2136833431011258651": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T19:26:35.738Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": 0.5,
+        "rationale_fr": "Reproche à Lisnard de ne plus vouloir privatiser l'audiovisuel public et de manquer de libéralisme, sur une ligne économique de droite libérale.",
+        "rationale_en": "Faults Lisnard for dropping plans to privatise public broadcasting and for not being liberal enough, a right-liberal economic line."
+      },
+      "populism": {
+        "score": 0.3,
+        "markers": [
+          "delegitimation"
+        ],
+        "rationale_fr": "Qualifie son adversaire de « LArnaque » et d'ajusté aux macronistes, avec un ton moqueur plutôt qu'un argumentaire.",
+        "rationale_en": "Labels Lisnard an 'arnaque' and mocks him as absorbed by Macronists, using derision rather than argument."
+      },
+      "check": null,
+      "postTime": "2026-12-26T14:36:05.055Z"
     }
   },
   "failures": {
