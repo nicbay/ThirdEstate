@@ -1,81 +1,5 @@
 {
   "ratings": {
-    "bsky:at://did:plc:5s35d5bkcdc4i6msaogvvl7k/app.bsky.feed.post/3n4lbm2xlks2j": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-13T22:15:23.700Z",
-      "storyItems": [
-        "42ae41f601c7",
-        "867508896236",
-        "5190de30a31f",
-        "dc54a0fd3b65",
-        "0a2a29e99415"
-      ],
-      "storyTitle": "Gérard Filoche, ancienne figure de l’aile gauche du Parti socialiste, est mort à l’âge de 80 ans",
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Hommage funèbre sans position politique explicite.",
-        "rationale_en": "Funeral tribute with no explicit political position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste dans cet hommage.",
-        "rationale_en": "No populist rhetoric in this tribute."
-      },
-      "check": null,
-      "postTime": "2026-12-13T20:37:16.479Z"
-    },
-    "yt:qqH7fR59RWA": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-13T22:15:23.700Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Slogan identitaire sans contenu idéologique explicite.",
-        "rationale_en": "Slogan about a family name with no explicit ideological content."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucun marqueur populiste identifiable.",
-        "rationale_en": "No identifiable populist markers."
-      },
-      "check": null,
-      "postTime": "2026-12-13T20:00:11.000Z"
-    },
-    "bsky:at://did:plc:qbkihi5tj3ng2no6ycodztnp/app.bsky.feed.post/3n4l6ghq7sc26": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-13T22:15:23.700Z",
-      "storyItems": [
-        "5657e77feb55",
-        "d01ea3f73c4d",
-        "b22a39a3ee6b",
-        "c1969cccd890",
-        "301cc90358b6",
-        "134b112c8c80"
-      ],
-      "storyTitle": "Budget de la Sécu: les motions de censure de gauche rejetées par l'Assemblée, Sébastien Lecornu annonce un nouveau 49.3",
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message d'annonce d'intervention médiatique, sans position exprimée.",
-        "rationale_en": "Announcement of a media appearance, with no position expressed."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste.",
-        "rationale_en": "No populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-13T19:40:27.312Z"
-    },
     "bsky:at://did:plc:7qlw6gig76xhkjjkxl35xpxe/app.bsky.feed.post/3n4movifdkc2y": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -335,88 +259,6 @@
       "check": null,
       "postTime": "2026-12-14T01:30:06.000Z"
     },
-    "yt:vG0NPqA52Dk": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-14T10:13:32.759Z",
-      "storyItems": [
-        "2dc811564c32",
-        "cf8ccbaa60f9",
-        "619af1d21831",
-        "29a9a48583f0",
-        "2d9ec92adb8a",
-        "9719a20c5c38"
-      ],
-      "storyTitle": "Entre \"le racisme\" et \"l'espoir pour Mayotte\", des comités d'accueil de soutiens et d'opposants pour l'arrivée de Marine Le Pen à Mayotte",
-      "political": true,
-      "lean": {
-        "score": 0.7,
-        "rationale_fr": "Demande de fermeture de Mayotte à l'immigration irrégulière, position de droite nationaliste sur les frontières.",
-        "rationale_en": "Calls for tighter control of immigration to Mayotte, a nationalist right-wing position on borders."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "simplisme"
-        ],
-        "rationale_fr": "Formule frappante et simplifiée sur un enjeu complexe, sans argumentation.",
-        "rationale_en": "Catchy, simplified formula on a complex issue, without argument."
-      },
-      "check": null,
-      "postTime": "2026-12-13T23:30:00.000Z"
-    },
-    "bsky:at://did:plc:vjwqkzs27ge527nmwckanige/app.bsky.feed.post/3n4lfrdxhz22m": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-14T10:13:32.759Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.2,
-        "rationale_fr": "Appel à une réflexion sur l'efficience de l'hôpital, sans tabou, position plutôt centre-droit.",
-        "rationale_en": "Calls for reflection on hospital efficiency without taboos, a centre-right leaning position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Argumentation technique et mesurée, sans rhétorique populiste.",
-        "rationale_en": "Technical, measured argument, without populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-13T21:51:48.650Z"
-    },
-    "yt:_3aomWpRgsE": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-14T10:13:32.759Z",
-      "storyItems": [
-        "2dc811564c32",
-        "cf8ccbaa60f9",
-        "619af1d21831",
-        "29a9a48583f0",
-        "2d9ec92adb8a",
-        "9719a20c5c38"
-      ],
-      "storyTitle": "Entre \"le racisme\" et \"l'espoir pour Mayotte\", des comités d'accueil de soutiens et d'opposants pour l'arrivée de Marine Le Pen à Mayotte",
-      "political": true,
-      "lean": {
-        "score": 0.9,
-        "rationale_fr": "Attribue les flux migratoires à un État étranger, thème identitaire et anti-immigration de la droite nationaliste.",
-        "rationale_en": "Attributes migration flows to a foreign state, an identitarian anti-immigration theme of the nationalist right."
-      },
-      "populism": {
-        "score": 0.6,
-        "markers": [
-          "complot",
-          "nativisme"
-        ],
-        "rationale_fr": "Suppose une organisation cachée des flux migratoires et oppose implicitement nous aux étrangers.",
-        "rationale_en": "Suggests hidden organisation of migration flows and implicitly opposes us to foreigners."
-      },
-      "check": null,
-      "postTime": "2026-12-13T21:30:29.000Z"
-    },
     "yt:ysgU08_dkWs": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -550,27 +392,6 @@
       },
       "check": null,
       "postTime": "2026-12-14T10:56:04.768Z"
-    },
-    "yt:iJCQOWPjBls": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-14T12:53:43.717Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Formule générale sur la paix, sans proposition politique concrète ni contenu idéologique identifiable.",
-        "rationale_en": "General statement on peace, with no concrete policy proposal or identifiable ideological content."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste relevée.",
-        "rationale_en": "No populist rhetoric identified."
-      },
-      "check": null,
-      "postTime": "2026-12-14T00:00:39.000Z"
     },
     "bsky:at://did:plc:hlx5zxbo4kkp7mvtotlaaljg/app.bsky.feed.post/3n4oxxzb2zc24": {
       "model": "claude-haiku-5-5",
@@ -12609,6 +12430,48 @@
       },
       "check": null,
       "postTime": "2026-12-25T20:27:17.416Z"
+    },
+    "yt:TdDXY8vpIF4": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T00:14:10.257Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Défend le programme logement de La France insoumise contre les critiques d'un tiers, orientation de gauche sur la régulation du logement.",
+        "rationale_en": "Defends the La France insoumise housing programme against a third party's criticism, a left-leaning position on housing regulation."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Titre polémique (« débunke ») mais pas de rhétorique élite contre peuple ni d'appel émotionnel marqué.",
+        "rationale_en": "Polemical title ('debunks') but no elite-versus-people rhetoric or strong emotional appeal."
+      },
+      "check": null,
+      "postTime": "2026-12-27T21:28:23.000Z"
+    },
+    "yt:mx0PNgngEss": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-28T00:14:10.257Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Extrait promotionnel d'une apparition télévisée, sans position ni proposition politique exprimée.",
+        "rationale_en": "Promotional clip of a TV appearance, with no political position or proposal expressed."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans le message.",
+        "rationale_en": "No populist rhetoric in the message."
+      },
+      "check": null,
+      "postTime": "2026-12-27T20:00:04.000Z"
     }
   },
   "failures": {
