@@ -1,5 +1,5 @@
 {
- "syncedAt": "2026-12-22T14:09:45.452Z",
+ "syncedAt": "2026-12-29T15:06:00.077Z",
  "firstSession": "2023-2024",
  "sources": {
   "api": "https://www.senat.fr/api-senat/senateurs.json",
@@ -38,7 +38,7 @@
   "votes": {
    "listed": 1209,
    "written": 1209,
-   "fetchedThisRun": 44,
+   "fetchedThisRun": 30,
    "failed": [],
    "noNominativeList": [
     "2023-100",
@@ -986,7 +986,7 @@
     "platform": "twitter",
     "kept": "senat: https://x.com/SautarelS",
     "others": [
-     "site: https://x.com/dominiquereynie",
+     "site: https://x.com/fbonnichon",
      "site: https://x.com/nouv_energie"
     ]
    },
@@ -1622,20 +1622,20 @@
     "reason": "institution or party site, not the senator's own: http://lurel.parti-socialiste.fr"
    },
    {
-    "id": "20040T",
-    "nom": "Alain Duffourg",
-    "platform": "website",
-    "value": "http://www.senat.fr/senateur/duffourg_alain20040t.html",
-    "source": "wikidata",
-    "reason": "institution or party site, not the senator's own: http://www.senat.fr/senateur/duffourg_alain20040t.html"
-   },
-   {
     "id": "17229F",
     "nom": "Stéphane Demilly",
     "platform": "facebook",
     "value": "Stéphane-Demilly-1497343097190263",
     "source": "wikidata",
     "reason": "not a Facebook page: Stéphane-Demilly-1497343097190263"
+   },
+   {
+    "id": "20040T",
+    "nom": "Alain Duffourg",
+    "platform": "website",
+    "value": "http://www.senat.fr/senateur/duffourg_alain20040t.html",
+    "source": "wikidata",
+    "reason": "institution or party site, not the senator's own: http://www.senat.fr/senateur/duffourg_alain20040t.html"
    },
    {
     "id": "11048N",
