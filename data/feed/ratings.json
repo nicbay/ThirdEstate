@@ -269,211 +269,6 @@
       "check": null,
       "postTime": "2026-12-17T10:37:56.000Z"
     },
-    "bsky:at://did:plc:otrocyu2h7akfbiurwlqxxl6/app.bsky.feed.post/3n4u6o7eybc2o": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T13:45:11.167Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message d'appel à la mobilisation et compte rendu de meeting, sans position idéologique précise.",
-        "rationale_en": "Mobilization call and meeting report, with no specific ideological position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste relevée.",
-        "rationale_en": "No populist rhetoric found."
-      },
-      "check": null,
-      "postTime": "2026-12-17T09:38:44.536Z"
-    },
-    "bsky:at://did:plc:sgunesm6k7o2zrdzdico7ai7/app.bsky.feed.post/3n4u6j3ih3223": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T13:45:11.167Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.3,
-        "rationale_fr": "Hommage à une rescapée et appel à combattre l'extrême droite, position de gauche antifasciste.",
-        "rationale_en": "Tribute to a survivor and call to fight the far right, an anti-fascist left-leaning stance."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Hommage sans opposition peuple contre élites ni rhétorique populiste.",
-        "rationale_en": "Tribute without people-versus-elite opposition or populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-17T09:35:52.782Z"
-    },
-    "yt:WM2IRTDjeNc": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T13:45:11.167Z",
-      "storyItems": [
-        "bcca2d7c3fef"
-      ],
-      "storyTitle": "«Il n’y a pas beaucoup de monde pour aller au combat» : derrière l’objectif Élysée de Marine Le Pen, le défi de l’Assemblée pour le RN",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Remarque sur la charge de la fonction présidentielle, sans contenu idéologique explicite.",
-        "rationale_en": "Remark on the burden of the presidency, with no explicit ideological content."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste relevée.",
-        "rationale_en": "No populist rhetoric found."
-      },
-      "check": null,
-      "postTime": "2026-12-17T09:00:04.000Z"
-    },
-    "bsky:at://did:plc:7qlw6gig76xhkjjkxl35xpxe/app.bsky.feed.post/3n4u3z4c2xc2u": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T13:45:11.167Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.2,
-        "rationale_fr": "Appel à cesser la haine entre communautés, sans prise de position partisane marquée.",
-        "rationale_en": "Call to stop hatred between communities, without a strongly partisan position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Citation d'une rescapée, sans rhétorique populiste.",
-        "rationale_en": "Quotes a survivor, with no populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-17T08:51:09.269Z"
-    },
-    "bsky:at://did:plc:k4zxrbhn35w47kyskzs3pse4/app.bsky.feed.post/3n4u3jsbvdc2c": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T13:45:11.168Z",
-      "storyItems": [
-        "80acc2ce47a6",
-        "079d03a4db7c",
-        "62ae8493b4a2",
-        "6ff9accde05f",
-        "5490e6835a64",
-        "97d714eaaf12"
-      ],
-      "storyTitle": "Budget 2027 : le Premier ministre Sébastien Lecornu fustige le \"bal des faux-culs de la politique française\", avant le vote des motions de censure",
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Critique des coupes budgétaires et des 49.3, position de gauche opposée à la politique du gouvernement.",
-        "rationale_en": "Criticizes budget cuts and the 49.3 procedure, a left-wing opposition to government policy."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Présente le gouvernement comme bâillonnant l'Assemblée, sans développer d'opposition peuple contre élites.",
-        "rationale_en": "Presents the government as gagging the Assembly, without developing a people-versus-elites opposition."
-      },
-      "check": {
-        "claim": "Sept 49-3 en une semaine, et 37e et 38e depuis 2022",
-        "why_fr": "Les articles fournis mentionnent deux 49.3 activés pour le budget ; le décompte de sept sur une semaine mérite d'être précisé avant d'être repris.",
-        "why_en": "The provided articles mention two 49.3 used for the budget; the count of seven in one week should be clarified before being repeated.",
-        "sources": [
-          {
-            "title": "Budget 2027 : Sébastien Lecornu active les deux derniers 49.3 pour faire adopter les textes",
-            "url": "https://www.leparisien.fr/politique/budget-2027-sebastien-lecornu-active-les-deux-derniers-493-pour-faire-adopter-les-textes-16-12-2026-QK7VUSAA6VES3OVFWLHAF2KF5I.php"
-          }
-        ]
-      },
-      "postTime": "2026-12-17T08:42:35.464Z"
-    },
-    "yt:cxnRTZtzbxc": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T13:45:20.597Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.5,
-        "rationale_fr": "Le slogan « il faut juste changer le conducteur » appelle à un changement de gouvernement, sans programme précis ; orientation droite proposée seulement par le contexte RN.",
-        "rationale_en": "The slogan 'just change the driver' calls for a change of government without a precise program; the right-wing reading comes only from the RN context."
-      },
-      "populism": {
-        "score": 0.5,
-        "markers": [
-          "simplisme"
-        ],
-        "rationale_fr": "Présente un problème politique complexe comme réglé par un simple changement de dirigeant.",
-        "rationale_en": "Presents a complex political problem as solved by simply changing the leader."
-      },
-      "check": null,
-      "postTime": "2026-12-17T07:20:09.000Z"
-    },
-    "yt:h9TjKeLyKSs": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T13:45:20.597Z",
-      "storyItems": [
-        "092f017139f0",
-        "f8186c6fdbac",
-        "76b0ceea81ea",
-        "9672792a9629",
-        "2dc811564c32",
-        "cf8ccbaa60f9"
-      ],
-      "storyTitle": "Présidentielle 2027 : à Mayotte, Marine Le Pen déroule sa campagne, comme si de rien n’était",
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "« Tout changer ici » est un slogan sans contenu idéologique précis.",
-        "rationale_en": "'Change everything here' is a slogan with no specific ideological content."
-      },
-      "populism": {
-        "score": 0.4,
-        "markers": [
-          "simplisme"
-        ],
-        "rationale_fr": "Slogan général de changement total sans proposition détaillée.",
-        "rationale_en": "General call for total change without detailed proposals."
-      },
-      "check": null,
-      "postTime": "2026-12-17T06:23:30.000Z"
-    },
-    "yt:bBNFNPfbg6s": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T13:45:20.597Z",
-      "storyItems": [
-        "72af8d0d8dbe",
-        "8951dda4f0e6",
-        "b86e606daf10",
-        "657563dc9aaf"
-      ],
-      "storyTitle": "Déchéance de nationalité des délinquants binationaux : David Lisnard persiste et signe",
-      "political": true,
-      "lean": {
-        "score": 0.6,
-        "rationale_fr": "Reprend la proposition de déchéance de nationalité, thème d'immigration et de sécurité classé à droite, sans position explicite de l'auteur.",
-        "rationale_en": "Refers to the proposal to strip nationality, an immigration and security theme coded right, without an explicit stance from the author."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Titre informatif sans attaque des élites ni appel au peuple.",
-        "rationale_en": "Informative headline with no attack on elites and no appeal to the people."
-      },
-      "check": null,
-      "postTime": "2026-12-17T05:40:09.000Z"
-    },
     "bsky:at://did:plc:hlx5zxbo4kkp7mvtotlaaljg/app.bsky.feed.post/3n4v65go7522m": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -1130,29 +925,6 @@
       },
       "check": null,
       "postTime": "2026-12-17T11:39:39.000Z"
-    },
-    "yt:n-nw--Ex5eQ": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T19:18:37.756Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.7,
-        "rationale_fr": "Plaidoyer pour un État fort face à l'ultra-gauche, position de droite nationaliste sur l'ordre et la sécurité.",
-        "rationale_en": "Calls for a strong state against the far left, a nationalist-right position on order and security."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Présente l'ultra-gauche comme adversaire à écarter, sous forme de slogan sans argument développé.",
-        "rationale_en": "Presents the far left as an adversary to push back, in slogan form without developed argument."
-      },
-      "check": null,
-      "postTime": "2026-12-17T02:00:03.000Z"
     },
     "yt:AgoIdYhKwbo": {
       "model": "claude-haiku-5-5",
@@ -8400,6 +8172,50 @@
       },
       "check": null,
       "postTime": "2026-12-30T22:23:58.877Z"
+    },
+    "yt:Jh2vhp62liw": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-31T09:51:02.096Z",
+      "storyItems": [
+        "b02bb0a45b8e"
+      ],
+      "storyTitle": "Les résolutions du Nouvel An marchent plus souvent qu'on ne le croit, selon une étude",
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Message de vœux sans contenu politique, qui ne prend pas position.",
+        "rationale_en": "New Year greeting with no political content or position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste dans ce message court.",
+        "rationale_en": "No populist rhetoric in this short message."
+      },
+      "check": null,
+      "postTime": "2026-12-31T09:10:37.000Z"
+    },
+    "yt:hYXrpBBKGyU": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-31T09:51:02.096Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.6,
+        "rationale_fr": "Interroge les pouvoirs présidentiels et la dissolution, critique de la Ve République, avec référence à Robespierre et 1793.",
+        "rationale_en": "Questions presidential powers and dissolution, criticizes the Fifth Republic, with a reference to Robespierre and 1793."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [],
+        "rationale_fr": "Critique institutionnelle argumentée, sans opposition peuple contre élites ni appel émotionnel marqué.",
+        "rationale_en": "Reasoned institutional critique, without people-versus-elites framing or strong emotional appeal."
+      },
+      "check": null,
+      "postTime": "2026-12-31T07:30:31.000Z"
     }
   },
   "failures": {
