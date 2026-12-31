@@ -1,280 +1,5 @@
 {
   "ratings": {
-    "bsky:at://did:plc:hlx5zxbo4kkp7mvtotlaaljg/app.bsky.feed.post/3n4v65go7522m": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T19:18:13.223Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Promet d'abolir Parcoursup et défend la jeunesse face à l'angoisse, positions de gauche sur l'accès à l'enseignement supérieur.",
-        "rationale_en": "Promises to abolish Parcoursup and defends young people facing anxiety, left-leaning positions on access to higher education."
-      },
-      "populism": {
-        "score": 0.15,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Mise en avant de l'angoisse de la jeunesse, sans rhétorique anti-élites ni peuple homogène.",
-        "rationale_en": "Emphasizes youth anxiety, without anti-elite or homogeneous-people rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-17T19:02:01.597Z"
-    },
-    "bsky:at://did:plc:hlx5zxbo4kkp7mvtotlaaljg/app.bsky.feed.post/3n4v5nhlcos2m": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T19:18:13.223Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Défend la mobilisation sociale comme tradition politique, position proche de la gauche sociale.",
-        "rationale_en": "Defends social mobilisation as a political tradition, a position close to social-left views."
-      },
-      "populism": {
-        "score": 0.05,
-        "markers": [],
-        "rationale_fr": "Message bref sans opposition au peuple contre les élites ni appel émotionnel marqué.",
-        "rationale_en": "Brief message with no people-versus-elites framing or strong emotional appeal."
-      },
-      "check": null,
-      "postTime": "2026-12-17T18:53:05.680Z"
-    },
-    "yt:0fnUJxfylqI": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T19:18:13.223Z",
-      "storyItems": [
-        "510a08503c5b",
-        "782e451d993f",
-        "231f0530f933",
-        "b5c6ba9c308a",
-        "766aed141caa",
-        "36518647d04a"
-      ],
-      "storyTitle": "Présidentielle 2027 : à Lyon, David Lisnard lance sa campagne libérale et autoritaire à droite toute",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Attaque David Lisnard en l'assimilant à Macron et Le Pen, depuis une position de gauche.",
-        "rationale_en": "Attacks David Lisnard by equating him with Macron and Le Pen, from a left-wing position."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "delegitimation"
-        ],
-        "rationale_fr": "Présente l'adversaire comme une simple fusion de deux figures politiques, sans argument développé.",
-        "rationale_en": "Presents the opponent as a mere fusion of two political figures, without developed argument."
-      },
-      "check": null,
-      "postTime": "2026-12-17T18:43:03.000Z"
-    },
-    "bsky:at://did:plc:hlx5zxbo4kkp7mvtotlaaljg/app.bsky.feed.post/3n4v4plvv7s2m": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T19:18:13.223Z",
-      "storyItems": [
-        "9247f6bde340",
-        "c432ec7d8c86",
-        "b561644c1465",
-        "dee4263a3258",
-        "0840ad3e5d4f",
-        "7523f438b258"
-      ],
-      "storyTitle": "Budget 2027 : l’Assemblée nationale valide une forte hausse des impôts",
-      "political": true,
-      "lean": {
-        "score": 0,
-        "rationale_fr": "Critique de la Ve République et des débats budgétaires, sans position économique explicite.",
-        "rationale_en": "Criticizes the Fifth Republic and budget debates, without explicit economic position."
-      },
-      "populism": {
-        "score": 0.4,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Formule au ton indigné (« comédie qui dégoûte les Français ») plutôt qu'un argument détaillé.",
-        "rationale_en": "Uses an indignant tone (« comédie qui dégoûte les Français ») rather than a detailed argument."
-      },
-      "check": null,
-      "postTime": "2026-12-17T18:36:23.587Z"
-    },
-    "bsky:at://did:plc:hlx5zxbo4kkp7mvtotlaaljg/app.bsky.feed.post/3n4v4ezq6cc2m": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T19:18:13.223Z",
-      "storyItems": [
-        "a5ebe3128243",
-        "27632072c08b",
-        "cdeb6c6452e7",
-        "bcde714ab79c",
-        "1b0d615e348f",
-        "3d2c1a6d605b"
-      ],
-      "storyTitle": "Budget de la Sécu : votre député a-t-il voté les deux nouvelles motions de censure ?",
-      "political": true,
-      "lean": {
-        "score": -0.4,
-        "rationale_fr": "Critique du recours au 49.3 et de la majorité, avec une défense de la démocratie parlementaire, position de gauche.",
-        "rationale_en": "Criticizes use of 49.3 and the majority, defending parliamentary democracy, left-leaning position."
-      },
-      "populism": {
-        "score": 0.4,
-        "markers": [
-          "delegitimation",
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Accuse les « macronistes » d'avoir abîmé la démocratie, formule émotionnelle plutôt qu'argumentée.",
-        "rationale_en": "Accuses the « macronistes » of damaging democracy, an emotional rather than argued claim."
-      },
-      "check": null,
-      "postTime": "2026-12-17T18:30:28.981Z"
-    },
-    "yt:AgoIdYhKwbo": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T23:52:30.674Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message très court sans position politique explicite, centré sur une formule ironique.",
-        "rationale_en": "Very short message with no explicit political position, built on an ironic phrase."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste identifiable dans le texte.",
-        "rationale_en": "No identifiable populist rhetoric in the text."
-      },
-      "check": null,
-      "postTime": "2026-12-17T23:37:30.000Z"
-    },
-    "yt:lECh2tNh2_s": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T23:52:30.674Z",
-      "storyItems": [
-        "0667188b580d",
-        "886d8ac5302e",
-        "f12d36033d7d",
-        "1ea901d28b18",
-        "b9940f19da87"
-      ],
-      "storyTitle": "Présidentielle 2027 : à La Réunion, la commémoration de l’abolition de l’esclavage de Marine Le Pen fait polémique",
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message d'agenda sur une visite à La Réunion, sans contenu idéologique.",
-        "rationale_en": "Agenda message about a visit to La Réunion, with no ideological content."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Simple annonce d'un déplacement, sans rhétorique populiste.",
-        "rationale_en": "Simple announcement of a trip, with no populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-17T22:17:21.000Z"
-    },
-    "yt:FEjvVXGElXM": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T23:52:30.674Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Engagement à combattre la vie chère,ثم interview annoncée ; orientation sociale de gauche peu détaillée.",
-        "rationale_en": "Pledge to fight the high cost of living; social left orientation, though details are sparse."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Formule de combat généraliste, sans opposition peuple contre élites.",
-        "rationale_en": "General fighting slogan, with no people-versus-elites framing."
-      },
-      "check": null,
-      "postTime": "2026-12-17T20:52:29.000Z"
-    },
-    "yt:0z3OxHU5oIo": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T23:52:30.674Z",
-      "storyItems": [
-        "f33592718ec2",
-        "b265e7bf22da"
-      ],
-      "storyTitle": "Violences du 17 octobre : les directeurs de la police et de la gendarmerie nationales défendent l’action de leurs troupes",
-      "political": true,
-      "lean": {
-        "score": -0.6,
-        "rationale_fr": "Critique de la police et du gouvernement, et promesse de réformer police et gendarmerie : orientation de gauche radicale sur les libertés.",
-        "rationale_en": "Criticizes police and government and promises to reform police and gendarmerie: radical left orientation on civil liberties."
-      },
-      "populism": {
-        "score": 0.4,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Appel à la peur et à l'indignation (« où manifester fait peur ») plutôt qu'à des arguments détaillés.",
-        "rationale_en": "Appeals to fear and indignation (\"where protesting is scary\") rather than detailed arguments."
-      },
-      "check": null,
-      "postTime": "2026-12-17T20:31:05.000Z"
-    },
-    "bsky:at://did:plc:awp4pev7xbtmhlwvq6qfirpz/app.bsky.feed.post/3n4vcopfvok2g": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T23:52:30.674Z",
-      "storyItems": [
-        "8ec3742d16ff",
-        "e889d9280fea"
-      ],
-      "storyTitle": "« Les outre-mer sont trop souvent appréhendés comme une exception à traiter plutôt que comme une composante à part entière de la réalité française »",
-      "political": true,
-      "lean": {
-        "score": -0.5,
-        "rationale_fr": "Plaide pour la hausse des salaires, des pensions et de la consommation populaire contre la vie chère : orientation sociale de gauche.",
-        "rationale_en": "Calls for higher wages, pensions and popular consumption against high living costs: social left orientation."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Argumentation économique sans opposition au peuple contre des élites.",
-        "rationale_en": "Economic argument with no people-versus-elites framing."
-      },
-      "check": null,
-      "postTime": "2026-12-17T20:23:16.150Z"
-    },
-    "yt:lvBC94d22P0": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T23:52:30.674Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.3,
-        "rationale_fr": "Position sur la défense : application de l'article 5 de l'OTAN sans discussion, orientation souverainiste légèrement à droite.",
-        "rationale_en": "Defense stance on applying NATO Article 5 without discussion, slightly right-leaning sovereigntist orientation."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Formule courte sans rhétorique populiste développée.",
-        "rationale_en": "Short statement with no developed populist rhetoric."
-      },
-      "check": null,
-      "postTime": "2026-12-17T20:00:07.000Z"
-    },
     "yt:PEYoyNayD0U": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -1331,50 +1056,6 @@
       },
       "check": null,
       "postTime": "2026-12-18T08:37:52.433Z"
-    },
-    "bsky:at://did:plc:awp4pev7xbtmhlwvq6qfirpz/app.bsky.feed.post/3n4vjtyqy2s2a": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-18T19:15:53.158Z",
-      "storyItems": [
-        "2f96923f68ae",
-        "5bae4ccb0f49",
-        "c2231ab381b4",
-        "c432ec7d8c86",
-        "b561644c1465",
-        "dee4263a3258"
-      ],
-      "storyTitle": "Budget 2027: impôts, retraites, santé... Ce qui va changer pour vous l'année prochaine",
-      "political": true,
-      "lean": {
-        "score": -0.7,
-        "rationale_fr": "Propose de financer la retraite à 60 ans par une hausse de cotisations sur les hauts salaires, orientation de gauche redistributive.",
-        "rationale_en": "Proposes funding retirement at 60 through higher contributions on top salaries, a redistributive left-wing position."
-      },
-      "populism": {
-        "score": 0.2,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Minimise l'effort demandé (« Ce n'est rien du tout ») et insiste sur la solidarité plutôt que sur un chiffrage détaillé.",
-        "rationale_en": "Downplays the cost ('nothing at all') and stresses solidarity rather than a detailed costing."
-      },
-      "check": {
-        "claim": "La retraite à 60 ans serait finançable par une hausse de 0,25 point de cotisations sur les plus hauts salaires.",
-        "why_fr": "Le chiffrage est présenté comme démontré par le mouvement lui-même ; les articles fournis ne reprennent pas ce calcul et d'autres estimations peuvent différer selon les hypothèses retenues.",
-        "why_en": "The costing is presented as demonstrated by the party itself; the provided articles do not cover this calculation and other estimates may differ depending on assumptions.",
-        "sources": [
-          {
-            "title": "Vie publique, dossiers sur les retraites",
-            "url": "https://www.vie-publique.fr/"
-          },
-          {
-            "title": "Conseil d'orientation des retraites",
-            "url": "https://www.ccomptes.fr/"
-          }
-        ]
-      },
-      "postTime": "2026-12-17T22:31:29.913Z"
     },
     "yt:LGZC2KqU9KE": {
       "model": "claude-haiku-5-5",
@@ -7420,6 +7101,166 @@
       },
       "check": null,
       "postTime": "2026-12-31T08:55:00.231Z"
+    },
+    "bsky:at://did:plc:bnulcjvue27qpnwzup3y7hv3/app.bsky.feed.post/3n5ysbdwals2r": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-31T23:53:46.126Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Valorise la solidarité et « l'insoumission », termes proches de la gauche radicale, sans proposition concrète.",
+        "rationale_en": "Praises solidarity and 'insoumission', terms associated with the radical left, without concrete proposals."
+      },
+      "populism": {
+        "score": 0.1,
+        "markers": [
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Formulation imagée et émotionnelle (lumière contre obscurité) sans attaque d'adversaires.",
+        "rationale_en": "Figurative emotional wording (light versus darkness) without attacking opponents."
+      },
+      "check": null,
+      "postTime": "2026-12-31T23:05:18.609Z"
+    },
+    "bsky:at://did:plc:le223mvrmjos6twl6yxcynyv/app.bsky.feed.post/3n5yk52erjc2i": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-31T23:53:46.126Z",
+      "storyItems": [
+        "03b614930053",
+        "009f6f15c67b"
+      ],
+      "storyTitle": "Taxation des indemnités de rupture des contrats de travail : Sébastien Lecornu demande aux impôts de faire « preuve de bienveillance »",
+      "political": true,
+      "lean": {
+        "score": 0,
+        "rationale_fr": "Demande une initiative législative protégeant les salariés ; pas de marqueur idéologique clair, position sociale transpartisane.",
+        "rationale_en": "Calls for legislation protecting employees; no clear ideological marker, cross-party social position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Critique d'une mesure fiscale sans rhétorique populiste.",
+        "rationale_en": "Criticizes a tax measure without populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-31T20:39:44.446Z"
+    },
+    "bsky:at://did:plc:6ibwetb65q2ptygwrnpxruem/app.bsky.feed.post/3n5yhsui7ck2j": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-31T23:53:46.126Z",
+      "storyItems": [
+        "0325ec083c3e",
+        "ab8c2693e56f",
+        "749326198ebe",
+        "4d52228c3f97",
+        "75bc95754723",
+        "77198f57cc2e"
+      ],
+      "storyTitle": "Les derniers vœux d'Emmanuel Macron aux Français",
+      "political": true,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Critique générale du bilan présidentiel sans contenu idéologique identifiable.",
+        "rationale_en": "General criticism of the presidency's record with no identifiable ideological content."
+      },
+      "populism": {
+        "score": 0.2,
+        "markers": [
+          "delegitimation"
+        ],
+        "rationale_fr": "Qualifie le pouvoir de « vide de projet » sans argument détaillé.",
+        "rationale_en": "Describes the government as having an 'empty project' without detailed argument."
+      },
+      "check": null,
+      "postTime": "2026-12-31T19:58:15.237Z"
+    },
+    "bsky:at://did:plc:5s35d5bkcdc4i6msaogvvl7k/app.bsky.feed.post/3n5yhh6i5rc2o": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-31T23:53:46.126Z",
+      "storyItems": [
+        "0325ec083c3e",
+        "ab8c2693e56f",
+        "749326198ebe",
+        "4d52228c3f97",
+        "75bc95754723",
+        "77198f57cc2e"
+      ],
+      "storyTitle": "Les derniers vœux d'Emmanuel Macron aux Français",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Critique du bilan présidentiel au nom de la vie quotidienne des habitants, dans une perspective de gauche.",
+        "rationale_en": "Criticizes the presidency's record in the name of everyday life, from a left-leaning perspective."
+      },
+      "populism": {
+        "score": 0.4,
+        "markers": [
+          "anti_elites",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Oppose le président au « jugement » des habitants et qualifie le bilan de « catastrophique ».",
+        "rationale_en": "Opposes the president to residents' judgment and calls the record 'catastrophic'."
+      },
+      "check": null,
+      "postTime": "2026-12-31T19:51:43.071Z"
+    },
+    "bsky:at://did:plc:zvgnnx7oncrqqqlwmhqiccpv/app.bsky.feed.post/3n5yfeyfhsc24": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-31T23:53:46.126Z",
+      "storyItems": [
+        "0325ec083c3e",
+        "ab8c2693e56f",
+        "749326198ebe",
+        "4d52228c3f97",
+        "75bc95754723",
+        "77198f57cc2e"
+      ],
+      "storyTitle": "Les derniers vœux d'Emmanuel Macron aux Français",
+      "political": true,
+      "lean": {
+        "score": -0.5,
+        "rationale_fr": "Appelle au changement, à la solidarité et à la rupture, valeurs de gauche ; pas de programme détaillé.",
+        "rationale_en": "Calls for change, solidarity and rupture, left-leaning values; no detailed programme."
+      },
+      "populism": {
+        "score": 0.4,
+        "markers": [
+          "delegitimation",
+          "appel_emotionnel"
+        ],
+        "rationale_fr": "Demande le départ du président et use d'une formule rhétorique frappante sur le « nous » et le « je ».",
+        "rationale_en": "Calls for the president to leave and uses a rhetorical contrast between 'we' and 'I'."
+      },
+      "check": null,
+      "postTime": "2026-12-31T19:14:42.096Z"
+    },
+    "yt:Kao9NlV4UvY": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-31T23:53:46.126Z",
+      "storyItems": [],
+      "storyTitle": null,
+      "political": false,
+      "lean": {
+        "score": null,
+        "rationale_fr": "Présentation d'une vidéo sur une initiative locale, sans position politique.",
+        "rationale_en": "Presents a video about a local initiative, with no political position."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Aucune rhétorique populiste.",
+        "rationale_en": "No populist rhetoric."
+      },
+      "check": null,
+      "postTime": "2026-12-31T17:22:16.000Z"
     }
   },
   "failures": {
