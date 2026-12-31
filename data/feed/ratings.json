@@ -1,105 +1,5 @@
 {
   "ratings": {
-    "yt:YUyXs5QZpb0": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-16T23:15:41.824Z",
-      "storyItems": [
-        "092f017139f0",
-        "f8186c6fdbac",
-        "76b0ceea81ea",
-        "9672792a9629",
-        "2dc811564c32",
-        "cf8ccbaa60f9"
-      ],
-      "storyTitle": "Présidentielle 2027 : à Mayotte, Marine Le Pen déroule sa campagne, comme si de rien n’était",
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Message purement événementiel : accueil aux drapeaux lors d'un déplacement, sans position énoncée.",
-        "rationale_en": "Purely event-based message: flag welcome during a trip, with no stated position."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste dans ce message court et événementiel.",
-        "rationale_en": "No populist rhetoric in this short, event-based message."
-      },
-      "check": null,
-      "postTime": "2026-12-16T22:17:38.000Z"
-    },
-    "yt:LWNwEhHLLP4": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-16T23:15:41.824Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Lettre d'information générale sur le mandat ; évoque le logement social sans contenu idéologique tranché.",
-        "rationale_en": "General mandate newsletter; mentions social housing without a clearly ideological stance."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Ton institutionnel et informatif, sans opposition au peuple ni aux élites.",
-        "rationale_en": "Institutional, informative tone with no opposition to the people or elites."
-      },
-      "check": null,
-      "postTime": "2026-12-16T20:15:16.000Z"
-    },
-    "yt:7po0Q5M-oGk": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-16T23:15:41.824Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": true,
-      "lean": {
-        "score": 0.5,
-        "rationale_fr": "Proposition de neutralité pour les associations subventionnées, positionnement typique de la droite conservatrice.",
-        "rationale_en": "Proposal of neutrality for subsidized associations, a typically conservative right-leaning position."
-      },
-      "populism": {
-        "score": 0.1,
-        "markers": [],
-        "rationale_fr": "Proposition brève et sans opposition au peuple ni aux élites.",
-        "rationale_en": "Brief proposal with no opposition to the people or elites."
-      },
-      "check": null,
-      "postTime": "2026-12-16T20:00:09.000Z"
-    },
-    "yt:SZJGuH9ES-M": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-16T23:15:41.824Z",
-      "storyItems": [
-        "93e3133dc178",
-        "f9b25fb556de",
-        "900ec14f65f9",
-        "5dc0f4f588ac",
-        "9079d226524b",
-        "dcc9bed47ad0"
-      ],
-      "storyTitle": "EN DIRECT - Présidentielle 2027 : Marine Le Pen prête à faire «campagne avec un boulet au pied» s’il «s’agit de sauver» la France",
-      "political": true,
-      "lean": {
-        "score": 0.7,
-        "rationale_fr": "Critique de l'abandon des outre-mer et positions sur budget et retraites, orientation nationale-conservatrice.",
-        "rationale_en": "Criticism of overseas neglect and positions on budget and pensions, nationalist-conservative orientation."
-      },
-      "populism": {
-        "score": 0.3,
-        "markers": [
-          "appel_emotionnel"
-        ],
-        "rationale_fr": "Formule de sacrifice pour « les Français » mise en avant, avec appel à l'émotion plutôt qu'à des arguments détaillés.",
-        "rationale_en": "Sacrifice framing for 'the French' with an emotional appeal rather than detailed arguments."
-      },
-      "check": null,
-      "postTime": "2026-12-16T19:55:45.000Z"
-    },
     "yt:AvwhSDbECcM": {
       "model": "claude-haiku-5-5",
       "promptVersion": "feed-rating-v2",
@@ -573,27 +473,6 @@
       },
       "check": null,
       "postTime": "2026-12-17T05:40:09.000Z"
-    },
-    "yt:M6gHRHzIOBY": {
-      "model": "claude-haiku-5-5",
-      "promptVersion": "feed-rating-v2",
-      "ratedAt": "2026-12-17T13:45:20.597Z",
-      "storyItems": [],
-      "storyTitle": null,
-      "political": false,
-      "lean": {
-        "score": null,
-        "rationale_fr": "Simple remerciement à Mayotte, sans contenu politique.",
-        "rationale_en": "Simple thanks to Mayotte, with no political content."
-      },
-      "populism": {
-        "score": 0,
-        "markers": [],
-        "rationale_fr": "Aucune rhétorique populiste dans ce remerciement.",
-        "rationale_en": "No populist rhetoric in this thank-you message."
-      },
-      "check": null,
-      "postTime": "2026-12-16T23:37:35.000Z"
     },
     "bsky:at://did:plc:hlx5zxbo4kkp7mvtotlaaljg/app.bsky.feed.post/3n4v65go7522m": {
       "model": "claude-haiku-5-5",
@@ -8493,6 +8372,34 @@
       },
       "check": null,
       "postTime": "2026-12-29T14:17:50.843Z"
+    },
+    "bsky:at://did:plc:le223mvrmjos6twl6yxcynyv/app.bsky.feed.post/3n5w7ijm77s2i": {
+      "model": "claude-haiku-5-5",
+      "promptVersion": "feed-rating-v2",
+      "ratedAt": "2026-12-31T01:19:00.919Z",
+      "storyItems": [
+        "23c77fc533fb",
+        "261c339c885a",
+        "3b3436016785",
+        "019f168218fa",
+        "fab661043858",
+        "c054b4ee3481"
+      ],
+      "storyTitle": "Le Conseil constitutionnel valide le budget de l’État et de la Sécu, la « taxe Lapin » censurée",
+      "political": true,
+      "lean": {
+        "score": -0.2,
+        "rationale_fr": "Critique du plafonnement de l'exonération fiscale sur les indemnités de rupture et défense des salariés dont le départ avait été négocié avant la réforme.",
+        "rationale_en": "Criticizes the cap on the income tax exemption for termination payments and defends employees whose departures were negotiated before the reform."
+      },
+      "populism": {
+        "score": 0,
+        "markers": [],
+        "rationale_fr": "Expression de déception et de mobilisation sans rhétorique populiste (pas d'élites, de peuple homogène ni d'ennemi désigné).",
+        "rationale_en": "Expresses disappointment and commitment without populist rhetoric (no elites, homogeneous people, or designated enemy)."
+      },
+      "check": null,
+      "postTime": "2026-12-30T22:23:58.877Z"
     }
   },
   "failures": {
